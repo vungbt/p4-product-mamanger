@@ -29,7 +29,7 @@ export default function useHome() {
 
   const currency = shopQuery.data?.data?.currency ?? 'VND';
 
-  const section = useMemo<HomeSection[]>(() => {
+  const sections = useMemo<HomeSection[]>(() => {
     const raw = homeQuery.data?.data?.sections ?? [];
 
     return raw.flatMap<HomeSection>((section) => {
@@ -78,13 +78,13 @@ export default function useHome() {
     void homeQuery.refetch();
   };
   return {
-    section,
+    sections,
     currency,
     loading: homeQuery.isPending,
     error: homeQuery.isError
       ? getErrorMessage(homeQuery.error, t('storefront.homeLoadFailed'))
       : undefined,
-    isEmpty: !homeQuery.isPending && !homeQuery.isError && section.length === 0,
+    isEmpty: !homeQuery.isPending && !homeQuery.isError && sections.length === 0,
     refresh,
   };
 }

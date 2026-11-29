@@ -1,29 +1,11 @@
 import { Alert, Button, EmptyState, Icon, Skeleton } from '@itclabs/react-ui';
 import { useGetCollectionsSlug } from '@p4/api-sdk/react';
-import { ApiSdkError, getErrorMessage, type Product } from '@p4/api-sdk/shared';
+import { ApiSdkError, getErrorMessage } from '@p4/api-sdk/shared';
 import { ProductCard } from '@p4/blocks';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router-dom';
 import { ROUTES } from '@/constants/constants';
-
-type CollectionDetail = {
-  id: string;
-  slug: string;
-  title: string;
-  products: Product[];
-};
-
-function isCollectionDetail(entry: unknown): entry is CollectionDetail {
-  if (!entry || typeof entry !== 'object') return false;
-  const candidate = entry as Record<string, unknown>;
-  return (
-    typeof candidate.id === 'string' &&
-    typeof candidate.slug === 'string' &&
-    typeof candidate.title === 'string' &&
-    Array.isArray(candidate.products)
-  );
-}
 
 function CollectionDetailSkeleton() {
   return (
@@ -53,7 +35,7 @@ export default function CollectionDetailPage() {
 
   const collection = useMemo(() => {
     const raw = detailQuery.data?.data;
-    if (!isCollectionDetail(raw)) return undefined;
+    if (!raw || !('products' in raw) || !Array.isArray(raw.products)) return undefined;
     return {
       ...raw,
       products: raw.products.filter((product) => product.status === 'active'),
@@ -156,7 +138,7 @@ export default function CollectionDetailPage() {
           {collection.products.map((product) => (
             <ProductCard
               key={product.id}
-              href={`${ROUTES.storefront.shop}?product=${product.slug}`}
+              href={ROUTES.storefront.productDetail(product.slug)}
               image={{
                 url: product.thumbnailUrl ?? product.thumbnail?.url ?? '',
                 alt: product.name,

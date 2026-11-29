@@ -1,5 +1,3 @@
-// TODO: Home — landing page (featured products, hero banner, categories)
-
 import { Alert, Button, EmptyState, Icon, Skeleton, UiImage } from '@itclabs/react-ui';
 import type { Product } from '@p4/api-sdk/shared';
 import { ProductCard } from '@p4/blocks';
@@ -58,7 +56,7 @@ function CollectionBlock({ section }: { section: HomeCollectionSection }) {
   return (
     <section className="grid gap-4" aria-labelledby={`collection-${section.id}`}>
       <div className="flex items-center justify-between gap-3">
-        <h2 id={`collection-${section.id}`} className="text-heading font-bold text-ink ">
+        <h2 id={`collection-${section.id}`} className="text-heading font-bold text-ink">
           {section.title}
         </h2>
         <Link
@@ -72,7 +70,7 @@ function CollectionBlock({ section }: { section: HomeCollectionSection }) {
         {section.products.map((product: Product) => (
           <ProductCard
             key={product.id}
-            href={`${ROUTES.storefront.shop}?product=${product.slug}`}
+            href={ROUTES.storefront.productDetail(product.slug)}
             image={{
               url: product.thumbnailUrl ?? product.thumbnail?.url ?? '',
               alt: product.name,
@@ -90,7 +88,7 @@ function CollectionBlock({ section }: { section: HomeCollectionSection }) {
 
 export default function HomePage() {
   const { t } = useTranslation();
-  const { section, loading, error, isEmpty, refresh } = useHome();
+  const { sections, loading, error, isEmpty, refresh } = useHome();
 
   if (loading) return <HomeSkeleton />;
 
@@ -100,7 +98,7 @@ export default function HomePage() {
         tone="danger"
         action={
           <Button size="sm" onClick={refresh} variant="secondary">
-            {t('common.retry')}
+            {t('storefront.retry')}
           </Button>
         }
       >
@@ -128,8 +126,8 @@ export default function HomePage() {
   }
 
   return (
-    <div className="grid gap-8 ">
-      {section.map((section) =>
+    <div className="grid gap-8">
+      {sections.map((section) =>
         section.type === 'banner' ? (
           <BannerBlock key={section.id} section={section} />
         ) : (

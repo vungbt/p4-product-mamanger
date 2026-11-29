@@ -15,8 +15,10 @@ export const ROUTES = {
     register: '/register',
     password: '/account/password',
     shop: '/shop',
+    productDetail: (slug: string) => `/shop?product=${encodeURIComponent(slug)}`,
     collections: '/collections',
-    collectionDetail: (slug: string) => `/collections/${slug}`,
+    collectionDetailPattern: '/collections/:slug',
+    collectionDetail: (slug: string) => `/collections/${encodeURIComponent(slug)}`,
     cart: '/cart',
   },
   admin: {

@@ -7,43 +7,29 @@ import {
   Select,
   Skeleton,
   UiImage,
+  useDebouncedCallback,
 } from '@itclabs/react-ui';
-import { useGetCollections } from '@p4/api-sdk/react';
-import { getErrorMessage, type Product } from '@p4/api-sdk/shared';
-import { useDeferredValue, useMemo, useState } from 'react';
+import { keepPreviousData, useGetCollections } from '@p4/api-sdk/react';
+import { getErrorMessage } from '@p4/api-sdk/shared';
+import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
+import * as v from 'valibot';
 import { ROUTES } from '@/constants/constants';
+import { SEARCH_DEBOUNCE_MS } from '@/constants/list';
+import useQueryParam from '@/hooks/use-query-param';
 
-type SortOption = 'newest' | 'oldest' | 'nameAsc' | 'nameDesc';
+type SortOption = 'newest' | 'oldest';
 
-type CollectionItem = {
-  id: string;
-  slug: string;
-  title: string;
-  products: Product[];
+const SORT_PARAMS: Record<SortOption, { sortBy: 'createdAt'; sortOrder: 'asc' | 'desc' }> = {
+  newest: { sortBy: 'createdAt', sortOrder: 'desc' },
+  oldest: { sortBy: 'createdAt', sortOrder: 'asc' },
 };
 
-const SORT_PARAMS: Record<SortOption, { sortBy: 'createdAt' | 'key'; sortOrder: 'asc' | 'desc' }> =
-  {
-    newest: { sortBy: 'createdAt', sortOrder: 'desc' },
-    oldest: { sortBy: 'createdAt', sortOrder: 'asc' },
-    nameAsc: { sortBy: 'key', sortOrder: 'asc' },
-    nameDesc: { sortBy: 'key', sortOrder: 'desc' },
-  };
-
-function isCollectionEntry(entry: unknown): entry is CollectionItem {
-  if (!entry || typeof entry !== 'object') return false;
-  const candidate = entry as Record<string, unknown>;
-  return (
-    typeof candidate.id === 'string' &&
-    typeof candidate.slug === 'string' &&
-    candidate.slug.length > 0 &&
-    typeof candidate.title === 'string' &&
-    candidate.title.length > 0 &&
-    Array.isArray(candidate.products)
-  );
-}
+const collectionQuerySchema = v.object({
+  q: v.optional(v.fallback(v.pipe(v.string(), v.trim(), v.maxLength(255)), '')),
+  sort: v.optional(v.fallback(v.picklist(['newest', 'oldest']), 'newest'), 'newest'),
+});
 
 function CollectionsSkeleton() {
   return (
@@ -61,47 +47,66 @@ function CollectionsSkeleton() {
 
 export default function CollectionsPage() {
   const { t } = useTranslation();
-  const [search, setSearch] = useState('');
-  const [sort, setSort] = useState<SortOption>('newest');
-  const deferredSearch = useDeferredValue(search.trim());
+  const [params, setQuery] = useQueryParam(collectionQuerySchema);
+  const globalFilter = params.q ?? '';
+  const sort = params.sort;
+  const [search, setSearch] = useState(globalFilter);
+
+  const applySearch = (value: string) => {
+    setQuery({ q: value.trim() || undefined }, { replace: true });
+  };
+
+  const debouncedSearch = useDebouncedCallback(applySearch, SEARCH_DEBOUNCE_MS);
+
+  useEffect(() => {
+    debouncedSearch.cancel();
+    setSearch(globalFilter);
+  }, [globalFilter, debouncedSearch]);
+
+  const changeSearch = (value: string) => {
+    setSearch(value);
+
+    if (value.trim()) debouncedSearch(value);
+    else {
+      debouncedSearch.cancel();
+      applySearch('');
+    }
+  };
 
   const { sortBy, sortOrder } = SORT_PARAMS[sort];
-  const collectionsQuery = useGetCollections({
-    params: {
-      query: {
-        q: deferredSearch || undefined,
-        sortBy,
-        sortOrder,
+  const collectionsQuery = useGetCollections(
+    {
+      params: {
+        query: {
+          q: globalFilter || undefined,
+          sortBy,
+          sortOrder,
+        },
       },
     },
-  });
+    {
+      placeholderData: keepPreviousData,
+    },
+  );
 
-  const collections = useMemo<CollectionItem[]>(() => {
+  const collections = useMemo(() => {
     const raw = collectionsQuery.data?.data ?? [];
     return raw.flatMap((entry) => {
-      if (!isCollectionEntry(entry)) return [];
+      if (!('products' in entry) || !Array.isArray(entry.products)) return [];
       const activeProducts = entry.products.filter((product) => product.status === 'active');
-      if (activeProducts.length === 0) return [];
-      return [
-        {
-          id: entry.id,
-          slug: entry.slug,
-          title: entry.title,
-          products: activeProducts,
-        },
-      ];
+      return activeProducts.length > 0 ? [{ ...entry, products: activeProducts }] : [];
     });
   }, [collectionsQuery.data]);
+
+  const isRefreshing = collectionsQuery.isFetching && !collectionsQuery.isPending;
 
   const sortOptions: { value: SortOption; label: string }[] = [
     { value: 'newest', label: t('storefront.collections.sortNewest') },
     { value: 'oldest', label: t('storefront.collections.sortOldest') },
-    { value: 'nameAsc', label: t('storefront.collections.sortNameAsc') },
-    { value: 'nameDesc', label: t('storefront.collections.sortNameDesc') },
   ];
 
   return (
-    <div className="grid gap-6">
+    <div className="grid gap-6" aria-busy={collectionsQuery.isFetching}>
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="grid gap-1">
           <h1 className="text-heading font-bold text-ink">{t('storefront.collections.title')}</h1>
@@ -111,7 +116,7 @@ export default function CollectionsPage() {
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
           <Input
             value={search}
-            onChange={(event) => setSearch(event.target.value)}
+            onChange={(event) => changeSearch(event.target.value)}
             placeholder={t('storefront.collections.searchPlaceholder')}
             aria-label={t('storefront.collections.searchPlaceholder')}
             className="w-full sm:w-64"
@@ -125,7 +130,7 @@ export default function CollectionsPage() {
             value={sort}
             options={sortOptions}
             onValueChange={(value) => {
-              if (value) setSort(value as SortOption);
+              if (value) setQuery({ sort: value as SortOption }, { replace: true });
             }}
           />
         </div>
@@ -159,7 +164,9 @@ export default function CollectionsPage() {
           }
         />
       ) : (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div
+          className={`grid grid-cols-1 gap-4 transition-opacity sm:grid-cols-2 lg:grid-cols-3 ${isRefreshing ? 'opacity-60' : ''}`}
+        >
           {collections.map((collection) => {
             const cover = collection.products[0];
             const coverUrl = cover?.thumbnailUrl ?? cover?.thumbnail?.url ?? '';

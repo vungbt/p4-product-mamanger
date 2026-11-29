@@ -41,6 +41,8 @@ const SOCIAL_LINKS = [
   },
 ] as const;
 
+const DEFAULT_SUPPORT_EMAIL = 'support@p4.demo';
+
 export default function StorefrontFooter() {
   const { t } = useTranslation();
   const year = new Date().getFullYear();
@@ -53,7 +55,7 @@ export default function StorefrontFooter() {
 
   const shop = shopQuery.data?.data;
 
-  const email = shop?.supportEmail || 'support@p4.demo';
+  const email = shop?.supportEmail || DEFAULT_SUPPORT_EMAIL;
 
   const phone = shop?.supportPhone || t('storefront.footerPhone');
 
@@ -80,7 +82,7 @@ export default function StorefrontFooter() {
           </p>
           <p className="flex items-center gap-2">
             <Icon name="phone" />
-            <a href={`tel:${phone}`}>{phone}</a>
+            <a href={`tel:${phone.replace(/\s+/g, '')}`}>{phone}</a>
           </p>
           <p className="flex items-center gap-2">
             <Icon name="mail" />

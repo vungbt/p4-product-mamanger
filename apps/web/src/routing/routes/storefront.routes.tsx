@@ -74,7 +74,7 @@ export const storefrontPortalRoutes: IRoute[] = [
         hideInMenu: true,
       },
       {
-        path: '/collections/:slug',
+        path: ROUTES.storefront.collectionDetailPattern,
         name: 'collection-detail',
         label: 'Collection',
         component: CollectionDetailScreen,

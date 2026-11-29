@@ -1,5 +1,7 @@
 {
-  "selects": { "loadFailed": "Could not load data." },
+  "selects": {
+    "loadFailed": "Could not load data."
+  },
   "unsavedChanges": {
     "title": "Unsaved changes",
     "description": "Leave this page and discard your unsaved changes?",
@@ -145,6 +147,7 @@
     "cart": "Cart",
     "searchPlaceholder": "Search products...",
     "viewAll": "View all",
+    "retry": "Retry",
     "homeLoadFailed": "Could not load home page.",
     "home": {
       "title": "Clean desk setup, up to 25% off",
@@ -160,7 +163,8 @@
       "sortOldest": "Oldest",
       "sortNameAsc": "Name A–Z",
       "sortNameDesc": "Name Z–A",
-      "productCount": "{{count}} products",
+      "productCount_one": "{{count}} product",
+      "productCount_other": "{{count}} products",
       "loadFailed": "Could not load collections.",
       "emptyTitle": "No collections yet",
       "emptyDescription": "There are no matching collections to display right now.",
