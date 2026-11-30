@@ -1,5 +1,7 @@
 {
-  "selects": { "loadFailed": "Could not load data." },
+  "selects": {
+    "loadFailed": "Could not load data."
+  },
   "unsavedChanges": {
     "title": "Unsaved changes",
     "description": "Leave this page and discard your unsaved changes?",
@@ -26,6 +28,7 @@
     "settings": "Settings",
     "settingsSoon": "Settings page coming soon.",
     "notifications": "Notifications",
+    "retry": "Retry",
     "collapseSidebar": "Collapse sidebar",
     "expandSidebar": "Expand sidebar",
     "toggleMenu": "Toggle menu",
@@ -142,7 +145,34 @@
     "footerPhone": "+84 90 123 4567",
     "footerEmailLabel": "Email",
     "cart": "Cart",
-    "searchPlaceholder": "Search products..."
+    "searchPlaceholder": "Search products...",
+    "viewAll": "View all",
+    "homeLoadFailed": "Could not load home page.",
+    "home": {
+      "title": "Clean desk setup",
+      "description": "Explore products suitable for work and study.",
+      "shopNow": "Shop now"
+    },
+    "collections": {
+      "title": "Collections",
+      "subtitle": "Explore curated product collections.",
+      "searchPlaceholder": "Search collections...",
+      "sortNewest": "Newest",
+      "sortOldest": "Oldest",
+      "productCount_one": "{{count}} product",
+      "productCount_other": "{{count}} products",
+      "loadFailed": "Could not load collections.",
+      "emptyTitle": "No collections yet",
+      "emptyDescription": "There are no matching collections to display right now.",
+      "noMatchesTitle": "No matching collections",
+      "noMatchesDescription": "Try another keyword or clear your search.",
+      "clearSearch": "Clear search",
+      "notFoundTitle": "Collection not found",
+      "notFoundDescription": "This collection does not exist or is no longer available.",
+      "backToList": "All collections",
+      "emptyProductsTitle": "No products in this collection",
+      "emptyProductsDescription": "Products are being updated. Feel free to browse the shop."
+    }
   },
   "lang": {
     "vi": "VI",

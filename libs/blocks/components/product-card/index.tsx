@@ -38,6 +38,7 @@ export type ProductCardProps = {
   sale?: number;
 
   isFavorite?: boolean;
+  hideActions?: boolean;
   onFavorite?: () => void;
   onAddToCart?: () => void;
 
@@ -77,6 +78,7 @@ export function ProductCard({
   badge,
   sale,
   isFavorite = false,
+  hideActions = false,
   onFavorite,
   onAddToCart,
   customClasses,
@@ -124,20 +126,22 @@ export function ProductCard({
           </span>
         ) : null}
 
-        <IconButton
-          type="button"
-          icon={isFavorite ? FilledHeartIcon : HeartIcon}
-          variant="secondary"
-          aria-pressed={isFavorite}
-          label={t(isFavorite ? 'productCard.favoriteRemove' : 'productCard.favoriteAdd')}
-          className="absolute right-2 top-2 z-10 h-8 w-8 bg-surface"
-          iconClassName="!h-4 !w-4"
-          onClick={(event) => {
-            event.preventDefault();
-            event.stopPropagation();
-            onFavorite?.();
-          }}
-        />
+        {hideActions ? null : (
+          <IconButton
+            type="button"
+            icon={isFavorite ? FilledHeartIcon : HeartIcon}
+            variant="secondary"
+            aria-pressed={isFavorite}
+            label={t(isFavorite ? 'productCard.favoriteRemove' : 'productCard.favoriteAdd')}
+            className="absolute right-2 top-2 z-10 h-8 w-8 bg-surface"
+            iconClassName="!h-4 !w-4"
+            onClick={(event) => {
+              event.preventDefault();
+              event.stopPropagation();
+              onFavorite?.();
+            }}
+          />
+        )}
       </div>
 
       <div
@@ -177,20 +181,22 @@ export function ProductCard({
         <Tag tone={stockTag.color}>{stockTag.content}</Tag>
       </div>
 
-      <Button
-        type="button"
-        variant="secondary"
-        disabled={isOutOfStock}
-        className={cn('h-9.5 w-full text-ui-sm font-bold', isOutOfStock && 'opacity-100')}
-        onClick={(event) => {
-          event.preventDefault();
-          event.stopPropagation();
-          onAddToCart?.();
-        }}
-      >
-        <Icon glyph={CartIcon} />
-        {isOutOfStock ? t('productCard.outOfStock') : t('productCard.addToCart')}
-      </Button>
+      {hideActions ? null : (
+        <Button
+          type="button"
+          variant="secondary"
+          disabled={isOutOfStock}
+          className={cn('h-9.5 w-full text-ui-sm font-bold', isOutOfStock && 'opacity-100')}
+          onClick={(event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            onAddToCart?.();
+          }}
+        >
+          <Icon glyph={CartIcon} />
+          {isOutOfStock ? t('productCard.outOfStock') : t('productCard.addToCart')}
+        </Button>
+      )}
     </div>
   );
 }
