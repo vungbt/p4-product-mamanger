@@ -1,6 +1,7 @@
 import {
   Alert,
   Button,
+  cn,
   EmptyState,
   Icon,
   Input,
@@ -73,6 +74,11 @@ export default function CollectionsPage() {
     }
   };
 
+  const clearSearch = () => {
+    debouncedSearch.cancel();
+    setSearch('');
+    applySearch('');
+  };
   const { sortBy, sortOrder } = SORT_PARAMS[sort];
   const collectionsQuery = useGetCollections(
     {
@@ -99,6 +105,7 @@ export default function CollectionsPage() {
   }, [collectionsQuery.data]);
 
   const isRefreshing = collectionsQuery.isFetching && !collectionsQuery.isPending;
+  const hasSearch = Boolean(globalFilter);
 
   const sortOptions: { value: SortOption; label: string }[] = [
     { value: 'newest', label: t('storefront.collections.sortNewest') },
@@ -150,22 +157,38 @@ export default function CollectionsPage() {
           {getErrorMessage(collectionsQuery.error, t('storefront.collections.loadFailed'))}
         </Alert>
       ) : collections.length === 0 ? (
-        <EmptyState
-          icon="store"
-          title={t('storefront.collections.emptyTitle')}
-          description={t('storefront.collections.emptyDescription')}
-          action={
-            <Link to={ROUTES.storefront.shop}>
-              <Button size="sm" variant="primary">
-                {t('storefront.home.shopNow')}
-                <Icon name="arrowRight" size={20} />
+        hasSearch ? (
+          <EmptyState
+            icon="search"
+            title={t('storefront.collections.noMatchesTitle')}
+            description={t('storefront.collections.noMatchesDescription')}
+            action={
+              <Button size="sm" variant="secondary" onClick={clearSearch}>
+                {t('storefront.collections.clearSearch')}
               </Button>
-            </Link>
-          }
-        />
+            }
+          />
+        ) : (
+          <EmptyState
+            icon="store"
+            title={t('storefront.collections.emptyTitle')}
+            description={t('storefront.collections.emptyDescription')}
+            action={
+              <Link to={ROUTES.storefront.shop}>
+                <Button size="sm" variant="primary">
+                  {t('storefront.home.shopNow')}
+                  <Icon name="arrowRight" size={20} />
+                </Button>
+              </Link>
+            }
+          />
+        )
       ) : (
         <div
-          className={`grid grid-cols-1 gap-4 transition-opacity sm:grid-cols-2 lg:grid-cols-3 ${isRefreshing ? 'opacity-60' : ''}`}
+          className={cn(
+            'grid grid-cols-1 gap-4 transition-opacity sm:grid-cols-2 lg:grid-cols-3',
+            isRefreshing && 'opacity-60',
+          )}
         >
           {collections.map((collection) => {
             const cover = collection.products[0];

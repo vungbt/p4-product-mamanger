@@ -99,7 +99,7 @@ export default function HomePage() {
         tone="danger"
         action={
           <Button size="sm" onClick={refresh} variant="secondary">
-            {t('storefront.retry')}
+            {t('common.retry')}
           </Button>
         }
       >

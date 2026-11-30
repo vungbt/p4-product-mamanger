@@ -24,6 +24,7 @@ const meta: Meta<typeof ProductCard> = {
     originalPrice: { control: 'number' },
     rating: { control: 'number' },
     isFavorite: { control: 'boolean' },
+    hideActions: { control: 'boolean' },
   },
   args: {
     name: 'Bàn phím cơ Aurora 68',
@@ -88,6 +89,14 @@ export const Favorite: Story = {
   args: {
     badge: 'Bán chạy',
     isFavorite: true,
+  },
+};
+
+export const HiddenActions: Story = {
+  decorators: [atNaturalSize],
+  args: {
+    badge: 'Bán chạy',
+    hideActions: true,
   },
 };
 

@@ -84,11 +84,7 @@ export default function StorefrontHeader() {
       brand={
         <Link to={ROUTES.storefront.home} aria-label={shopName}>
           {logoUrl ? (
-            <UiImage
-              src={shopQuery.data?.data?.logoUrl || ''}
-              alt={shopName}
-              className="h-9 w-auto"
-            />
+            <UiImage src={logoUrl} alt={shopName} className="h-9 w-auto" />
           ) : (
             <>
               <BrandLogo variant="header" height={36} className="hidden sm:block" />
