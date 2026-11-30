@@ -150,10 +150,9 @@
     "homeLoadFailed": "Không tải được trang chủ.",
     "retry": "Thử lại",
     "home": {
-      "title": "Góc làm việc gọn gàng, giảm đến 25%",
-      "description": "Bàn phím cơ, chuột không dây, hub USB-C và đèn bàn — 124 sản phẩm chính hãng, bảo hành 12 tháng.",
-      "shopNow": "Mua sắm ngay",
-      "sale": "Xem khuyến mãi"
+      "title": "Góc làm việc gọn gàng",
+      "description": "Tìm kiếm các sản phẩm phù hợp với nhu cầu làm việc và học tập.",
+      "shopNow": "Mua sắm ngay"
     },
     "collections": {
       "title": "Bộ sưu tập",

@@ -169,7 +169,7 @@ export default function CollectionsPage() {
         >
           {collections.map((collection) => {
             const cover = collection.products[0];
-            const coverUrl = cover?.thumbnailUrl ?? cover?.thumbnail?.url ?? '';
+            const coverUrl = cover?.thumbnailUrl || cover?.thumbnail?.url || '';
 
             return (
               <Link

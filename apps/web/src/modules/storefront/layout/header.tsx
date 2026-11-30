@@ -5,9 +5,10 @@ import {
   Navbar,
   type NavbarItem,
   type NavbarLink,
+  UiImage,
 } from '@itclabs/react-ui';
 import { useGetNavigationPlacement, useGetShopConfig } from '@p4/api-sdk/react';
-import type { NavigationItem } from '@p4/shared';
+import type { components } from '@p4/api-sdk/shared';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
@@ -19,6 +20,7 @@ import UserAccountMenu from '@/libraries/user-account-menu';
 import RouteConfigs from '@/routing/config.route';
 import { buildMenuItems, getPortalMenuRoutes } from '@/routing/route.types';
 
+type NavigationItem = components['schemas']['NavigationItem'];
 type NavbarDropdownItem = Extract<NavbarItem, { type: 'dropdown' }>;
 
 function toNavbarNode(item: NavigationItem): NavbarLink | NavbarDropdownItem {
@@ -55,6 +57,8 @@ export default function StorefrontHeader() {
 
   const shopName = shopQuery.data?.data?.name || t('app.storefront');
 
+  const logoUrl = shopQuery.data?.data?.logoUrl || '';
+
   const defaultItems = buildMenuItems(
     getPortalMenuRoutes(RouteConfigs, 'storefront-portal'),
   ).flatMap((item) =>
@@ -79,8 +83,18 @@ export default function StorefrontHeader() {
       data-testid="storefront-navbar"
       brand={
         <Link to={ROUTES.storefront.home} aria-label={shopName}>
-          <BrandLogo variant="header" height={36} className="hidden sm:block" />
-          <BrandLogo variant="mark" height={36} className="sm:hidden" />
+          {logoUrl ? (
+            <UiImage
+              src={shopQuery.data?.data?.logoUrl || ''}
+              alt={shopName}
+              className="h-9 w-auto"
+            />
+          ) : (
+            <>
+              <BrandLogo variant="header" height={36} className="hidden sm:block" />
+              <BrandLogo variant="mark" height={36} className="sm:hidden" />
+            </>
+          )}
         </Link>
       }
       items={items}

@@ -1,4 +1,4 @@
-import { Icon } from '@itclabs/react-ui';
+import { Icon, UiImage } from '@itclabs/react-ui';
 import { useGetNavigationPlacement, useGetShopConfig } from '@p4/api-sdk/react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
@@ -65,6 +65,7 @@ export default function StorefrontFooter() {
     <footer className="mt-auto border-t border-line bg-surface text-ink">
       <div className="mx-auto grid max-w-6xl gap-8 px-6 py-10 sm:grid-cols-2 lg:grid-cols-4">
         <div>
+          <UiImage src={shop?.logoUrl ?? ''} alt={shop?.name ?? ''} className="" />
           <BrandLogo variant="header" height={40} />
           <p className="mt-4 text-control text-muted">
             {shop?.name

@@ -1,4 +1,4 @@
-import { useGetShopConfig, useGetStorefrontHome } from '@p4/api-sdk/react';
+import { useGetStorefrontHome } from '@p4/api-sdk/react';
 import { getErrorMessage, type Product } from '@p4/api-sdk/shared';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -24,10 +24,6 @@ export default function useHome() {
   const { t } = useTranslation();
 
   const homeQuery = useGetStorefrontHome();
-
-  const shopQuery = useGetShopConfig();
-
-  const currency = shopQuery.data?.data?.currency ?? 'VND';
 
   const sections = useMemo<HomeSection[]>(() => {
     const raw = homeQuery.data?.data?.sections ?? [];
@@ -79,7 +75,6 @@ export default function useHome() {
   };
   return {
     sections,
-    currency,
     loading: homeQuery.isPending,
     error: homeQuery.isError
       ? getErrorMessage(homeQuery.error, t('storefront.homeLoadFailed'))

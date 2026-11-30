@@ -150,10 +150,9 @@
     "retry": "Retry",
     "homeLoadFailed": "Could not load home page.",
     "home": {
-      "title": "Clean desk setup, up to 25% off",
-      "description": "Mechanical keyboards, wireless mice, USB-C hubs and desk lamps — 124 authentic products with 12-month warranty.",
-      "shopNow": "Shop now",
-      "sale": "View deals"
+      "title": "Clean desk setup",
+      "description": "Explore products suitable for work and study.",
+      "shopNow": "Shop now"
     },
     "collections": {
       "title": "Collections",

@@ -52,24 +52,7 @@ export default function CollectionDetailPage() {
     return <CollectionDetailSkeleton />;
   }
 
-  if (isNotFound) {
-    return (
-      <EmptyState
-        icon="store"
-        title={t('storefront.collections.notFoundTitle')}
-        description={t('storefront.collections.notFoundDescription')}
-        action={
-          <Link to={ROUTES.storefront.collections}>
-            <Button size="sm" variant="primary">
-              {t('storefront.collections.backToList')}
-            </Button>
-          </Link>
-        }
-      />
-    );
-  }
-
-  if (detailQuery.isError) {
+  if (detailQuery.isError && !isNotFound) {
     return (
       <Alert
         tone="danger"
@@ -84,7 +67,7 @@ export default function CollectionDetailPage() {
     );
   }
 
-  if (!collection) {
+  if (isNotFound || !collection) {
     return (
       <EmptyState
         icon="store"
@@ -140,13 +123,14 @@ export default function CollectionDetailPage() {
               key={product.id}
               href={ROUTES.storefront.productDetail(product.slug)}
               image={{
-                url: product.thumbnailUrl ?? product.thumbnail?.url ?? '',
+                url: product.thumbnailUrl || product.thumbnail?.url || '',
                 alt: product.name,
               }}
               name={product.name}
               category={product.category?.name}
               price={product.price}
               stock={product.stock}
+              hideActions
             />
           ))}
         </div>

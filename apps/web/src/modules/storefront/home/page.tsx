@@ -72,13 +72,14 @@ function CollectionBlock({ section }: { section: HomeCollectionSection }) {
             key={product.id}
             href={ROUTES.storefront.productDetail(product.slug)}
             image={{
-              url: product.thumbnailUrl ?? product.thumbnail?.url ?? '',
+              url: product.thumbnailUrl || product.thumbnail?.url || '',
               alt: product.name,
             }}
             name={product.name}
             category={product.category?.name}
             price={product.price}
             stock={product.stock}
+            hideActions
           />
         ))}
       </div>
