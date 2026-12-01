@@ -1,5 +1,235 @@
-// TODO: Shop — list products (read-only), "Add to cart" button
+import { Alert, Button, cn, Drawer, EmptyState, Icon, Select, Skeleton } from '@itclabs/react-ui';
+import { ProductCard } from '@p4/blocks';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { ROUTES } from '@/constants/constants';
+import ShopFilters from './components/shop-filters';
+import useShopPage, { type ShopSortBy, type ShopSortOrder } from './hooks/use-shop-page';
+
+type SortOption = 'newest' | 'priceAsc' | 'priceDesc' | 'nameAsc' | 'nameDesc';
+
+const SORT_MAP: Record<SortOption, { sortBy: ShopSortBy; sortOrder: ShopSortOrder }> = {
+  newest: { sortBy: 'createdAt', sortOrder: 'desc' },
+  priceAsc: { sortBy: 'price', sortOrder: 'asc' },
+  priceDesc: { sortBy: 'price', sortOrder: 'desc' },
+  nameAsc: { sortBy: 'name', sortOrder: 'asc' },
+  nameDesc: { sortBy: 'name', sortOrder: 'desc' },
+};
+
+function getSortValue(sortBy: ShopSortBy, sortOrder: ShopSortOrder): SortOption {
+  const matched = (Object.entries(SORT_MAP) as [SortOption, (typeof SORT_MAP)[SortOption]][]).find(
+    ([, cfg]) => cfg.sortBy === sortBy && cfg.sortOrder === sortOrder,
+  );
+  return matched?.[0] ?? 'newest';
+}
+
+function ShopSkeleton() {
+  return (
+    <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
+      {['p1', 'p2', 'p3', 'p4', 'p5', 'p6'].map((key) => (
+        <Skeleton key={key} className="aspect-[3/4] w-full rounded-panel" />
+      ))}
+    </div>
+  );
+}
 
 export default function ShopPage() {
-  return <div>Shop</div>;
+  const { t } = useTranslation();
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const {
+    params,
+    products,
+    meta,
+    facets,
+    invalidFilters,
+    hasFilters,
+    loading,
+    refreshing,
+    error,
+    refresh,
+    updateFilters,
+    changePage,
+    clearAllFilters,
+    clearInvalidFilters,
+  } = useShopPage();
+  const sortValue = getSortValue(params.sortBy, params.sortOrder);
+
+  const sortOptions: { value: SortOption; label: string }[] = [
+    { value: 'newest', label: t('storefront.shop.sortNewest') },
+    { value: 'priceAsc', label: t('storefront.shop.sortPriceAsc') },
+    { value: 'priceDesc', label: t('storefront.shop.sortPriceDesc') },
+    { value: 'nameAsc', label: t('storefront.shop.sortNameAsc') },
+    { value: 'nameDesc', label: t('storefront.shop.sortNameDesc') },
+  ];
+
+  const filterProps = {
+    facets,
+    categoryId: params.categoryId,
+    color: params.color,
+    size: params.size,
+    availability: params.availability,
+    minPrice: params.minPrice,
+    maxPrice: params.maxPrice,
+    hasFilters,
+    onUpdate: updateFilters,
+    onClearAll: clearAllFilters,
+  };
+
+  const hasInvalidFilter = invalidFilters.color || invalidFilters.size;
+  const currentPage = meta?.page ?? params.page;
+  const totalPages = meta?.totalPages ?? 1;
+
+  return (
+    <div className="grid gap-6" aria-busy={loading || refreshing}>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="grid gap-1">
+          <h1 className="text-heading font-bold text-ink">{t('storefront.shop.title')}</h1>
+          <p className="text-ui-sm text-muted">
+            {t('storefront.shop.resultCount', { count: meta?.total ?? products.length })}
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <Button
+            size="sm"
+            variant="secondary"
+            className="lg:hidden"
+            onClick={() => setMobileFiltersOpen(true)}
+          >
+            <Icon name="filter" size={16} />
+            {t('storefront.shop.filters')}
+          </Button>
+          <Select
+            aria-label={t('storefront.shop.sortLabel')}
+            rootClassName="w-full sm:w-48"
+            size="sm"
+            searchable={false}
+            clearable={false}
+            value={sortValue}
+            options={sortOptions}
+            onValueChange={(value) => {
+              if (!value) return;
+              const next = SORT_MAP[value as SortOption];
+              updateFilters(next);
+            }}
+          />
+        </div>
+      </div>
+
+      {hasInvalidFilter ? (
+        <Alert
+          tone="warning"
+          action={
+            <Button size="sm" variant="secondary" onClick={clearInvalidFilters}>
+              {t('storefront.shop.clearInvalidFilters')}
+            </Button>
+          }
+        >
+          {t('storefront.shop.invalidFilterHint')}
+        </Alert>
+      ) : null}
+
+      <div className="grid gap-8 lg:grid-cols-[260px_1fr]">
+        <aside className="hidden lg:block">
+          <ShopFilters {...filterProps} />
+        </aside>
+
+        <div className="grid content-start gap-6">
+          {loading ? (
+            <ShopSkeleton />
+          ) : error ? (
+            <Alert
+              tone="danger"
+              action={
+                <Button size="sm" variant="secondary" onClick={refresh}>
+                  {t('common.retry')}
+                </Button>
+              }
+            >
+              {error}
+            </Alert>
+          ) : products.length === 0 ? (
+            hasFilters ? (
+              <EmptyState
+                icon="search"
+                title={t('storefront.shop.noMatchesTitle')}
+                description={t('storefront.shop.noMatchesDescription')}
+                action={
+                  <Button size="sm" variant="secondary" onClick={clearAllFilters}>
+                    {t('storefront.shop.clearFilters')}
+                  </Button>
+                }
+              />
+            ) : (
+              <EmptyState
+                icon="store"
+                title={t('storefront.shop.emptyTitle')}
+                description={t('storefront.shop.emptyDescription')}
+              />
+            )
+          ) : (
+            <>
+              <div
+                className={cn(
+                  'grid grid-cols-2 gap-4 transition-opacity md:grid-cols-3',
+                  refreshing && 'opacity-60',
+                )}
+              >
+                {products.map((product) => (
+                  <ProductCard
+                    key={product.id}
+                    href={ROUTES.storefront.productDetail(product.slug)}
+                    image={{
+                      url: product.thumbnailUrl || product.thumbnail?.url || '',
+                      alt: product.name,
+                    }}
+                    name={product.name}
+                    category={product.category?.name}
+                    price={product.price}
+                    stock={product.stock}
+                    hideActions
+                  />
+                ))}
+              </div>
+
+              {totalPages > 1 ? (
+                <div className="flex items-center justify-between border-t border-line pt-4">
+                  <span className="text-ui-sm text-muted">
+                    {t('storefront.shop.pageOf', { page: currentPage, totalPages })}
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      disabled={currentPage <= 1}
+                      onClick={() => changePage(currentPage - 1)}
+                    >
+                      {t('storefront.shop.prevPage')}
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      disabled={currentPage >= totalPages}
+                      onClick={() => changePage(currentPage + 1)}
+                    >
+                      {t('storefront.shop.nextPage')}
+                    </Button>
+                  </div>
+                </div>
+              ) : null}
+            </>
+          )}
+        </div>
+      </div>
+
+      <Drawer
+        open={mobileFiltersOpen}
+        onOpenChange={setMobileFiltersOpen}
+        side="left"
+        title={t('storefront.shop.filters')}
+      >
+        <ShopFilters {...filterProps} />
+      </Drawer>
+    </div>
+  );
 }
