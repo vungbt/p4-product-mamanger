@@ -1,4 +1,5 @@
 import {
+  Alert,
   Button,
   Divider,
   Form,
@@ -10,7 +11,9 @@ import {
   useAppForm,
 } from '@itclabs/react-ui';
 import { toast } from '@itclabs/react-ui/toast';
-import { useMemo } from 'react';
+import { useAuthPostSendVerificationEmail, useAuthPostSignUpEmail } from '@p4/api-sdk/react';
+import { getErrorMessage } from '@p4/api-sdk/shared';
+import { useMemo, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router-dom';
 import * as v from 'valibot';
@@ -23,6 +26,13 @@ export default function StorefrontRegisterPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const year = new Date().getFullYear();
+
+  const [submitError, setSubmitError] = useState<string>();
+  const [submittedEmail, setSubmittedEmail] = useState<string>();
+
+  const signUpMutation = useAuthPostSignUpEmail();
+  const resendMutation = useAuthPostSendVerificationEmail();
+  const verifyCallbackUrl = `${window.location.origin}/verify-email`;
 
   const schema = useMemo(
     () => ({
@@ -42,12 +52,26 @@ export default function StorefrontRegisterPage() {
       confirmPassword: '',
     },
     onSubmit: async ({ value }) => {
+      setSubmitError(undefined);
       if (value.password !== value.confirmPassword) {
         toast.error(t('auth.passwordMismatch'));
         return;
       }
 
-      toast.info(t('auth.registerSoon'));
+      try {
+        const email = value.email.trim();
+        await signUpMutation.mutateAsync({
+          body: {
+            name: value.fullName.trim(),
+            email,
+            password: value.password,
+            callbackURL: verifyCallbackUrl,
+          },
+        });
+        setSubmittedEmail(email);
+      } catch (error) {
+        setSubmitError(getErrorMessage(error, t('auth.registerFailed')));
+      }
     },
   });
 
@@ -80,93 +104,127 @@ export default function StorefrontRegisterPage() {
             </p>
           </div>
 
-          <Form form={form} schema={schema} className="relative grid gap-5">
-            <div className="grid gap-5 sm:grid-cols-2">
-              <FormField name="fullName" label={t('auth.fullName')} required className="mb-0">
-                <Input size="lg" placeholder={t('auth.fullNamePlaceholder')} autoComplete="name" />
-              </FormField>
-              <FormField name="email" label={t('auth.email')} required className="mb-0">
-                <Input
+          {submittedEmail ? (
+            <div className="relative grid gap-4">
+              <Alert tone="info">{t('auth.registerCheckEmail', { email: submittedEmail })}</Alert>
+              <Button
+                type="button"
+                variant="secondary"
+                loading={resendMutation.isPending}
+                onClick={async () => {
+                  try {
+                    await resendMutation.mutateAsync({
+                      body: { email: submittedEmail, callbackURL: verifyCallbackUrl },
+                    });
+                    toast.success(t('auth.verificationResent'));
+                  } catch (error) {
+                    toast.error(getErrorMessage(error, t('auth.verificationResendFailed')));
+                  }
+                }}
+              >
+                {t('auth.resendVerification')}
+              </Button>
+              <Link
+                to={ROUTES.storefront.login}
+                className="text-center text-control font-semibold text-accent hover:text-brand-800"
+              >
+                {t('common.login')}
+              </Link>
+            </div>
+          ) : (
+            <Form form={form} schema={schema} className="relative grid gap-5">
+              {submitError ? <Alert tone="danger">{submitError}</Alert> : null}
+              <div className="grid gap-5 sm:grid-cols-2">
+                <FormField name="fullName" label={t('auth.fullName')} required className="mb-0">
+                  <Input
+                    size="lg"
+                    placeholder={t('auth.fullNamePlaceholder')}
+                    autoComplete="name"
+                  />
+                </FormField>
+                <FormField name="email" label={t('auth.email')} required className="mb-0">
+                  <Input
+                    size="lg"
+                    placeholder={t('auth.emailPlaceholder')}
+                    autoComplete="email"
+                    type="email"
+                  />
+                </FormField>
+              </div>
+
+              <FormField name="password" label={t('common.password')} required className="mb-0">
+                <InputPassword
                   size="lg"
-                  placeholder={t('auth.emailPlaceholder')}
-                  autoComplete="email"
-                  type="email"
+                  placeholder={t('auth.passwordPlaceholder')}
+                  autoComplete="new-password"
                 />
               </FormField>
-            </div>
 
-            <FormField name="password" label={t('common.password')} required className="mb-0">
-              <InputPassword
-                size="lg"
-                placeholder={t('auth.passwordPlaceholder')}
-                autoComplete="new-password"
-              />
-            </FormField>
+              <FormField
+                name="confirmPassword"
+                label={t('auth.confirmPassword')}
+                required
+                className="mb-0"
+              >
+                <InputPassword
+                  size="lg"
+                  placeholder={t('auth.confirmPasswordPlaceholder')}
+                  autoComplete="new-password"
+                />
+              </FormField>
 
-            <FormField
-              name="confirmPassword"
-              label={t('auth.confirmPassword')}
-              required
-              className="mb-0"
-            >
-              <InputPassword
-                size="lg"
-                placeholder={t('auth.confirmPasswordPlaceholder')}
-                autoComplete="new-password"
-              />
-            </FormField>
+              <FormSubmit form={form}>
+                {(isSubmitting) => (
+                  <Button type="submit" loading={isSubmitting} size="lg" className="w-full">
+                    {t('auth.createAccount')}
+                    <Icon name="arrowRight" />
+                  </Button>
+                )}
+              </FormSubmit>
 
-            <FormSubmit form={form}>
-              {(isSubmitting) => (
-                <Button type="submit" loading={isSubmitting} size="lg" className="w-full">
-                  {t('auth.createAccount')}
-                  <Icon name="arrowRight" />
-                </Button>
-              )}
-            </FormSubmit>
-
-            <div className="relative my-5">
-              <div className="absolute inset-0 flex items-center" aria-hidden>
-                <Divider />
+              <div className="relative my-5">
+                <div className="absolute inset-0 flex items-center" aria-hidden>
+                  <Divider />
+                </div>
+                <div className="relative flex justify-center">
+                  <span className="bg-surface px-3 text-xs font-medium uppercase tracking-[0.14em] text-muted">
+                    {t('auth.or')}
+                  </span>
+                </div>
               </div>
-              <div className="relative flex justify-center">
-                <span className="bg-surface px-3 text-xs font-medium uppercase tracking-[0.14em] text-muted">
-                  {t('auth.or')}
-                </span>
-              </div>
-            </div>
 
-            <GoogleLoginButton
-              onSuccess={() => {
-                toast.success(t('auth.loginSuccess'));
-                navigate(ROUTES.storefront.shop, { replace: true });
-              }}
-            />
-
-            <p className="text-center text-xs leading-relaxed text-muted">
-              <Trans
-                i18nKey="auth.registerAgreement"
-                components={{
-                  terms: (
-                    <a
-                      href="#terms"
-                      className="font-medium text-ink underline underline-offset-2 hover:text-accent"
-                    >
-                      {t('auth.terms')}
-                    </a>
-                  ),
-                  privacy: (
-                    <a
-                      href="#privacy"
-                      className="font-medium text-ink underline underline-offset-2 hover:text-accent"
-                    >
-                      {t('auth.privacy')}
-                    </a>
-                  ),
+              <GoogleLoginButton
+                onSuccess={() => {
+                  toast.success(t('auth.loginSuccess'));
+                  navigate(ROUTES.storefront.shop, { replace: true });
                 }}
               />
-            </p>
-          </Form>
+
+              <p className="text-center text-xs leading-relaxed text-muted">
+                <Trans
+                  i18nKey="auth.registerAgreement"
+                  components={{
+                    terms: (
+                      <a
+                        href="#terms"
+                        className="font-medium text-ink underline underline-offset-2 hover:text-accent"
+                      >
+                        {t('auth.terms')}
+                      </a>
+                    ),
+                    privacy: (
+                      <a
+                        href="#privacy"
+                        className="font-medium text-ink underline underline-offset-2 hover:text-accent"
+                      >
+                        {t('auth.privacy')}
+                      </a>
+                    ),
+                  }}
+                />
+              </p>
+            </Form>
+          )}
 
           <p className="relative mt-7 text-center text-control text-muted">
             {t('auth.alreadyMember')}{' '}
