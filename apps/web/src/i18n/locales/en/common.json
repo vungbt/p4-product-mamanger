@@ -154,7 +154,7 @@
       "shopNow": "Shop now"
     },
     "shop": {
-      "title": "Shop",
+      "title": "Products",
       "resultCount_one": "{{count}} product",
       "resultCount_other": "{{count}} products",
       "filters": "Filters",
