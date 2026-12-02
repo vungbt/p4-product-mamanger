@@ -11,6 +11,9 @@ const CollectionsScreen = lazy(() => import('@/modules/storefront/collections/pa
 const CollectionDetailScreen = lazy(() => import('@/modules/storefront/collections/detail-page'));
 const CartScreen = lazy(() => import('@/modules/storefront/cart/page'));
 const StorefrontLayout = lazy(() => import('@/modules/storefront/layout/layout'));
+const VerifyEmailScreen = lazy(() => import('@/modules/storefront/verify-email/page'));
+const ForgotPasswordScreen = lazy(() => import('@/modules/storefront/forgot-password/page'));
+const ResetPasswordScreen = lazy(() => import('@/modules/storefront/reset-password/page'));
 
 export const storefrontLoginRoute: IRoute = {
   path: ROUTES.storefront.login,
@@ -87,6 +90,27 @@ export const storefrontPortalRoutes: IRoute[] = [
         label: 'Cart',
         iconName: 'briefcase',
         component: CartScreen,
+        exact: true,
+        hideInMenu: true,
+      },
+      {
+        path: ROUTES.storefront.verifyEmail,
+        name: 'verifyEmail',
+        component: VerifyEmailScreen,
+        exact: true,
+        hideInMenu: true,
+      },
+      {
+        path: ROUTES.storefront.forgotPassword,
+        name: 'forgotPassword',
+        component: ForgotPasswordScreen,
+        exact: true,
+        hideInMenu: true,
+      },
+      {
+        path: ROUTES.storefront.resetPassword,
+        name: 'resetPassword',
+        component: ResetPasswordScreen,
         exact: true,
         hideInMenu: true,
       },
