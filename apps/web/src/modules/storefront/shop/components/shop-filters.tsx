@@ -97,10 +97,10 @@ export default function ShopFilters({
             aria-pressed={!categoryId}
             onClick={() => onUpdate({ categoryId: undefined })}
             className={cn(
-              'flex items-center justify-between rounded-control px-2.5 py-1.5 text-left text-ui-sm transition-colors',
+              'flex items-center justify-between rounded-control border px-2.5 py-1.5 text-left text-ui-sm transition-colors',
               !categoryId
-                ? 'bg-brand-50 text-brand-700 border border-brand-200 font-medium'
-                : 'text-ink hover:bg-brand-50',
+                ? 'bg-brand-50 text-brand-700 border-brand-500 font-medium'
+                : 'border-transparent text-ink hover:bg-brand-50',
             )}
           >
             <span>{t('storefront.shop.allCategories')}</span>
@@ -116,10 +116,10 @@ export default function ShopFilters({
                 })
               }
               className={cn(
-                'flex items-center justify-between rounded-control px-2.5 py-1.5 text-left text-ui-sm transition-colors',
+                'flex items-center justify-between rounded-control border px-2.5 py-1.5 text-left text-ui-sm transition-colors',
                 categoryId === item.id
-                  ? 'bg-brand-50 text-brand-700 border border-brand-200 font-medium'
-                  : 'text-ink hover:bg-brand-50',
+                  ? 'bg-brand-50 text-brand-700 border-brand-500 font-medium'
+                  : 'border-transparent text-ink hover:bg-brand-50',
               )}
             >
               <span className="truncate">{item.name}</span>
@@ -156,7 +156,7 @@ export default function ShopFilters({
               className={cn(
                 'rounded-control border px-2.5 py-1.5 text-xs font-medium transition-colors',
                 availability === option.value
-                  ? 'border-brand-200 bg-brand-50 text-brand-700'
+                  ? 'border-brand-500 bg-brand-50 text-brand-700'
                   : 'border-line bg-surface text-ink hover:bg-brand-50',
               )}
             >
@@ -183,11 +183,11 @@ export default function ShopFilters({
                 className={cn(
                   'rounded-control border px-2.5 py-1 text-xs font-medium transition-colors',
                   color === item.value
-                    ? 'border-brand-200 bg-brand-50 text-brand-700'
+                    ? 'border-brand-500 bg-brand-50 text-brand-700'
                     : 'border-line bg-surface text-ink hover:bg-brand-50',
                 )}
               >
-                {item.value}({item.count})
+                {item.value} ({item.count})
               </button>
             ))}
           </div>
@@ -207,11 +207,11 @@ export default function ShopFilters({
                 className={cn(
                   'rounded-control border px-2.5 py-1 text-xs font-medium transition-colors',
                   size === item.value
-                    ? 'border-brand-200 bg-brand-50 text-brand-700'
+                    ? 'border-brand-500 bg-brand-50 text-brand-700'
                     : 'border-line bg-surface text-ink hover:bg-brand-50',
                 )}
               >
-                {item.value}({item.count})
+                {item.value} ({item.count})
               </button>
             ))}
           </div>

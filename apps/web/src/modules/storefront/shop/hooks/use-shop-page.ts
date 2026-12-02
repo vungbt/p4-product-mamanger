@@ -1,6 +1,6 @@
 import { keepPreviousData, useGetProducts, useGetProductsFacets } from '@p4/api-sdk/react';
 import { getErrorMessage, type operations } from '@p4/api-sdk/shared';
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import * as v from 'valibot';
 import { DEFAULT_PAGE_SIZE } from '@/constants/list';
@@ -87,11 +87,25 @@ export default function useShopPage() {
     { placeholderData: keepPreviousData },
   );
 
-  const variantFacetsQuery = useGetProductsFacets(
+  const colorFacetsQuery = useGetProductsFacets(
     {
       params: {
         query: {
           ...baseFacetQuery,
+          size: params.size,
+          categoryId: params.categoryId,
+        },
+      },
+    },
+    { placeholderData: keepPreviousData },
+  );
+
+  const sizeFacetsQuery = useGetProductsFacets(
+    {
+      params: {
+        query: {
+          ...baseFacetQuery,
+          color: params.color,
           categoryId: params.categoryId,
         },
       },
@@ -106,45 +120,70 @@ export default function useShopPage() {
     { placeholderData: keepPreviousData },
   );
 
+  const meta = productsQuery.data?.meta;
+
+  useEffect(() => {
+    if (!meta || productsQuery.isPlaceholderData) return;
+    const totalPages = Math.max(1, meta.totalPages);
+    if (params.page > totalPages) {
+      setQuery({ page: totalPages }, { replace: true });
+    }
+  }, [meta, productsQuery.isPlaceholderData, params.page, setQuery]);
+
   const facets = useMemo(() => {
     const categoryData = categoryFacetsQuery.data?.data;
-    const variantData = variantFacetsQuery.data?.data;
-    if (!categoryData && !variantData) return undefined;
+    const colorData = colorFacetsQuery.data?.data;
+    const sizeData = sizeFacetsQuery.data?.data;
+    if (!categoryData && !colorData && !sizeData) return undefined;
     return {
       categories: categoryData?.categories ?? [],
-      colors: variantData?.colors ?? [],
-      sizes: variantData?.sizes ?? [],
-      range: variantData?.range ?? categoryData?.range ?? null,
+      colors: colorData?.colors ?? [],
+      sizes: sizeData?.sizes ?? [],
+      range: colorData?.range ?? categoryData?.range ?? sizeData?.range ?? null,
     };
-  }, [categoryFacetsQuery.data, variantFacetsQuery.data]);
+  }, [categoryFacetsQuery.data, colorFacetsQuery.data, sizeFacetsQuery.data]);
+
   const invalidFilters = useMemo(() => {
-    const variantData = variantFacetsQuery.data?.data;
-    if (!variantData || variantFacetsQuery.isPlaceholderData) {
+    const colorData = colorFacetsQuery.data?.data;
+    const sizeData = sizeFacetsQuery.data?.data;
+
+    if (
+      !colorData ||
+      colorFacetsQuery.isPlaceholderData ||
+      !sizeData ||
+      sizeFacetsQuery.isPlaceholderData
+    ) {
       return { color: false, size: false };
     }
     return {
-      color: Boolean(
-        params.color && !variantData.colors.some((item) => item.value === params.color),
-      ),
-      size: Boolean(params.size && !variantData.sizes.some((item) => item.value === params.size)),
+      color: Boolean(params.color && !colorData.colors.some((item) => item.value === params.color)),
+      size: Boolean(params.size && !sizeData.sizes.some((item) => item.value === params.size)),
     };
-  }, [variantFacetsQuery.data, variantFacetsQuery.isPlaceholderData, params.color, params.size]);
+  }, [
+    colorFacetsQuery.data,
+    colorFacetsQuery.isPlaceholderData,
+    params.color,
+    sizeFacetsQuery.data,
+    sizeFacetsQuery.isPlaceholderData,
+    params.size,
+  ]);
 
   const updateFilters = (next: Partial<v.InferOutput<typeof shopQuerySchema>>) => {
     setQuery({ ...next, page: 1 });
   };
 
   const facetsError =
-    categoryFacetsQuery.isError || variantFacetsQuery.isError
+    categoryFacetsQuery.isError || colorFacetsQuery.isError || sizeFacetsQuery.isError
       ? getErrorMessage(
-          categoryFacetsQuery.error ?? variantFacetsQuery.error,
+          categoryFacetsQuery.error ?? colorFacetsQuery.error ?? sizeFacetsQuery.error,
           t('storefront.shop.loadFailed'),
         )
       : undefined;
 
   const retryFacets = () => {
     void categoryFacetsQuery.refetch();
-    void variantFacetsQuery.refetch();
+    void colorFacetsQuery.refetch();
+    void sizeFacetsQuery.refetch();
   };
 
   const clearAllFilters = () => {
@@ -195,7 +234,8 @@ export default function useShopPage() {
     refresh: () => {
       void productsQuery.refetch();
       void categoryFacetsQuery.refetch();
-      void variantFacetsQuery.refetch();
+      void colorFacetsQuery.refetch();
+      void sizeFacetsQuery.refetch();
     },
     updateFilters,
     changePage: (page: number) => setQuery({ page }),
