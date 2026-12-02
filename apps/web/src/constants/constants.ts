@@ -20,6 +20,9 @@ export const ROUTES = {
     collectionDetailPattern: '/collections/:slug',
     collectionDetail: (slug: string) => `/collections/${encodeURIComponent(slug)}`,
     cart: '/cart',
+    verifyEmail: '/verify-email',
+    forgotPassword: '/forgot-password',
+    resetPassword: '/reset-password',
   },
   admin: {
     login: '/admin/login',
