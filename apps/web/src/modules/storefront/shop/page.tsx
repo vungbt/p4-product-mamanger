@@ -6,7 +6,14 @@ import { ROUTES } from '@/constants/constants';
 import ShopFilters from './components/shop-filters';
 import useShopPage, { type ShopSortBy, type ShopSortOrder } from './hooks/use-shop-page';
 
-type SortOption = 'newest' | 'priceAsc' | 'priceDesc' | 'nameAsc' | 'nameDesc';
+type SortOption =
+  | 'newest'
+  | 'priceAsc'
+  | 'priceDesc'
+  | 'nameAsc'
+  | 'nameDesc'
+  | 'stockDesc'
+  | 'stockAsc';
 
 const SORT_MAP: Record<SortOption, { sortBy: ShopSortBy; sortOrder: ShopSortOrder }> = {
   newest: { sortBy: 'createdAt', sortOrder: 'desc' },
@@ -14,6 +21,8 @@ const SORT_MAP: Record<SortOption, { sortBy: ShopSortBy; sortOrder: ShopSortOrde
   priceDesc: { sortBy: 'price', sortOrder: 'desc' },
   nameAsc: { sortBy: 'name', sortOrder: 'asc' },
   nameDesc: { sortBy: 'name', sortOrder: 'desc' },
+  stockDesc: { sortBy: 'stock', sortOrder: 'desc' },
+  stockAsc: { sortBy: 'stock', sortOrder: 'asc' },
 };
 
 function getSortValue(sortBy: ShopSortBy, sortOrder: ShopSortOrder): SortOption {
@@ -46,12 +55,15 @@ export default function ShopPage() {
     loading,
     refreshing,
     error,
+    facetsError,
+    retryFacets,
     refresh,
     updateFilters,
     changePage,
     clearAllFilters,
     clearInvalidFilters,
   } = useShopPage();
+
   const sortValue = getSortValue(params.sortBy, params.sortOrder);
 
   const sortOptions: { value: SortOption; label: string }[] = [
@@ -60,6 +72,8 @@ export default function ShopPage() {
     { value: 'priceDesc', label: t('storefront.shop.sortPriceDesc') },
     { value: 'nameAsc', label: t('storefront.shop.sortNameAsc') },
     { value: 'nameDesc', label: t('storefront.shop.sortNameDesc') },
+    { value: 'stockDesc', label: t('storefront.shop.sortStockDesc') },
+    { value: 'stockAsc', label: t('storefront.shop.sortStockAsc') },
   ];
 
   const filterProps = {
@@ -71,6 +85,8 @@ export default function ShopPage() {
     minPrice: params.minPrice,
     maxPrice: params.maxPrice,
     hasFilters,
+    facetsError,
+    onRetryFacets: retryFacets,
     onUpdate: updateFilters,
     onClearAll: clearAllFilters,
   };
