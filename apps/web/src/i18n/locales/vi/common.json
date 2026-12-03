@@ -181,7 +181,7 @@
       "sortNameDesc": "Tên Z–A",
       "sortStockDesc": "Còn nhiều hàng",
       "sortStockAsc": "Sắp hết hàng",
-      "invalidFilterHint": "Một số bộ lọc màu sắc/kích cỡ hiện tại không còn sản phẩm trong danh mục đã chọn.",
+      "invalidFilterHint": "Một số bộ lọc màu sắc/kích cỡ hiện tại không còn sản phẩm phù hợp.",
       "clearInvalidFilters": "Xoá bộ lọc không hợp lệ",
       "loadFailed": "Không tải được danh sách sản phẩm.",
       "noMatchesTitle": "Không tìm thấy sản phẩm phù hợp",

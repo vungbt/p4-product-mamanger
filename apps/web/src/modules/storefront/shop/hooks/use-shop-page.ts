@@ -200,12 +200,21 @@ export default function useShopPage() {
   };
 
   const clearInvalidFilters = () => {
+    if (invalidFilters.color && invalidFilters.size) {
+      setQuery({ size: undefined, page: 1 });
+      return;
+    }
+
     setQuery({
       color: invalidFilters.color ? undefined : params.color,
       size: invalidFilters.size ? undefined : params.size,
       page: 1,
     });
   };
+
+  const isClampingPage = Boolean(
+    meta && !productsQuery.isPlaceholderData && params.page > Math.max(1, meta.totalPages),
+  );
 
   const hasFilters = Boolean(
     globalFilter ||
@@ -226,7 +235,7 @@ export default function useShopPage() {
     hasFilters,
     facetsError,
     retryFacets,
-    loading: productsQuery.isPending,
+    loading: productsQuery.isPending || isClampingPage,
     refreshing: productsQuery.isFetching && !productsQuery.isPending,
     error: productsQuery.isError
       ? getErrorMessage(productsQuery.error, t('storefront.shop.loadFailed'))

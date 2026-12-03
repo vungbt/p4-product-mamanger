@@ -181,7 +181,7 @@
       "sortNameDesc": "Name Z–A",
       "sortStockDesc": "Stock: High to Low",
       "sortStockAsc": "Stock: Low to High",
-      "invalidFilterHint": "Some selected color or size filters have no products in this category.",
+      "invalidFilterHint": "Some selected color or size filters have no matching products.",
       "clearInvalidFilters": "Clear invalid filters",
       "loadFailed": "Could not load products.",
       "noMatchesTitle": "No matching products",
