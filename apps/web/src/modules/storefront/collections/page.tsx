@@ -79,6 +79,7 @@ export default function CollectionsPage() {
     setSearch('');
     applySearch('');
   };
+
   const { sortBy, sortOrder } = SORT_PARAMS[sort];
   const collectionsQuery = useGetCollections(
     {
