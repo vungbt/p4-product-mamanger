@@ -1,5 +1,5 @@
 import { keepPreviousData, useGetProducts, useGetProductsFacets } from '@p4/api-sdk/react';
-import { getErrorMessage, type operations } from '@p4/api-sdk/shared';
+import { getErrorMessage, type operations, type ProductListQuery } from '@p4/api-sdk/shared';
 import { useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import * as v from 'valibot';
@@ -7,8 +7,21 @@ import { DEFAULT_PAGE_SIZE } from '@/constants/list';
 import useQueryParam from '@/hooks/use-query-param';
 
 type ProductsQuery = NonNullable<operations['get_api_products']['parameters']['query']>;
-export type ShopSortBy = NonNullable<ProductsQuery['sortBy']>;
-export type ShopSortOrder = NonNullable<ProductsQuery['sortOrder']>;
+export type ShopSortBy = NonNullable<ProductListQuery['sortBy']>;
+export type ShopSortOrder = NonNullable<ProductListQuery['sortOrder']>;
+
+const AVAILABILITY_VALUES = ['in_stock', 'out_of_stock'] as const satisfies readonly NonNullable<
+  ProductListQuery['availability']
+>[];
+
+const SORT_BY_VALUES = [
+  'name',
+  'price',
+  'stock',
+  'createdAt',
+] as const satisfies readonly ShopSortBy[];
+
+const SORT_ORDER_VALUES = ['asc', 'desc'] as const satisfies readonly ShopSortOrder[];
 
 const optionalPriceSchema = v.fallback(
   v.optional(v.pipe(v.string(), v.trim(), v.transform(Number), v.safeInteger(), v.minValue(0))),
@@ -32,14 +45,11 @@ const shopQuerySchema = v.pipe(
     categoryId: v.fallback(v.optional(v.pipe(v.string(), v.uuid())), undefined),
     color: v.fallback(v.optional(v.pipe(v.string(), v.trim(), v.minLength(1))), undefined),
     size: v.fallback(v.optional(v.pipe(v.string(), v.trim(), v.minLength(1))), undefined),
-    availability: v.fallback(v.optional(v.picklist(['in_stock', 'out_of_stock'])), undefined),
+    availability: v.fallback(v.optional(v.picklist(AVAILABILITY_VALUES)), undefined),
     minPrice: optionalPriceSchema,
     maxPrice: optionalPriceSchema,
-    sortBy: v.optional(
-      v.fallback(v.picklist(['name', 'price', 'stock', 'createdAt']), 'createdAt'),
-      'createdAt',
-    ),
-    sortOrder: v.optional(v.fallback(v.picklist(['asc', 'desc']), 'desc'), 'desc'),
+    sortBy: v.optional(v.fallback(v.picklist(SORT_BY_VALUES), 'createdAt'), 'createdAt'),
+    sortOrder: v.optional(v.fallback(v.picklist(SORT_ORDER_VALUES), 'desc'), 'desc'),
   }),
   v.transform((data) =>
     data.minPrice !== undefined && data.maxPrice !== undefined && data.minPrice > data.maxPrice
@@ -55,7 +65,6 @@ export default function useShopPage() {
 
   const baseFacetQuery: ProductsQuery = {
     q: globalFilter || undefined,
-    availability: params.availability,
     minPrice: params.minPrice,
     maxPrice: params.maxPrice,
   };
@@ -65,7 +74,6 @@ export default function useShopPage() {
     categoryId: params.categoryId,
     color: params.color,
     size: params.size,
-    availability: params.availability,
     minPrice: params.minPrice,
     maxPrice: params.maxPrice,
     sortBy: params.sortBy,
@@ -190,7 +198,6 @@ export default function useShopPage() {
     setQuery({
       q: undefined,
       categoryId: undefined,
-      availability: undefined,
       color: undefined,
       size: undefined,
       minPrice: undefined,
@@ -200,11 +207,6 @@ export default function useShopPage() {
   };
 
   const clearInvalidFilters = () => {
-    if (invalidFilters.color && invalidFilters.size) {
-      setQuery({ size: undefined, page: 1 });
-      return;
-    }
-
     setQuery({
       color: invalidFilters.color ? undefined : params.color,
       size: invalidFilters.size ? undefined : params.size,
@@ -221,7 +223,6 @@ export default function useShopPage() {
       params.categoryId ||
       params.color ||
       params.size ||
-      params.availability ||
       params.minPrice !== undefined ||
       params.maxPrice !== undefined,
   );
