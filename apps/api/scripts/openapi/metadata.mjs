@@ -3,7 +3,7 @@
  * mà generate.mjs không suy ra được từ code (mảng lồng được parse thủ công, handler dùng chung).
  *
  * OPERATIONS: 'METHOD /path': [summary, ghi chú nghiệp vụ tuỳ chọn]
- * OVERRIDES:  'METHOD /path': { fields, omit, requestBody, response, responseFields, list, parameters }
+ * OVERRIDES:  'METHOD /path': { fields, omit, requestBody, response, responseFields, list, parameters, parameterDescriptions, responseExample }
  *   - fields: thêm/ghi đè field trong body, { name: { schema, required } }
  *   - omit: bỏ field mà handler dùng chung đọc nhưng không áp dụng cho route này
  *   - { ref: 'Name' } trỏ tới schema trong contract dùng chung
@@ -36,8 +36,40 @@ thêm gallery dùng \`POST /api/products/{id}/images\` với storageId, xóa dù
 Hooks API không tự gửi file tới storage hoặc tự thực thi toàn workflow batch.
 
 ## Xác thực
-Gửi \`Authorization: Bearer <token>\` với \`token\` lấy từ response đăng nhập. Token hết hạn thì gọi \`POST /api/auth/refresh\`.
-Mỗi operation ghi rõ quyền cần có; danh sách quyền của user hiện tại lấy từ \`GET /api/me/capabilities\`.
+Web dùng phiên cookie Better Auth (HttpOnly) qua \`@p4/api-sdk/auth\`. Không lưu token vào localStorage, không tự viết refresh.
+
+\`\`\`ts
+import { createP4AuthClient } from '@p4/api-sdk/auth';
+
+const auth = createP4AuthClient('/api');
+await auth.signIn.email({ email, password });
+const session = await auth.getSession();
+await auth.signOut();
+\`\`\`
+
+\`/api/auth/login\`, \`/api/auth/refresh\`, \`/api/auth/logout\` là luồng legacy cho client ngoài trình duyệt.
+Mỗi operation ghi quyền cần có; quyền của user hiện tại lấy từ \`GET /api/me/capabilities\` (\`useCapabilities\`).
+
+## Bắt đầu nhanh cho FE
+1. Thêm \`"@p4/api-sdk": "workspace:*"\` vào dependencies. Web P4 đã bọc sẵn \`ApiQueryProvider\` (gồm \`QueryClientProvider\` + \`ApiSdkProvider\`).
+2. Mỗi endpoint bên dưới ghi **Resource hook**: dùng hook đó trước; hook sinh tự động (\`useGetProducts\`…) chỉ là fallback mức thấp.
+3. Type request/response lấy từ \`@p4/api-sdk/shared\`, không tự khai báo lại.
+
+\`\`\`tsx
+import { keepPreviousData, useStorefrontProducts } from '@p4/api-sdk/react';
+import { getErrorMessage, type StorefrontProductListQuery } from '@p4/api-sdk/shared';
+
+const query: StorefrontProductListQuery = { categoryId: [categoryId], page: 1, pageSize: 20 };
+const products = useStorefrontProducts(query, { placeholderData: keepPreviousData });
+
+products.data?.data;            // Product[]
+products.data?.meta.totalPages; // phân trang server
+getErrorMessage(products.error, 'Không tải được sản phẩm');
+\`\`\`
+
+Lỗi validate (400) có \`extensions\` map field → danh sách thông báo, ví dụ \`{ "minPrice": ["Giá không hợp lệ"] }\`.
+SDK ném \`ApiSdkError\`; form đọc \`getFieldError(error, 'minPrice')\`.
+Tham số lặp (\`categoryId\`, \`size\`, \`color\`) truyền mảng; SDK tự gửi \`?size=M&size=L\`.
 
 ## Quy ước chung
 - Response thành công có dạng \`{ data, message? }\`, danh sách có thêm \`meta\` phân trang.
@@ -240,7 +272,10 @@ export const OPERATIONS = {
   'GET /api/dashboard/stats': ['Số liệu tổng quan'],
 
   // discovery
-  'GET /api/products/facets': ['Bộ lọc khả dụng của sản phẩm'],
+  'GET /api/products/facets': [
+    'Bộ lọc khả dụng của sản phẩm',
+    'Mỗi nhóm bỏ qua filter của chính nó: `sizes` bỏ `size`, `colors` bỏ `color`, `categories` bỏ `categoryId`, `range.minPrice/maxPrice` bỏ `minPrice`/`maxPrice`; các filter khác vẫn áp dụng và filter variant phải khớp trên cùng một variant active. `range.total` đếm sản phẩm khớp mọi filter (kể cả giá), bằng `meta.total` của `GET /api/products` cùng query. Giá trị `default` (variant không có size/màu thật) không được liệt kê. Một request đủ cho cả bộ lọc.',
+  ],
   'GET /api/search/suggestions': ['Gợi ý tìm kiếm'],
 
   // exchanges
@@ -726,6 +761,15 @@ export const OVERRIDES = {
       categories: arrayOf(
         object({ id: { type: 'string' }, name: { type: 'string' }, count: { type: 'integer' } }),
       ),
+      range: {
+        type: ['object', 'null'],
+        properties: {
+          minPrice: { type: ['integer', 'null'] },
+          maxPrice: { type: ['integer', 'null'] },
+          total: { type: 'integer' },
+        },
+        required: ['minPrice', 'maxPrice', 'total'],
+      },
     },
   },
   'GET /api/navigation/{placement}': {
@@ -833,3 +877,238 @@ export const OVERRIDES = {
     },
   },
 };
+
+const productFilterDescriptions = {
+  q: 'Tìm chuỗi con literal, không phân biệt hoa thường, trong tên hoặc mô tả; %, _ không phải wildcard.',
+  categoryId:
+    'UUID danh mục, lặp tham số để chọn nhiều (`?categoryId=a&categoryId=b`, tối đa 20); sản phẩm thuộc một trong các danh mục.',
+  size: 'Lặp tham số để chọn nhiều size (`?size=M&size=L`, OR trong nhóm, tối đa 20); API chuyển thành chữ HOA. Size, màu, giá và availability phải khớp trên cùng một SKU active.',
+  color:
+    'Lặp tham số để chọn nhiều màu (`?color=black&color=white`, OR trong nhóm, tối đa 20); API chuyển thành chữ thường. Size, màu, giá và availability phải khớp trên cùng một SKU active.',
+  availability:
+    'Tồn khả dụng của cùng SKU active: in_stock khi on_hand - reserved > 0; out_of_stock khi <= 0.',
+  minPrice:
+    'Giá SKU active tối thiểu (VND), bao gồm biên; cùng SKU phải khớp mọi filter variant. Validator numeric cho phép số thập phân.',
+  maxPrice:
+    'Giá SKU active tối đa (VND), bao gồm biên; phải >= minPrice. Validator numeric cho phép số thập phân.',
+  minStock:
+    'Tồn khả dụng tổng hợp Product.stock tối thiểu, bao gồm biên; khác tồn của SKU dùng cho availability.',
+  maxStock: 'Tồn khả dụng tổng hợp Product.stock tối đa, bao gồm biên; phải >= minStock.',
+  minRating:
+    'Điểm trung bình tối thiểu (1–5) của các đánh giá published; sản phẩm chưa có đánh giá không khớp.',
+};
+
+const categoryExample = {
+  id: '22222222-2222-4222-8222-222222222222',
+  name: 'Áo thun',
+  slug: 'ao-thun',
+  description: 'Áo thun cotton hằng ngày',
+};
+const productExample = {
+  id: '11111111-1111-4111-8111-111111111111',
+  name: 'Áo thun cotton P4',
+  slug: 'ao-thun-cotton-p4',
+  status: 'active',
+  price: 250000,
+  stock: 12,
+  description: 'Áo thun cotton thoáng mát',
+  brand: 'P4',
+  material: 'Cotton',
+  careInstructions: 'Giặt nhẹ ở 30°C',
+  seoTitle: 'Áo thun cotton P4',
+  seoDescription: 'Áo thun cotton cho mỗi ngày',
+  sizeGuideId: null,
+  version: 1,
+  createdAt: '2026-12-01T08:00:00.000Z',
+  updatedAt: '2026-12-01T08:00:00.000Z',
+  categoryId: categoryExample.id,
+  category: categoryExample,
+  thumbnailId: '33333333-3333-4333-8333-333333333333',
+  thumbnailUrl: 'https://images.example.com/p4/ao-thun.jpg',
+  thumbnail: {
+    fileId: '33333333-3333-4333-8333-333333333333',
+    url: 'https://images.example.com/p4/ao-thun.jpg',
+    storageId: 'p4/products/ao-thun',
+  },
+  images: [
+    {
+      id: '44444444-4444-4444-8444-444444444444',
+      fileId: '55555555-5555-4555-8555-555555555555',
+      storageId: 'p4/products/ao-thun-back',
+      url: 'https://images.example.com/p4/ao-thun-back.jpg',
+      sortOrder: 0,
+    },
+  ],
+};
+const paginationExample = { page: 1, pageSize: 10, total: 1, totalPages: 1 };
+const productIdDescription =
+  'ID sản phẩm (cột STRING, không bắt buộc UUID); lấy từ data của danh sách sản phẩm.';
+
+Object.assign(OVERRIDES, {
+  'GET /api/products': {
+    parameterDescriptions: productFilterDescriptions,
+    responseExample: { data: [productExample], meta: paginationExample },
+  },
+  'GET /api/products/facets': {
+    ...OVERRIDES['GET /api/products/facets'],
+    parameterDescriptions: {
+      ...productFilterDescriptions,
+      page: 'Được validator chấp nhận nhưng không phân trang facets.',
+      pageSize: 'Được validator chấp nhận nhưng không giới hạn số facet.',
+      sortBy: 'Được validator chấp nhận nhưng facets có thứ tự riêng theo size/màu/tên danh mục.',
+      sortOrder: 'Được validator chấp nhận nhưng không đổi thứ tự facets.',
+    },
+    responseExample: {
+      data: {
+        sizes: [{ value: 'M', count: 1 }],
+        colors: [{ value: 'black', count: 1 }],
+        categories: [{ id: categoryExample.id, name: categoryExample.name, count: 1 }],
+        range: { minPrice: 250000, maxPrice: 250000, total: 1 },
+      },
+    },
+  },
+  'GET /api/search/suggestions': {
+    parameterDescriptions: {
+      q: 'Tìm chuỗi con literal trong tên, không phân biệt hoa thường; trim, dưới 2 ký tự trả hai mảng rỗng. Tối đa 6 sản phẩm active và 4 danh mục, sắp tên tăng dần; không kiểm tra SKU như list.',
+    },
+    responseExample: {
+      data: {
+        products: [
+          {
+            id: productExample.id,
+            slug: productExample.slug,
+            name: productExample.name,
+            price: productExample.price,
+          },
+        ],
+        categories: [
+          { id: categoryExample.id, slug: categoryExample.slug, name: categoryExample.name },
+        ],
+      },
+    },
+  },
+  'GET /api/categories': {
+    parameterDescriptions: {
+      q: 'Tìm chuỗi con literal trong name, slug hoặc description, không phân biệt hoa thường.',
+      description: 'all: tất cả; has: mô tả không rỗng sau trim; none: mô tả rỗng sau trim.',
+    },
+    responseExample: { data: [categoryExample], meta: paginationExample },
+  },
+  'GET /api/products/by-slug/{slug}': {
+    parameterDescriptions: {
+      slug: 'Slug hiện tại hoặc slug cũ. Đọc data.product; data.redirect là slug hiện tại nếu dùng slug cũ, ngược lại null (không phải HTTP redirect).',
+    },
+    responseExample: { data: { product: productExample, redirect: null } },
+  },
+  'GET /api/products/{id}': {
+    parameterDescriptions: { id: productIdDescription },
+    responseExample: { data: productExample },
+  },
+  'GET /api/products/{id}/variants': {
+    parameterDescriptions: { id: productIdDescription },
+    responseExample: {
+      data: [
+        {
+          id: '66666666-6666-4666-8666-666666666666',
+          productId: productExample.id,
+          sku: 'P4-COTTON-M-BLACK',
+          barcode: null,
+          size: 'M',
+          color: 'black',
+          price: 250000,
+          status: 'active',
+          isDefault: true,
+          images: [],
+          imageIds: [],
+          available: 12,
+          version: 1,
+        },
+      ],
+    },
+  },
+  'GET /api/products/{id}/reviews': {
+    parameterDescriptions: {
+      id: productIdDescription,
+      q: 'Tìm chuỗi con literal trong comment của đánh giá published, không phân biệt hoa thường.',
+      rating: 'Chỉ lấy đánh giá có đúng số sao này (số nguyên 1–5).',
+    },
+    responseExample: {
+      data: [
+        {
+          id: '77777777-7777-4777-8777-777777777777',
+          productId: productExample.id,
+          userId: '88888888-8888-4888-8888-888888888888',
+          rating: 5,
+          comment: 'Vải mềm, đúng size.',
+          createdAt: '2026-12-02T08:00:00.000Z',
+          moderationStatus: 'published',
+          verifiedPurchase: true,
+          imageIds: [],
+          reply: null,
+          version: 1,
+        },
+      ],
+      meta: paginationExample,
+    },
+  },
+  'GET /api/products/{id}/review-summary': {
+    parameterDescriptions: { id: productIdDescription },
+    responseExample: {
+      data: {
+        count: 1,
+        average: 5,
+        distribution: [1, 2, 3, 4, 5].map((rating) => ({ rating, count: rating === 5 ? 1 : 0 })),
+      },
+    },
+  },
+});
+
+export const SCHEMA_DESCRIPTIONS = {
+  Product: {
+    price:
+      'Giá cơ sở của sản phẩm, số nguyên VND. Đồng bộ tồn kho cập nhật về giá thấp nhất của SKU active; filter giá và facets luôn dùng giá SKU, không dùng trực tiếp trường này.',
+    stock:
+      'Tồn khả dụng tổng hợp: tổng (onHand - reserved) của mọi SKU active sau đồng bộ ledger; không phải tồn của riêng SKU đang lọc.',
+    status:
+      'Trạng thái xuất bản draft/active/inactive/archived. Storefront list chỉ trả active và có ít nhất một SKU active đủ điều kiện lọc.',
+    thumbnailUrl:
+      'URL hiển thị: ưu tiên thumbnail, rồi ảnh gallery đầu tiên, hoặc chuỗi rỗng nếu không có ảnh.',
+    thumbnail:
+      'Ảnh đại diện { fileId, url, storageId } hoặc null. fileId là UUID; storageId là chuỗi storage, không phải UUID.',
+    thumbnailId: 'UUID file ảnh đại diện hoặc null.',
+    images:
+      'Gallery có thứ tự sortOrder, không lặp ảnh đại diện; mỗi ảnh gồm id, fileId, storageId và url.',
+    category: 'Danh mục nhúng để hiển thị; null khi sản phẩm không thuộc danh mục.',
+    categoryId: 'UUID danh mục hoặc null khi không có danh mục.',
+  },
+  ProductVariant: {
+    id: 'UUID của SKU.',
+    productId: 'ID sản phẩm cha (cột STRING).',
+    sku: 'Mã SKU duy nhất.',
+    barcode: 'Mã vạch hoặc null.',
+    size: 'Size của SKU, dùng chữ HOA khi lọc.',
+    color: 'Màu của SKU, dùng chữ thường khi lọc.',
+    price: 'Giá bán riêng SKU, số nguyên VND; dùng cho lọc giá và range facets.',
+    status: 'active: đang bán; inactive: ngừng bán. Storefront chỉ trả SKU active.',
+    isDefault: 'SKU mặc định của sản phẩm.',
+    available: 'Tồn khả dụng của SKU = onHand - reserved; > 0 là còn hàng.',
+    imageIds: 'Danh sách UUID file ảnh của SKU.',
+    images: 'Ảnh SKU theo thứ tự, chứa fileId, url và storageId.',
+    version: 'Version snapshot để gửi expectedVersion khi cập nhật.',
+  },
+  PaginationMeta: {
+    page: 'Trang hiện tại, bắt đầu từ 1.',
+    pageSize: 'Số phần tử tối đa mỗi trang.',
+    total: 'Tổng số phần tử khớp filter trước phân trang.',
+    totalPages: 'Tổng số trang = ceil(total / pageSize); 0 khi không có kết quả.',
+  },
+  ApiError: {
+    message: 'Thông báo lỗi để hiển thị; dùng getErrorMessage(error, fallback) trong SDK.',
+    code: 'Mã lỗi nghiệp vụ ổn định nếu có.',
+    extensions:
+      'Map tên field (có thể là đường dẫn lồng như variants.create.0.price) tới mảng thông báo string[] khi validation lỗi. Các lỗi nghiệp vụ khác có thể chứa metadata khác; SDK ánh xạ mảng thông báo vào ApiSdkError.fieldErrors.',
+  },
+};
+
+OPERATIONS['GET /api/products'][1] =
+  'Storefront chỉ liệt kê sản phẩm status=active có ít nhất một SKU active đủ điều kiện. Giá, size, color và availability phải khớp trên cùng SKU; không ghép điều kiện từ nhiều SKU. size được viết HOA, color viết thường. q tìm chuỗi con literal trong tên hoặc mô tả. Product.price là giá cơ sở; filter giá dùng giá SKU. Sort price/stock dùng trường Product, không phải riêng SKU khớp filter.';

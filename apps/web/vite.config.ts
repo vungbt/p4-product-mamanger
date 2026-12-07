@@ -47,7 +47,8 @@ export default defineConfig({
     port: 5173,
     proxy: {
       '/api': {
-        target: 'https://p4-api.itclabs.site',
+        // API_PROXY_TARGET=http://127.0.0.1:3001 pnpm dev:web checks the web against a local API.
+        target: process.env.API_PROXY_TARGET ?? 'https://p4-api.itclabs.site',
         changeOrigin: true,
         secure: false,
       },

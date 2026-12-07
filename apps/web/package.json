@@ -13,7 +13,7 @@
     "test": "node --import ./tests/register-aliases.mjs --test src/libraries/collection-editor/*.test.mjs src/modules/admin/products/hooks/*.test.mjs src/libraries/forms/*.test.mjs tests/*.test.ts"
   },
   "dependencies": {
-    "@itclabs/react-ui": "0.32.0",
+    "@itclabs/react-ui": "0.32.1",
     "@p4/ability": "workspace:*",
     "@p4/api-client": "workspace:*",
     "@p4/api-sdk": "workspace:*",

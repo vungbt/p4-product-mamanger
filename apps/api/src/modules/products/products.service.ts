@@ -144,10 +144,11 @@ export async function listProducts(query: AdminProductListQuery, admin = false) 
       [Op.or]: [{ name: { [Op.iLike]: pattern } }, { description: { [Op.iLike]: pattern } }],
     });
   }
-  if (query.categoryId) conditions.push({ categoryId: query.categoryId });
+  if (query.categoryId?.length) conditions.push({ categoryId: { [Op.in]: query.categoryId } });
   if (
-    query.size ||
-    query.color ||
+    !admin ||
+    query.size?.length ||
+    query.color?.length ||
     query.availability ||
     query.minPrice !== undefined ||
     query.maxPrice !== undefined

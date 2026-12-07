@@ -1,72 +1,115 @@
-import { keepPreviousData, useGetProducts, useGetProductsFacets } from '@p4/api-sdk/react';
 import {
-  type GetProductsFacetsInput,
-  type GetProductsInput,
+  keepPreviousData,
+  useCategories,
+  useStorefrontProductFacets,
+  useStorefrontProducts,
+} from '@p4/api-sdk/react';
+import {
   getErrorMessage,
+  type StorefrontProductFacetsQuery,
+  type StorefrontProductListQuery,
 } from '@p4/api-sdk/shared';
-import { useEffect, useMemo } from 'react';
+import { PRODUCT_AVAILABILITY_VALUES, PRODUCT_SORT_FIELDS, SORT_ORDERS } from '@p4/shared';
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import * as v from 'valibot';
-import { DEFAULT_PAGE_SIZE } from '@/constants/list';
+import {
+  OPTIONS_PAGE_SIZE,
+  STOREFRONT_PAGE_SIZE,
+  STOREFRONT_PAGE_SIZE_OPTIONS,
+} from '@/constants/list';
 import useQueryParam from '@/hooks/use-query-param';
+import { queryListSchema } from '@/utils/query-schema';
 
-type ProductsQuery = NonNullable<NonNullable<GetProductsInput['params']>['query']>;
+export type ShopSortBy = NonNullable<StorefrontProductListQuery['sortBy']>;
 
-type ProductsFacetsQuery = NonNullable<NonNullable<GetProductsFacetsInput['params']>['query']>;
+export type ShopSortOrder = NonNullable<StorefrontProductListQuery['sortOrder']>;
 
-export type ShopSortBy = NonNullable<ProductsQuery['sortBy']>;
+type ShopAvailability = NonNullable<StorefrontProductListQuery['availability']>;
 
-export type ShopSortOrder = NonNullable<ProductsQuery['sortOrder']>;
+/** Filters the shopper controls; keys and value types come from the facets contract. */
+export type ShopFilters = Pick<
+  StorefrontProductFacetsQuery,
+  'categoryId' | 'size' | 'color' | 'availability' | 'minPrice' | 'maxPrice' | 'minRating'
+>;
 
-const AVAILABILITY_VALUES = ['in_stock', 'out_of_stock'] as const satisfies readonly NonNullable<
-  ProductsQuery['availability']
->[];
+export const EMPTY_FILTERS = {
+  categoryId: undefined,
+  size: undefined,
+  color: undefined,
+  availability: undefined,
+  minPrice: undefined,
+  maxPrice: undefined,
+  minRating: undefined,
+} satisfies Record<keyof ShopFilters, undefined>;
 
-const SORT_BY_VALUES = [
-  'name',
-  'price',
-  'stock',
-  'createdAt',
-] as const satisfies readonly ShopSortBy[];
-
-const SORT_ORDER_VALUES = ['asc', 'desc'] as const satisfies readonly ShopSortOrder[];
+/** Rating thresholds offered in the filter ("from N stars"). */
+export const RATING_OPTIONS = [4, 3] as const;
 
 const optionalPriceSchema = v.fallback(
-  v.optional(
-    v.pipe(
-      v.string(),
-      v.trim(),
-      v.regex(/^\d+$/),
-      v.transform(Number),
-      v.safeInteger(),
-      v.minValue(0),
-    ),
-  ),
+  v.optional(v.pipe(v.string(), v.trim(), v.regex(/^\d+$/), v.transform(Number), v.safeInteger())),
   undefined,
 );
 
+const attributeSchema = v.pipe(v.string(), v.trim(), v.minLength(1), v.maxLength(80));
+
+// Runtime enums come from @p4/shared; `satisfies` fails the build when the API contract drops a value.
 const shopQuerySchema = v.pipe(
   v.object({
     page: v.optional(
-      v.fallback(v.pipe(v.string(), v.transform(Number), v.safeInteger(), v.minValue(1)), 1),
+      v.fallback(
+        v.pipe(
+          v.string(),
+          v.transform(Number),
+          v.safeInteger(),
+          v.minValue(1),
+          v.maxValue(
+            Math.floor(Number.MAX_SAFE_INTEGER / Math.max(...STOREFRONT_PAGE_SIZE_OPTIONS)),
+          ),
+        ),
+        1,
+      ),
       '1',
     ),
     pageSize: v.optional(
       v.fallback(
-        v.pipe(v.string(), v.transform(Number), v.safeInteger(), v.minValue(1), v.maxValue(100)),
-        DEFAULT_PAGE_SIZE,
+        v.pipe(
+          v.string(),
+          v.transform(Number),
+          v.check((value) => STOREFRONT_PAGE_SIZE_OPTIONS.some((size) => size === value)),
+        ),
+        STOREFRONT_PAGE_SIZE,
       ),
-      String(DEFAULT_PAGE_SIZE),
+      String(STOREFRONT_PAGE_SIZE),
     ),
     q: v.optional(v.fallback(v.pipe(v.string(), v.trim(), v.maxLength(255)), '')),
-    categoryId: v.fallback(v.optional(v.pipe(v.string(), v.uuid())), undefined),
-    color: v.fallback(v.optional(v.pipe(v.string(), v.trim(), v.minLength(1))), undefined),
-    size: v.fallback(v.optional(v.pipe(v.string(), v.trim(), v.minLength(1))), undefined),
-    availability: v.fallback(v.optional(v.picklist(AVAILABILITY_VALUES)), undefined),
+    categoryId: queryListSchema(v.pipe(v.string(), v.uuid())),
+    size: queryListSchema(attributeSchema),
+    color: queryListSchema(attributeSchema),
+    availability: v.fallback(
+      v.optional(v.picklist(PRODUCT_AVAILABILITY_VALUES satisfies readonly ShopAvailability[])),
+      undefined,
+    ),
     minPrice: optionalPriceSchema,
     maxPrice: optionalPriceSchema,
-    sortBy: v.optional(v.fallback(v.picklist(SORT_BY_VALUES), 'createdAt'), 'createdAt'),
-    sortOrder: v.optional(v.fallback(v.picklist(SORT_ORDER_VALUES), 'desc'), 'desc'),
+    minRating: v.fallback(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.transform(Number),
+          v.check((value) => RATING_OPTIONS.some((rating) => rating === value)),
+        ),
+      ),
+      undefined,
+    ),
+    sortBy: v.optional(
+      v.fallback(v.picklist(PRODUCT_SORT_FIELDS satisfies readonly ShopSortBy[]), 'createdAt'),
+      'createdAt',
+    ),
+    sortOrder: v.optional(
+      v.fallback(v.picklist(SORT_ORDERS satisfies readonly ShopSortOrder[]), 'desc'),
+      'desc',
+    ),
   }),
   v.transform((data) =>
     data.minPrice !== undefined && data.maxPrice !== undefined && data.minPrice > data.maxPrice
@@ -75,204 +118,106 @@ const shopQuerySchema = v.pipe(
   ),
 );
 
+export type ShopParams = v.InferOutput<typeof shopQuerySchema>;
+
+/** Number of applied filter values, as shown on the mobile "Lọc (n)" button. */
+export function countFilters(filters: ShopFilters) {
+  return [
+    filters.categoryId?.length ?? 0,
+    filters.size?.length ?? 0,
+    filters.color?.length ?? 0,
+    filters.availability ? 1 : 0,
+    filters.minPrice !== undefined || filters.maxPrice !== undefined ? 1 : 0,
+    filters.minRating !== undefined ? 1 : 0,
+  ].reduce((sum, count) => sum + count, 0);
+}
+
 export default function useShopPage() {
   const { t } = useTranslation();
 
   const [params, setQuery] = useQueryParam(shopQuerySchema);
 
-  const globalFilter = params.q ?? '';
-
-  const baseFacetQuery: ProductsFacetsQuery = {
-    q: globalFilter || undefined,
-    minPrice: params.minPrice,
-    maxPrice: params.maxPrice,
-  };
-
-  const filterQuery: ProductsQuery = {
-    q: globalFilter || undefined,
+  const filters: ShopFilters = {
     categoryId: params.categoryId,
-    color: params.color,
     size: params.size,
+    color: params.color,
+    availability: params.availability,
     minPrice: params.minPrice,
     maxPrice: params.maxPrice,
-    sortBy: params.sortBy,
-    sortOrder: params.sortOrder,
-    page: params.page,
-    pageSize: params.pageSize,
+    minRating: params.minRating,
   };
 
-  const categoryFacetsQuery = useGetProductsFacets(
+  const facetQuery: StorefrontProductFacetsQuery = { ...filters, q: params.q || undefined };
+
+  const productsQuery = useStorefrontProducts(
     {
-      params: {
-        query: {
-          ...baseFacetQuery,
-          size: params.size,
-          color: params.color,
-        } satisfies ProductsFacetsQuery,
-      },
+      ...facetQuery,
+      sortBy: params.sortBy,
+      sortOrder: params.sortOrder,
+      page: params.page,
+      pageSize: params.pageSize,
     },
     { placeholderData: keepPreviousData },
   );
 
-  const colorFacetsQuery = useGetProductsFacets(
-    {
-      params: {
-        query: {
-          ...baseFacetQuery,
-          size: params.size,
-          categoryId: params.categoryId,
-        } satisfies ProductsFacetsQuery,
-      },
-    },
-    { placeholderData: keepPreviousData },
-  );
+  // Each facet group ignores its own filter, so one request feeds every filter control.
+  const facetsQuery = useStorefrontProductFacets(facetQuery, {
+    placeholderData: keepPreviousData,
+  });
 
-  const sizeFacetsQuery = useGetProductsFacets(
-    {
-      params: {
-        query: {
-          ...baseFacetQuery,
-          color: params.color,
-          categoryId: params.categoryId,
-        } satisfies ProductsFacetsQuery,
-      },
-    },
-    { placeholderData: keepPreviousData },
-  );
-
-  const productsQuery = useGetProducts(
-    {
-      params: { query: filterQuery },
-    },
-    { placeholderData: keepPreviousData },
-  );
+  // Names for selected categories even when the current filters leave them without products.
+  const categoriesQuery = useCategories({ pageSize: OPTIONS_PAGE_SIZE });
 
   const meta = productsQuery.data?.meta;
+  const totalPages = Math.max(1, meta?.totalPages ?? 1);
+  const settled = Boolean(meta) && !productsQuery.isPlaceholderData;
+  const isClampingPage = settled && params.page > totalPages;
 
   useEffect(() => {
-    if (!meta || productsQuery.isPlaceholderData) return;
+    if (isClampingPage) setQuery({ page: totalPages }, { replace: true });
+  }, [isClampingPage, totalPages, setQuery]);
 
-    const totalPages = Math.max(1, meta.totalPages);
+  const activeFilterCount = countFilters(filters) + (params.q ? 1 : 0);
 
-    if (params.page > totalPages) {
-      setQuery({ page: totalPages }, { replace: true });
-    }
-  }, [meta, productsQuery.isPlaceholderData, params.page, setQuery]);
+  const updateFilters = (patch: ShopFilters & { q?: string }) => setQuery({ ...patch, page: 1 });
 
-  const facets = useMemo(() => {
-    const categoryData = categoryFacetsQuery.data?.data;
-    const colorData = colorFacetsQuery.data?.data;
-    const sizeData = sizeFacetsQuery.data?.data;
-    if (!categoryData && !colorData && !sizeData) return undefined;
+  const changeSort = (sortBy: ShopSortBy, sortOrder: ShopSortOrder) =>
+    setQuery({ sortBy, sortOrder, page: 1 });
 
-    return {
-      categories: categoryData?.categories ?? [],
-      colors: colorData?.colors ?? [],
-      sizes: sizeData?.sizes ?? [],
-      range: colorData?.range ?? categoryData?.range ?? sizeData?.range ?? null,
-    };
-  }, [categoryFacetsQuery.data, colorFacetsQuery.data, sizeFacetsQuery.data]);
+  const changePage = (page: number) => setQuery({ page });
 
-  const invalidFilters = useMemo(() => {
-    const colorData = colorFacetsQuery.data?.data;
-    const sizeData = sizeFacetsQuery.data?.data;
+  const clearAllFilters = () => updateFilters({ ...EMPTY_FILTERS, q: undefined });
 
-    if (
-      !colorData ||
-      colorFacetsQuery.isPlaceholderData ||
-      !sizeData ||
-      sizeFacetsQuery.isPlaceholderData
-    ) {
-      return { color: false, size: false };
-    }
-
-    return {
-      color: Boolean(params.color && !colorData.colors.some((item) => item.value === params.color)),
-      size: Boolean(params.size && !sizeData.sizes.some((item) => item.value === params.size)),
-    };
-  }, [
-    colorFacetsQuery.data,
-    colorFacetsQuery.isPlaceholderData,
-    params.color,
-    sizeFacetsQuery.data,
-    sizeFacetsQuery.isPlaceholderData,
-    params.size,
-  ]);
-
-  const facetsError =
-    categoryFacetsQuery.isError || colorFacetsQuery.isError || sizeFacetsQuery.isError
-      ? getErrorMessage(
-          categoryFacetsQuery.error ?? colorFacetsQuery.error ?? sizeFacetsQuery.error,
-          t('storefront.shop.loadFailed'),
-        )
-      : undefined;
-
-  const isClampingPage = Boolean(
-    meta && !productsQuery.isPlaceholderData && params.page > Math.max(1, meta.totalPages),
-  );
-
-  const hasFilters = Boolean(
-    globalFilter ||
-      params.categoryId ||
-      params.color ||
-      params.size ||
-      params.minPrice !== undefined ||
-      params.maxPrice !== undefined,
-  );
-
-  const updateFilters = (next: Partial<v.InferOutput<typeof shopQuerySchema>>) => {
-    setQuery({ ...next, page: 1 });
-  };
-
-  const retryFacets = () => {
-    void categoryFacetsQuery.refetch();
-    void colorFacetsQuery.refetch();
-    void sizeFacetsQuery.refetch();
-  };
-
-  const clearAllFilters = () => {
-    setQuery({
-      q: undefined,
-      categoryId: undefined,
-      color: undefined,
-      size: undefined,
-      minPrice: undefined,
-      maxPrice: undefined,
-      page: 1,
-    });
-  };
-
-  const clearInvalidFilters = () => {
-    setQuery({
-      color: invalidFilters.color ? undefined : params.color,
-      size: invalidFilters.size ? undefined : params.size,
-      page: 1,
-    });
+  const refresh = () => {
+    void productsQuery.refetch();
+    void facetsQuery.refetch();
   };
 
   return {
     params,
+    filters,
     products: productsQuery.data?.data ?? [],
-    meta: productsQuery.data?.meta,
-    facets,
-    invalidFilters,
-    hasFilters,
-    facetsError,
-    retryFacets,
+    total: meta?.total ?? 0,
+    totalPages,
+    facets: facetsQuery.data?.data,
+    categories: categoriesQuery.data?.data ?? [],
+    activeFilterCount,
+    hasFilters: activeFilterCount > 0,
     loading: productsQuery.isPending || isClampingPage,
     refreshing: productsQuery.isFetching && !productsQuery.isPending,
     error: productsQuery.isError
       ? getErrorMessage(productsQuery.error, t('storefront.shop.loadFailed'))
       : undefined,
-    refresh: () => {
-      void productsQuery.refetch();
-      void categoryFacetsQuery.refetch();
-      void colorFacetsQuery.refetch();
-      void sizeFacetsQuery.refetch();
+    facetsError: facetsQuery.isError
+      ? getErrorMessage(facetsQuery.error, t('storefront.shop.loadFailed'))
+      : undefined,
+    retryFacets: () => {
+      void facetsQuery.refetch();
     },
+    refresh,
     updateFilters,
-    changePage: (page: number) => setQuery({ page }),
+    changeSort,
+    changePage,
     clearAllFilters,
-    clearInvalidFilters,
   };
 }

@@ -15,6 +15,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { MAX_QUERY_LIST_ITEMS } from '@p4/server-core';
 import ts from 'typescript';
 import YAML from 'yaml';
 
@@ -530,6 +531,8 @@ function ruleSchema(rule) {
 
   if (enumeration) schema.enum = enumeration[1].split(',').sort();
   if (/email/.test(rule)) schema.format = 'email';
+  if (/uuid/.test(rule) || (rule.includes('[0-9a-fA-F]{8}') && rule.includes('{12}')))
+    schema.format = 'uuid';
   if (min) {
     const key = { string: 'minLength', array: 'minItems' }[type] ?? 'minimum';
 
@@ -567,10 +570,14 @@ function collectValidator(arg, input) {
   if (!rules || !ts.isObjectLiteralExpression(rules)) return;
 
   for (const item of rules.properties) {
-    if (!ts.isPropertyAssignment(item) || !ts.isStringLiteralLike(item.initializer)) continue;
+    if (!ts.isPropertyAssignment(item)) continue;
+
+    const ruleType = checker.getTypeAtLocation(item.initializer);
+
+    if (!ruleType.isStringLiteral()) continue;
 
     const name = item.name.getText().replace(/['"]/g, '');
-    const rule = item.initializer.text;
+    const rule = ruleType.value;
 
     if (source === 'query') {
       addQuery(input, name, ruleSchema(rule), /required/.test(rule));
@@ -881,6 +888,21 @@ function applyOperation({ key, tag, openPath, method, spec }) {
     ];
   }
 
+  const operation = paths[openPath][method];
+
+  for (const parameter of operation.parameters ?? []) {
+    const description = override.parameterDescriptions?.[parameter.name];
+
+    if (description) parameter.description = description;
+  }
+
+  if (override.responseExample) {
+    const success = Object.entries(operation.responses).find(([code]) => /^2/.test(code))?.[1];
+    const json = success?.content?.['application/json'];
+
+    if (json) json.example = override.responseExample;
+  }
+
   if (paths[openPath][method].requestBody === undefined) delete paths[openPath][method].requestBody;
 }
 
@@ -934,8 +956,21 @@ function querySpecParameters(query) {
   ];
 
   for (const [name, rule] of Object.entries(query.rules({}))) {
-    if (!parameters.some((item) => item.name === name))
-      parameters.push({ name, in: 'query', schema: ruleSchema(rule) });
+    if (parameters.some((item) => item.name === name)) continue;
+
+    // Repeated filters (`?size=M&size=L`) are arrays sent as one param per value.
+    if (query.arrayFields?.includes(name)) {
+      parameters.push({
+        name,
+        in: 'query',
+        style: 'form',
+        explode: true,
+        schema: { type: 'array', items: ruleSchema(rule), maxItems: MAX_QUERY_LIST_ITEMS },
+      });
+      continue;
+    }
+
+    parameters.push({ name, in: 'query', schema: ruleSchema(rule) });
   }
 
   return parameters;
@@ -1235,7 +1270,10 @@ const spec = {
 const { auth, authPool, authAuditActions } = await import(
   pathToFileURL(path.join(API_ROOT, 'dist/configs/better-auth.js'))
 );
-const nativeAuth = await auth.api.generateOpenAPISchema();
+// Generate documentation through the plugin, without running request-level database checks.
+const authContext = await auth.$context;
+const openApiPlugin = auth.options.plugins.find((plugin) => plugin.id === 'open-api');
+const nativeAuth = await openApiPlugin.endpoints.generateOpenAPISchema({ context: authContext });
 function authRefs(value) {
   if (Array.isArray(value)) return value.map(authRefs);
   if (value && typeof value === 'object')
@@ -1276,7 +1314,24 @@ spec.tags.push({
 });
 await authPool.end();
 
-config.decorateDocument?.(spec);
+const listParameterDescriptions = {
+  page: 'Trang bắt đầu từ 1; mặc định 1.',
+  pageSize: 'Số phần tử mỗi trang; mặc định 10, tối đa 100.',
+  sortBy: 'Trường sắp xếp trong enum cho phép; mặc định theo schema.',
+  sortOrder: 'Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema.',
+  q: 'Chuỗi tìm kiếm; phạm vi tìm theo từng resource.',
+};
+
+for (const item of Object.values(spec.paths)) {
+  for (const operation of Object.values(item)) {
+    for (const parameter of operation.parameters ?? []) {
+      if (parameter.in === 'query' && !parameter.description)
+        parameter.description = listParameterDescriptions[parameter.name];
+    }
+  }
+}
+
+await config.decorateDocument?.(spec);
 
 const output = YAML.stringify(spec, { lineWidth: 120, aliasDuplicateObjects: false });
 const operationCount = Object.values(paths).reduce(
