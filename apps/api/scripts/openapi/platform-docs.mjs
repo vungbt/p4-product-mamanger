@@ -65,12 +65,20 @@ const parameterExamples = {
   rating: 5,
   page: 1,
   pageSize: 10,
+  type: 'order.placed',
+  action: 'update',
+  resourceType: 'product',
+  city: 'Hà Nội',
+  name: 'ao-thun.jpg',
+  names: 'ao-thun-1.jpg,ao-thun-2.jpg',
+  token: 'token-trong-email',
+  callbackURL: '/',
 };
 
 function scalarExample(name, schema) {
+  if (schema.enum?.length) return schema.enum[0];
   if (parameterExamples[name] !== undefined) return parameterExamples[name];
   if (schema.example !== undefined) return schema.example;
-  if (schema.enum?.length) return schema.enum[0];
   if (schema.default !== undefined) return schema.default;
   if (schema.type === 'integer' || schema.type === 'number') return schema.minimum ?? 1;
   if (schema.type === 'boolean') return true;
@@ -195,11 +203,139 @@ function platformFor(path, method, operation) {
     (path === '/api/orders' && method === 'post')
   )
     return 'storefront';
-  return 'shared';
+  // Notifications and staff invitations serve customers and staff alike.
+  if (path.startsWith('/api/notifications') || path.startsWith('/api/staff/')) return 'shared';
+  // Everything else signed-in customers call: returns, exchanges, support, reviews, payments…
+  return 'storefront';
+}
+
+/** Groups follow the screens FE builds: products and their variants together, size guides apart. */
+function screenOf(path, resource) {
+  if (resource !== 'catalog') return resource;
+  if (path.includes('/size-guides')) return 'size-guides';
+  return 'products';
+}
+
+/**
+ * Admin screens reuse some customer endpoints: public reads with no admin variant
+ * (GET /api/categories) and owner-or-admin routes (GET /api/orders/{id}, role "user, admin").
+ * Those are listed under the admin group too, so each admin group shows the whole screen.
+ */
+function shareAdminReads(spec) {
+  const operations = Object.values(spec.paths).flatMap((item) =>
+    Object.entries(item)
+      .filter(([, operation]) => operation?.operationId)
+      .map(([method, operation]) => ({ method, operation })),
+  );
+  const admin = operations.filter(({ operation }) => operation['x-platform'] === 'admin');
+  const adminTags = new Set(admin.map(({ operation }) => operation.tags[0]));
+  const adminReadTags = new Set(
+    admin.filter(({ method }) => method === 'get').map(({ operation }) => operation.tags[0]),
+  );
+
+  for (const { method, operation } of operations) {
+    if (operation['x-platform'] !== 'storefront') continue;
+
+    const role = operation.description?.match(/\*\*Vai trò:\*\*([^\n]*)/)?.[1] ?? '';
+    const adminTag =
+      admin.find(({ operation: other }) => other['x-resource'] === operation['x-resource'])
+        ?.operation.tags[0] ?? `Admin / ${operation['x-resource']}`;
+    const ownerOrAdmin = /\badmin\b/.test(role) && adminTags.has(adminTag);
+    const sharedRead = method === 'get' && adminTags.has(adminTag) && !adminReadTags.has(adminTag);
+
+    if (!ownerOrAdmin && !sharedRead) continue;
+
+    operation.tags.push(adminTag);
+    operation.description = `${operation.description}\n\nAdmin dùng chung endpoint này (không có bản \`/api/admin\` riêng); cũng được liệt kê trong **${adminTag}**.`;
+  }
+}
+
+/** Legacy JWT routes stay for old clients; web apps use the Better Auth session. */
+function deprecateLegacyAuth(spec) {
+  for (const item of Object.values(spec.paths)) {
+    for (const operation of Object.values(item)) {
+      if (operation?.['x-resource'] !== 'auth') continue;
+
+      operation.deprecated = true;
+      operation.description = `**Không dùng cho client mới.** Session do Better Auth quản lý: dùng \`createP4AuthClient\` từ \`@p4/api-sdk/auth\` (các route trong **Shared / auth-native**).\n\n${operation.description}`;
+    }
+  }
+}
+
+const commonParameterDescriptions = {
+  status: 'Lọc theo trạng thái (giá trị trong enum).',
+  orderId: 'Lọc theo ID đơn hàng.',
+  productId: 'ID sản phẩm.',
+  variantId: 'ID biến thể (SKU).',
+  reviewId: 'ID đánh giá.',
+  imageId: 'ID ảnh sản phẩm.',
+  taxonomyId: 'Lọc theo ID taxonomy (danh mục bài viết/tag).',
+  assigneeId: 'Lọc theo ID nhân viên được giao.',
+  actorId: 'Lọc theo ID người thực hiện.',
+  createdFrom: 'Tạo từ ngày (YYYY-MM-DD hoặc ISO UTC), tính cả ngày này.',
+  createdTo: 'Tạo đến ngày (YYYY-MM-DD hoặc ISO UTC), tính cả ngày này.',
+  paymentStatus: 'Lọc theo trạng thái thanh toán.',
+  shipmentStatus: 'Lọc theo trạng thái giao hàng.',
+  minTotal: 'Tổng tiền tối thiểu (VND).',
+  maxTotal: 'Tổng tiền tối đa (VND).',
+  slug: 'Slug trong URL.',
+  placement: 'Vị trí menu, ví dụ header hoặc footer.',
+  resource: 'Loại dữ liệu import: categories, products, variants hoặc inventory.',
+  type: 'Lọc theo loại (mã sự kiện như order.placed, hoặc giá trị trong enum).',
+  active: 'Lọc theo trạng thái bật/tắt (true/false).',
+  isActive: 'Lọc theo trạng thái bật/tắt (true/false).',
+  category: 'Lọc theo nhóm yêu cầu hỗ trợ.',
+  readStatus: 'all, read hoặc unread.',
+  locale: 'Ngôn ngữ của template.',
+  rating: 'Lọc theo số sao (1–5).',
+  kind: 'Loại biến động tồn kho.',
+  action: 'Lọc theo hành động audit (create, update, delete, login…).',
+  resourceType: 'Lọc theo loại tài nguyên (product, order, user…).',
+  resourceId: 'Lọc theo ID tài nguyên.',
+  outcome: 'success hoặc failure.',
+  requestId: 'ID request (header x-request-id) để truy vết.',
+  city: 'Lọc theo tỉnh/thành phố.',
+  name: 'Tên file sẽ upload.',
+  names: 'Danh sách tên file, phân tách bằng dấu phẩy.',
+  minAmount: 'Số tiền tối thiểu (VND).',
+  maxAmount: 'Số tiền tối đa (VND).',
+  isDefault: 'Chỉ lấy địa chỉ mặc định (true) hoặc không mặc định (false).',
+  'Stripe-Signature': 'Chữ ký webhook do Stripe gửi; API dùng để xác thực payload.',
+};
+
+// UUID primary keys (checked in the models). Product IDs are STRING, so `productId` and `id` stay plain.
+const UUID_PARAMETER = /^(variant|review|image|order|assignee|actor|taxonomy|category)Id$/;
+
+/** Fills parameters the route rules leave undocumented; explicit descriptions win. */
+function describeParameters(spec) {
+  for (const [path, item] of Object.entries(spec.paths)) {
+    for (const operation of Object.values(item)) {
+      for (const parameter of operation?.parameters ?? []) {
+        const schema = parameter.schema ?? {};
+
+        if (schema.type === 'string' && !schema.format && UUID_PARAMETER.test(parameter.name))
+          schema.format = 'uuid';
+        if (parameter.description) continue;
+
+        if (parameter.in === 'path' && parameter.name === 'id') {
+          const owner = path.split('/{id}')[0].split('/').pop();
+
+          parameter.description =
+            owner === 'callback'
+              ? 'Tên provider OAuth, ví dụ google.'
+              : `ID của bản ghi \`${owner}\`.`;
+        } else {
+          parameter.description = commonParameterDescriptions[parameter.name];
+        }
+        if (!parameter.description) delete parameter.description;
+      }
+    }
+  }
 }
 
 /** Documentation audiences are navigation labels, never authorization rules. */
 export function decoratePlatformDocs(spec) {
+  describeParameters(spec);
   const tags = new Map();
   const originalTags = new Map(spec.tags.map((tag) => [tag.name, tag.description]));
   for (const [path, item] of Object.entries(spec.paths)) {
@@ -213,7 +349,7 @@ export function decoratePlatformDocs(spec) {
           path === '/api/products/by-slug/{slug}' ||
           path === '/api/products/{id}/variants' ||
           path === '/api/products/{id}/review-summary');
-      const tag = `${platforms[platform].name} / ${browsing ? 'products' : resource}`;
+      const tag = `${platforms[platform].name} / ${browsing ? 'products' : screenOf(path, resource)}`;
       const names = operationNames(operation.operationId, method);
       const alias = shortHooks[operation.operationId];
       operation.tags = [tag];
@@ -243,6 +379,8 @@ export function decoratePlatformDocs(spec) {
       });
     }
   }
+  shareAdminReads(spec);
+  deprecateLegacyAuth(spec);
   spec.tags = [...tags.values()].sort((a, b) => a.name.localeCompare(b.name));
   spec['x-tagGroups'] = Object.entries(platforms)
     .map(([, platform]) => ({

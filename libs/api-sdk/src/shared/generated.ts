@@ -42,7 +42,7 @@ export interface paths {
      *       sortBy: 'fullName',
      *       sortOrder: 'asc',
      *       q: 'áo',
-     *       city: 'string',
+     *       city: 'Hà Nội',
      *       isDefault: 'false',
      *     };
      *
@@ -257,8 +257,8 @@ export interface paths {
      *       sortOrder: 'asc',
      *       q: 'áo',
      *       actorId: '11111111-1111-4111-8111-111111111111',
-     *       action: 'string',
-     *       resourceType: 'string',
+     *       action: 'update',
+     *       resourceType: 'product',
      *       resourceId: '11111111-1111-4111-8111-111111111111',
      *       outcome: 'failure',
      *       requestId: '11111111-1111-4111-8111-111111111111',
@@ -1673,7 +1673,7 @@ export interface paths {
      *       sortOrder: 'asc',
      *       q: 'áo',
      *       locale: 'en',
-     *       type: 'string',
+     *       type: 'order.placed',
      *     };
      *
      *     export function useExample() {
@@ -4881,8 +4881,8 @@ export interface paths {
      *     import type { AuthGetDeleteUserCallbackQuery, AuthGetDeleteUserCallbackResponse } from '@p4/api-sdk/shared';
      *
      *     const query: AuthGetDeleteUserCallbackQuery = {
-     *       token: 'string',
-     *       callbackURL: 'string',
+     *       token: 'token-trong-email',
+     *       callbackURL: '/',
      *     };
      *
      *     export function useExample() {
@@ -5183,7 +5183,10 @@ export interface paths {
     put?: never;
     /**
      * Đăng nhập bằng Google ID token
-     * @description **Công khai.**
+     * @deprecated
+     * @description **Không dùng cho client mới.** Session do Better Auth quản lý: dùng `createP4AuthClient` từ `@p4/api-sdk/auth` (các route trong **Shared / auth-native**).
+     *
+     *     **Công khai.**
      *
      *     ### Platform và SDK
      *     Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
@@ -5371,7 +5374,10 @@ export interface paths {
     put?: never;
     /**
      * Đăng nhập bằng email và mật khẩu
-     * @description **Công khai.**
+     * @deprecated
+     * @description **Không dùng cho client mới.** Session do Better Auth quản lý: dùng `createP4AuthClient` từ `@p4/api-sdk/auth` (các route trong **Shared / auth-native**).
+     *
+     *     **Công khai.**
      *
      *     ### Platform và SDK
      *     Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
@@ -5418,7 +5424,10 @@ export interface paths {
     put?: never;
     /**
      * Đăng xuất và thu hồi refresh token
-     * @description **Công khai.**
+     * @deprecated
+     * @description **Không dùng cho client mới.** Session do Better Auth quản lý: dùng `createP4AuthClient` từ `@p4/api-sdk/auth` (các route trong **Shared / auth-native**).
+     *
+     *     **Công khai.**
      *
      *     ### Platform và SDK
      *     Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
@@ -5463,7 +5472,10 @@ export interface paths {
     };
     /**
      * Thông tin người dùng hiện tại
-     * @description **Yêu cầu đăng nhập.**
+     * @deprecated
+     * @description **Không dùng cho client mới.** Session do Better Auth quản lý: dùng `createP4AuthClient` từ `@p4/api-sdk/auth` (các route trong **Shared / auth-native**).
+     *
+     *     **Yêu cầu đăng nhập.**
      *
      *     ### Platform và SDK
      *     Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
@@ -5500,7 +5512,10 @@ export interface paths {
     head?: never;
     /**
      * Cập nhật thông tin người dùng hiện tại
-     * @description **Yêu cầu đăng nhập.**
+     * @deprecated
+     * @description **Không dùng cho client mới.** Session do Better Auth quản lý: dùng `createP4AuthClient` từ `@p4/api-sdk/auth` (các route trong **Shared / auth-native**).
+     *
+     *     **Yêu cầu đăng nhập.**
      *
      *     ### Platform và SDK
      *     Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
@@ -5594,7 +5609,10 @@ export interface paths {
     head?: never;
     /**
      * Đặt hoặc đổi mật khẩu
-     * @description **Yêu cầu đăng nhập.**
+     * @deprecated
+     * @description **Không dùng cho client mới.** Session do Better Auth quản lý: dùng `createP4AuthClient` từ `@p4/api-sdk/auth` (các route trong **Shared / auth-native**).
+     *
+     *     **Yêu cầu đăng nhập.**
      *
      *     ### Platform và SDK
      *     Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
@@ -5733,7 +5751,10 @@ export interface paths {
     put?: never;
     /**
      * Lấy access token mới từ refresh token
-     * @description **Công khai.**
+     * @deprecated
+     * @description **Không dùng cho client mới.** Session do Better Auth quản lý: dùng `createP4AuthClient` từ `@p4/api-sdk/auth` (các route trong **Shared / auth-native**).
+     *
+     *     **Công khai.**
      *
      *     ### Platform và SDK
      *     Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
@@ -5987,7 +6008,7 @@ export interface paths {
      *     import type { AuthGetResetPasswordTokenQuery, AuthGetResetPasswordTokenResponse } from '@p4/api-sdk/shared';
      *
      *     const query: AuthGetResetPasswordTokenQuery = {
-     *       callbackURL: 'string',
+     *       callbackURL: '/',
      *     };
      *
      *     export function useExample(token: string) {
@@ -6556,8 +6577,8 @@ export interface paths {
      *     import type { AuthGetVerifyEmailQuery, AuthGetVerifyEmailResponse } from '@p4/api-sdk/shared';
      *
      *     const query: AuthGetVerifyEmailQuery = {
-     *       token: 'string',
-     *       callbackURL: 'string',
+     *       token: 'token-trong-email',
+     *       callbackURL: '/',
      *     };
      *
      *     export function useExample() {
@@ -6638,7 +6659,7 @@ export interface paths {
      * @description **Yêu cầu đăng nhập.**
      *
      *     ### Platform và SDK
-     *     Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+     *     Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
      *
      *     | Export | Tên |
      *     | --- | --- |
@@ -7067,6 +7088,8 @@ export interface paths {
      *       return { ...result, response };
      *     }
      *     ```
+     *
+     *     Admin dùng chung endpoint này (không có bản `/api/admin` riêng); cũng được liệt kê trong **Admin / categories**.
      */
     get: operations['get_api_categories'];
     put?: never;
@@ -7151,6 +7174,8 @@ export interface paths {
      *       return { ...result, response };
      *     }
      *     ```
+     *
+     *     Admin dùng chung endpoint này (không có bản `/api/admin` riêng); cũng được liệt kê trong **Admin / categories**.
      */
     get: operations['get_api_categories_id'];
     /**
@@ -7609,7 +7634,7 @@ export interface paths {
      * @description **Yêu cầu đăng nhập.**
      *
      *     ### Platform và SDK
-     *     Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+     *     Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
      *
      *     | Export | Tên |
      *     | --- | --- |
@@ -7701,7 +7726,7 @@ export interface paths {
      * @description **Yêu cầu đăng nhập.**
      *
      *     ### Platform và SDK
-     *     Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+     *     Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
      *
      *     | Export | Tên |
      *     | --- | --- |
@@ -8061,7 +8086,7 @@ export interface paths {
      *     import type { GetFilesSignUploadUrlQuery, GetFilesSignUploadUrlResponse } from '@p4/api-sdk/shared';
      *
      *     const query: GetFilesSignUploadUrlQuery = {
-     *       name: 'string',
+     *       name: 'ao-thun.jpg',
      *     };
      *
      *     export function useExample() {
@@ -8113,7 +8138,7 @@ export interface paths {
      *     import type { GetFilesSignUploadUrlsQuery, GetFilesSignUploadUrlsResponse } from '@p4/api-sdk/shared';
      *
      *     const query: GetFilesSignUploadUrlsQuery = {
-     *       names: 'string',
+     *       names: 'ao-thun-1.jpg,ao-thun-2.jpg',
      *     };
      *
      *     export function useExample() {
@@ -9023,7 +9048,7 @@ export interface paths {
      *       sortOrder: 'asc',
      *       q: 'áo',
      *       readStatus: 'all',
-     *       type: 'string',
+     *       type: 'order.placed',
      *       createdFrom: '2026-01-31',
      *       createdTo: '2026-01-31',
      *     };
@@ -9204,7 +9229,7 @@ export interface paths {
      *     **Yêu cầu đăng nhập.**
      *
      *     ### Platform và SDK
-     *     Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+     *     Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
      *
      *     | Export | Tên |
      *     | --- | --- |
@@ -9345,7 +9370,7 @@ export interface paths {
      * @description **Vai trò:** user, admin.
      *
      *     ### Platform và SDK
-     *     Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+     *     Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
      *
      *     | Export | Tên |
      *     | --- | --- |
@@ -9370,6 +9395,8 @@ export interface paths {
      *       return { ...result, response };
      *     }
      *     ```
+     *
+     *     Admin dùng chung endpoint này (không có bản `/api/admin` riêng); cũng được liệt kê trong **Admin / orders**.
      */
     get: operations['get_api_orders_id'];
     put?: never;
@@ -9394,7 +9421,7 @@ export interface paths {
      * @description **Vai trò:** user, admin.
      *
      *     ### Platform và SDK
-     *     Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+     *     Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
      *
      *     | Export | Tên |
      *     | --- | --- |
@@ -9419,6 +9446,8 @@ export interface paths {
      *       return { ...mutation, submit };
      *     }
      *     ```
+     *
+     *     Admin dùng chung endpoint này (không có bản `/api/admin` riêng); cũng được liệt kê trong **Admin / orders**.
      */
     post: operations['post_api_orders_id_cancel'];
     delete?: never;
@@ -9441,7 +9470,7 @@ export interface paths {
      * @description **Yêu cầu đăng nhập.**
      *
      *     ### Platform và SDK
-     *     Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+     *     Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
      *
      *     | Export | Tên |
      *     | --- | --- |
@@ -9533,7 +9562,7 @@ export interface paths {
      * @description **Yêu cầu đăng nhập.**
      *
      *     ### Platform và SDK
-     *     Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+     *     Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
      *
      *     | Export | Tên |
      *     | --- | --- |
@@ -9591,7 +9620,7 @@ export interface paths {
      * @description **Yêu cầu đăng nhập.**
      *
      *     ### Platform và SDK
-     *     Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+     *     Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
      *
      *     | Export | Tên |
      *     | --- | --- |
@@ -9638,7 +9667,7 @@ export interface paths {
      * @description **Yêu cầu đăng nhập.** Bắt buộc header `Idempotency-Key`.
      *
      *     ### Platform và SDK
-     *     Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+     *     Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
      *
      *     | Export | Tên |
      *     | --- | --- |
@@ -9683,7 +9712,7 @@ export interface paths {
      * @description **Yêu cầu đăng nhập.**
      *
      *     ### Platform và SDK
-     *     Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+     *     Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
      *
      *     | Export | Tên |
      *     | --- | --- |
@@ -9708,6 +9737,8 @@ export interface paths {
      *       return { ...result, response };
      *     }
      *     ```
+     *
+     *     Admin dùng chung endpoint này (không có bản `/api/admin` riêng); cũng được liệt kê trong **Admin / payments**.
      */
     get: operations['get_api_orders_id_payments'];
     put?: never;
@@ -9781,7 +9812,7 @@ export interface paths {
      * @description **Yêu cầu đăng nhập.**
      *
      *     ### Platform và SDK
-     *     Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+     *     Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
      *
      *     | Export | Tên |
      *     | --- | --- |
@@ -9826,7 +9857,7 @@ export interface paths {
      * @description **Yêu cầu đăng nhập.**
      *
      *     ### Platform và SDK
-     *     Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+     *     Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
      *
      *     | Export | Tên |
      *     | --- | --- |
@@ -9851,6 +9882,8 @@ export interface paths {
      *       return { ...result, response };
      *     }
      *     ```
+     *
+     *     Admin dùng chung endpoint này (không có bản `/api/admin` riêng); cũng được liệt kê trong **Admin / fulfillment**.
      */
     get: operations['get_api_orders_id_shipments'];
     put?: never;
@@ -9994,6 +10027,8 @@ export interface paths {
      *       return { ...result, response };
      *     }
      *     ```
+     *
+     *     Admin dùng chung endpoint này (không có bản `/api/admin` riêng); cũng được liệt kê trong **Admin / orders**.
      */
     get: operations['get_api_orders_mine'];
     put?: never;
@@ -10067,7 +10102,7 @@ export interface paths {
      *     **Yêu cầu đăng nhập.**
      *
      *     ### Platform và SDK
-     *     Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+     *     Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
      *
      *     | Export | Tên |
      *     | --- | --- |
@@ -11217,7 +11252,7 @@ export interface paths {
      * @description **Vai trò:** user, admin.
      *
      *     ### Platform và SDK
-     *     Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+     *     Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
      *
      *     | Export | Tên |
      *     | --- | --- |
@@ -11242,6 +11277,8 @@ export interface paths {
      *       return { ...mutation, submit };
      *     }
      *     ```
+     *
+     *     Admin dùng chung endpoint này (không có bản `/api/admin` riêng); cũng được liệt kê trong **Admin / products**.
      */
     post: operations['post_api_products_id_reviews'];
     delete?: never;
@@ -11265,7 +11302,7 @@ export interface paths {
      * @description **Vai trò:** user, admin.
      *
      *     ### Platform và SDK
-     *     Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+     *     Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
      *
      *     | Export | Tên |
      *     | --- | --- |
@@ -11290,6 +11327,8 @@ export interface paths {
      *       return { ...mutation, submit };
      *     }
      *     ```
+     *
+     *     Admin dùng chung endpoint này (không có bản `/api/admin` riêng); cũng được liệt kê trong **Admin / products**.
      */
     delete: operations['delete_api_products_id_reviews_reviewId'];
     options?: never;
@@ -11676,7 +11715,7 @@ export interface paths {
      * @description **Yêu cầu đăng nhập.**
      *
      *     ### Platform và SDK
-     *     Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+     *     Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
      *
      *     | Export | Tên |
      *     | --- | --- |
@@ -11723,7 +11762,7 @@ export interface paths {
      * @description **Yêu cầu đăng nhập.**
      *
      *     ### Platform và SDK
-     *     Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+     *     Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
      *
      *     | Export | Tên |
      *     | --- | --- |
@@ -12118,7 +12157,7 @@ export interface paths {
      * @description **Yêu cầu đăng nhập.**
      *
      *     ### Platform và SDK
-     *     Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+     *     Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
      *
      *     | Export | Tên |
      *     | --- | --- |
@@ -12255,7 +12294,7 @@ export interface paths {
      * @description **Yêu cầu đăng nhập.**
      *
      *     ### Platform và SDK
-     *     Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+     *     Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
      *
      *     | Export | Tên |
      *     | --- | --- |
@@ -12448,7 +12487,7 @@ export interface paths {
      * @description **Yêu cầu đăng nhập.**
      *
      *     ### Platform và SDK
-     *     Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+     *     Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
      *
      *     | Export | Tên |
      *     | --- | --- |
@@ -12473,6 +12512,8 @@ export interface paths {
      *       return { ...result, response };
      *     }
      *     ```
+     *
+     *     Admin dùng chung endpoint này (không có bản `/api/admin` riêng); cũng được liệt kê trong **Admin / fulfillment**.
      */
     get: operations['get_api_shipments_id_events'];
     put?: never;
@@ -12967,7 +13008,7 @@ export interface paths {
      * @description **Yêu cầu đăng nhập.**
      *
      *     ### Platform và SDK
-     *     Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+     *     Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
      *
      *     | Export | Tên |
      *     | --- | --- |
@@ -13015,7 +13056,7 @@ export interface paths {
      * @description **Yêu cầu đăng nhập.**
      *
      *     ### Platform và SDK
-     *     Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+     *     Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
      *
      *     | Export | Tên |
      *     | --- | --- |
@@ -13164,7 +13205,7 @@ export interface paths {
      * @description **Yêu cầu đăng nhập.**
      *
      *     ### Platform và SDK
-     *     Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+     *     Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
      *
      *     | Export | Tên |
      *     | --- | --- |
@@ -13209,7 +13250,7 @@ export interface paths {
      * @description **Yêu cầu đăng nhập.**
      *
      *     ### Platform và SDK
-     *     Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+     *     Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
      *
      *     | Export | Tên |
      *     | --- | --- |
@@ -13258,7 +13299,7 @@ export interface paths {
      * @description **Yêu cầu đăng nhập.**
      *
      *     ### Platform và SDK
-     *     Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+     *     Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
      *
      *     | Export | Tên |
      *     | --- | --- |
@@ -13305,7 +13346,7 @@ export interface paths {
      *     **Yêu cầu đăng nhập.**
      *
      *     ### Platform và SDK
-     *     Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+     *     Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
      *
      *     | Export | Tên |
      *     | --- | --- |
@@ -13347,7 +13388,7 @@ export interface paths {
      * @description **Yêu cầu đăng nhập.**
      *
      *     ### Platform và SDK
-     *     Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+     *     Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
      *
      *     | Export | Tên |
      *     | --- | --- |
@@ -15221,7 +15262,9 @@ export interface operations {
   get_api_addresses: {
     parameters: {
       query?: {
+        /** @description Lọc theo tỉnh/thành phố. */
         city?: string;
+        /** @description Chỉ lấy địa chỉ mặc định (true) hoặc không mặc định (false). */
         isDefault?: 'false' | 'true';
         /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
@@ -15302,6 +15345,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `addresses`. */
         id: string;
       };
       cookie?: never;
@@ -15343,6 +15387,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `addresses`. */
         id: string;
       };
       cookie?: never;
@@ -15373,6 +15418,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `addresses`. */
         id: string;
       };
       cookie?: never;
@@ -15401,10 +15447,15 @@ export interface operations {
   get_api_admin_audit_logs: {
     parameters: {
       query?: {
+        /** @description Lọc theo hành động audit (create, update, delete, login…). */
         action?: string;
+        /** @description Lọc theo ID người thực hiện. */
         actorId?: string;
+        /** @description Tạo từ ngày (YYYY-MM-DD hoặc ISO UTC), tính cả ngày này. */
         createdFrom?: string;
+        /** @description Tạo đến ngày (YYYY-MM-DD hoặc ISO UTC), tính cả ngày này. */
         createdTo?: string;
+        /** @description success hoặc failure. */
         outcome?: 'failure' | 'success';
         /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
@@ -15412,8 +15463,11 @@ export interface operations {
         pageSize?: number;
         /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
+        /** @description ID request (header x-request-id) để truy vết. */
         requestId?: string;
+        /** @description Lọc theo ID tài nguyên. */
         resourceId?: string;
+        /** @description Lọc theo loại tài nguyên (product, order, user…). */
         resourceType?: string;
         /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'createdAt' | 'action' | 'resourceType';
@@ -15470,6 +15524,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `audit-logs`. */
         id: string;
       };
       cookie?: never;
@@ -15517,6 +15572,7 @@ export interface operations {
   get_api_admin_banners: {
     parameters: {
       query?: {
+        /** @description Lọc theo trạng thái bật/tắt (true/false). */
         active?: 'false' | 'true';
         /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
@@ -15599,6 +15655,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `banners`. */
         id: string;
       };
       cookie?: never;
@@ -15628,6 +15685,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `banners`. */
         id: string;
       };
       cookie?: never;
@@ -15670,6 +15728,7 @@ export interface operations {
   get_api_admin_collections: {
     parameters: {
       query?: {
+        /** @description Lọc theo trạng thái bật/tắt (true/false). */
         active?: 'false' | 'true';
         /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
@@ -15749,6 +15808,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `collections`. */
         id: string;
       };
       cookie?: never;
@@ -15778,6 +15838,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `collections`. */
         id: string;
       };
       cookie?: never;
@@ -15819,6 +15880,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `coupons`. */
         id: string;
       };
       cookie?: never;
@@ -15859,6 +15921,7 @@ export interface operations {
       };
       header?: never;
       path: {
+        /** @description ID của bản ghi `coupons`. */
         id: string;
       };
       cookie?: never;
@@ -15971,6 +16034,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `customers`. */
         id: string;
       };
       cookie?: never;
@@ -16022,6 +16086,7 @@ export interface operations {
   get_api_admin_exchanges: {
     parameters: {
       query?: {
+        /** @description Lọc theo ID đơn hàng. */
         orderId?: string;
         /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
@@ -16033,6 +16098,7 @@ export interface operations {
         sortBy?: 'createdAt' | 'status';
         /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
+        /** @description Lọc theo trạng thái (giá trị trong enum). */
         status?:
           | 'approved'
           | 'awaiting_return'
@@ -16233,6 +16299,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description Loại dữ liệu import: categories, products, variants hoặc inventory. */
         resource: string;
       };
       cookie?: never;
@@ -16271,6 +16338,7 @@ export interface operations {
         'Idempotency-Key': string;
       };
       path: {
+        /** @description Loại dữ liệu import: categories, products, variants hoặc inventory. */
         resource: string;
       };
       cookie?: never;
@@ -16355,6 +16423,7 @@ export interface operations {
         page?: number;
         /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description ID sản phẩm. */
         productId?: string;
         /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
@@ -16362,6 +16431,7 @@ export interface operations {
         sortBy?: 'sku' | 'price' | 'onHand' | 'reserved' | 'createdAt';
         /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
+        /** @description Lọc theo trạng thái (giá trị trong enum). */
         status?: 'active' | 'inactive';
       };
       header?: never;
@@ -16434,8 +16504,11 @@ export interface operations {
   get_api_admin_inventory_movements: {
     parameters: {
       query?: {
+        /** @description Tạo từ ngày (YYYY-MM-DD hoặc ISO UTC), tính cả ngày này. */
         createdFrom?: string;
+        /** @description Tạo đến ngày (YYYY-MM-DD hoặc ISO UTC), tính cả ngày này. */
         createdTo?: string;
+        /** @description Loại biến động tồn kho. */
         kind?: 'adjust' | 'commit' | 'opening' | 'receipt' | 'release' | 'reserve' | 'return';
         /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
@@ -16447,6 +16520,7 @@ export interface operations {
         sortBy?: 'createdAt' | 'quantity';
         /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
+        /** @description ID biến thể (SKU). */
         variantId?: string;
       };
       header?: never;
@@ -16585,6 +16659,7 @@ export interface operations {
         sortBy?: 'createdAt' | 'attempts';
         /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
+        /** @description Lọc theo trạng thái (giá trị trong enum). */
         status?: 'dead_letter' | 'delivered' | 'pending' | 'processing';
       };
       header?: never;
@@ -16642,6 +16717,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `jobs`. */
         id: string;
       };
       cookie?: never;
@@ -16706,6 +16782,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `jobs`. */
         id: string;
       };
       cookie?: never;
@@ -16761,6 +16838,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description Vị trí menu, ví dụ header hoặc footer. */
         placement: string;
       };
       cookie?: never;
@@ -16790,6 +16868,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description Vị trí menu, ví dụ header hoặc footer. */
         placement: string;
       };
       cookie?: never;
@@ -16826,6 +16905,7 @@ export interface operations {
   get_api_admin_notification_templates: {
     parameters: {
       query?: {
+        /** @description Ngôn ngữ của template. */
         locale?: 'en' | 'vi';
         /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
@@ -16837,6 +16917,7 @@ export interface operations {
         sortBy?: 'type' | 'locale' | 'updatedAt';
         /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
+        /** @description Lọc theo loại (mã sự kiện như order.placed, hoặc giá trị trong enum). */
         type?: string;
       };
       header?: never;
@@ -16969,7 +17050,9 @@ export interface operations {
         sortBy?: 'title' | 'createdAt';
         /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
+        /** @description Lọc theo trạng thái (giá trị trong enum). */
         status?: 'archived' | 'draft' | 'published' | 'scheduled';
+        /** @description Lọc theo ID taxonomy (danh mục bài viết/tag). */
         taxonomyId?: string;
       };
       header?: never;
@@ -17043,6 +17126,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `pages`. */
         id: string;
       };
       cookie?: never;
@@ -17072,6 +17156,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `pages`. */
         id: string;
       };
       cookie?: never;
@@ -17117,6 +17202,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `pages`. */
         id: string;
       };
       cookie?: never;
@@ -17154,6 +17240,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `pages`. */
         id: string;
       };
       cookie?: never;
@@ -17203,6 +17290,7 @@ export interface operations {
       };
       header?: never;
       path: {
+        /** @description ID của bản ghi `pages`. */
         id: string;
       };
       cookie?: never;
@@ -17243,6 +17331,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `payments`. */
         id: string;
       };
       cookie?: never;
@@ -17302,6 +17391,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `payments`. */
         id: string;
       };
       cookie?: never;
@@ -17392,6 +17482,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `post-categories`. */
         id: string;
       };
       cookie?: never;
@@ -17473,6 +17564,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `post-tags`. */
         id: string;
       };
       cookie?: never;
@@ -17523,7 +17615,9 @@ export interface operations {
         sortBy?: 'title' | 'createdAt';
         /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
+        /** @description Lọc theo trạng thái (giá trị trong enum). */
         status?: 'archived' | 'draft' | 'published' | 'scheduled';
+        /** @description Lọc theo ID taxonomy (danh mục bài viết/tag). */
         taxonomyId?: string;
       };
       header?: never;
@@ -17597,6 +17691,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `posts`. */
         id: string;
       };
       cookie?: never;
@@ -17626,6 +17721,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `posts`. */
         id: string;
       };
       cookie?: never;
@@ -17671,6 +17767,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `posts`. */
         id: string;
       };
       cookie?: never;
@@ -17708,6 +17805,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `posts`. */
         id: string;
       };
       cookie?: never;
@@ -17757,6 +17855,7 @@ export interface operations {
       };
       header?: never;
       path: {
+        /** @description ID của bản ghi `posts`. */
         id: string;
       };
       cookie?: never;
@@ -17795,25 +17894,35 @@ export interface operations {
   get_api_admin_products: {
     parameters: {
       query?: {
+        /** @description Tồn khả dụng của cùng SKU active: in_stock khi on_hand - reserved > 0; out_of_stock khi <= 0. */
         availability?: 'in_stock' | 'out_of_stock';
+        /** @description UUID danh mục, lặp tham số để chọn nhiều (`?categoryId=a&categoryId=b`, tối đa 20); sản phẩm thuộc một trong các danh mục. */
         categoryId?: string[];
+        /** @description Lặp tham số để chọn nhiều màu (`?color=black&color=white`, OR trong nhóm, tối đa 20); API chuyển thành chữ thường. Size, màu, giá và availability phải khớp trên cùng một SKU active. */
         color?: string[];
+        /** @description Giá SKU active tối đa (VND), bao gồm biên; phải >= minPrice. Validator numeric cho phép số thập phân. */
         maxPrice?: number;
+        /** @description Tồn khả dụng tổng hợp Product.stock tối đa, bao gồm biên; phải >= minStock. */
         maxStock?: number;
+        /** @description Giá SKU active tối thiểu (VND), bao gồm biên; cùng SKU phải khớp mọi filter variant. Validator numeric cho phép số thập phân. */
         minPrice?: number;
+        /** @description Điểm trung bình tối thiểu (1–5) của các đánh giá published; sản phẩm chưa có đánh giá không khớp. */
         minRating?: number;
+        /** @description Tồn khả dụng tổng hợp Product.stock tối thiểu, bao gồm biên; khác tồn của SKU dùng cho availability. */
         minStock?: number;
         /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
         /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
-        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
+        /** @description Tìm chuỗi con literal, không phân biệt hoa thường, trong tên hoặc mô tả; %, _ không phải wildcard. */
         q?: string;
+        /** @description Lặp tham số để chọn nhiều size (`?size=M&size=L`, OR trong nhóm, tối đa 20); API chuyển thành chữ HOA. Size, màu, giá và availability phải khớp trên cùng một SKU active. */
         size?: string[];
         /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'name' | 'price' | 'stock' | 'createdAt';
         /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
+        /** @description Lọc theo trạng thái (giá trị trong enum). */
         status?: 'active' | 'archived' | 'draft' | 'inactive';
       };
       header?: never;
@@ -17846,6 +17955,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `products`. */
         id: string;
       };
       cookie?: never;
@@ -17875,6 +17985,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `products`. */
         id: string;
       };
       cookie?: never;
@@ -17902,6 +18013,7 @@ export interface operations {
   get_api_admin_promotions: {
     parameters: {
       query?: {
+        /** @description Lọc theo trạng thái bật/tắt (true/false). */
         isActive?: 'false' | 'true';
         /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
@@ -17985,6 +18097,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `promotions`. */
         id: string;
       };
       cookie?: never;
@@ -18014,6 +18127,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `promotions`. */
         id: string;
       };
       cookie?: never;
@@ -18059,6 +18173,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `refunds`. */
         id: string;
       };
       cookie?: never;
@@ -18098,6 +18213,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `refunds`. */
         id: string;
       };
       cookie?: never;
@@ -18128,6 +18244,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `refunds`. */
         id: string;
       };
       cookie?: never;
@@ -18203,6 +18320,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `report-exports`. */
         id: string;
       };
       cookie?: never;
@@ -18232,6 +18350,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `report-exports`. */
         id: string;
       };
       cookie?: never;
@@ -18412,6 +18531,7 @@ export interface operations {
   get_api_admin_returns: {
     parameters: {
       query?: {
+        /** @description Lọc theo ID đơn hàng. */
         orderId?: string;
         /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
@@ -18423,6 +18543,7 @@ export interface operations {
         sortBy?: 'createdAt' | 'status';
         /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
+        /** @description Lọc theo trạng thái (giá trị trong enum). */
         status?:
           | 'approved'
           | 'cancelled'
@@ -18465,14 +18586,17 @@ export interface operations {
         page?: number;
         /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description ID sản phẩm. */
         productId?: string;
         /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
+        /** @description Lọc theo số sao (1–5). */
         rating?: number;
         /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'rating' | 'createdAt';
         /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
+        /** @description Lọc theo trạng thái (giá trị trong enum). */
         status?: 'hidden' | 'pending' | 'published';
       };
       header?: never;
@@ -18743,6 +18867,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `shipping-methods`. */
         id: string;
       };
       cookie?: never;
@@ -18772,6 +18897,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `shipping-methods`. */
         id: string;
       };
       cookie?: never;
@@ -18894,6 +19020,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `size-guides`. */
         id: string;
       };
       cookie?: never;
@@ -18923,6 +19050,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `size-guides`. */
         id: string;
       };
       cookie?: never;
@@ -19021,6 +19149,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `staff`. */
         id: string;
       };
       cookie?: never;
@@ -19074,6 +19203,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `staff`. */
         id: string;
       };
       cookie?: never;
@@ -19164,8 +19294,11 @@ export interface operations {
   get_api_admin_support_tickets: {
     parameters: {
       query?: {
+        /** @description Lọc theo ID nhân viên được giao. */
         assigneeId?: string;
+        /** @description Lọc theo nhóm yêu cầu hỗ trợ. */
         category?: 'order' | 'other' | 'payment' | 'product' | 'return';
+        /** @description Lọc theo ID đơn hàng. */
         orderId?: string;
         /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
@@ -19177,6 +19310,7 @@ export interface operations {
         sortBy?: 'createdAt' | 'subject' | 'status';
         /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
+        /** @description Lọc theo trạng thái (giá trị trong enum). */
         status?: 'closed' | 'in_progress' | 'open' | 'resolved';
       };
       header?: never;
@@ -19209,6 +19343,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `tickets`. */
         id: string;
       };
       cookie?: never;
@@ -19293,6 +19428,7 @@ export interface operations {
         page?: number;
         /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description ID sản phẩm. */
         productId?: string;
         /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
@@ -19300,6 +19436,7 @@ export interface operations {
         sortBy?: 'sku' | 'price' | 'onHand' | 'reserved' | 'createdAt';
         /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
+        /** @description Lọc theo trạng thái (giá trị trong enum). */
         status?: 'active' | 'inactive';
       };
       header?: never;
@@ -19433,6 +19570,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description Tên provider OAuth, ví dụ google. */
         id: string;
       };
       cookie?: never;
@@ -19512,6 +19650,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description Tên provider OAuth, ví dụ google. */
         id: string;
       };
       cookie?: never;
@@ -23070,6 +23209,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `cancellation-requests`. */
         id: string;
       };
       cookie?: never;
@@ -23099,6 +23239,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `cancellation-requests`. */
         id: string;
       };
       cookie?: never;
@@ -23137,6 +23278,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `cancellation-requests`. */
         id: string;
       };
       cookie?: never;
@@ -23272,6 +23414,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `items`. */
         id: string;
       };
       cookie?: never;
@@ -23309,6 +23452,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `items`. */
         id: string;
       };
       cookie?: never;
@@ -23480,6 +23624,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `categories`. */
         id: string;
       };
       cookie?: never;
@@ -23507,6 +23652,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `categories`. */
         id: string;
       };
       cookie?: never;
@@ -23546,6 +23692,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `categories`. */
         id: string;
       };
       cookie?: never;
@@ -23613,6 +23760,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `quotes`. */
         id: string;
       };
       cookie?: never;
@@ -23734,6 +23882,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description Slug trong URL. */
         slug: string;
       };
       cookie?: never;
@@ -23813,6 +23962,7 @@ export interface operations {
   get_api_coupons: {
     parameters: {
       query?: {
+        /** @description Lọc theo trạng thái bật/tắt (true/false). */
         isActive?: 'false' | 'true';
         /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
@@ -23824,6 +23974,7 @@ export interface operations {
         sortBy?: 'code' | 'type' | 'value' | 'usedCount' | 'startsAt' | 'endsAt' | 'createdAt';
         /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
+        /** @description Lọc theo loại (mã sự kiện như order.placed, hoặc giá trị trong enum). */
         type?: 'fixed' | 'percent';
       };
       header?: never;
@@ -23898,6 +24049,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `coupons`. */
         id: string;
       };
       cookie?: never;
@@ -23944,6 +24096,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `coupons`. */
         id: string;
       };
       cookie?: never;
@@ -24044,6 +24197,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `exchanges`. */
         id: string;
       };
       cookie?: never;
@@ -24073,6 +24227,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `exchanges`. */
         id: string;
       };
       cookie?: never;
@@ -24110,6 +24265,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `exchanges`. */
         id: string;
       };
       cookie?: never;
@@ -24147,6 +24303,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `exchanges`. */
         id: string;
       };
       cookie?: never;
@@ -24183,6 +24340,7 @@ export interface operations {
   get_api_exchanges_mine: {
     parameters: {
       query?: {
+        /** @description Lọc theo ID đơn hàng. */
         orderId?: string;
         /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
@@ -24194,6 +24352,7 @@ export interface operations {
         sortBy?: 'createdAt' | 'status';
         /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
+        /** @description Lọc theo trạng thái (giá trị trong enum). */
         status?:
           | 'approved'
           | 'awaiting_return'
@@ -24234,6 +24393,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `files`. */
         id: string;
       };
       cookie?: never;
@@ -24267,6 +24427,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `files`. */
         id: string;
       };
       cookie?: never;
@@ -24297,6 +24458,7 @@ export interface operations {
   get_api_files_sign_upload_url: {
     parameters: {
       query?: {
+        /** @description Tên file sẽ upload. */
         name?: string;
       };
       header?: never;
@@ -24348,6 +24510,7 @@ export interface operations {
   get_api_files_sign_upload_urls: {
     parameters: {
       query?: {
+        /** @description Danh sách tên file, phân tách bằng dấu phẩy. */
         names?: string;
       };
       header?: never;
@@ -24459,6 +24622,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `uploads`. */
         id: string;
       };
       cookie?: never;
@@ -24488,6 +24652,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `uploads`. */
         id: string;
       };
       cookie?: never;
@@ -25036,6 +25201,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `sessions`. */
         id: string;
       };
       cookie?: never;
@@ -25097,6 +25263,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description Vị trí menu, ví dụ header hoặc footer. */
         placement: string;
       };
       cookie?: never;
@@ -25125,7 +25292,9 @@ export interface operations {
   get_api_notifications: {
     parameters: {
       query?: {
+        /** @description Tạo từ ngày (YYYY-MM-DD hoặc ISO UTC), tính cả ngày này. */
         createdFrom?: string;
+        /** @description Tạo đến ngày (YYYY-MM-DD hoặc ISO UTC), tính cả ngày này. */
         createdTo?: string;
         /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
@@ -25133,11 +25302,13 @@ export interface operations {
         pageSize?: number;
         /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
+        /** @description all, read hoặc unread. */
         readStatus?: 'all' | 'read' | 'unread';
         /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'createdAt' | 'title' | 'type';
         /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
+        /** @description Lọc theo loại (mã sự kiện như order.placed, hoặc giá trị trong enum). */
         type?: string;
       };
       header?: never;
@@ -25170,6 +25341,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `notifications`. */
         id: string;
       };
       cookie?: never;
@@ -25259,6 +25431,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `order-items`. */
         id: string;
       };
       cookie?: never;
@@ -25296,22 +25469,29 @@ export interface operations {
   get_api_orders: {
     parameters: {
       query?: {
+        /** @description Tạo từ ngày (YYYY-MM-DD hoặc ISO UTC), tính cả ngày này. */
         createdFrom?: string;
+        /** @description Tạo đến ngày (YYYY-MM-DD hoặc ISO UTC), tính cả ngày này. */
         createdTo?: string;
+        /** @description Tổng tiền tối đa (VND). */
         maxTotal?: number;
+        /** @description Tổng tiền tối thiểu (VND). */
         minTotal?: number;
         /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
         /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Lọc theo trạng thái thanh toán. */
         paymentStatus?: 'failed' | 'paid' | 'pending';
         /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
+        /** @description Lọc theo trạng thái giao hàng. */
         shipmentStatus?: 'cancelled' | 'delivered' | 'pending' | 'shipped';
         /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'id' | 'userEmail' | 'status' | 'total' | 'createdAt';
         /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
+        /** @description Lọc theo trạng thái (giá trị trong enum). */
         status?: 'cancelled' | 'completed' | 'paid' | 'pending' | 'shipping';
       };
       header?: never;
@@ -25388,6 +25568,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `orders`. */
         id: string;
       };
       cookie?: never;
@@ -25417,6 +25598,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `orders`. */
         id: string;
       };
       cookie?: never;
@@ -25447,6 +25629,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `orders`. */
         id: string;
       };
       cookie?: never;
@@ -25486,6 +25669,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `orders`. */
         id: string;
       };
       cookie?: never;
@@ -25538,6 +25722,7 @@ export interface operations {
       };
       header?: never;
       path: {
+        /** @description ID của bản ghi `orders`. */
         id: string;
       };
       cookie?: never;
@@ -25578,6 +25763,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `orders`. */
         id: string;
       };
       cookie?: never;
@@ -25626,6 +25812,7 @@ export interface operations {
         'Idempotency-Key': string;
       };
       path: {
+        /** @description ID của bản ghi `orders`. */
         id: string;
       };
       cookie?: never;
@@ -25695,6 +25882,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `orders`. */
         id: string;
       };
       cookie?: never;
@@ -25727,6 +25915,7 @@ export interface operations {
         'Idempotency-Key': string;
       };
       path: {
+        /** @description ID của bản ghi `orders`. */
         id: string;
       };
       cookie?: never;
@@ -25802,6 +25991,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `orders`. */
         id: string;
       };
       cookie?: never;
@@ -25842,6 +26032,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `orders`. */
         id: string;
       };
       cookie?: never;
@@ -25871,6 +26062,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `orders`. */
         id: string;
       };
       cookie?: never;
@@ -25910,6 +26102,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `orders`. */
         id: string;
       };
       cookie?: never;
@@ -25949,22 +26142,29 @@ export interface operations {
   get_api_orders_mine: {
     parameters: {
       query?: {
+        /** @description Tạo từ ngày (YYYY-MM-DD hoặc ISO UTC), tính cả ngày này. */
         createdFrom?: string;
+        /** @description Tạo đến ngày (YYYY-MM-DD hoặc ISO UTC), tính cả ngày này. */
         createdTo?: string;
+        /** @description Tổng tiền tối đa (VND). */
         maxTotal?: number;
+        /** @description Tổng tiền tối thiểu (VND). */
         minTotal?: number;
         /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
         /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Lọc theo trạng thái thanh toán. */
         paymentStatus?: 'failed' | 'paid' | 'pending';
         /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
+        /** @description Lọc theo trạng thái giao hàng. */
         shipmentStatus?: 'cancelled' | 'delivered' | 'pending' | 'shipped';
         /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'id' | 'userEmail' | 'status' | 'total' | 'createdAt';
         /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
+        /** @description Lọc theo trạng thái (giá trị trong enum). */
         status?: 'cancelled' | 'completed' | 'paid' | 'pending' | 'shipping';
       };
       header?: never;
@@ -25997,6 +26197,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description Slug trong URL. */
         slug: string;
       };
       cookie?: never;
@@ -26051,6 +26252,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `payments`. */
         id: string;
       };
       cookie?: never;
@@ -26101,6 +26303,7 @@ export interface operations {
     parameters: {
       query?: never;
       header: {
+        /** @description Chữ ký webhook do Stripe gửi; API dùng để xác thực payload. */
         'Stripe-Signature': string;
       };
       path?: never;
@@ -26267,6 +26470,7 @@ export interface operations {
         sortBy?: 'title' | 'createdAt';
         /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
+        /** @description Lọc theo ID taxonomy (danh mục bài viết/tag). */
         taxonomyId?: string;
       };
       header?: never;
@@ -26323,6 +26527,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description Slug trong URL. */
         slug: string;
       };
       cookie?: never;
@@ -26460,6 +26665,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `processes`. */
         id: string;
       };
       cookie?: never;
@@ -26533,6 +26739,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `processes`. */
         id: string;
       };
       cookie?: never;
@@ -26614,6 +26821,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `processes`. */
         id: string;
       };
       cookie?: never;
@@ -26695,6 +26903,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `processes`. */
         id: string;
       };
       cookie?: never;
@@ -26732,6 +26941,7 @@ export interface operations {
       };
       header?: never;
       path: {
+        /** @description ID của bản ghi `processes`. */
         id: string;
       };
       cookie?: never;
@@ -27040,6 +27250,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `products`. */
         id: string;
       };
       cookie?: never;
@@ -27128,6 +27339,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `products`. */
         id: string;
       };
       cookie?: never;
@@ -27158,6 +27370,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `products`. */
         id: string;
       };
       cookie?: never;
@@ -27246,6 +27459,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `products`. */
         id: string;
       };
       cookie?: never;
@@ -27287,7 +27501,9 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `products`. */
         id: string;
+        /** @description ID ảnh sản phẩm. */
         imageId: string;
       };
       cookie?: never;
@@ -27320,6 +27536,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `products`. */
         id: string;
       };
       cookie?: never;
@@ -27492,6 +27709,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `products`. */
         id: string;
       };
       cookie?: never;
@@ -27532,7 +27750,9 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `products`. */
         id: string;
+        /** @description ID đánh giá. */
         reviewId: string;
       };
       cookie?: never;
@@ -27614,6 +27834,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `products`. */
         id: string;
       };
       cookie?: never;
@@ -27658,7 +27879,9 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `products`. */
         id: string;
+        /** @description ID biến thể (SKU). */
         variantId: string;
       };
       cookie?: never;
@@ -27704,7 +27927,9 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `products`. */
         id: string;
+        /** @description ID biến thể (SKU). */
         variantId: string;
       };
       cookie?: never;
@@ -27945,10 +28170,15 @@ export interface operations {
   get_api_refunds: {
     parameters: {
       query?: {
+        /** @description Tạo từ ngày (YYYY-MM-DD hoặc ISO UTC), tính cả ngày này. */
         createdFrom?: string;
+        /** @description Tạo đến ngày (YYYY-MM-DD hoặc ISO UTC), tính cả ngày này. */
         createdTo?: string;
+        /** @description Số tiền tối đa (VND). */
         maxAmount?: number;
+        /** @description Số tiền tối thiểu (VND). */
         minAmount?: number;
+        /** @description Lọc theo ID đơn hàng. */
         orderId?: string;
         /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
@@ -27960,6 +28190,7 @@ export interface operations {
         sortBy?: 'amount' | 'status' | 'createdAt';
         /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
+        /** @description Lọc theo trạng thái (giá trị trong enum). */
         status?: 'completed' | 'failed' | 'pending';
       };
       header?: never;
@@ -27992,6 +28223,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `refunds`. */
         id: string;
       };
       cookie?: never;
@@ -28021,6 +28253,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `returns`. */
         id: string;
       };
       cookie?: never;
@@ -28050,6 +28283,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `returns`. */
         id: string;
       };
       cookie?: never;
@@ -28088,6 +28322,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `returns`. */
         id: string;
       };
       cookie?: never;
@@ -28126,6 +28361,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `returns`. */
         id: string;
       };
       cookie?: never;
@@ -28164,6 +28400,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `returns`. */
         id: string;
       };
       cookie?: never;
@@ -28203,6 +28440,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `returns`. */
         id: string;
       };
       cookie?: never;
@@ -28241,6 +28479,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `returns`. */
         id: string;
       };
       cookie?: never;
@@ -28277,6 +28516,7 @@ export interface operations {
   get_api_returns_mine: {
     parameters: {
       query?: {
+        /** @description Lọc theo ID đơn hàng. */
         orderId?: string;
         /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
@@ -28288,6 +28528,7 @@ export interface operations {
         sortBy?: 'createdAt' | 'status';
         /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
+        /** @description Lọc theo trạng thái (giá trị trong enum). */
         status?:
           | 'approved'
           | 'cancelled'
@@ -28328,6 +28569,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `reviews`. */
         id: string;
       };
       cookie?: never;
@@ -28367,6 +28609,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `reviews`. */
         id: string;
       };
       cookie?: never;
@@ -28407,6 +28650,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `reviews`. */
         id: string;
       };
       cookie?: never;
@@ -28445,6 +28689,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `reviews`. */
         id: string;
       };
       cookie?: never;
@@ -28549,6 +28794,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `shipments`. */
         id: string;
       };
       cookie?: never;
@@ -28588,6 +28834,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `shipments`. */
         id: string;
       };
       cookie?: never;
@@ -28627,6 +28874,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `shipments`. */
         id: string;
       };
       cookie?: never;
@@ -28664,6 +28912,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `shipments`. */
         id: string;
       };
       cookie?: never;
@@ -28703,6 +28952,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `shipments`. */
         id: string;
       };
       cookie?: never;
@@ -28742,6 +28992,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `shipments`. */
         id: string;
       };
       cookie?: never;
@@ -28781,6 +29032,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `shipments`. */
         id: string;
       };
       cookie?: never;
@@ -28820,6 +29072,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `shipments`. */
         id: string;
       };
       cookie?: never;
@@ -28859,6 +29112,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `shipments`. */
         id: string;
       };
       cookie?: never;
@@ -28898,6 +29152,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `shipments`. */
         id: string;
       };
       cookie?: never;
@@ -29075,6 +29330,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `stock-alert-subscriptions`. */
         id: string;
       };
       cookie?: never;
@@ -29279,6 +29535,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `tickets`. */
         id: string;
       };
       cookie?: never;
@@ -29308,6 +29565,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `tickets`. */
         id: string;
       };
       cookie?: never;
@@ -29357,6 +29615,7 @@ export interface operations {
       };
       header?: never;
       path: {
+        /** @description ID của bản ghi `tickets`. */
         id: string;
       };
       cookie?: never;
@@ -29388,6 +29647,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID của bản ghi `tickets`. */
         id: string;
       };
       cookie?: never;
@@ -29426,8 +29686,11 @@ export interface operations {
   get_api_support_tickets_mine: {
     parameters: {
       query?: {
+        /** @description Lọc theo ID nhân viên được giao. */
         assigneeId?: string;
+        /** @description Lọc theo nhóm yêu cầu hỗ trợ. */
         category?: 'order' | 'other' | 'payment' | 'product' | 'return';
+        /** @description Lọc theo ID đơn hàng. */
         orderId?: string;
         /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
@@ -29439,6 +29702,7 @@ export interface operations {
         sortBy?: 'createdAt' | 'subject' | 'status';
         /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
+        /** @description Lọc theo trạng thái (giá trị trong enum). */
         status?: 'closed' | 'in_progress' | 'open' | 'resolved';
       };
       header?: never;
@@ -29514,6 +29778,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID sản phẩm. */
         productId: string;
       };
       cookie?: never;
@@ -29547,6 +29812,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID sản phẩm. */
         productId: string;
       };
       cookie?: never;

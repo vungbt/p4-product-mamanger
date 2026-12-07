@@ -459,7 +459,7 @@
     "method": "delete",
     "path": "/api/products/{id}/reviews/{reviewId}",
     "tag": "products",
-    "platform": "shared",
+    "platform": "storefront",
     "hook": "useDeleteProductsIdReviewsReviewId",
     "response": "json",
     "multipart": false
@@ -470,7 +470,7 @@
     "method": "delete",
     "path": "/api/stock-alert-subscriptions/{id}",
     "tag": "wishlist",
-    "platform": "shared",
+    "platform": "storefront",
     "hook": "useDeleteStockAlertSubscriptionsId",
     "response": "json",
     "multipart": false
@@ -1056,7 +1056,7 @@
     "method": "get",
     "path": "/api/cancellation-requests/{id}",
     "tag": "orders",
-    "platform": "shared",
+    "platform": "storefront",
     "hook": "useGetCancellationRequestsId",
     "response": "json",
     "multipart": false
@@ -1157,7 +1157,7 @@
     "method": "get",
     "path": "/api/exchanges/{id}",
     "tag": "exchanges",
-    "platform": "shared",
+    "platform": "storefront",
     "hook": "useGetExchangesId",
     "response": "json",
     "multipart": false
@@ -1367,7 +1367,7 @@
     "method": "get",
     "path": "/api/orders/{id}",
     "tag": "orders",
-    "platform": "shared",
+    "platform": "storefront",
     "hook": "useGetOrdersId",
     "response": "json",
     "multipart": false
@@ -1378,7 +1378,7 @@
     "method": "get",
     "path": "/api/orders/{id}/events",
     "tag": "orders",
-    "platform": "shared",
+    "platform": "storefront",
     "hook": "useGetOrdersIdEvents",
     "response": "json",
     "multipart": false
@@ -1389,7 +1389,7 @@
     "method": "get",
     "path": "/api/orders/{id}/payments",
     "tag": "payments",
-    "platform": "shared",
+    "platform": "storefront",
     "hook": "useGetOrdersIdPayments",
     "response": "json",
     "multipart": false
@@ -1400,7 +1400,7 @@
     "method": "get",
     "path": "/api/orders/{id}/shipments",
     "tag": "fulfillment",
-    "platform": "shared",
+    "platform": "storefront",
     "hook": "useGetOrdersIdShipments",
     "response": "json",
     "multipart": false
@@ -1624,7 +1624,7 @@
     "method": "get",
     "path": "/api/refunds/{id}",
     "tag": "refunds",
-    "platform": "shared",
+    "platform": "storefront",
     "hook": "useGetRefundsId",
     "response": "json",
     "multipart": false
@@ -1635,7 +1635,7 @@
     "method": "get",
     "path": "/api/returns/{id}",
     "tag": "returns",
-    "platform": "shared",
+    "platform": "storefront",
     "hook": "useGetReturnsId",
     "response": "json",
     "multipart": false
@@ -1668,7 +1668,7 @@
     "method": "get",
     "path": "/api/shipments/{id}/events",
     "tag": "fulfillment",
-    "platform": "shared",
+    "platform": "storefront",
     "hook": "useGetShipmentsIdEvents",
     "response": "json",
     "multipart": false
@@ -1712,7 +1712,7 @@
     "method": "get",
     "path": "/api/support/tickets/{id}",
     "tag": "support",
-    "platform": "shared",
+    "platform": "storefront",
     "hook": "useGetSupportTicketsId",
     "response": "json",
     "multipart": false
@@ -1723,7 +1723,7 @@
     "method": "get",
     "path": "/api/support/tickets/{id}/messages",
     "tag": "support",
-    "platform": "shared",
+    "platform": "storefront",
     "hook": "useGetSupportTicketsIdMessages",
     "response": "json",
     "multipart": false
@@ -2057,7 +2057,7 @@
     "method": "patch",
     "path": "/api/reviews/{id}",
     "tag": "reviews",
-    "platform": "shared",
+    "platform": "storefront",
     "hook": "usePatchReviewsId",
     "response": "json",
     "multipart": false
@@ -2553,7 +2553,7 @@
     "method": "post",
     "path": "/api/coupons/preview",
     "tag": "coupons",
-    "platform": "shared",
+    "platform": "storefront",
     "hook": "usePostCouponsPreview",
     "response": "json",
     "multipart": false
@@ -2696,7 +2696,7 @@
     "method": "post",
     "path": "/api/order-items/{id}/reviews",
     "tag": "reviews",
-    "platform": "shared",
+    "platform": "storefront",
     "hook": "usePostOrderItemsIdReviews",
     "response": "json",
     "multipart": false
@@ -2718,7 +2718,7 @@
     "method": "post",
     "path": "/api/orders/{id}/cancel",
     "tag": "orders",
-    "platform": "shared",
+    "platform": "storefront",
     "hook": "usePostOrdersIdCancel",
     "response": "json",
     "multipart": false
@@ -2729,7 +2729,7 @@
     "method": "post",
     "path": "/api/orders/{id}/cancellation-requests",
     "tag": "orders",
-    "platform": "shared",
+    "platform": "storefront",
     "hook": "usePostOrdersIdCancellationRequests",
     "response": "json",
     "multipart": false
@@ -2751,7 +2751,7 @@
     "method": "post",
     "path": "/api/orders/{id}/exchanges",
     "tag": "exchanges",
-    "platform": "shared",
+    "platform": "storefront",
     "hook": "usePostOrdersIdExchanges",
     "response": "json",
     "multipart": false
@@ -2762,7 +2762,7 @@
     "method": "post",
     "path": "/api/orders/{id}/payment-attempts",
     "tag": "payments",
-    "platform": "shared",
+    "platform": "storefront",
     "hook": "usePostOrdersIdPaymentAttempts",
     "response": "json",
     "multipart": false
@@ -2784,7 +2784,7 @@
     "method": "post",
     "path": "/api/orders/{id}/returns",
     "tag": "returns",
-    "platform": "shared",
+    "platform": "storefront",
     "hook": "usePostOrdersIdReturns",
     "response": "json",
     "multipart": false
@@ -2817,7 +2817,7 @@
     "method": "post",
     "path": "/api/payments/{id}/mock-pay",
     "tag": "payments",
-    "platform": "shared",
+    "platform": "storefront",
     "hook": "usePostPaymentsIdMockPay",
     "response": "json",
     "multipart": false
@@ -2885,7 +2885,7 @@
     "method": "post",
     "path": "/api/products/{id}/reviews",
     "tag": "products",
-    "platform": "shared",
+    "platform": "storefront",
     "hook": "usePostProductsIdReviews",
     "response": "json",
     "multipart": false
@@ -2985,7 +2985,7 @@
     "method": "post",
     "path": "/api/reviews/{id}/reports",
     "tag": "reviews",
-    "platform": "shared",
+    "platform": "storefront",
     "hook": "usePostReviewsIdReports",
     "response": "json",
     "multipart": false
@@ -3117,7 +3117,7 @@
     "method": "post",
     "path": "/api/stock-alert-subscriptions",
     "tag": "wishlist",
-    "platform": "shared",
+    "platform": "storefront",
     "hook": "usePostStockAlertSubscriptions",
     "response": "json",
     "multipart": false
@@ -3128,7 +3128,7 @@
     "method": "post",
     "path": "/api/support/tickets",
     "tag": "support",
-    "platform": "shared",
+    "platform": "storefront",
     "hook": "usePostSupportTickets",
     "response": "json",
     "multipart": false
@@ -3139,7 +3139,7 @@
     "method": "post",
     "path": "/api/support/tickets/{id}/close",
     "tag": "support",
-    "platform": "shared",
+    "platform": "storefront",
     "hook": "usePostSupportTicketsIdClose",
     "response": "json",
     "multipart": false
@@ -3150,7 +3150,7 @@
     "method": "post",
     "path": "/api/support/tickets/{id}/messages",
     "tag": "support",
-    "platform": "shared",
+    "platform": "storefront",
     "hook": "usePostSupportTicketsIdMessages",
     "response": "json",
     "multipart": false

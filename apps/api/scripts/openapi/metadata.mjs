@@ -945,6 +945,10 @@ const productIdDescription =
   'ID sản phẩm (cột STRING, không bắt buộc UUID); lấy từ data của danh sách sản phẩm.';
 
 Object.assign(OVERRIDES, {
+  'GET /api/admin/products': {
+    ...OVERRIDES['GET /api/admin/products'],
+    parameterDescriptions: productFilterDescriptions,
+  },
   'GET /api/products': {
     parameterDescriptions: productFilterDescriptions,
     responseExample: { data: [productExample], meta: paginationExample },
