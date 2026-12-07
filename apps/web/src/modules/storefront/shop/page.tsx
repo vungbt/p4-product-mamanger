@@ -3,8 +3,11 @@ import { ProductCard } from '@p4/blocks';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ROUTES } from '@/constants/constants';
-import ShopFilters from './components/shop-filters';
-import useShopPage, { type ShopSortBy, type ShopSortOrder } from './hooks/use-shop-page';
+import ShopFilters from '@/modules/storefront/shop/components/shop-filters';
+import useShopPage, {
+  type ShopSortBy,
+  type ShopSortOrder,
+} from '@/modules/storefront/shop/hooks/use-shop-page';
 
 type SortOption =
   | 'newest'
@@ -26,17 +29,27 @@ const SORT_MAP: Record<SortOption, { sortBy: ShopSortBy; sortOrder: ShopSortOrde
 };
 
 function getSortValue(sortBy: ShopSortBy, sortOrder: ShopSortOrder): SortOption {
-  const matched = (Object.entries(SORT_MAP) as [SortOption, (typeof SORT_MAP)[SortOption]][]).find(
-    ([, cfg]) => cfg.sortBy === sortBy && cfg.sortOrder === sortOrder,
+  const options: SortOption[] = [
+    'newest',
+    'priceAsc',
+    'priceDesc',
+    'nameAsc',
+    'nameDesc',
+    'stockDesc',
+    'stockAsc',
+  ];
+  const matched = options.find(
+    (option) => SORT_MAP[option].sortBy === sortBy && SORT_MAP[option].sortOrder === sortOrder,
   );
-  return matched?.[0] ?? 'newest';
+
+  return matched ?? 'newest';
 }
 
 function ShopSkeleton() {
   return (
     <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
       {['p1', 'p2', 'p3', 'p4', 'p5', 'p6'].map((key) => (
-        <Skeleton key={key} className="aspect-[3/4] w-full rounded-panel" />
+        <Skeleton key={key} className="aspect-3/4 w-full rounded-panel" />
       ))}
     </div>
   );
@@ -44,7 +57,9 @@ function ShopSkeleton() {
 
 export default function ShopPage() {
   const { t } = useTranslation();
+
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+
   const {
     params,
     products,
@@ -92,7 +107,7 @@ export default function ShopPage() {
   };
 
   const hasInvalidFilter = invalidFilters.color || invalidFilters.size;
-  const currentPage = meta?.page ?? params.page;
+  const currentPage = params.page;
   const totalPages = meta?.totalPages ?? 1;
 
   return (
@@ -125,8 +140,10 @@ export default function ShopPage() {
             options={sortOptions}
             onValueChange={(value) => {
               if (!value) return;
-              const next = SORT_MAP[value as SortOption];
-              updateFilters(next);
+
+              const selected = sortOptions.find((option) => option.value === value);
+
+              if (selected) updateFilters(SORT_MAP[selected.value]);
             }}
           />
         </div>
@@ -145,12 +162,12 @@ export default function ShopPage() {
         </Alert>
       ) : null}
 
-      <div className="grid gap-8 lg:grid-cols-[260px_1fr]">
-        <aside className="hidden lg:block">
+      <div className="grid gap-8 lg:flex">
+        <aside className="hidden lg:block lg:w-64 lg:shrink-0">
           <ShopFilters {...filterProps} />
         </aside>
 
-        <div className="grid content-start gap-6">
+        <div className="grid content-start gap-6 lg:min-w-0 lg:flex-1">
           {loading ? (
             <ShopSkeleton />
           ) : error ? (
@@ -194,6 +211,7 @@ export default function ShopPage() {
                 {products.map((product) => (
                   <ProductCard
                     key={product.id}
+                    className="min-w-0"
                     href={ROUTES.storefront.productDetail(product.slug)}
                     image={{
                       url: product.thumbnailUrl || product.thumbnail?.url || '',

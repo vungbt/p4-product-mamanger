@@ -78,6 +78,11 @@ function FacetChipGroup({
   );
 }
 
+type PriceRangeValues = {
+  minPrice: number | null;
+  maxPrice: number | null;
+};
+
 function PriceRangeForm({
   minPrice,
   maxPrice,
@@ -88,6 +93,7 @@ function PriceRangeForm({
   onApply: (next: Pick<ShopParams, 'minPrice' | 'maxPrice'>) => void;
 }) {
   const { t } = useTranslation();
+
   const [rangeError, setRangeError] = useState<string>();
 
   const schema = useMemo(() => {
@@ -98,11 +104,13 @@ function PriceRangeForm({
     return { minPrice: priceField, maxPrice: priceField };
   }, [t]);
 
+  const defaultValues: PriceRangeValues = {
+    minPrice: minPrice ?? null,
+    maxPrice: maxPrice ?? null,
+  };
+
   const form = useAppForm({
-    defaultValues: {
-      minPrice: (minPrice ?? null) as number | null,
-      maxPrice: (maxPrice ?? null) as number | null,
-    },
+    defaultValues,
     onSubmit: ({ value }) => {
       const nextMin = value.minPrice ?? undefined;
       const nextMax = value.maxPrice ?? undefined;
@@ -164,6 +172,7 @@ export default function ShopFilters({
   onClearAll,
 }: ShopFiltersProps) {
   const { t } = useTranslation();
+
   const categories = facets?.categories ?? [];
   const colors = facets?.colors ?? [];
   const sizes = facets?.sizes ?? [];
