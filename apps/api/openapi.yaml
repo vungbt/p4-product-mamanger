@@ -176,11 +176,6 @@ tags:
       Quản trị tài nguyên; backend kiểm tra quyền theo operation.
 
       Nhật ký thao tác quản trị.
-  - name: Admin / catalog
-    description: |-
-      Quản trị tài nguyên; backend kiểm tra quyền theo operation.
-
-      Xuất bản sản phẩm, biến thể SKU và bảng size.
   - name: Admin / categories
     description: |-
       Quản trị tài nguyên; backend kiểm tra quyền theo operation.
@@ -286,6 +281,11 @@ tags:
       Quản trị tài nguyên; backend kiểm tra quyền theo operation.
 
       Cấu hình shop, thương mại và phương thức vận chuyển.
+  - name: Admin / size-guides
+    description: |-
+      Quản trị tài nguyên; backend kiểm tra quyền theo operation.
+
+      Xuất bản sản phẩm, biến thể SKU và bảng size.
   - name: Admin / staff
     description: |-
       Quản trị tài nguyên; backend kiểm tra quyền theo operation.
@@ -25105,7 +25105,7 @@ paths:
   /api/admin/products:
     get:
       tags:
-        - Admin / catalog
+        - Admin / products
       operationId: get_api_admin_products
       summary: Danh sách sản phẩm (Admin, gồm bản nháp)
       description: >-
@@ -25377,7 +25377,7 @@ paths:
   /api/admin/products/{id}:
     get:
       tags:
-        - Admin / catalog
+        - Admin / products
       operationId: get_api_admin_products_id
       summary: Chi tiết sản phẩm (Admin)
       description: >-
@@ -25664,7 +25664,7 @@ paths:
   /api/products/{id}/publication:
     patch:
       tags:
-        - Admin / catalog
+        - Admin / products
       operationId: patch_api_products_id_publication
       summary: Đổi trạng thái xuất bản sản phẩm
       description: >-
@@ -25928,7 +25928,7 @@ paths:
             }
     post:
       tags:
-        - Admin / catalog
+        - Admin / products
       operationId: post_api_products_id_variants
       summary: Tạo SKU
       description: >-
@@ -26085,7 +26085,7 @@ paths:
   /api/admin/products/{id}/variants:
     get:
       tags:
-        - Admin / catalog
+        - Admin / products
       operationId: get_api_admin_products_id_variants
       summary: Danh sách SKU của sản phẩm (Admin)
       description: >-
@@ -26203,7 +26203,7 @@ paths:
   /api/admin/variants:
     get:
       tags:
-        - Admin / catalog
+        - Admin / products
       operationId: get_api_admin_variants
       summary: Tìm SKU trên toàn catalog
       description: >-
@@ -26390,7 +26390,7 @@ paths:
   /api/products/{id}/variants/{variantId}:
     patch:
       tags:
-        - Admin / catalog
+        - Admin / products
       operationId: patch_api_products_id_variants_variantId
       summary: Cập nhật SKU
       description: >-
@@ -26556,7 +26556,7 @@ paths:
   /api/products/{id}/variants/{variantId}/images:
     patch:
       tags:
-        - Admin / catalog
+        - Admin / products
       operationId: patch_api_products_id_variants_variantId_images
       summary: Gán ảnh cho SKU
       description: >-
@@ -26705,7 +26705,7 @@ paths:
   /api/admin/size-guides:
     get:
       tags:
-        - Admin / catalog
+        - Admin / size-guides
       operationId: get_api_admin_size_guides
       summary: Danh sách bảng size
       description: >-
@@ -26872,7 +26872,7 @@ paths:
             }
     post:
       tags:
-        - Admin / catalog
+        - Admin / size-guides
       operationId: post_api_admin_size_guides
       summary: Tạo bảng size
       description: >-
@@ -27008,7 +27008,7 @@ paths:
   /api/admin/size-guides/{id}:
     get:
       tags:
-        - Admin / catalog
+        - Admin / size-guides
       operationId: get_api_admin_size_guides_id
       summary: Chi tiết bảng size
       description: >-
@@ -27117,7 +27117,7 @@ paths:
             }
     patch:
       tags:
-        - Admin / catalog
+        - Admin / size-guides
       operationId: patch_api_admin_size_guides_id
       summary: Cập nhật bảng size
       description: >-
@@ -34538,6 +34538,7 @@ paths:
     get:
       tags:
         - Storefront / categories
+        - Admin / categories
       operationId: get_api_categories
       summary: Danh sách danh mục
       description: >-
@@ -34602,6 +34603,9 @@ paths:
         }
 
         ```
+
+
+        Admin dùng chung endpoint này (không có bản `/api/admin` riêng); cũng được liệt kê trong **Admin / categories**.
       security: []
       x-audit-action: read
       parameters:
@@ -34857,6 +34861,7 @@ paths:
     get:
       tags:
         - Storefront / categories
+        - Admin / categories
       operationId: get_api_categories_id
       summary: Chi tiết danh mục
       description: >-
@@ -34909,6 +34914,9 @@ paths:
         }
 
         ```
+
+
+        Admin dùng chung endpoint này (không có bản `/api/admin` riêng); cũng được liệt kê trong **Admin / categories**.
       security: []
       x-audit-action: read
       parameters:
@@ -48097,7 +48105,6 @@ x-tagGroups:
   - name: Admin
     tags:
       - Admin / audit
-      - Admin / catalog
       - Admin / categories
       - Admin / content
       - Admin / coupons
@@ -48119,6 +48126,7 @@ x-tagGroups:
       - Admin / returns
       - Admin / reviews
       - Admin / settings
+      - Admin / size-guides
       - Admin / staff
       - Admin / support
       - Admin / system

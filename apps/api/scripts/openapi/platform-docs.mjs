@@ -198,6 +198,43 @@ function platformFor(path, method, operation) {
   return 'shared';
 }
 
+/** Groups follow the screens FE builds: products and their variants together, size guides apart. */
+function screenOf(path, resource) {
+  if (resource !== 'catalog') return resource;
+  if (path.includes('/size-guides')) return 'size-guides';
+  return 'products';
+}
+
+/**
+ * Admin screens read some resources through the public endpoints (e.g. GET /api/categories).
+ * When a resource has admin writes but no admin read of its own, its public reads are listed
+ * under the admin tag too, so the admin group shows the whole CRUD.
+ */
+function shareAdminReads(spec) {
+  const operations = Object.values(spec.paths).flatMap((item) =>
+    Object.entries(item)
+      .filter(([, operation]) => operation?.operationId)
+      .map(([method, operation]) => ({ method, operation })),
+  );
+  const admin = operations.filter(({ operation }) => operation['x-platform'] === 'admin');
+  const adminReadTags = new Set(
+    admin.filter(({ method }) => method === 'get').map(({ operation }) => operation.tags[0]),
+  );
+
+  for (const { method, operation } of operations) {
+    if (method !== 'get' || operation['x-platform'] !== 'storefront') continue;
+
+    const adminTag = admin.find(
+      ({ operation: write }) => write['x-resource'] === operation['x-resource'],
+    )?.operation.tags[0];
+
+    if (!adminTag || adminReadTags.has(adminTag)) continue;
+
+    operation.tags.push(adminTag);
+    operation.description = `${operation.description}\n\nAdmin dùng chung endpoint này (không có bản \`/api/admin\` riêng); cũng được liệt kê trong **${adminTag}**.`;
+  }
+}
+
 /** Documentation audiences are navigation labels, never authorization rules. */
 export function decoratePlatformDocs(spec) {
   const tags = new Map();
@@ -213,7 +250,7 @@ export function decoratePlatformDocs(spec) {
           path === '/api/products/by-slug/{slug}' ||
           path === '/api/products/{id}/variants' ||
           path === '/api/products/{id}/review-summary');
-      const tag = `${platforms[platform].name} / ${browsing ? 'products' : resource}`;
+      const tag = `${platforms[platform].name} / ${browsing ? 'products' : screenOf(path, resource)}`;
       const names = operationNames(operation.operationId, method);
       const alias = shortHooks[operation.operationId];
       operation.tags = [tag];
@@ -243,6 +280,7 @@ export function decoratePlatformDocs(spec) {
       });
     }
   }
+  shareAdminReads(spec);
   spec.tags = [...tags.values()].sort((a, b) => a.name.localeCompare(b.name));
   spec['x-tagGroups'] = Object.entries(platforms)
     .map(([, platform]) => ({

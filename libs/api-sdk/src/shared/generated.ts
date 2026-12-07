@@ -7067,6 +7067,8 @@ export interface paths {
      *       return { ...result, response };
      *     }
      *     ```
+     *
+     *     Admin dùng chung endpoint này (không có bản `/api/admin` riêng); cũng được liệt kê trong **Admin / categories**.
      */
     get: operations['get_api_categories'];
     put?: never;
@@ -7151,6 +7153,8 @@ export interface paths {
      *       return { ...result, response };
      *     }
      *     ```
+     *
+     *     Admin dùng chung endpoint này (không có bản `/api/admin` riêng); cũng được liệt kê trong **Admin / categories**.
      */
     get: operations['get_api_categories_id'];
     /**
