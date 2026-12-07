@@ -10,53 +10,61 @@ import {
 } from '@itclabs/react-ui';
 import { toast } from '@itclabs/react-ui/toast';
 import { useAuthGetVerifyEmail, useAuthPostSendVerificationEmail } from '@p4/api-sdk/react';
-import { getErrorMessage } from '@p4/api-sdk/shared';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useSearchParams } from 'react-router-dom';
 import * as v from 'valibot';
 import { ROUTES } from '@/constants/constants';
+import { resolveAuthError, resolveAuthErrorCode } from '@/libraries/auth-error';
 
 export default function VerifyEmailScreen() {
   const { t } = useTranslation();
   const [searchParams] = useSearchParams();
   const token = searchParams.get('token')?.trim() ?? '';
+  const urlError = searchParams.get('error')?.trim();
 
   const [resendError, setResendError] = useState<string>();
   const [resent, setResent] = useState(false);
 
   const verifyQuery = useAuthGetVerifyEmail(
     { params: { query: { token } } },
-    { enabled: Boolean(token), retry: false },
+    { enabled: Boolean(token) && !urlError, retry: false },
   );
   const resendMutation = useAuthPostSendVerificationEmail();
 
-  const schema = useMemo(
-    () => ({
+  const { fieldSchemas, formSchema } = useMemo(() => {
+    const fields = {
       email: v.pipe(v.string(), v.trim(), v.email(t('auth.emailInvalid'))),
-    }),
-    [t],
-  );
+    };
+    return {
+      fieldSchemas: fields,
+      formSchema: v.object(fields),
+    };
+  }, [t]);
   const form = useAppForm({
     defaultValues: { email: '' },
+    validators: {
+      onSubmit: formSchema,
+    },
     onSubmit: async ({ value }) => {
       setResendError(undefined);
       setResent(false);
+      const parsed = v.parse(formSchema, value);
       try {
         await resendMutation.mutateAsync({
           body: {
-            email: value.email.trim(),
+            email: parsed.email,
             callbackURL: `${window.location.origin}${ROUTES.storefront.verifyEmail}`,
           },
         });
         setResent(true);
         toast.success(t('auth.verificationResent'));
       } catch (error) {
-        setResendError(getErrorMessage(error, t('auth.verificationResendFailed')));
+        setResendError(resolveAuthError(error, t('auth.verificationResendFailed'), t));
       }
     },
   });
-  const needsResend = !token || verifyQuery.isError;
+  const needsResend = Boolean(urlError) || !token || verifyQuery.isError;
 
   return (
     <div className="mx-auto w-full max-w-md py-12">
@@ -65,7 +73,11 @@ export default function VerifyEmailScreen() {
           <h1 className="text-heading font-bold text-ink">{t('auth.verifyEmailTitle')}</h1>
           <p className="text-ui-sm text-muted">{t('auth.verifyEmailSubtitle')}</p>
         </div>
-        {!token ? (
+        {urlError ? (
+          <Alert tone="danger">
+            {resolveAuthErrorCode(urlError, t('auth.verifyEmailFailed'), t)}
+          </Alert>
+        ) : !token ? (
           <Alert tone="warning">{t('auth.verifyEmailMissingToken')}</Alert>
         ) : verifyQuery.isPending ? (
           <div className="grid gap-3" aria-busy="true">
@@ -74,7 +86,7 @@ export default function VerifyEmailScreen() {
           </div>
         ) : verifyQuery.isError ? (
           <Alert tone="danger">
-            {getErrorMessage(verifyQuery.error, t('auth.verifyEmailFailed'))}
+            {resolveAuthError(verifyQuery.error, t('auth.verifyEmailFailed'), t)}
           </Alert>
         ) : (
           <div className="grid gap-4">
@@ -100,7 +112,7 @@ export default function VerifyEmailScreen() {
             {resent ? (
               <Alert tone="info">{t('auth.verificationResentNeutral')}</Alert>
             ) : (
-              <Form form={form} schema={schema} className="grid gap-4">
+              <Form form={form} schema={fieldSchemas} className="grid gap-4">
                 {resendError ? <Alert tone="danger">{resendError}</Alert> : null}
                 <FormField name="email" label={t('auth.email')} required className="mb-0">
                   <Input

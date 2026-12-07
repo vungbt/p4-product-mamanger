@@ -12,12 +12,12 @@ import {
 } from '@itclabs/react-ui';
 import { toast } from '@itclabs/react-ui/toast';
 import { useAuthPostSendVerificationEmail, useAuthPostSignUpEmail } from '@p4/api-sdk/react';
-import { getErrorMessage } from '@p4/api-sdk/shared';
 import { useMemo, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router-dom';
 import * as v from 'valibot';
 import { ROUTES } from '@/constants/constants';
+import { resolveAuthError } from '@/libraries/auth-error';
 import BrandLogo from '@/libraries/brand-logo';
 import GoogleLoginButton from '@/libraries/google-login-button';
 import LanguageSwitcher from '@/libraries/language-switcher';
@@ -34,15 +34,25 @@ export default function StorefrontRegisterPage() {
   const resendMutation = useAuthPostSendVerificationEmail();
   const verifyCallbackUrl = `${window.location.origin}/verify-email`;
 
-  const schema = useMemo(
-    () => ({
-      fullName: v.pipe(v.string(), v.minLength(2, t('auth.fullNameRequired'))),
-      email: v.pipe(v.string(), v.email(t('auth.emailInvalid'))),
+  const { fieldSchemas, formSchema } = useMemo(() => {
+    const fields = {
+      fullName: v.pipe(v.string(), v.trim(), v.minLength(2, t('auth.fullNameRequired'))),
+      email: v.pipe(v.string(), v.trim(), v.email(t('auth.emailInvalid'))),
       password: v.pipe(v.string(), v.minLength(6, t('auth.passwordMinLength'))),
       confirmPassword: v.pipe(v.string(), v.minLength(1, t('auth.confirmPasswordRequired'))),
-    }),
-    [t],
-  );
+    };
+
+    return {
+      fieldSchemas: fields,
+      formSchema: v.pipe(
+        v.object(fields),
+        v.forward(
+          v.check((input) => input.password === input.confirmPassword, t('auth.passwordMismatch')),
+          ['confirmPassword'],
+        ),
+      ),
+    };
+  }, [t]);
 
   const form = useAppForm({
     defaultValues: {
@@ -51,26 +61,25 @@ export default function StorefrontRegisterPage() {
       password: '',
       confirmPassword: '',
     },
+    validators: {
+      onSubmit: formSchema,
+    },
     onSubmit: async ({ value }) => {
       setSubmitError(undefined);
-      if (value.password !== value.confirmPassword) {
-        toast.error(t('auth.passwordMismatch'));
-        return;
-      }
+      const parsed = v.parse(formSchema, value);
 
       try {
-        const email = value.email.trim();
         await signUpMutation.mutateAsync({
           body: {
-            name: value.fullName.trim(),
-            email,
-            password: value.password,
+            name: parsed.fullName,
+            email: parsed.email,
+            password: parsed.password,
             callbackURL: verifyCallbackUrl,
           },
         });
-        setSubmittedEmail(email);
+        setSubmittedEmail(parsed.email);
       } catch (error) {
-        setSubmitError(getErrorMessage(error, t('auth.registerFailed')));
+        setSubmitError(resolveAuthError(error, t('auth.registerFailed'), t));
       }
     },
   });
@@ -118,7 +127,7 @@ export default function StorefrontRegisterPage() {
                     });
                     toast.success(t('auth.verificationResent'));
                   } catch (error) {
-                    toast.error(getErrorMessage(error, t('auth.verificationResendFailed')));
+                    toast.error(resolveAuthError(error, t('auth.verificationResendFailed'), t));
                   }
                 }}
               >
@@ -132,7 +141,7 @@ export default function StorefrontRegisterPage() {
               </Link>
             </div>
           ) : (
-            <Form form={form} schema={schema} className="relative grid gap-5">
+            <Form form={form} schema={fieldSchemas} className="relative grid gap-5">
               {submitError ? <Alert tone="danger">{submitError}</Alert> : null}
               <div className="grid gap-5 sm:grid-cols-2">
                 <FormField name="fullName" label={t('auth.fullName')} required className="mb-0">

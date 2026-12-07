@@ -139,7 +139,11 @@
     "requestNewResetLink": "Request a new link",
     "resetPasswordSubmit": "Reset password",
     "resetPasswordSuccess": "Password reset successfully. Please sign in again.",
-    "resetPasswordFailed": "Could not reset password"
+    "resetPasswordFailed": "Could not reset password",
+    "errorTokenExpired": "This verification link has expired. Please request a new one.",
+    "errorInvalidToken": "This verification link is invalid.",
+    "errorUserNotFound": "No account was found for this request.",
+    "errorEmailExists": "An account with this email already exists."
   },
   "menu": {
     "home": "Home",

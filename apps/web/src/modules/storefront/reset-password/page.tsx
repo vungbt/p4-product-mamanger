@@ -10,13 +10,13 @@ import {
 import { toast } from '@itclabs/react-ui/toast';
 import { useQueryClient } from '@p4/api-client';
 import { useAuthPostResetPassword } from '@p4/api-sdk/react';
-import { getErrorMessage } from '@p4/api-sdk/shared';
 import { clearAuthSession } from '@p4/auth';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import * as v from 'valibot';
 import { ROUTES } from '@/constants/constants';
+import { resolveAuthError, resolveAuthErrorCode } from '@/libraries/auth-error';
 
 export default function ResetPasswordPage() {
   const { t } = useTranslation();
@@ -26,35 +26,50 @@ export default function ResetPasswordPage() {
   const [submitError, setSubmitError] = useState<string>();
 
   const token = searchParams.get('token')?.trim() ?? '';
-  const urlError = searchParams.get('error');
-  const hasInvalidToken = !token || urlError === 'INVALID_TOKEN';
+  const urlError = searchParams.get('error')?.trim();
+  const hasInvalidToken = !token || Boolean(urlError);
+  const invalidTokenMessage = urlError
+    ? resolveAuthErrorCode(urlError, t('auth.resetPasswordInvalidToken'), t)
+    : t('auth.resetPasswordInvalidToken');
 
   const resetMutation = useAuthPostResetPassword();
 
-  const schema = useMemo(
-    () => ({
+  const { fieldSchemas, formSchema } = useMemo(() => {
+    const fields = {
       newPassword: v.pipe(v.string(), v.minLength(6, t('auth.passwordMinLength'))),
       confirmPassword: v.pipe(v.string(), v.minLength(1, t('auth.confirmPasswordRequired'))),
-    }),
-    [t],
-  );
+    };
+    return {
+      fieldSchemas: fields,
+      formSchema: v.pipe(
+        v.object(fields),
+        v.forward(
+          v.check(
+            (input) => input.newPassword === input.confirmPassword,
+            t('auth.passwordMismatch'),
+          ),
+          ['confirmPassword'],
+        ),
+      ),
+    };
+  }, [t]);
 
   const form = useAppForm({
     defaultValues: {
       newPassword: '',
       confirmPassword: '',
     },
+    validators: {
+      onSubmit: formSchema,
+    },
     onSubmit: async ({ value }) => {
       setSubmitError(undefined);
-      if (value.newPassword !== value.confirmPassword) {
-        setSubmitError(t('auth.passwordMismatch'));
-        return;
-      }
+      const parsed = v.parse(formSchema, value);
 
       try {
         await resetMutation.mutateAsync({
           body: {
-            newPassword: value.newPassword,
+            newPassword: parsed.newPassword,
             token,
           },
         });
@@ -63,7 +78,7 @@ export default function ResetPasswordPage() {
         toast.success(t('auth.resetPasswordSuccess'));
         navigate(ROUTES.storefront.login, { replace: true });
       } catch (error) {
-        setSubmitError(getErrorMessage(error, t('auth.resetPasswordFailed')));
+        setSubmitError(resolveAuthError(error, t('auth.resetPasswordFailed'), t));
       }
     },
   });
@@ -78,7 +93,7 @@ export default function ResetPasswordPage() {
 
         {hasInvalidToken ? (
           <div className="grid gap-4">
-            <Alert tone="danger">{t('auth.resetPasswordInvalidToken')}</Alert>
+            <Alert tone="danger">{invalidTokenMessage}</Alert>
             <Link
               to={ROUTES.storefront.forgotPassword}
               className="inline-flex h-10 items-center justify-center rounded-control bg-ink px-4 text-ui-sm font-medium text-canvas transition-colors hover:bg-ink/90"
@@ -87,7 +102,7 @@ export default function ResetPasswordPage() {
             </Link>
           </div>
         ) : (
-          <Form form={form} schema={schema} className="grid gap-4">
+          <Form form={form} schema={fieldSchemas} className="grid gap-4">
             {submitError ? <Alert tone="danger">{submitError}</Alert> : null}
             <FormField name="newPassword" label={t('auth.newPassword')} required className="mb-0">
               <InputPassword

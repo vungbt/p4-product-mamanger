@@ -139,7 +139,11 @@
     "requestNewResetLink": "Yêu cầu liên kết mới",
     "resetPasswordSubmit": "Đặt lại mật khẩu",
     "resetPasswordSuccess": "Đặt lại mật khẩu thành công. Vui lòng đăng nhập lại.",
-    "resetPasswordFailed": "Không thể đặt lại mật khẩu"
+    "resetPasswordFailed": "Không thể đặt lại mật khẩu",
+    "errorTokenExpired": "Liên kết xác minh đã hết hạn. Vui lòng yêu cầu liên kết mới.",
+    "errorInvalidToken": "Liên kết xác minh không hợp lệ.",
+    "errorUserNotFound": "Không tìm thấy tài khoản tương ứng.",
+    "errorEmailExists": "Email này đã được đăng ký."
   },
   "menu": {
     "home": "Trang chủ",

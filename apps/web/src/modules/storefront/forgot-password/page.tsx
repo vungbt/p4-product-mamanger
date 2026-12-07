@@ -1,11 +1,11 @@
 import { Alert, Button, Form, FormField, FormSubmit, Input, useAppForm } from '@itclabs/react-ui';
 import { useAuthPostRequestPasswordReset } from '@p4/api-sdk/react';
-import { getErrorMessage } from '@p4/api-sdk/shared';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import * as v from 'valibot';
 import { ROUTES } from '@/constants/constants';
+import { resolveAuthError } from '@/libraries/auth-error';
 
 export default function ForgotPasswordPage() {
   const { t } = useTranslation();
@@ -14,27 +14,34 @@ export default function ForgotPasswordPage() {
 
   const requestResetMutation = useAuthPostRequestPasswordReset();
 
-  const schema = useMemo(
-    () => ({
+  const { fieldSchemas, formSchema } = useMemo(() => {
+    const fields = {
       email: v.pipe(v.string(), v.trim(), v.email(t('auth.emailInvalid'))),
-    }),
-    [t],
-  );
+    };
+    return {
+      fieldSchemas: fields,
+      formSchema: v.object(fields),
+    };
+  }, [t]);
 
   const form = useAppForm({
     defaultValues: { email: '' },
+    validators: {
+      onSubmit: formSchema,
+    },
     onSubmit: async ({ value }) => {
       setSubmitError(undefined);
+      const parsed = v.parse(formSchema, value);
       try {
         await requestResetMutation.mutateAsync({
           body: {
-            email: value.email.trim(),
+            email: parsed.email,
             redirectTo: `${window.location.origin}${ROUTES.storefront.resetPassword}`,
           },
         });
         setSubmitted(true);
       } catch (error) {
-        setSubmitError(getErrorMessage(error, t('auth.forgotPasswordFailed')));
+        setSubmitError(resolveAuthError(error, t('auth.forgotPasswordFailed'), t));
       }
     },
   });
@@ -50,7 +57,7 @@ export default function ForgotPasswordPage() {
         {submitted ? (
           <Alert tone="info">{t('auth.forgotPasswordSentNeutral')}</Alert>
         ) : (
-          <Form form={form} schema={schema} className="grid gap-4">
+          <Form form={form} schema={fieldSchemas} className="grid gap-4">
             {submitError ? <Alert tone="danger">{submitError}</Alert> : null}
             <FormField name="email" label={t('auth.email')} required className="mb-0">
               <Input
