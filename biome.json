@@ -77,7 +77,7 @@
       }
     },
     {
-      "includes": ["apps/web/src/**", "apps/stay/web/src/**"],
+      "includes": ["apps/web/src/**"],
       "linter": {
         "rules": {
           "style": {

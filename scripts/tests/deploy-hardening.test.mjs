@@ -155,7 +155,7 @@ function deploy(target, overrides = {}, followUp = false) {
   }
 }
 
-for (const target of ['p4-api', 'stay-api']) {
+for (const target of ['p4-api']) {
   test(`${target}: stdin-reading backup cannot swallow deploy; verifies new image`, () => {
     const result = deploy(target);
     assert.equal(result.status, 0, result.stderr);

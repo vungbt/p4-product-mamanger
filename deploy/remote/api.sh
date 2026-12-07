@@ -17,15 +17,6 @@ case "$target" in
     cron='30 3 * * *'
     services=(api worker)
     ;;
-  stay-api)
-    project=stay
-    file=docker-compose.stay.yml
-    env_file=.env.stay.prod
-    port=3011
-    backup=stay-db-backup.sh
-    cron='15 3 * * *'
-    services=(api)
-    ;;
   *) echo "Unknown API target: $target" >&2; exit 1 ;;
 esac
 cd "$root"
