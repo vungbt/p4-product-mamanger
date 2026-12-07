@@ -88,29 +88,6 @@ export function variantDiff(rows: VariantRow[], baseline: ProductVariant[]) {
   });
 }
 
-export type VariantColorOption = { value: string; label: string; color: string };
-
-function normalizeColor(value: string) {
-  return value.trim().normalize('NFD').replace(/\p{M}/gu, '').replace(/[đĐ]/g, 'd').toLowerCase();
-}
-
-export function matchVariantColor(value: string, options: readonly VariantColorOption[]) {
-  const normalized = normalizeColor(value);
-  return options.find((option) =>
-    [option.value, option.label].some((candidate) => normalizeColor(candidate) === normalized),
-  );
-}
-
-export function customVariantColor(value: string): VariantColorOption {
-  return {
-    value,
-    label: value,
-    color: /^#(?:[\da-f]{3}|[\da-f]{4}|[\da-f]{6}|[\da-f]{8})$/i.test(value)
-      ? value
-      : 'var(--color-muted)',
-  };
-}
-
 // Dialog submissions replace one row without generating other combinations.
 export function saveVariantRow(rows: VariantRow[], value: VariantRow): VariantRow[] {
   const next = saveCollectionRow(rows, value, (row) => row.key);

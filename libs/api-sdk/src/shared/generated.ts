@@ -13763,6 +13763,7 @@ export type webhooks = Record<string, never>;
 export interface components {
   schemas: {
     AbilityRule: {
+      /** @description Hành động. */
       action:
         | 'read'
         | 'write'
@@ -13773,10 +13774,13 @@ export interface components {
         | 'export'
         | '*'
         | ('*' | 'export' | 'manage' | 'moderate' | 'publish' | 'read' | 'reply' | 'write')[];
+      /** @description Điều kiện CASL giới hạn bản ghi được áp dụng. */
       conditions?: {
         [key: string]: components['schemas']['JsonValue'];
       };
+      /** @description true là luật cấm (cannot). */
       inverted?: boolean;
+      /** @description Tiêu đề. */
       subject:
         | 'System'
         | 'Staff'
@@ -13822,15 +13826,20 @@ export interface components {
     /** @enum {string} */
     AccountStatus: 'active' | 'blocked' | 'closed';
     Address: {
+      /** @description Tỉnh/thành phố. */
       city: string;
+      /** @description Họ tên người nhận. */
       fullName: string;
       /**
        * Format: uuid
        * @description Định danh UUID.
        */
       id: string;
+      /** @description Bản ghi mặc định. */
       isDefault: boolean;
+      /** @description Địa chỉ (số nhà, đường). */
       line1: string;
+      /** @description Số điện thoại. */
       phone: string;
       /**
        * Format: uuid
@@ -13849,28 +13858,36 @@ export interface components {
       message: string;
     };
     Auth_Account: {
+      /** @description Access token của nhà cung cấp OAuth. */
       accessToken?: string;
       /**
        * Format: date-time
        * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
        */
       accessTokenExpiresAt?: string;
+      /** @description ID tài khoản phía nhà cung cấp. */
       accountId: string;
       /**
        * Format: date-time
        * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
        */
       createdAt: string;
+      /** @description Định danh bản ghi. */
       readonly id: string;
+      /** @description ID token của nhà cung cấp OAuth. */
       idToken?: string;
+      /** @description Mật khẩu. */
       password?: string;
+      /** @description Nhà cung cấp đăng nhập (credential, google…). */
       providerId: string;
+      /** @description Refresh token (chỉ route JWT cũ). */
       refreshToken?: string;
       /**
        * Format: date-time
        * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
        */
       refreshTokenExpiresAt?: string;
+      /** @description Quyền OAuth đã cấp. */
       scope?: string;
       /**
        * Format: date-time
@@ -13899,13 +13916,16 @@ export interface components {
        * @description Định danh UUID.
        */
       readonly id: string;
+      /** @description Địa chỉ IP của phiên. */
       ipAddress?: string;
+      /** @description Token phiên Better Auth. */
       token: string;
       /**
        * Format: date-time
        * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
        */
       updatedAt: string;
+      /** @description User-Agent của trình duyệt. */
       userAgent?: string;
       /**
        * Format: uuid
@@ -13914,24 +13934,36 @@ export interface components {
       userId: string;
     };
     Auth_User: {
-      /** @default active */
+      /**
+       * @description Trạng thái tài khoản.
+       * @default active
+       */
       readonly accountStatus: string;
       /**
        * Format: date-time
        * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
        */
       createdAt: string;
+      /** @description Địa chỉ email. */
       email: string;
-      /** @default false */
+      /**
+       * @description Email đã xác minh.
+       * @default false
+       */
       readonly emailVerified: boolean;
       /**
        * Format: uuid
        * @description Định danh UUID.
        */
       readonly id: string;
+      /** @description Ảnh đính kèm; null nếu không có. */
       image?: string;
+      /** @description Tên hiển thị. */
       name: string;
-      /** @default user */
+      /**
+       * @description Vai trò.
+       * @default user
+       */
       readonly role: string;
       /**
        * Format: date-time
@@ -13950,13 +13982,16 @@ export interface components {
        * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
        */
       expiresAt: string;
+      /** @description Định danh bản ghi. */
       readonly id: string;
+      /** @description Đối tượng cần xác minh (email…). */
       identifier: string;
       /**
        * Format: date-time
        * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
        */
       updatedAt: string;
+      /** @description Giá trị cần xác minh (Better Auth). */
       value: string;
     };
     CancellationRequest: {
@@ -13970,58 +14005,81 @@ export interface components {
        * @description Định danh UUID.
        */
       id: string;
+      /** @description Các dòng chi tiết. */
       items: components['schemas']['OrderQuantityInput'][];
       /**
        * Format: uuid
        * @description Định danh UUID.
        */
       orderId: string;
+      /** @description Lý do do người dùng nhập. */
       reason: string;
+      /** @description Ghi chú xử lý của nhân viên; null khi chưa xử lý. */
       resolution: string | null;
-      /** @enum {string} */
+      /**
+       * @description Trạng thái (giá trị trong enum).
+       * @enum {string}
+       */
       status: 'approved' | 'rejected' | 'requested';
       /**
        * Format: uuid
        * @description Định danh UUID.
        */
       userId: string;
+      /** @description Số phiên bản bản ghi, tăng mỗi lần ghi; gửi lại qua expectedVersion để tránh ghi đè. */
       version: number;
     };
     Cart: {
+      /** @description Mã tiền tệ ISO 4217; hiện luôn là VND. */
       currency: string;
       /**
        * Format: uuid
        * @description Định danh UUID.
        */
       id: string;
+      /** @description Các dòng chi tiết. */
       items: components['schemas']['CartItem'][];
+      /** @description Tổng tiền hàng trước phí vận chuyển và giảm giá, số nguyên VND. */
       subtotal: number;
+      /** @description Số phiên bản bản ghi, tăng mỗi lần ghi; gửi lại qua expectedVersion để tránh ghi đè. */
       version: number;
     };
     CartItem: {
+      /** @description Số lượng còn bán được = onHand − reserved. */
       available: number;
+      /** @description Màu của biến thể; "default" khi sản phẩm không chia màu. */
       color: string;
       /**
        * Format: uuid
        * @description Định danh UUID.
        */
       id: string;
+      /** @description ID sản phẩm (cột STRING, không bắt buộc UUID). */
       productId: string | null;
+      /** @description Tên sản phẩm tại thời điểm tạo dòng (snapshot). */
       productName: string;
+      /** @description Slug sản phẩm để dựng link. */
       productSlug: string | null;
+      /** @description Số lượng. */
       quantity: number;
+      /** @description Kích cỡ của biến thể (S, M, L…); "default" khi sản phẩm không chia size. */
       size: string;
+      /** @description Mã SKU duy nhất của biến thể. */
       sku: string;
+      /** @description URL ảnh đại diện; chuỗi rỗng nếu không có. */
       thumbnailUrl: string;
+      /** @description Đơn giá tại thời điểm tạo dòng, số nguyên VND. */
       unitPrice: number;
       /**
        * Format: uuid
        * @description Định danh UUID.
        */
       variantId: string;
+      /** @description Cảnh báo của dòng (hết hàng, đổi giá…); rỗng nếu không có. */
       warnings: components['schemas']['CartWarning'][];
     };
     CartLineInput: {
+      /** @description Số lượng. */
       quantity: number;
       /**
        * Format: uuid
@@ -14032,18 +14090,24 @@ export interface components {
     /** @enum {string} */
     CartWarning: 'insufficient_stock' | 'price_changed' | 'unavailable';
     Category: {
+      /** @description Mô tả. */
       description: string;
       /**
        * Format: uuid
        * @description Định danh UUID.
        */
       id: string;
+      /** @description Tên hiển thị. */
       name: string;
+      /** @description Slug duy nhất dùng trong URL. */
       slug: string;
     };
     CategoryInput: {
+      /** @description Mô tả. */
       description?: string;
+      /** @description Tên hiển thị. */
       name: string;
+      /** @description Slug duy nhất dùng trong URL. */
       slug: string;
     };
     CheckoutQuote: {
@@ -14052,8 +14116,10 @@ export interface components {
        * @description Định danh UUID.
        */
       addressId: string | null;
+      /** @description Mã tiền tệ ISO 4217; hiện luôn là VND. */
       currency: string;
       discount: components['schemas']['DiscountResult'];
+      /** @description Số tiền được giảm, số nguyên VND. */
       discountAmount: number;
       /**
        * Format: date-time
@@ -14065,16 +14131,27 @@ export interface components {
        * @description Định danh UUID.
        */
       id: string;
+      /** @description Các dòng chi tiết. */
       items: components['schemas']['QuoteItemSnapshot'][];
+      /** @description Phiên bản chính sách đã áp dụng. */
       policyVersion: number;
+      /** @description Thời gian giữ hàng cho đơn chưa thanh toán (giây). */
       reservationTtlSeconds: number;
+      /** @description Số ngày được yêu cầu trả/đổi sau khi giao. */
       returnWindowDays: number;
       shipping: components['schemas']['ShippingQuote'];
+      /** @description Địa chỉ giao hàng tại thời điểm đặt (snapshot). */
       shippingAddress: components['schemas']['ShippingAddressInput'];
+      /** @description Phí vận chuyển, số nguyên VND. */
       shippingFee: number;
-      /** @enum {string} */
+      /**
+       * @description Trạng thái (giá trị trong enum).
+       * @enum {string}
+       */
       status: 'active' | 'consumed' | 'expired';
+      /** @description Tổng tiền hàng trước phí vận chuyển và giảm giá, số nguyên VND. */
       subtotal: number;
+      /** @description Tổng phải trả = subtotal − discountAmount + shippingFee, số nguyên VND. */
       total: number;
     };
     CheckoutQuoteSnapshot: {
@@ -14083,23 +14160,37 @@ export interface components {
        * @description Định danh UUID.
        */
       addressId: string | null;
+      /** @description Mã tiền tệ ISO 4217; hiện luôn là VND. */
       currency: string;
       discount: components['schemas']['DiscountResult'];
+      /** @description Số tiền được giảm, số nguyên VND. */
       discountAmount: number;
+      /** @description Các dòng chi tiết. */
       items: components['schemas']['QuoteItemSnapshot'][];
+      /** @description Phiên bản chính sách đã áp dụng. */
       policyVersion: number;
+      /** @description Thời gian giữ hàng cho đơn chưa thanh toán (giây). */
       reservationTtlSeconds: number;
+      /** @description Số ngày được yêu cầu trả/đổi sau khi giao. */
       returnWindowDays: number;
       shipping: components['schemas']['ShippingQuote'];
+      /** @description Địa chỉ giao hàng tại thời điểm đặt (snapshot). */
       shippingAddress: components['schemas']['ShippingAddressInput'];
+      /** @description Phí vận chuyển, số nguyên VND. */
       shippingFee: number;
+      /** @description Tổng tiền hàng trước phí vận chuyển và giảm giá, số nguyên VND. */
       subtotal: number;
+      /** @description Tổng phải trả = subtotal − discountAmount + shippingFee, số nguyên VND. */
       total: number;
     };
     CommerceSettings: {
+      /** @description Thời hạn hiệu lực của báo giá checkout (giây). */
       quoteTtlSeconds: number;
+      /** @description Thời gian giữ hàng cho đơn chưa thanh toán (giây). */
       reservationTtlSeconds: number;
+      /** @description Số ngày được yêu cầu trả/đổi sau khi giao. */
       returnWindowDays: number;
+      /** @description Số phiên bản bản ghi, tăng mỗi lần ghi; gửi lại qua expectedVersion để tránh ghi đè. */
       version: number;
     };
     ContentBlock:
@@ -14125,7 +14216,9 @@ export interface components {
           type: 'link';
         };
     ContentEntry: {
+      /** @description Nội dung dạng danh sách block. */
       body: components['schemas']['ContentBlock'][];
+      /** @description Đoạn tóm tắt. */
       excerpt: string;
       /**
        * Format: uuid
@@ -14143,17 +14236,24 @@ export interface components {
        * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
        */
       scheduledAt: string | null;
+      /** @description Mô tả SEO. */
       seoDescription: string;
+      /** @description Tiêu đề SEO; trống thì dùng tên. */
       seoTitle: string;
+      /** @description Slug duy nhất dùng trong URL. */
       slug: string;
+      /** @description Trạng thái (giá trị trong enum). */
       status: components['schemas']['ContentStatus'];
+      /** @description ID danh mục/tag bài viết. */
       taxonomyIds: string[];
       /**
        * Format: uuid
        * @description Định danh UUID.
        */
       thumbnailFileId: string | null;
+      /** @description Tiêu đề. */
       title: string;
+      /** @description Số phiên bản bản ghi, tăng mỗi lần ghi; gửi lại qua expectedVersion để tránh ghi đè. */
       version: number;
     };
     /** @enum {string} */
@@ -14161,7 +14261,9 @@ export interface components {
     /** @enum {string} */
     ContentStatus: 'archived' | 'draft' | 'published' | 'scheduled';
     Coupon: {
+      /** @description Danh sách ID danh mục áp dụng; rỗng là mọi danh mục. */
       categoryIds?: string[];
+      /** @description Mã giảm giá khách nhập, viết hoa. */
       code: string;
       /**
        * Format: date-time
@@ -14173,9 +14275,13 @@ export interface components {
        * @description Định danh UUID.
        */
       id: string;
+      /** @description Đang bật. */
       isActive: boolean;
+      /** @description Mức giảm tối đa (VND); null nếu không giới hạn. */
       maxDiscount?: number | null;
+      /** @description Giá trị đơn tối thiểu để áp dụng (VND). */
       minOrderAmount: number;
+      /** @description Số lượt dùng tối đa mỗi khách; null nếu không giới hạn. */
       perUserLimit?: number | null;
       /**
        * Format: date-time
@@ -14183,22 +14289,33 @@ export interface components {
        */
       startsAt?: string | null;
       type: components['schemas']['CouponType'];
+      /** @description Tổng số lượt dùng tối đa; null nếu không giới hạn. */
       usageLimit?: number | null;
+      /** @description Số lượt đã dùng. */
       usedCount: number;
+      /** @description Giá trị giảm: phần trăm khi type=percent, số tiền VND khi type=fixed. */
       value: number;
+      /** @description Danh sách ID biến thể áp dụng; rỗng là mọi biến thể. */
       variantIds?: string[];
+      /** @description Số phiên bản bản ghi, tăng mỗi lần ghi; gửi lại qua expectedVersion để tránh ghi đè. */
       version?: number;
     };
     /** @enum {string} */
     CouponType: 'fixed' | 'percent';
     DashboardStats: {
+      /** @description Số sản phẩm dưới ngưỡng tồn thấp. */
       lowStockProducts: components['schemas']['Product'][];
+      /** @description Số đơn hàng trong kỳ. */
       orderCount: number;
+      /** @description Doanh thu trong kỳ (VND). */
       totalRevenue: number;
     };
     DiscountResult: {
+      /** @description Phần giảm giá phân bổ cho từng dòng, cùng thứ tự với items (VND). */
       allocations: number[];
+      /** @description Số tiền, số nguyên VND. */
       amount: number;
+      /** @description Mã giảm giá đã áp dụng; null nếu giảm giá từ khuyến mãi. */
       code: string | null;
       /**
        * Format: uuid
@@ -14210,6 +14327,7 @@ export interface components {
        * @description Định danh UUID.
        */
       promotionId: string | null;
+      /** @description Phiên bản quy tắc đã áp dụng. */
       ruleVersion: number | null;
     };
     ExchangeLine: {
@@ -14218,6 +14336,7 @@ export interface components {
        * @description Định danh UUID.
        */
       orderItemId: string;
+      /** @description Số lượng. */
       quantity: number;
       /**
        * Format: uuid
@@ -14231,19 +14350,23 @@ export interface components {
        * @description Định danh UUID.
        */
       id: string;
+      /** @description Các dòng chi tiết. */
       items: components['schemas']['ExchangeLine'][];
       /**
        * Format: uuid
        * @description Định danh UUID.
        */
       orderId: string;
+      /** @description Số tiền hoàn ban đầu trước khi điều chỉnh (VND). */
       originalRefundAmount: number | null;
+      /** @description Chênh lệch giá giữa hàng đổi và hàng gốc (VND); dương là khách trả thêm. */
       priceDifference: number | null;
       /**
        * Format: uuid
        * @description Định danh UUID.
        */
       quoteId: string | null;
+      /** @description Lý do do người dùng nhập. */
       reason: string;
       /**
        * Format: uuid
@@ -14260,14 +14383,19 @@ export interface components {
        * @description Định danh UUID.
        */
       returnId: string;
-      /** @enum {string} */
+      /**
+       * @description Cách xử lý chênh lệch giá khi đổi hàng.
+       * @enum {string}
+       */
       settlementPolicy: 'refund_and_repurchase';
+      /** @description Trạng thái (giá trị trong enum). */
       status: components['schemas']['ExchangeStatus'];
       /**
        * Format: uuid
        * @description Định danh UUID.
        */
       userId: string;
+      /** @description Số phiên bản bản ghi, tăng mỗi lần ghi; gửi lại qua expectedVersion để tránh ghi đè. */
       version: number;
     };
     /** @enum {string} */
@@ -14281,6 +14409,7 @@ export interface components {
       | 'requested'
       | 'return_received';
     FulfillmentShipment: {
+      /** @description Đơn vị vận chuyển. */
       carrier: string | null;
       /**
        * Format: date-time
@@ -14293,6 +14422,7 @@ export interface components {
        * @description Định danh UUID.
        */
       id: string;
+      /** @description Các dòng chi tiết. */
       items: {
         /**
          * Format: uuid
@@ -14316,7 +14446,9 @@ export interface components {
        * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
        */
       shippedAt: string | null;
+      /** @description Mã vận đơn của đơn vị vận chuyển. */
       trackingCode: string | null;
+      /** @description Số phiên bản bản ghi, tăng mỗi lần ghi; gửi lại qua expectedVersion để tránh ghi đè. */
       version: number;
     };
     /** @enum {string} */
@@ -14332,15 +14464,20 @@ export interface components {
       | 'ready_for_pickup'
       | 'returned';
     InventoryBalance: {
+      /** @description Số lượng còn bán được = onHand − reserved. */
       available: number;
+      /** @description Mã vạch của biến thể; null nếu chưa có. */
       barcode: string | null;
+      /** @description Màu của biến thể; "default" khi sản phẩm không chia màu. */
       color: string;
       /**
        * Format: uuid
        * @description Định danh UUID.
        */
       id: string;
+      /** @description Danh sách ID ảnh, theo thứ tự hiển thị. */
       imageIds: string[];
+      /** @description Danh sách ảnh theo thứ tự hiển thị. */
       images?: {
         /**
          * Format: uuid
@@ -14350,15 +14487,26 @@ export interface components {
         storageId: string;
         url: string;
       }[];
+      /** @description Bản ghi mặc định. */
       isDefault: boolean;
+      /** @description Tồn thực tế trong kho. */
       onHand: number;
+      /** @description Giá bán, số nguyên VND. */
       price: number;
+      /** @description ID sản phẩm (cột STRING, không bắt buộc UUID). */
       productId: string;
+      /** @description Số lượng đang giữ cho đơn chưa hoàn tất. */
       reserved: number;
+      /** @description Kích cỡ của biến thể (S, M, L…); "default" khi sản phẩm không chia size. */
       size: string;
+      /** @description Mã SKU duy nhất của biến thể. */
       sku: string;
-      /** @enum {string} */
+      /**
+       * @description Trạng thái (giá trị trong enum).
+       * @enum {string}
+       */
       status: 'active' | 'inactive';
+      /** @description Số phiên bản bản ghi, tăng mỗi lần ghi; gửi lại qua expectedVersion để tránh ghi đè. */
       version: number;
     };
     /** @enum {string} */
@@ -14372,11 +14520,14 @@ export interface components {
       | 'return';
     JsonValue: JsonValue;
     LoginResponse: {
+      /** @description Refresh token (chỉ route JWT cũ). */
       refreshToken: string;
+      /** @description Access token JWT (route cũ). */
       token: string;
       user: components['schemas']['User'];
     };
     MerchandisingEntry: {
+      /** @description Đang bật. */
       active: boolean;
       /**
        * Format: date-time
@@ -14388,6 +14539,7 @@ export interface components {
        * @description Định danh UUID.
        */
       id: string;
+      /** @description Khoá định danh. */
       key: string;
       payload: components['schemas']['MerchandisingPayload'];
       /**
@@ -14395,6 +14547,7 @@ export interface components {
        * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
        */
       startsAt: string | null;
+      /** @description Số phiên bản bản ghi, tăng mỗi lần ghi; gửi lại qua expectedVersion để tránh ghi đè. */
       version: number;
     };
     MerchandisingPayload:
@@ -14437,18 +14590,24 @@ export interface components {
           }[];
         };
     NavigationItem: {
+      /** @description Menu con. */
       children: components['schemas']['NavigationItem'][];
+      /** @description Đường dẫn khi bấm. */
       href: string;
+      /** @description Định danh bản ghi. */
       id: string;
+      /** @description Nhãn hiển thị. */
       label: string;
     };
     Notification: {
+      /** @description Nội dung thông báo. */
       body: string;
       /**
        * Format: date-time
        * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
        */
       createdAt: string;
+      /** @description Đường dẫn khi bấm. */
       href: string;
       /**
        * Format: uuid
@@ -14460,80 +14619,118 @@ export interface components {
        * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
        */
       readAt: string | null;
+      /** @description Tiêu đề. */
       title: string;
+      /** @description Mã sự kiện, ví dụ order.placed. */
       type: string;
     };
     NotificationPreferences: {
+      /** @description Nhận email khuyến mãi. */
       marketingEmail: boolean;
+      /** @description Nhận email báo còn hàng. */
       stockEmail: boolean;
+      /** @description Nhận email giao dịch (đơn hàng, thanh toán). */
       transactionalEmail: boolean;
+      /** @description Số phiên bản bản ghi, tăng mỗi lần ghi; gửi lại qua expectedVersion để tránh ghi đè. */
       version: number;
     };
     Order: {
+      /** @description Mã giảm giá đã áp dụng; null nếu không có. */
       coupon?: components['schemas']['OrderCouponInfo'] | null;
       /**
        * Format: date-time
        * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
        */
       createdAt: string;
+      /** @description Mã tiền tệ ISO 4217; hiện luôn là VND. */
       currency?: string;
+      /** @description Số tiền được giảm, số nguyên VND. */
       discountAmount: number;
       /**
        * Format: uuid
        * @description Định danh UUID.
        */
       id: string;
+      /** @description Các dòng chi tiết. */
       items: components['schemas']['OrderItem'][];
-      /** @enum {string} */
+      /**
+       * @description Trạng thái vòng đời tài khoản.
+       * @enum {string}
+       */
       lifecycleStatus?:
         | 'cancelled'
         | 'completed'
         | 'confirmed'
         | 'pending_confirmation'
         | 'processing';
+      /** @description Thanh toán gần nhất của đơn; null nếu chưa có. */
       payment?: components['schemas']['Payment'] | null;
+      /** @description Vận đơn gần nhất; null nếu chưa có. */
       shipment?: components['schemas']['Shipment'] | null;
+      /** @description Địa chỉ giao hàng tại thời điểm đặt (snapshot). */
       shippingAddress?: components['schemas']['ShippingAddressInput'] | null;
+      /** @description Phí vận chuyển, số nguyên VND. */
       shippingFee: number;
+      /** @description Báo giá đã chốt lúc đặt hàng; null với đơn cũ. */
       snapshot?: components['schemas']['CheckoutQuoteSnapshot'] | null;
+      /** @description Trạng thái (giá trị trong enum). */
       status: components['schemas']['OrderStatus'];
+      /** @description Tổng tiền hàng trước phí vận chuyển và giảm giá, số nguyên VND. */
       subtotal: number;
+      /** @description Tổng phải trả = subtotal − discountAmount + shippingFee, số nguyên VND. */
       total: number;
+      /** @description Email của khách. */
       userEmail: string;
       /**
        * Format: uuid
        * @description Định danh UUID.
        */
       userId: string;
+      /** @description Số phiên bản bản ghi, tăng mỗi lần ghi; gửi lại qua expectedVersion để tránh ghi đè. */
       version?: number;
     };
     OrderCouponInfo: {
+      /** @description Mã giảm giá đã áp dụng. */
       code: string;
       /**
        * Format: uuid
        * @description Định danh UUID.
        */
       couponId: string;
+      /** @description Số tiền được giảm, số nguyên VND. */
       discountAmount: number;
     };
     OrderItem: {
+      /** @description Số lượng đã huỷ của dòng. */
       cancelledQuantity?: number;
+      /** @description Màu của biến thể; "default" khi sản phẩm không chia màu. */
       color?: string;
+      /** @description Số tiền được giảm, số nguyên VND. */
       discountAmount?: number;
+      /** @description Số lượng đã giao cho đơn vị vận chuyển. */
       fulfilledQuantity?: number;
       /**
        * Format: uuid
        * @description Định danh UUID.
        */
       id?: string;
+      /** @description Thành tiền của dòng = unitPrice × quantity, chưa trừ giảm giá (giảm giá tính ở cấp đơn), số nguyên VND. */
       lineTotal?: number;
+      /** @description ID sản phẩm (cột STRING, không bắt buộc UUID). */
       productId: string;
+      /** @description Tên sản phẩm tại thời điểm tạo dòng (snapshot). */
       productName: string;
+      /** @description Số lượng. */
       quantity: number;
+      /** @description Số lượng đã nhận trả. */
       returnedQuantity?: number;
+      /** @description Kích cỡ của biến thể (S, M, L…); "default" khi sản phẩm không chia size. */
       size?: string;
+      /** @description Mã SKU duy nhất của biến thể. */
       sku?: string;
+      /** @description URL ảnh đại diện; chuỗi rỗng nếu không có. */
       thumbnailUrl?: string;
+      /** @description Đơn giá tại thời điểm tạo dòng, số nguyên VND. */
       unitPrice: number;
       /**
        * Format: uuid
@@ -14554,6 +14751,7 @@ export interface components {
        * @description Định danh UUID.
        */
       orderItemId: string;
+      /** @description Số lượng. */
       quantity: number;
     };
     /** @enum {string} */
@@ -14569,8 +14767,11 @@ export interface components {
       totalPages: number;
     };
     Payment: {
+      /** @description Số tiền, số nguyên VND. */
       amount: number;
+      /** @description URL trang thanh toán của nhà cung cấp; chuyển khách tới đây. */
       checkoutUrl?: string;
+      /** @description Mã giao dịch phía nhà cung cấp. */
       externalId?: string | null;
       /**
        * Format: uuid
@@ -14588,11 +14789,15 @@ export interface components {
        */
       paidAt?: string | null;
       provider: components['schemas']['PaymentProvider'];
+      /** @description Trạng thái (giá trị trong enum). */
       status: components['schemas']['PaymentStatus'];
     };
     PaymentAttempt: {
+      /** @description Số tiền, số nguyên VND. */
       amount: number;
+      /** @description URL trang thanh toán của nhà cung cấp; chuyển khách tới đây. */
       checkoutUrl: string | null;
+      /** @description Mã tiền tệ ISO 4217; hiện luôn là VND. */
       currency: string;
       /**
        * Format: date-time
@@ -14615,9 +14820,14 @@ export interface components {
        */
       paidAt: string | null;
       provider: components['schemas']['PaymentProvider'];
-      /** @enum {string} */
+      /**
+       * @description Kết quả đối soát với nhà cung cấp.
+       * @enum {string}
+       */
       reconciliation: 'duplicate_charge' | 'late_paid' | 'matched' | 'mismatch' | 'unreconciled';
+      /** @description Trạng thái (giá trị trong enum). */
       status: components['schemas']['PaymentAttemptStatus'];
+      /** @description Số phiên bản bản ghi, tăng mỗi lần ghi; gửi lại qua expectedVersion để tránh ghi đè. */
       version: number;
     };
     /** @enum {string} */
@@ -14627,7 +14837,9 @@ export interface components {
     /** @enum {string} */
     PaymentStatus: 'failed' | 'paid' | 'pending';
     Product: {
+      /** @description Thương hiệu. */
       brand: string;
+      /** @description Hướng dẫn bảo quản. */
       careInstructions: string;
       /** @description Danh mục nhúng để hiển thị; null khi sản phẩm không thuộc danh mục. */
       category?: components['schemas']['Category'] | null;
@@ -14641,21 +14853,28 @@ export interface components {
        * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
        */
       createdAt: string;
+      /** @description Mô tả. */
       description: string;
+      /** @description Định danh bản ghi. */
       id: string;
       /** @description Gallery có thứ tự sortOrder, không lặp ảnh đại diện; mỗi ảnh gồm id, fileId, storageId và url. */
       images?: components['schemas']['ProductImage'][];
+      /** @description Chất liệu. */
       material: string;
+      /** @description Tên hiển thị. */
       name: string;
       /** @description Giá cơ sở của sản phẩm, số nguyên VND. Đồng bộ tồn kho cập nhật về giá thấp nhất của SKU active; filter giá và facets luôn dùng giá SKU, không dùng trực tiếp trường này. */
       price: number;
+      /** @description Mô tả SEO. */
       seoDescription: string;
+      /** @description Tiêu đề SEO; trống thì dùng tên. */
       seoTitle: string;
       /**
        * Format: uuid
        * @description Định danh UUID.
        */
       sizeGuideId: string | null;
+      /** @description Slug duy nhất dùng trong URL. */
       slug: string;
       /** @description Trạng thái xuất bản draft/active/inactive/archived. Storefront list chỉ trả active và có ít nhất một SKU active đủ điều kiện lọc. */
       status: components['schemas']['ProductPublicationStatus'];
@@ -14683,6 +14902,7 @@ export interface components {
        * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
        */
       updatedAt: string;
+      /** @description Số phiên bản bản ghi, tăng mỗi lần ghi; gửi lại qua expectedVersion để tránh ghi đè. */
       version: number;
     };
     ProductImage: {
@@ -14696,8 +14916,11 @@ export interface components {
        * @description Định danh UUID.
        */
       id: string;
+      /** @description Thứ tự hiển thị, nhỏ đứng trước. */
       sortOrder: number;
+      /** @description Khoá file trong storage (chuỗi, không phải UUID). */
       storageId: string;
+      /** @description URL truy cập file. */
       url: string;
     };
     /** @enum {string} */
@@ -14745,8 +14968,11 @@ export interface components {
       version: number;
     };
     ProductVariantChanges: {
+      /** @description Biến thể cần tạo mới. */
       create?: components['schemas']['VariantInput'][];
+      /** @description ID biến thể cần xoá. */
       delete?: string[];
+      /** @description Biến thể cần cập nhật. */
       update?: {
         barcode?: string | null;
         color?: string;
@@ -14763,6 +14989,7 @@ export interface components {
       }[];
     };
     Promotion: {
+      /** @description Danh sách ID danh mục áp dụng; rỗng là mọi danh mục. */
       categoryIds: string[];
       /**
        * Format: date-time
@@ -14774,10 +15001,15 @@ export interface components {
        * @description Định danh UUID.
        */
       id: string;
+      /** @description Đang bật. */
       isActive: boolean;
+      /** @description Mức giảm tối đa (VND); null nếu không giới hạn. */
       maxDiscount: number | null;
+      /** @description Giá trị đơn tối thiểu để áp dụng (VND). */
       minOrderAmount: number;
+      /** @description Tên hiển thị. */
       name: string;
+      /** @description Độ ưu tiên. */
       priority: number;
       /**
        * Format: date-time
@@ -14785,8 +15017,11 @@ export interface components {
        */
       startsAt: string | null;
       type: components['schemas']['CouponType'];
+      /** @description Giá trị giảm: phần trăm khi type=percent, số tiền VND khi type=fixed. */
       value: number;
+      /** @description Danh sách ID biến thể áp dụng; rỗng là mọi biến thể. */
       variantIds: string[];
+      /** @description Số phiên bản bản ghi, tăng mỗi lần ghi; gửi lại qua expectedVersion để tránh ghi đè. */
       version: number;
     };
     QuoteItemSnapshot: {
@@ -14795,15 +15030,25 @@ export interface components {
        * @description Định danh UUID.
        */
       categoryId: string | null;
+      /** @description Màu của biến thể; "default" khi sản phẩm không chia màu. */
       color: string;
+      /** @description Số tiền được giảm, số nguyên VND. */
       discountAmount: number;
+      /** @description Thành tiền của dòng = unitPrice × quantity, chưa trừ giảm giá (giảm giá tính ở cấp đơn), số nguyên VND. */
       lineTotal: number;
+      /** @description ID sản phẩm (cột STRING, không bắt buộc UUID). */
       productId: string;
+      /** @description Tên sản phẩm tại thời điểm tạo dòng (snapshot). */
       productName: string;
+      /** @description Số lượng. */
       quantity: number;
+      /** @description Kích cỡ của biến thể (S, M, L…); "default" khi sản phẩm không chia size. */
       size: string;
+      /** @description Mã SKU duy nhất của biến thể. */
       sku: string;
+      /** @description URL ảnh đại diện; chuỗi rỗng nếu không có. */
       thumbnailUrl: string;
+      /** @description Đơn giá tại thời điểm tạo dòng, số nguyên VND. */
       unitPrice: number;
       /**
        * Format: uuid
@@ -14812,24 +15057,28 @@ export interface components {
       variantId: string;
     };
     Refund: {
+      /** @description Số tiền, số nguyên VND. */
       amount: number;
       /**
        * Format: uuid
        * @description Định danh UUID.
        */
       attemptId: string | null;
+      /** @description Lần thử thanh toán, bắt đầu từ 1. */
       attemptNumber: number;
       /**
        * Format: date-time
        * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
        */
       createdAt: string;
+      /** @description Mã giao dịch phía nhà cung cấp. */
       externalId: string | null;
       /**
        * Format: uuid
        * @description Định danh UUID.
        */
       id: string;
+      /** @description Mã tham chiếu do nhân viên nhập khi xác nhận thủ công. */
       manualReference: string | null;
       /**
        * Format: uuid
@@ -14842,13 +15091,16 @@ export interface components {
        */
       paymentId: string;
       processingStatus: components['schemas']['RefundAttemptStatus'];
+      /** @description Lý do do người dùng nhập. */
       reason?: string | null;
       /**
        * Format: uuid
        * @description Định danh UUID.
        */
       returnId: string | null;
+      /** @description Trạng thái (giá trị trong enum). */
       status: components['schemas']['RefundStatus'];
+      /** @description Số phiên bản bản ghi, tăng mỗi lần ghi; gửi lại qua expectedVersion để tránh ghi đè. */
       version: number;
     };
     /** @enum {string} */
@@ -14856,6 +15108,7 @@ export interface components {
     /** @enum {string} */
     RefundStatus: 'completed' | 'failed' | 'pending';
     ReportExport: {
+      /** @description URL tải file; hết hạn sau một thời gian. */
       downloadUrl: string | null;
       /**
        * Format: date-time
@@ -14868,23 +15121,31 @@ export interface components {
        */
       id: string;
       report: components['schemas']['ReportKind'];
-      /** @enum {string} */
+      /**
+       * @description Trạng thái (giá trị trong enum).
+       * @enum {string}
+       */
       status: 'failed' | 'pending' | 'ready';
     };
     /** @enum {string} */
     ReportKind: 'inventory' | 'orders' | 'products' | 'sales';
     ReportQuery: {
+      /** @description Trạng thái trước. */
       from: string;
+      /** @description Múi giờ IANA, ví dụ Asia/Ho_Chi_Minh. */
       timezone: string;
+      /** @description Trạng thái sau. */
       to: string;
     };
     ReturnInspection: {
+      /** @description Số lượng nhận trả bị hỏng, không bán lại. */
       damagedQuantity: number;
       /**
        * Format: uuid
        * @description Định danh UUID.
        */
       orderItemId: string;
+      /** @description Số lượng nhận trả còn bán lại được. */
       saleableQuantity: number;
     };
     ReturnRequest: {
@@ -14893,27 +15154,34 @@ export interface components {
        * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
        */
       createdAt: string;
+      /** @description ID file bằng chứng (ảnh) khách gửi kèm. */
       evidenceIds: string[];
       /**
        * Format: uuid
        * @description Định danh UUID.
        */
       id: string;
+      /** @description Kết quả kiểm tra hàng trả về. */
       inspection: components['schemas']['ReturnInspection'][] | null;
+      /** @description Các dòng chi tiết. */
       items: components['schemas']['OrderQuantityInput'][];
       /**
        * Format: uuid
        * @description Định danh UUID.
        */
       orderId: string;
+      /** @description Lý do do người dùng nhập. */
       reason: string;
+      /** @description Ghi chú xử lý của nhân viên; null khi chưa xử lý. */
       resolution: string | null;
+      /** @description Trạng thái (giá trị trong enum). */
       status: components['schemas']['ReturnStatus'];
       /**
        * Format: uuid
        * @description Định danh UUID.
        */
       userId: string;
+      /** @description Số phiên bản bản ghi, tăng mỗi lần ghi; gửi lại qua expectedVersion để tránh ghi đè. */
       version: number;
     };
     /** @enum {string} */
@@ -14927,6 +15195,7 @@ export interface components {
       | 'rejected'
       | 'requested';
     Review: {
+      /** @description Nội dung đánh giá. */
       comment: string;
       /**
        * Format: date-time
@@ -14938,24 +15207,35 @@ export interface components {
        * @description Định danh UUID.
        */
       id: string;
+      /** @description Danh sách ID ảnh, theo thứ tự hiển thị. */
       imageIds?: string[];
-      /** @enum {string} */
+      /**
+       * @description Trạng thái kiểm duyệt.
+       * @enum {string}
+       */
       moderationStatus?: 'hidden' | 'pending' | 'published';
+      /** @description ID sản phẩm (cột STRING, không bắt buộc UUID). */
       productId: string;
+      /** @description Số sao 1–5. */
       rating: number;
+      /** @description Phản hồi của shop; null nếu chưa có. */
       reply?: string | null;
+      /** @description Email của khách. */
       userEmail?: string;
       /**
        * Format: uuid
        * @description Định danh UUID.
        */
       userId: string;
+      /** @description Người đánh giá đã mua sản phẩm. */
       verifiedPurchase?: boolean;
+      /** @description Số phiên bản bản ghi, tăng mỗi lần ghi; gửi lại qua expectedVersion để tránh ghi đè. */
       version?: number;
     };
     /** @enum {string} */
     Role: 'admin' | 'user';
     Shipment: {
+      /** @description Đơn vị vận chuyển. */
       carrier?: string | null;
       /**
        * Format: date-time
@@ -14978,59 +15258,88 @@ export interface components {
        * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
        */
       shippedAt?: string | null;
+      /** @description Trạng thái (giá trị trong enum). */
       status: components['schemas']['ShipmentStatus'];
+      /** @description Mã vận đơn của đơn vị vận chuyển. */
       trackingCode?: string | null;
+      /** @description Số phiên bản bản ghi, tăng mỗi lần ghi; gửi lại qua expectedVersion để tránh ghi đè. */
       version: number;
     };
     /** @enum {string} */
     ShipmentStatus: 'cancelled' | 'delivered' | 'pending' | 'shipped';
     ShippingAddressInput: {
+      /** @description Tỉnh/thành phố. */
       city: string;
+      /** @description Họ tên người nhận. */
       fullName: string;
+      /** @description Địa chỉ (số nhà, đường). */
       line1: string;
+      /** @description Số điện thoại. */
       phone: string;
     };
     ShippingMethod: {
+      /** @description Đang bật. */
       active: boolean;
+      /** @description Tỉnh/thành áp dụng; rỗng là toàn quốc. */
       cities: string[];
+      /** @description Cho phép thanh toán khi nhận hàng. */
       codEnabled: boolean;
+      /** @description Số ngày giao dự kiến. */
       estimatedDays: number;
+      /** @description Phí, số nguyên VND. */
       fee: number;
+      /** @description Miễn phí vận chuyển khi tiền hàng từ mức này (VND); null nếu không áp dụng. */
       freeAbove: number | null;
       /**
        * Format: uuid
        * @description Định danh UUID.
        */
       id: string;
+      /** @description Tên hiển thị. */
       name: string;
+      /** @description Số phiên bản bản ghi, tăng mỗi lần ghi; gửi lại qua expectedVersion để tránh ghi đè. */
       version: number;
     };
     ShippingQuote: {
+      /** @description Cho phép thanh toán khi nhận hàng. */
       codEnabled: boolean;
+      /** @description Mã tiền tệ ISO 4217; hiện luôn là VND. */
       currency: string;
+      /** @description Số ngày giao dự kiến. */
       estimatedDays: number;
+      /** @description Phí, số nguyên VND. */
       fee: number;
       /**
        * Format: uuid
        * @description Định danh UUID.
        */
       methodId: string;
+      /** @description Tên phương thức vận chuyển tại thời điểm báo giá. */
       methodName: string;
+      /** @description Phiên bản cấu hình phương thức vận chuyển đã dùng để tính phí. */
       methodVersion: number;
     };
     ShopSettings: {
+      /** @description Mã tiền tệ ISO 4217; hiện luôn là VND. */
       currency: string;
+      /** @description Ngôn ngữ mặc định. */
       defaultLocale: string;
       /**
        * Format: uuid
        * @description Định danh UUID.
        */
       logoFileId: string | null;
+      /** @description URL logo. */
       logoUrl: string;
+      /** @description Tên hiển thị. */
       name: string;
+      /** @description Email hỗ trợ hiển thị cho khách. */
       supportEmail: string;
+      /** @description Số điện thoại hỗ trợ. */
       supportPhone: string;
+      /** @description Múi giờ IANA, ví dụ Asia/Ho_Chi_Minh. */
       timezone: string;
+      /** @description Số phiên bản bản ghi, tăng mỗi lần ghi; gửi lại qua expectedVersion để tránh ghi đè. */
       version: number;
     };
     SizeGuide: {
@@ -15040,16 +15349,20 @@ export interface components {
        */
       id: string;
       measurements: components['schemas']['JsonValue'];
+      /** @description Tên hiển thị. */
       name: string;
+      /** @description Số phiên bản bản ghi, tăng mỗi lần ghi; gửi lại qua expectedVersion để tránh ghi đè. */
       version: number;
     };
     SupportMessage: {
+      /** @description ID file đính kèm. */
       attachmentIds: string[];
       /**
        * Format: uuid
        * @description Định danh UUID.
        */
       authorId: string;
+      /** @description Nội dung tin nhắn. */
       body: string;
       /**
        * Format: date-time
@@ -15061,6 +15374,7 @@ export interface components {
        * @description Định danh UUID.
        */
       id: string;
+      /** @description Ghi chú nội bộ, khách không thấy. */
       internal: boolean;
       /**
        * Format: uuid
@@ -15074,6 +15388,7 @@ export interface components {
        * @description Định danh UUID.
        */
       assigneeId: string | null;
+      /** @description Nhóm. */
       category: string;
       /**
        * Format: date-time
@@ -15090,24 +15405,32 @@ export interface components {
        * @description Định danh UUID.
        */
       orderId: string | null;
+      /** @description Trạng thái (giá trị trong enum). */
       status: components['schemas']['SupportTicketStatus'];
+      /** @description Tiêu đề. */
       subject: string;
       /**
        * Format: uuid
        * @description Định danh UUID.
        */
       userId: string;
+      /** @description Số phiên bản bản ghi, tăng mỗi lần ghi; gửi lại qua expectedVersion để tránh ghi đè. */
       version: number;
     };
     /** @enum {string} */
     SupportTicketStatus: 'closed' | 'in_progress' | 'open' | 'resolved';
     UpdatePasswordInput: {
+      /** @description Mật khẩu hiện tại. */
       currentPassword?: string;
+      /** @description Mật khẩu mới. */
       newPassword: string;
     };
     UpdateProfileInput: {
+      /** @description storageId của ảnh đại diện đã upload. */
       avatarStorageId?: string;
+      /** @description Tên hiển thị. */
       displayName?: string;
+      /** @description Số điện thoại. */
       phone?: string | null;
     };
     UploadTicket: {
@@ -15126,36 +15449,59 @@ export interface components {
        * @description Định danh UUID.
        */
       id: string;
+      /** @description Dung lượng tối đa được upload (byte). */
       maxBytes: number;
+      /** @description File riêng tư, chỉ tải qua URL có ký. */
       private: boolean;
-      /** @enum {string} */
+      /**
+       * @description Mục đích upload, quyết định loại và giới hạn file.
+       * @enum {string}
+       */
       purpose: 'avatar' | 'blog' | 'product' | 'return' | 'review' | 'support';
+      /** @description ID tài nguyên liên quan. */
       resourceId: string | null;
-      /** @enum {string} */
+      /**
+       * @description Trạng thái (giá trị trong enum).
+       * @enum {string}
+       */
       status: 'completed' | 'pending' | 'rejected';
     };
     User: {
-      /** @enum {string} */
+      /**
+       * @description Trạng thái tài khoản.
+       * @enum {string}
+       */
       accountStatus?: 'active' | 'blocked' | 'closed';
       /**
        * Format: uuid
        * @description Định danh UUID.
        */
       avatarId?: string | null;
+      /** @description URL ảnh đại diện; null nếu chưa có. */
       avatarUrl?: string;
+      /** @description Tên hiển thị. */
       displayName?: string | null;
+      /** @description Địa chỉ email. */
       email: string;
+      /** @description Email đã xác minh. */
       emailVerified?: boolean;
+      /** @description Tài khoản đã đặt mật khẩu (false với tài khoản chỉ đăng nhập Google). */
       hasPassword?: boolean;
       /**
        * Format: uuid
        * @description Định danh UUID.
        */
       id: string;
+      /** @description Ngôn ngữ (vi hoặc en). */
       locale?: string;
+      /** @description Số điện thoại. */
       phone?: string | null;
+      /** @description Vai trò. */
       role: components['schemas']['Role'];
-      /** @enum {string|null} */
+      /**
+       * @description Vai trò nhân viên; null với khách.
+       * @enum {string|null}
+       */
       staffRole?:
         | 'administrator'
         | 'catalog'
@@ -15164,20 +15510,34 @@ export interface components {
         | 'owner'
         | 'support'
         | null;
+      /** @description Múi giờ IANA, ví dụ Asia/Ho_Chi_Minh. */
       timezone?: string;
+      /** @description Số phiên bản bản ghi, tăng mỗi lần ghi; gửi lại qua expectedVersion để tránh ghi đè. */
       version?: number;
     };
     VariantInput: {
+      /** @description Mã vạch của biến thể; null nếu chưa có. */
       barcode?: string | null;
+      /** @description Màu của biến thể; "default" khi sản phẩm không chia màu. */
       color: string;
+      /** @description Danh sách ID ảnh, theo thứ tự hiển thị. */
       imageIds?: string[];
+      /** @description Danh sách storageId của ảnh đã upload, theo thứ tự hiển thị. */
       imageStorageIds?: string[];
+      /** @description Bản ghi mặc định. */
       isDefault?: boolean;
+      /** @description Giá bán, số nguyên VND. */
       price: number;
+      /** @description Kích cỡ của biến thể (S, M, L…); "default" khi sản phẩm không chia size. */
       size: string;
+      /** @description Mã SKU duy nhất của biến thể. */
       sku: string;
-      /** @enum {string} */
+      /**
+       * @description Trạng thái (giá trị trong enum).
+       * @enum {string}
+       */
       status?: 'active' | 'inactive';
+      /** @description Tồn kho khả dụng. */
       stock?: number;
     };
   };

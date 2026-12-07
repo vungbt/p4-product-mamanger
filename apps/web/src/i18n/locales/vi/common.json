@@ -463,22 +463,7 @@
       "barcodeHint": "Không bắt buộc: 8–14 chữ số (EAN-8, UPC-A, EAN-13 hoặc GTIN-14).",
       "barcodeInvalid": "Nhập 8–14 chữ số hoặc để trống.",
       "existingColor": "Màu hiện tại",
-      "otherColor": "Màu khác",
-      "colors": {
-        "black": "Đen",
-        "white": "Trắng",
-        "gray": "Xám",
-        "beige": "Be",
-        "brown": "Nâu",
-        "red": "Đỏ",
-        "pink": "Hồng",
-        "orange": "Cam",
-        "yellow": "Vàng",
-        "green": "Xanh lá",
-        "blue": "Xanh dương",
-        "navy": "Navy",
-        "purple": "Tím"
-      }
+      "otherColor": "Màu khác"
     },
     "priceVnd": "Giá (VND)",
     "intro": "Quản lý catalog: tìm, lọc, xuất bản và lưu trữ sản phẩm.",
@@ -574,5 +559,20 @@
     "rowNew": "Mới",
     "rowEdited": "Đã sửa",
     "rowDeleted": "Đã xoá"
+  },
+  "colors": {
+    "black": "Đen",
+    "white": "Trắng",
+    "gray": "Xám",
+    "beige": "Be",
+    "brown": "Nâu",
+    "red": "Đỏ",
+    "pink": "Hồng",
+    "orange": "Cam",
+    "yellow": "Vàng",
+    "green": "Xanh lá",
+    "blue": "Xanh dương",
+    "navy": "Navy",
+    "purple": "Tím"
   }
 }

@@ -6,6 +6,21 @@ type QueryValue = string | number | boolean | readonly string[] | null | undefin
 type QueryPatch<T> = { [K in keyof T]?: T[K] | null };
 type QueryUpdate<T> = QueryPatch<T> | ((current: T) => QueryPatch<T>);
 
+/**
+ * A URL param that may repeat (`?size=M&size=L`): one value arrives as a string, several as an
+ * array. Invalid items are dropped instead of discarding the whole list; duplicates are removed.
+ */
+export function queryListSchema(item: v.GenericSchema<string, string>) {
+  return v.pipe(
+    v.optional(v.union([v.string(), v.array(v.string())])),
+    v.transform((value) => {
+      const items = [value ?? []].flat().filter((entry) => v.is(item, entry));
+
+      return items.length ? [...new Set(items)] : undefined;
+    }),
+  );
+}
+
 /** Schema owns runtime defaults/coercion; a generic alone cannot validate URL strings. */
 export function readQueryParam<T extends object>(
   schema: v.GenericSchema<unknown, T>,

@@ -18,8 +18,7 @@ import {
   STOREFRONT_PAGE_SIZE,
   STOREFRONT_PAGE_SIZE_OPTIONS,
 } from '@/constants/list';
-import useQueryParam from '@/hooks/use-query-param';
-import { queryListSchema } from '@/utils/query-schema';
+import useQueryParam, { queryListSchema } from '@/hooks/use-query-param';
 
 export type ShopSortBy = NonNullable<StorefrontProductListQuery['sortBy']>;
 

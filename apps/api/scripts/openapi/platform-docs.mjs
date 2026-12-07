@@ -1,5 +1,5 @@
 import { operationNames } from '../../../../libs/api-sdk/scripts/operation-names.mjs';
-import { SCHEMA_DESCRIPTIONS } from './metadata.mjs';
+import { FIELD_DESCRIPTIONS, SCHEMA_DESCRIPTIONS } from './metadata.mjs';
 
 const platforms = {
   storefront: {
@@ -450,6 +450,10 @@ export function decorateSchemaDocs(spec, models) {
 
     for (const [field, description] of Object.entries(SCHEMA_DESCRIPTIONS[name] ?? {})) {
       if (schema.properties?.[field]) schema.properties[field].description = description;
+    }
+    for (const [field, property] of Object.entries(schema.properties ?? {})) {
+      property.description ??= FIELD_DESCRIPTIONS[`${name}.${field}`] ?? FIELD_DESCRIPTIONS[field];
+      if (property.description === undefined) delete property.description;
     }
   }
 

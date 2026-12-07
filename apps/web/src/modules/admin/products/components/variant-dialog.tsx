@@ -24,14 +24,14 @@ import { useTicketUpload } from '@p4/api-sdk/react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import * as v from 'valibot';
-import type { ProductImageEntry } from '@/modules/admin/products/hooks/use-product-form';
-import { useVariantErrorLabel } from '@/modules/admin/products/hooks/use-variant-error-label';
 import {
   customVariantColor,
   matchVariantColor,
   type VariantColorOption,
-  type VariantRow,
-} from '@/modules/admin/products/hooks/variant-diff';
+} from '@/libraries/variant-colors';
+import type { ProductImageEntry } from '@/modules/admin/products/hooks/use-product-form';
+import { useVariantErrorLabel } from '@/modules/admin/products/hooks/use-variant-error-label';
+import type { VariantRow } from '@/modules/admin/products/hooks/variant-diff';
 
 const reorder = createUploadReorder();
 const MAX_IMAGES = 10;

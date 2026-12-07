@@ -1,10 +1,10 @@
 import { Accordion, Button, OptionGroup, Switch } from '@itclabs/react-ui';
 import type { Category, StorefrontProductFacets } from '@p4/api-sdk/shared';
-import type { ReactNode } from 'react';
+import { type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useVariantColors, variantColor } from '@/libraries/variant-colors';
 import PriceFilter from '@/modules/storefront/shop/components/price-filter';
 import type { ShopFilters } from '@/modules/storefront/shop/hooks/use-shop-page';
-import { colorSwatch } from '@/utils/color-swatch';
 import { facetOptions } from '@/utils/facet-options';
 
 type FilterPanelProps = {
@@ -50,6 +50,9 @@ function GroupBody({
 export default function FilterPanel({ filters, facets, categories, onChange }: FilterPanelProps) {
   const { t } = useTranslation();
 
+  // Track closed groups: size/color appear once facets load and must start open too.
+  const [collapsed, setCollapsed] = useState<string[]>([]);
+
   const categoryName = (id: string) =>
     categories.find((category) => category.id === id)?.name ?? t('storefront.shop.category');
 
@@ -68,10 +71,18 @@ export default function FilterPanel({ filters, facets, categories, onChange }: F
     filters.size,
   );
 
+  const palette = useVariantColors();
+
   const colorOptions = facetOptions(
-    (facets?.colors ?? []).map((item) => ({ ...item, label: item.value })),
+    (facets?.colors ?? []).map((item) => ({
+      ...item,
+      label: variantColor(item.value, palette).label,
+    })),
     filters.color,
-    { colorOf: colorSwatch },
+    {
+      labelOf: (value) => variantColor(value, palette).label,
+      colorOf: (value) => variantColor(value, palette).color,
+    },
   );
 
   const sections = [
@@ -180,6 +191,13 @@ export default function FilterPanel({ filters, facets, categories, onChange }: F
     },
   ].filter((section) => section !== null);
 
+  const sectionValues = sections.map((section) => section.value);
+
+  const openSections = sectionValues.filter((value) => !collapsed.includes(value));
+
+  const changeOpenSections = (open: string[]) =>
+    setCollapsed(sectionValues.filter((value) => !open.includes(value)));
+
   return (
     <div className="grid gap-4">
       <Switch
@@ -190,7 +208,8 @@ export default function FilterPanel({ filters, facets, categories, onChange }: F
 
       <Accordion
         type="multiple"
-        defaultValue={sections.map((section) => section.value)}
+        value={openSections}
+        onValueChange={changeOpenSections}
         items={sections}
       />
     </div>

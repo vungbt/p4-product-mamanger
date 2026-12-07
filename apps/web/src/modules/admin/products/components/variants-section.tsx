@@ -4,11 +4,10 @@ import { useGetAdminSizeGuidesId } from '@p4/api-sdk/react';
 import type { ProductVariant } from '@p4/shared';
 import { useTranslation } from 'react-i18next';
 import { CollectionEditor } from '@/libraries/collection-editor';
+import { useVariantColors, variantColor } from '@/libraries/variant-colors';
 import type { ProductImageEntry } from '@/modules/admin/products/hooks/use-product-form';
 import { useVariantErrorLabel } from '@/modules/admin/products/hooks/use-variant-error-label';
 import {
-  customVariantColor,
-  matchVariantColor,
   saveVariantRow,
   toggleVariantRemoval,
   type VariantRow,
@@ -46,21 +45,7 @@ export function VariantsSection({
     { enabled: Boolean(sizeGuideId) },
   );
 
-  const colors = [
-    { value: 'Đen', color: '#000000', label: t('adminProducts.variant.colors.black') },
-    { value: 'Trắng', color: '#FFFFFF', label: t('adminProducts.variant.colors.white') },
-    { value: 'Xám', color: '#808080', label: t('adminProducts.variant.colors.gray') },
-    { value: 'Be', color: '#D9C5A0', label: t('adminProducts.variant.colors.beige') },
-    { value: 'Nâu', color: '#795548', label: t('adminProducts.variant.colors.brown') },
-    { value: 'Đỏ', color: '#D32F2F', label: t('adminProducts.variant.colors.red') },
-    { value: 'Hồng', color: '#EC407A', label: t('adminProducts.variant.colors.pink') },
-    { value: 'Cam', color: '#F57C00', label: t('adminProducts.variant.colors.orange') },
-    { value: 'Vàng', color: '#FBC02D', label: t('adminProducts.variant.colors.yellow') },
-    { value: 'Xanh lá', color: '#388E3C', label: t('adminProducts.variant.colors.green') },
-    { value: 'Xanh dương', color: '#1976D2', label: t('adminProducts.variant.colors.blue') },
-    { value: 'Navy', color: '#000080', label: t('adminProducts.variant.colors.navy') },
-    { value: 'Tím', color: '#7B1FA2', label: t('adminProducts.variant.colors.purple') },
-  ];
+  const colors = useVariantColors();
 
   const measurements = guide.data?.data.measurements;
   const guideSizes = Array.isArray(measurements)
@@ -96,7 +81,7 @@ export function VariantsSection({
       id: 'size',
       header: `${t('adminProducts.size')} · ${t('adminProducts.color')}`,
       cell: ({ row: { original: row } }) => {
-        const color = matchVariantColor(row.color, colors) ?? customVariantColor(row.color);
+        const color = variantColor(row.color, colors);
 
         return (
           <span className="inline-flex items-center gap-2 whitespace-nowrap">
