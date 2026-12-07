@@ -30,7 +30,7 @@ Hooks: `@p4/api-sdk/react`. Helpers và input: `@p4/api-sdk/shared`. Mọi helpe
 | GET | `/api/post-tags` | `useGetPostTags` | `getPostTags` | — |
 | GET | `/api/products` | `useGetProducts` | `getProducts` | `useStorefrontProducts` |
 | GET | `/api/products/by-slug/{slug}` | `useGetProductsBySlugSlug` | `getProductsBySlugSlug` | `useProductBySlug` |
-| GET | `/api/products/facets` | `useGetProductsFacets` | `getProductsFacets` | — |
+| GET | `/api/products/facets` | `useGetProductsFacets` | `getProductsFacets` | `useStorefrontProductFacets` |
 | GET | `/api/products/{id}` | `useGetProductsId` | `getProductsId` | `useStorefrontProduct` |
 | GET | `/api/products/{id}/reviews` | `useGetProductsIdReviews` | `getProductsIdReviews` | — |
 | GET | `/api/products/{id}/review-summary` | `useGetProductsIdReviewSummary` | `getProductsIdReviewSummary` | — |
@@ -130,7 +130,7 @@ Hooks: `@p4/api-sdk/react`. Helpers và input: `@p4/api-sdk/shared`. Mọi helpe
 | PATCH | `/api/admin/size-guides/{id}` | `usePatchAdminSizeGuidesId` | `patchAdminSizeGuidesId` | — |
 | PATCH | `/api/admin/staff/{id}/role` | `usePatchAdminStaffIdRole` | `patchAdminStaffIdRole` | — |
 | PATCH | `/api/admin/staff/{id}/status` | `usePatchAdminStaffIdStatus` | `patchAdminStaffIdStatus` | — |
-| PATCH | `/api/products/{id}` | `usePatchProductsId` | `patchProductsId` | — |
+| PATCH | `/api/products/{id}` | `usePatchProductsId` | `patchProductsId` | `useUpdateProduct` |
 | PATCH | `/api/products/{id}/publication` | `usePatchProductsIdPublication` | `patchProductsIdPublication` | `useUpdateProductPublication` |
 | PATCH | `/api/products/{id}/variants/{variantId}` | `usePatchProductsIdVariantsVariantId` | `patchProductsIdVariantsVariantId` | `useUpdateProductVariant` |
 | PATCH | `/api/products/{id}/variants/{variantId}/images` | `usePatchProductsIdVariantsVariantIdImages` | `patchProductsIdVariantsVariantIdImages` | `useUpdateProductVariantImages` |
@@ -194,7 +194,7 @@ Hooks: `@p4/api-sdk/react`. Helpers và input: `@p4/api-sdk/shared`. Mọi helpe
 | PUT | `/api/admin/notification-templates` | `usePutAdminNotificationTemplates` | `putAdminNotificationTemplates` | — |
 | PUT | `/api/categories/{id}` | `usePutCategoriesId` | `putCategoriesId` | `useUpdateCategory` |
 | PUT | `/api/coupons/{id}` | `usePutCouponsId` | `putCouponsId` | — |
-| PUT | `/api/products/{id}` | `usePutProductsId` | `putProductsId` | `useUpdateProduct` |
+| PUT | `/api/products/{id}` | `usePutProductsId` | `putProductsId` | — |
 | PUT | `/api/reviews/{id}/reply` | `usePutReviewsIdReply` | `putReviewsIdReply` | — |
 
 ## Shared

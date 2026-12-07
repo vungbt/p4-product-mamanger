@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { after, before, describe, test } from 'node:test';
-import { Op } from 'sequelize';
+import { literal, Op } from 'sequelize';
 import {
   AddressModel,
   CategoryModel,
@@ -9,6 +9,7 @@ import {
   OrderModel,
   ProductImageModel,
   ProductModel,
+  ProductVariantModel,
   RefundModel,
   ReviewModel,
   sequelize,
@@ -23,6 +24,12 @@ describe('list API integration against the existing local database (read-only re
   let admin;
   let user;
   let product;
+  const storefrontWhere = {
+    status: 'active',
+    [Op.and]: literal(
+      `EXISTS (SELECT 1 FROM product_variants v WHERE v.product_id = "ProductModel".id AND v.status = 'active')`,
+    ),
+  };
 
   async function login(email) {
     const response = await fetch(`${apiURL}/auth/login`, {
@@ -60,7 +67,7 @@ describe('list API integration against the existing local database (read-only re
     });
     assert.ok(account, 'Existing local seed user required');
     user = await login(account.email);
-    product = await ProductModel.findOne({ order: [['id', 'ASC']] });
+    product = await ProductModel.findOne({ where: storefrontWhere, order: [['id', 'ASC']] });
     assert.ok(product, 'Existing local seed product required');
   });
 
@@ -91,6 +98,7 @@ describe('list API integration against the existing local database (read-only re
     const escaped = term.replace(/[\\%_]/g, '\\$&');
     const count = await ProductModel.count({
       where: {
+        ...storefrontWhere,
         [Op.or]: [
           { name: { [Op.iLike]: `%${escaped}%` } },
           { description: { [Op.iLike]: `%${escaped}%` } },
@@ -107,6 +115,7 @@ describe('list API integration against the existing local database (read-only re
     const literal = await get('/products?q=%25_');
     const literalCount = await ProductModel.count({
       where: {
+        ...storefrontWhere,
         [Op.or]: [
           { name: { [Op.iLike]: '%\\%\\_%' } },
           { description: { [Op.iLike]: '%\\%\\_%' } },
@@ -117,13 +126,20 @@ describe('list API integration against the existing local database (read-only re
     const range = await get(
       `/products?minPrice=${product.price}&maxPrice=${product.price}&minStock=0`,
     );
-    assert.ok(range.data.every((row) => row.price === product.price && row.stock >= 0));
+    for (const row of range.data) {
+      assert.ok(row.stock >= 0);
+      assert.ok(
+        await ProductVariantModel.findOne({
+          where: { productId: row.id, status: 'active', price: product.price },
+        }),
+      );
+    }
     const category = await CategoryModel.findOne();
     if (category) {
       const filtered = await get(`/products?categoryId=${category.id}`);
       assert.equal(
         filtered.meta.total,
-        await ProductModel.count({ where: { categoryId: category.id, status: 'active' } }),
+        await ProductModel.count({ where: { ...storefrontWhere, categoryId: category.id } }),
       );
     }
   });
@@ -131,7 +147,7 @@ describe('list API integration against the existing local database (read-only re
   test('products: tied sorting yields disjoint pages and complete galleries', async () => {
     const first = await get('/products?sortBy=stock&sortOrder=asc&pageSize=5');
     const second = await get('/products?sortBy=stock&sortOrder=asc&pageSize=5&page=2');
-    assert.equal(first.meta.total, await ProductModel.count({ where: { status: 'active' } }));
+    assert.equal(first.meta.total, await ProductModel.count({ where: storefrontWhere }));
     assert.equal(
       new Set([...first.data, ...second.data].map((row) => row.id)).size,
       first.data.length + second.data.length,
@@ -145,6 +161,87 @@ describe('list API integration against the existing local database (read-only re
     const beyond = await get('/products?page=100000');
     assert.equal(beyond.data.length, 0);
     assert.equal(beyond.meta.total, first.meta.total);
+  });
+
+  test('facets are disjunctive and totals match eligible storefront products', async () => {
+    const baseline = (await get('/products/facets')).data;
+
+    for (const entry of [...baseline.sizes, ...baseline.colors])
+      assert.notEqual(entry.value.toLowerCase(), 'default');
+
+    // Seeds whose variants are all placeholders have no real size to select.
+    const size = baseline.sizes[0]?.value;
+
+    if (baseline.sizes.length > 1) {
+      const sized = (await get(`/products/facets?size=${encodeURIComponent(size)}`)).data;
+
+      assert.deepEqual(sized.sizes, baseline.sizes);
+      assert.ok(sized.sizes.some((entry) => entry.value !== size));
+    }
+
+    assert.ok(baseline.range.maxPrice > baseline.range.minPrice, 'Seed needs distinct prices');
+    const minPrice = baseline.range.minPrice + 1;
+    const priced = (await get(`/products/facets?minPrice=${minPrice}`)).data;
+    assert.equal(priced.range.minPrice, baseline.range.minPrice);
+    assert.equal(priced.range.maxPrice, baseline.range.maxPrice);
+
+    const sizeQueries = size
+      ? [
+          `size=${encodeURIComponent(size)}`,
+          `size=${encodeURIComponent(size)}&minPrice=${minPrice}`,
+        ]
+      : [];
+
+    for (const query of [
+      '',
+      ...sizeQueries,
+      `minPrice=${minPrice}`,
+      'availability=in_stock',
+      'availability=out_of_stock',
+      'minRating=4',
+      'minStock=0&maxStock=0',
+    ]) {
+      const facets = (await get(`/products/facets?${query}`)).data;
+      const list = await get(`/products?${query}`);
+      assert.equal(facets.range.total, list.meta.total, query);
+    }
+    for (const category of baseline.categories) {
+      const list = await get(`/products?categoryId=${category.id}`);
+      assert.equal(category.count, list.meta.total);
+    }
+
+    // Repeated values are OR inside one filter: two categories add up, and facets agree.
+    const [first, second] = baseline.categories;
+
+    if (first && second) {
+      const pair = `categoryId=${first.id}&categoryId=${second.id}`;
+      const list = await get(`/products?${pair}`);
+      const facets = (await get(`/products/facets?${pair}`)).data;
+
+      assert.equal(list.meta.total, first.count + second.count);
+      assert.equal(facets.range.total, list.meta.total);
+      assert.deepEqual(facets.categories, baseline.categories);
+    }
+  });
+
+  test('every storefront page excludes products without active variants', async () => {
+    let page = 1;
+    let totalPages;
+    do {
+      const result = await get(`/products?pageSize=100&page=${page}`);
+      totalPages = result.meta.totalPages;
+      assert.equal(result.meta.total, await ProductModel.count({ where: storefrontWhere }));
+      for (const row of result.data) {
+        assert.equal(row.status, 'active');
+        assert.ok(
+          await ProductVariantModel.findOne({
+            where: { productId: row.id, status: 'active' },
+          }),
+          `Product ${row.id} must have an active variant`,
+        );
+      }
+      page++;
+    } while (page <= totalPages);
   });
 
   test('orders: search includes item names, SQL totals are not multiplied by item count', async () => {

@@ -45,7 +45,7 @@ Task Admin cũ ở [documents/p4/admin](../admin/README.md) chỉ là tham chi�
 | 31 | FE-57 | [Trình biên tập menu điều hướng](fe-57.md) | Admin | FE-28, FE-62, FE-40 | Chưa bắt đầu |
 | 32 | FE-58 | [Trình biên tập bố cục trang chủ](fe-58.md) | Admin | FE-28, FE-56, FE-57 | Chưa bắt đầu |
 | 33 | FE-06 | [Trang chủ, menu và collection](fe-06.md) | Storefront | FE-03, FE-39, FE-40, FE-58 | Chưa bắt đầu |
-| 34 | FE-07 | [Danh sách catalog và bộ lọc](fe-07.md) | Storefront | FE-05, FE-06 | Chưa bắt đầu |
+| 34 | FE-07 | [Danh sách catalog và bộ lọc](fe-07.md) | Storefront | FE-05, FE-06 | Đã triển khai · Chờ nghiệm thu API |
 | 35 | FE-43 | [Tìm kiếm nhanh và trang kết quả](fe-43.md) | Storefront | FE-07 | Chưa bắt đầu |
 | 36 | FE-44 | [Chi tiết sản phẩm, gallery và chọn SKU](fe-44.md) | Storefront | FE-07, FE-43, FE-41 | Chưa bắt đầu |
 | 37 | FE-27 | [Blog, trang chính sách và nội dung public](fe-27.md) | Storefront | FE-26, FE-53, FE-39, FE-40 | Chưa bắt đầu |

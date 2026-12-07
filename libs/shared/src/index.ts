@@ -352,21 +352,41 @@ export interface ApiError {
   extensions?: Record<string, unknown>;
 }
 
+export const SORT_ORDERS = ['asc', 'desc'] as const;
+
+export type SortOrder = (typeof SORT_ORDERS)[number];
+
 /** Normalized list parameters; resource types restrict the public sort allowlist. */
 export interface ListQuery<SortField extends string> {
   page: number;
   pageSize: number;
   q?: string;
   sortBy?: SortField;
-  sortOrder?: 'asc' | 'desc';
+  sortOrder?: SortOrder;
 }
 
-export interface ProductListQuery
-  extends ListQuery<keyof Pick<Product, 'name' | 'price' | 'stock'> | 'createdAt'> {
-  categoryId?: string;
-  size?: string;
-  color?: string;
-  availability?: 'in_stock' | 'out_of_stock';
+/** Public sort allowlist for product lists (admin and storefront). */
+export const PRODUCT_SORT_FIELDS = [
+  'name',
+  'price',
+  'stock',
+  'createdAt',
+] as const satisfies readonly (keyof Pick<Product, 'name' | 'price' | 'stock'> | 'createdAt')[];
+
+export type ProductSortField = (typeof PRODUCT_SORT_FIELDS)[number];
+
+export const PRODUCT_AVAILABILITY_VALUES = ['in_stock', 'out_of_stock'] as const;
+
+type ProductAvailability = (typeof PRODUCT_AVAILABILITY_VALUES)[number];
+
+/** Repeated filters: OR inside one field, AND between fields. */
+export const PRODUCT_LIST_ARRAY_FIELDS = ['categoryId', 'size', 'color'] as const;
+
+export interface ProductListQuery extends ListQuery<ProductSortField> {
+  categoryId?: string[];
+  size?: string[];
+  color?: string[];
+  availability?: ProductAvailability;
   minRating?: number;
   minPrice?: number;
   maxPrice?: number;

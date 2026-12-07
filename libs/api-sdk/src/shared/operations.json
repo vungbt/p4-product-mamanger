@@ -1558,6 +1558,7 @@
     "tag": "discovery",
     "platform": "storefront",
     "hook": "useGetProductsFacets",
+    "resourceHook": "useStorefrontProductFacets",
     "response": "json",
     "multipart": false
   },
@@ -2010,6 +2011,7 @@
     "tag": "products",
     "platform": "admin",
     "hook": "usePatchProductsId",
+    "resourceHook": "useUpdateProduct",
     "response": "json",
     "multipart": false
   },
@@ -3206,7 +3208,6 @@
     "tag": "products",
     "platform": "admin",
     "hook": "usePutProductsId",
-    "resourceHook": "useUpdateProduct",
     "response": "json",
     "multipart": false
   },

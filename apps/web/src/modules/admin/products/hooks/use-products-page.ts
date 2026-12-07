@@ -67,7 +67,7 @@ export default function useProductsPage() {
     pageSize,
     q: globalFilter || undefined,
     status,
-    categoryId,
+    categoryId: categoryId ? [categoryId] : undefined,
     availability,
     sortBy,
     sortOrder,

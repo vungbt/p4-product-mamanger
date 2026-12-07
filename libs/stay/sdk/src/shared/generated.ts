@@ -6642,10 +6642,15 @@ export interface operations {
     parameters: {
       query?: {
         buildingId?: string;
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'createdAt' | 'expiresAt';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
         status?: 'active' | 'all' | 'expired';
       };
@@ -6810,12 +6815,17 @@ export interface operations {
         actorId?: string;
         buildingId?: string;
         from?: string;
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
         resourceId?: string;
         resourceType?: string;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'createdAt' | 'action' | 'resourceType';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
         to?: string;
       };
@@ -10186,10 +10196,15 @@ export interface operations {
   get_api_buildings: {
     parameters: {
       query?: {
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'code' | 'name' | 'createdAt';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
         status?: 'active' | 'all' | 'archived';
       };
@@ -10482,10 +10497,15 @@ export interface operations {
     parameters: {
       query?: {
         bucket?: '1_7' | '8_30' | 'not_due' | 'over_30';
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'remaining' | 'overdueDays' | 'roomCode';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
       };
       header?: never;
@@ -10564,10 +10584,15 @@ export interface operations {
     parameters: {
       query: {
         date: string;
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'fullName';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
         status?: 'all' | 'unregistered';
       };
@@ -10635,10 +10660,15 @@ export interface operations {
     parameters: {
       query?: {
         floor?: number;
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'floor' | 'code' | 'listPrice' | 'createdAt';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
         status?: 'maintenance' | 'occupied' | 'reserved' | 'vacant';
       };
@@ -11401,11 +11431,16 @@ export interface operations {
       query?: {
         buildingId?: string;
         expiring?: 'false' | 'true';
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
         roomId?: string;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'code' | 'startDate' | 'endDate' | 'createdAt';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
         status?: 'active' | 'cancelled' | 'draft' | 'ended' | 'ending';
       };
@@ -12356,10 +12391,15 @@ export interface operations {
     parameters: {
       query?: {
         buildingId?: string;
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'code' | 'createdAt';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
         status?: 'active' | 'cancelled' | 'draft' | 'ended' | 'ending';
       };
@@ -12806,12 +12846,17 @@ export interface operations {
       query?: {
         buildingId?: string;
         categoryId?: string;
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
         period?: string;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
         roomId?: string;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'spentOn' | 'amount' | 'createdAt';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
       };
       header?: never;
@@ -13004,12 +13049,17 @@ export interface operations {
         contractId?: string;
         kind?: 'monthly' | 'move_in' | 'settlement';
         overdue?: 'false' | 'true';
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
         period?: string;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
         roomId?: string;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'createdAt' | 'period' | 'code' | 'total' | 'dueOn' | 'issuedOn';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
         status?: 'draft' | 'issued' | 'paid' | 'partially_paid' | 'void';
       };
@@ -13319,11 +13369,16 @@ export interface operations {
     parameters: {
       query?: {
         buildingId?: string;
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
         roomId?: string;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'createdAt';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
         source?: 'owner' | 'tenant';
         status?: 'cancelled' | 'done' | 'in_progress' | 'new' | 'open' | 'rejected';
@@ -13714,10 +13769,15 @@ export interface operations {
   get_api_members: {
     parameters: {
       query?: {
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'email' | 'displayName';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
       };
       header?: never;
@@ -14068,10 +14128,15 @@ export interface operations {
         includeReversed?: 'false' | 'true';
         invoiceId?: string;
         method?: 'bank_transfer' | 'cash' | 'deposit' | 'other';
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'paidOn' | 'amount' | 'createdAt';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
       };
       header?: never;
@@ -15706,10 +15771,15 @@ export interface operations {
         buildingId?: string;
         contractId?: string;
         kind?: 'maintenance' | 'payment_claim' | 'tenant_request';
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'createdAt';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
         status?: 'cancelled' | 'done' | 'in_progress' | 'pending' | 'rejected';
       };
@@ -16342,10 +16412,15 @@ export interface operations {
     parameters: {
       query?: {
         buildingId?: string;
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'fullName' | 'createdAt';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
         status?: 'all' | 'archived' | 'left' | 'living' | 'no_contract';
       };

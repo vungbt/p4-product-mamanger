@@ -3,6 +3,9 @@ import { unwrap } from './errors.js';
 import type { paths } from './generated.js';
 
 export type CategoryListQuery = NonNullable<paths['/api/categories']['get']['parameters']['query']>;
+export type Category =
+  paths['/api/categories']['get']['responses'][200]['content']['application/json']['data'][number];
+
 export type CategoryInput =
   paths['/api/categories']['post']['requestBody']['content']['application/json'];
 

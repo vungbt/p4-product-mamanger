@@ -32,10 +32,28 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetAddresses } from '@p4/api-sdk/react';
-     *     import type { GetAddressesInput } from '@p4/api-sdk/shared';
+     *     import type { GetAddressesInput, getAddresses } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetAddressesInput) {
-     *       return useGetAddresses(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getAddresses>>;
+     *     const input: GetAddressesInput = {
+     *       "params": {
+     *         "query": {
+     *           "page": 1,
+     *           "pageSize": 10,
+     *           "sortBy": "createdAt",
+     *           "sortOrder": "desc",
+     *           "q": "áo",
+     *           "city": "11111111-1111-4111-8111-111111111111",
+     *           "isDefault": "false"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetAddresses(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -59,11 +77,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostAddresses } from '@p4/api-sdk/react';
-     *     import type { PostAddressesInput } from '@p4/api-sdk/shared';
+     *     import type { PostAddressesInput, postAddresses } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postAddresses>>;
      *
      *     export function useExample(input: PostAddressesInput) {
      *       const mutation = usePostAddresses();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -101,11 +121,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePutAddressesId } from '@p4/api-sdk/react';
-     *     import type { PutAddressesIdInput } from '@p4/api-sdk/shared';
+     *     import type { PutAddressesIdInput, putAddressesId } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof putAddressesId>>;
      *
      *     export function useExample(input: PutAddressesIdInput) {
      *       const mutation = usePutAddressesId();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -130,11 +152,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { useDeleteAddressesId } from '@p4/api-sdk/react';
-     *     import type { DeleteAddressesIdInput } from '@p4/api-sdk/shared';
+     *     import type { DeleteAddressesIdInput, deleteAddressesId } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof deleteAddressesId>>;
      *
      *     export function useExample(input: DeleteAddressesIdInput) {
      *       const mutation = useDeleteAddressesId();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -176,11 +200,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePatchAddressesIdDefault } from '@p4/api-sdk/react';
-     *     import type { PatchAddressesIdDefaultInput } from '@p4/api-sdk/shared';
+     *     import type { PatchAddressesIdDefaultInput, patchAddressesIdDefault } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof patchAddressesIdDefault>>;
      *
      *     export function useExample(input: PatchAddressesIdDefaultInput) {
      *       const mutation = usePatchAddressesIdDefault();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -213,10 +239,34 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetAdminAuditLogs } from '@p4/api-sdk/react';
-     *     import type { GetAdminAuditLogsInput } from '@p4/api-sdk/shared';
+     *     import type { GetAdminAuditLogsInput, getAdminAuditLogs } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetAdminAuditLogsInput) {
-     *       return useGetAdminAuditLogs(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getAdminAuditLogs>>;
+     *     const input: GetAdminAuditLogsInput = {
+     *       "params": {
+     *         "query": {
+     *           "page": 1,
+     *           "pageSize": 10,
+     *           "sortBy": "createdAt",
+     *           "sortOrder": "desc",
+     *           "q": "áo",
+     *           "actorId": "11111111-1111-4111-8111-111111111111",
+     *           "action": "11111111-1111-4111-8111-111111111111",
+     *           "resourceType": "11111111-1111-4111-8111-111111111111",
+     *           "resourceId": "11111111-1111-4111-8111-111111111111",
+     *           "outcome": "failure",
+     *           "requestId": "11111111-1111-4111-8111-111111111111",
+     *           "createdFrom": "11111111-1111-4111-8111-111111111111",
+     *           "createdTo": "11111111-1111-4111-8111-111111111111"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetAdminAuditLogs(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -254,10 +304,22 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetAdminAuditLogsId } from '@p4/api-sdk/react';
-     *     import type { GetAdminAuditLogsIdInput } from '@p4/api-sdk/shared';
+     *     import type { GetAdminAuditLogsIdInput, getAdminAuditLogsId } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetAdminAuditLogsIdInput) {
-     *       return useGetAdminAuditLogsId(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getAdminAuditLogsId>>;
+     *     const input: GetAdminAuditLogsIdInput = {
+     *       "params": {
+     *         "path": {
+     *           "id": "11111111-1111-4111-8111-111111111111"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetAdminAuditLogsId(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -295,10 +357,27 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetAdminBanners } from '@p4/api-sdk/react';
-     *     import type { GetAdminBannersInput } from '@p4/api-sdk/shared';
+     *     import type { GetAdminBannersInput, getAdminBanners } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetAdminBannersInput) {
-     *       return useGetAdminBanners(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getAdminBanners>>;
+     *     const input: GetAdminBannersInput = {
+     *       "params": {
+     *         "query": {
+     *           "page": 1,
+     *           "pageSize": 10,
+     *           "sortBy": "createdAt",
+     *           "sortOrder": "desc",
+     *           "q": "áo",
+     *           "active": "false"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetAdminBanners(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -322,11 +401,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostAdminBanners } from '@p4/api-sdk/react';
-     *     import type { PostAdminBannersInput } from '@p4/api-sdk/shared';
+     *     import type { PostAdminBannersInput, postAdminBanners } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postAdminBanners>>;
      *
      *     export function useExample(input: PostAdminBannersInput) {
      *       const mutation = usePostAdminBanners();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -363,10 +444,22 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetAdminBannersId } from '@p4/api-sdk/react';
-     *     import type { GetAdminBannersIdInput } from '@p4/api-sdk/shared';
+     *     import type { GetAdminBannersIdInput, getAdminBannersId } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetAdminBannersIdInput) {
-     *       return useGetAdminBannersId(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getAdminBannersId>>;
+     *     const input: GetAdminBannersIdInput = {
+     *       "params": {
+     *         "path": {
+     *           "id": "11111111-1111-4111-8111-111111111111"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetAdminBannersId(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -394,11 +487,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePatchAdminBannersId } from '@p4/api-sdk/react';
-     *     import type { PatchAdminBannersIdInput } from '@p4/api-sdk/shared';
+     *     import type { PatchAdminBannersIdInput, patchAdminBannersId } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof patchAdminBannersId>>;
      *
      *     export function useExample(input: PatchAdminBannersIdInput) {
      *       const mutation = usePatchAdminBannersId();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -431,10 +526,27 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetAdminCollections } from '@p4/api-sdk/react';
-     *     import type { GetAdminCollectionsInput } from '@p4/api-sdk/shared';
+     *     import type { GetAdminCollectionsInput, getAdminCollections } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetAdminCollectionsInput) {
-     *       return useGetAdminCollections(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getAdminCollections>>;
+     *     const input: GetAdminCollectionsInput = {
+     *       "params": {
+     *         "query": {
+     *           "page": 1,
+     *           "pageSize": 10,
+     *           "sortBy": "createdAt",
+     *           "sortOrder": "desc",
+     *           "q": "áo",
+     *           "active": "false"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetAdminCollections(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -458,11 +570,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostAdminCollections } from '@p4/api-sdk/react';
-     *     import type { PostAdminCollectionsInput } from '@p4/api-sdk/shared';
+     *     import type { PostAdminCollectionsInput, postAdminCollections } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postAdminCollections>>;
      *
      *     export function useExample(input: PostAdminCollectionsInput) {
      *       const mutation = usePostAdminCollections();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -499,10 +613,22 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetAdminCollectionsId } from '@p4/api-sdk/react';
-     *     import type { GetAdminCollectionsIdInput } from '@p4/api-sdk/shared';
+     *     import type { GetAdminCollectionsIdInput, getAdminCollectionsId } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetAdminCollectionsIdInput) {
-     *       return useGetAdminCollectionsId(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getAdminCollectionsId>>;
+     *     const input: GetAdminCollectionsIdInput = {
+     *       "params": {
+     *         "path": {
+     *           "id": "11111111-1111-4111-8111-111111111111"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetAdminCollectionsId(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -530,11 +656,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePatchAdminCollectionsId } from '@p4/api-sdk/react';
-     *     import type { PatchAdminCollectionsIdInput } from '@p4/api-sdk/shared';
+     *     import type { PatchAdminCollectionsIdInput, patchAdminCollectionsId } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof patchAdminCollectionsId>>;
      *
      *     export function useExample(input: PatchAdminCollectionsIdInput) {
      *       const mutation = usePatchAdminCollectionsId();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -567,10 +695,22 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetAdminCouponsId } from '@p4/api-sdk/react';
-     *     import type { GetAdminCouponsIdInput } from '@p4/api-sdk/shared';
+     *     import type { GetAdminCouponsIdInput, getAdminCouponsId } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetAdminCouponsIdInput) {
-     *       return useGetAdminCouponsId(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getAdminCouponsId>>;
+     *     const input: GetAdminCouponsIdInput = {
+     *       "params": {
+     *         "path": {
+     *           "id": "11111111-1111-4111-8111-111111111111"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetAdminCouponsId(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -608,10 +748,29 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetAdminCouponsIdRedemptions } from '@p4/api-sdk/react';
-     *     import type { GetAdminCouponsIdRedemptionsInput } from '@p4/api-sdk/shared';
+     *     import type { GetAdminCouponsIdRedemptionsInput, getAdminCouponsIdRedemptions } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetAdminCouponsIdRedemptionsInput) {
-     *       return useGetAdminCouponsIdRedemptions(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getAdminCouponsIdRedemptions>>;
+     *     const input: GetAdminCouponsIdRedemptionsInput = {
+     *       "params": {
+     *         "path": {
+     *           "id": "11111111-1111-4111-8111-111111111111"
+     *         },
+     *         "query": {
+     *           "page": 1,
+     *           "pageSize": 10,
+     *           "sortBy": "createdAt",
+     *           "sortOrder": "desc",
+     *           "q": "áo"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetAdminCouponsIdRedemptions(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -649,10 +808,26 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetAdminCustomers } from '@p4/api-sdk/react';
-     *     import type { GetAdminCustomersInput } from '@p4/api-sdk/shared';
+     *     import type { GetAdminCustomersInput, getAdminCustomers } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetAdminCustomersInput) {
-     *       return useGetAdminCustomers(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getAdminCustomers>>;
+     *     const input: GetAdminCustomersInput = {
+     *       "params": {
+     *         "query": {
+     *           "page": 1,
+     *           "pageSize": 10,
+     *           "sortBy": "createdAt",
+     *           "sortOrder": "desc",
+     *           "q": "áo"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetAdminCustomers(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -696,11 +871,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePatchAdminCustomersIdStatus } from '@p4/api-sdk/react';
-     *     import type { PatchAdminCustomersIdStatusInput } from '@p4/api-sdk/shared';
+     *     import type { PatchAdminCustomersIdStatusInput, patchAdminCustomersIdStatus } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof patchAdminCustomersIdStatus>>;
      *
      *     export function useExample(input: PatchAdminCustomersIdStatusInput) {
      *       const mutation = usePatchAdminCustomersIdStatus();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -733,10 +910,28 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetAdminExchanges } from '@p4/api-sdk/react';
-     *     import type { GetAdminExchangesInput } from '@p4/api-sdk/shared';
+     *     import type { GetAdminExchangesInput, getAdminExchanges } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetAdminExchangesInput) {
-     *       return useGetAdminExchanges(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getAdminExchanges>>;
+     *     const input: GetAdminExchangesInput = {
+     *       "params": {
+     *         "query": {
+     *           "page": 1,
+     *           "pageSize": 10,
+     *           "sortBy": "createdAt",
+     *           "sortOrder": "desc",
+     *           "q": "áo",
+     *           "status": "approved",
+     *           "orderId": "11111111-1111-4111-8111-111111111111"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetAdminExchanges(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -776,11 +971,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostAdminExports } from '@p4/api-sdk/react';
-     *     import type { PostAdminExportsInput } from '@p4/api-sdk/shared';
+     *     import type { PostAdminExportsInput, postAdminExports } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postAdminExports>>;
      *
      *     export function useExample(input: PostAdminExportsInput) {
      *       const mutation = usePostAdminExports();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -817,10 +1014,16 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetAdminHomeLayout } from '@p4/api-sdk/react';
-     *     import type { GetAdminHomeLayoutInput } from '@p4/api-sdk/shared';
+     *     import type { GetAdminHomeLayoutInput, getAdminHomeLayout } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetAdminHomeLayoutInput) {
-     *       return useGetAdminHomeLayout(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getAdminHomeLayout>>;
+     *     const input: GetAdminHomeLayoutInput = {};
+     *
+     *     export function useExample() {
+     *       const result = useGetAdminHomeLayout(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -848,11 +1051,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePatchAdminHomeLayout } from '@p4/api-sdk/react';
-     *     import type { PatchAdminHomeLayoutInput } from '@p4/api-sdk/shared';
+     *     import type { PatchAdminHomeLayoutInput, patchAdminHomeLayout } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof patchAdminHomeLayout>>;
      *
      *     export function useExample(input: PatchAdminHomeLayoutInput) {
      *       const mutation = usePatchAdminHomeLayout();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -885,10 +1090,22 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetAdminImportTemplatesResource } from '@p4/api-sdk/react';
-     *     import type { GetAdminImportTemplatesResourceInput } from '@p4/api-sdk/shared';
+     *     import type { GetAdminImportTemplatesResourceInput, getAdminImportTemplatesResource } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetAdminImportTemplatesResourceInput) {
-     *       return useGetAdminImportTemplatesResource(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getAdminImportTemplatesResource>>;
+     *     const input: GetAdminImportTemplatesResourceInput = {
+     *       "params": {
+     *         "path": {
+     *           "resource": "11111111-1111-4111-8111-111111111111"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetAdminImportTemplatesResource(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -930,11 +1147,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostAdminImportsResource } from '@p4/api-sdk/react';
-     *     import type { PostAdminImportsResourceInput } from '@p4/api-sdk/shared';
+     *     import type { PostAdminImportsResourceInput, postAdminImportsResource } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postAdminImportsResource>>;
      *
      *     export function useExample(input: PostAdminImportsResourceInput) {
      *       const mutation = usePostAdminImportsResource();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -971,10 +1190,28 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetAdminInventory } from '@p4/api-sdk/react';
-     *     import type { GetAdminInventoryInput } from '@p4/api-sdk/shared';
+     *     import type { GetAdminInventoryInput, getAdminInventory } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetAdminInventoryInput) {
-     *       return useGetAdminInventory(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getAdminInventory>>;
+     *     const input: GetAdminInventoryInput = {
+     *       "params": {
+     *         "query": {
+     *           "page": 1,
+     *           "pageSize": 10,
+     *           "sortBy": "sku",
+     *           "sortOrder": "asc",
+     *           "q": "áo",
+     *           "productId": "11111111-1111-4111-8111-111111111111",
+     *           "status": "active"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetAdminInventory(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -1014,11 +1251,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostAdminInventoryAdjustments } from '@p4/api-sdk/react';
-     *     import type { PostAdminInventoryAdjustmentsInput } from '@p4/api-sdk/shared';
+     *     import type { PostAdminInventoryAdjustmentsInput, postAdminInventoryAdjustments } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postAdminInventoryAdjustments>>;
      *
      *     export function useExample(input: PostAdminInventoryAdjustmentsInput) {
      *       const mutation = usePostAdminInventoryAdjustments();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -1055,10 +1294,30 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetAdminInventoryMovements } from '@p4/api-sdk/react';
-     *     import type { GetAdminInventoryMovementsInput } from '@p4/api-sdk/shared';
+     *     import type { GetAdminInventoryMovementsInput, getAdminInventoryMovements } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetAdminInventoryMovementsInput) {
-     *       return useGetAdminInventoryMovements(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getAdminInventoryMovements>>;
+     *     const input: GetAdminInventoryMovementsInput = {
+     *       "params": {
+     *         "query": {
+     *           "page": 1,
+     *           "pageSize": 10,
+     *           "sortBy": "createdAt",
+     *           "sortOrder": "desc",
+     *           "q": "áo",
+     *           "variantId": "11111111-1111-4111-8111-111111111111",
+     *           "kind": "adjust",
+     *           "createdFrom": "11111111-1111-4111-8111-111111111111",
+     *           "createdTo": "11111111-1111-4111-8111-111111111111"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetAdminInventoryMovements(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -1098,11 +1357,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostAdminInventoryReceipts } from '@p4/api-sdk/react';
-     *     import type { PostAdminInventoryReceiptsInput } from '@p4/api-sdk/shared';
+     *     import type { PostAdminInventoryReceiptsInput, postAdminInventoryReceipts } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postAdminInventoryReceipts>>;
      *
      *     export function useExample(input: PostAdminInventoryReceiptsInput) {
      *       const mutation = usePostAdminInventoryReceipts();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -1139,10 +1400,16 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetAdminInventoryReconciliation } from '@p4/api-sdk/react';
-     *     import type { GetAdminInventoryReconciliationInput } from '@p4/api-sdk/shared';
+     *     import type { GetAdminInventoryReconciliationInput, getAdminInventoryReconciliation } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetAdminInventoryReconciliationInput) {
-     *       return useGetAdminInventoryReconciliation(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getAdminInventoryReconciliation>>;
+     *     const input: GetAdminInventoryReconciliationInput = {};
+     *
+     *     export function useExample() {
+     *       const result = useGetAdminInventoryReconciliation(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -1180,10 +1447,27 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetAdminJobs } from '@p4/api-sdk/react';
-     *     import type { GetAdminJobsInput } from '@p4/api-sdk/shared';
+     *     import type { GetAdminJobsInput, getAdminJobs } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetAdminJobsInput) {
-     *       return useGetAdminJobs(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getAdminJobs>>;
+     *     const input: GetAdminJobsInput = {
+     *       "params": {
+     *         "query": {
+     *           "page": 1,
+     *           "pageSize": 10,
+     *           "sortBy": "createdAt",
+     *           "sortOrder": "desc",
+     *           "q": "áo",
+     *           "status": "dead_letter"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetAdminJobs(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -1221,10 +1505,22 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetAdminJobsId } from '@p4/api-sdk/react';
-     *     import type { GetAdminJobsIdInput } from '@p4/api-sdk/shared';
+     *     import type { GetAdminJobsIdInput, getAdminJobsId } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetAdminJobsIdInput) {
-     *       return useGetAdminJobsId(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getAdminJobsId>>;
+     *     const input: GetAdminJobsIdInput = {
+     *       "params": {
+     *         "path": {
+     *           "id": "11111111-1111-4111-8111-111111111111"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetAdminJobsId(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -1264,11 +1560,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostAdminJobsIdRetry } from '@p4/api-sdk/react';
-     *     import type { PostAdminJobsIdRetryInput } from '@p4/api-sdk/shared';
+     *     import type { PostAdminJobsIdRetryInput, postAdminJobsIdRetry } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postAdminJobsIdRetry>>;
      *
      *     export function useExample(input: PostAdminJobsIdRetryInput) {
      *       const mutation = usePostAdminJobsIdRetry();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -1305,10 +1603,22 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetAdminNavigationPlacement } from '@p4/api-sdk/react';
-     *     import type { GetAdminNavigationPlacementInput } from '@p4/api-sdk/shared';
+     *     import type { GetAdminNavigationPlacementInput, getAdminNavigationPlacement } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetAdminNavigationPlacementInput) {
-     *       return useGetAdminNavigationPlacement(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getAdminNavigationPlacement>>;
+     *     const input: GetAdminNavigationPlacementInput = {
+     *       "params": {
+     *         "path": {
+     *           "placement": "11111111-1111-4111-8111-111111111111"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetAdminNavigationPlacement(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -1336,11 +1646,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePatchAdminNavigationPlacement } from '@p4/api-sdk/react';
-     *     import type { PatchAdminNavigationPlacementInput } from '@p4/api-sdk/shared';
+     *     import type { PatchAdminNavigationPlacementInput, patchAdminNavigationPlacement } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof patchAdminNavigationPlacement>>;
      *
      *     export function useExample(input: PatchAdminNavigationPlacementInput) {
      *       const mutation = usePatchAdminNavigationPlacement();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -1373,10 +1685,28 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetAdminNotificationTemplates } from '@p4/api-sdk/react';
-     *     import type { GetAdminNotificationTemplatesInput } from '@p4/api-sdk/shared';
+     *     import type { GetAdminNotificationTemplatesInput, getAdminNotificationTemplates } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetAdminNotificationTemplatesInput) {
-     *       return useGetAdminNotificationTemplates(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getAdminNotificationTemplates>>;
+     *     const input: GetAdminNotificationTemplatesInput = {
+     *       "params": {
+     *         "query": {
+     *           "page": 1,
+     *           "pageSize": 10,
+     *           "sortBy": "type",
+     *           "sortOrder": "asc",
+     *           "q": "áo",
+     *           "locale": "en",
+     *           "type": "11111111-1111-4111-8111-111111111111"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetAdminNotificationTemplates(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -1399,11 +1729,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePutAdminNotificationTemplates } from '@p4/api-sdk/react';
-     *     import type { PutAdminNotificationTemplatesInput } from '@p4/api-sdk/shared';
+     *     import type { PutAdminNotificationTemplatesInput, putAdminNotificationTemplates } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof putAdminNotificationTemplates>>;
      *
      *     export function useExample(input: PutAdminNotificationTemplatesInput) {
      *       const mutation = usePutAdminNotificationTemplates();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -1443,11 +1775,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostAdminOperationsInventoryReconciliation } from '@p4/api-sdk/react';
-     *     import type { PostAdminOperationsInventoryReconciliationInput } from '@p4/api-sdk/shared';
+     *     import type { PostAdminOperationsInventoryReconciliationInput, postAdminOperationsInventoryReconciliation } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postAdminOperationsInventoryReconciliation>>;
      *
      *     export function useExample(input: PostAdminOperationsInventoryReconciliationInput) {
      *       const mutation = usePostAdminOperationsInventoryReconciliation();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -1484,10 +1818,28 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetAdminPages } from '@p4/api-sdk/react';
-     *     import type { GetAdminPagesInput } from '@p4/api-sdk/shared';
+     *     import type { GetAdminPagesInput, getAdminPages } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetAdminPagesInput) {
-     *       return useGetAdminPages(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getAdminPages>>;
+     *     const input: GetAdminPagesInput = {
+     *       "params": {
+     *         "query": {
+     *           "page": 1,
+     *           "pageSize": 10,
+     *           "sortBy": "createdAt",
+     *           "sortOrder": "desc",
+     *           "q": "áo",
+     *           "taxonomyId": "11111111-1111-4111-8111-111111111111",
+     *           "status": "archived"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetAdminPages(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -1511,11 +1863,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostAdminPages } from '@p4/api-sdk/react';
-     *     import type { PostAdminPagesInput } from '@p4/api-sdk/shared';
+     *     import type { PostAdminPagesInput, postAdminPages } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postAdminPages>>;
      *
      *     export function useExample(input: PostAdminPagesInput) {
      *       const mutation = usePostAdminPages();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -1552,10 +1906,22 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetAdminPagesId } from '@p4/api-sdk/react';
-     *     import type { GetAdminPagesIdInput } from '@p4/api-sdk/shared';
+     *     import type { GetAdminPagesIdInput, getAdminPagesId } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetAdminPagesIdInput) {
-     *       return useGetAdminPagesId(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getAdminPagesId>>;
+     *     const input: GetAdminPagesIdInput = {
+     *       "params": {
+     *         "path": {
+     *           "id": "11111111-1111-4111-8111-111111111111"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetAdminPagesId(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -1585,11 +1951,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePatchAdminPagesId } from '@p4/api-sdk/react';
-     *     import type { PatchAdminPagesIdInput } from '@p4/api-sdk/shared';
+     *     import type { PatchAdminPagesIdInput, patchAdminPagesId } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof patchAdminPagesId>>;
      *
      *     export function useExample(input: PatchAdminPagesIdInput) {
      *       const mutation = usePatchAdminPagesId();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -1624,11 +1992,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostAdminPagesIdArchive } from '@p4/api-sdk/react';
-     *     import type { PostAdminPagesIdArchiveInput } from '@p4/api-sdk/shared';
+     *     import type { PostAdminPagesIdArchiveInput, postAdminPagesIdArchive } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postAdminPagesIdArchive>>;
      *
      *     export function useExample(input: PostAdminPagesIdArchiveInput) {
      *       const mutation = usePostAdminPagesIdArchive();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -1669,11 +2039,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostAdminPagesIdPublish } from '@p4/api-sdk/react';
-     *     import type { PostAdminPagesIdPublishInput } from '@p4/api-sdk/shared';
+     *     import type { PostAdminPagesIdPublishInput, postAdminPagesIdPublish } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postAdminPagesIdPublish>>;
      *
      *     export function useExample(input: PostAdminPagesIdPublishInput) {
      *       const mutation = usePostAdminPagesIdPublish();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -1710,10 +2082,29 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetAdminPagesIdRevisions } from '@p4/api-sdk/react';
-     *     import type { GetAdminPagesIdRevisionsInput } from '@p4/api-sdk/shared';
+     *     import type { GetAdminPagesIdRevisionsInput, getAdminPagesIdRevisions } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetAdminPagesIdRevisionsInput) {
-     *       return useGetAdminPagesIdRevisions(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getAdminPagesIdRevisions>>;
+     *     const input: GetAdminPagesIdRevisionsInput = {
+     *       "params": {
+     *         "path": {
+     *           "id": "11111111-1111-4111-8111-111111111111"
+     *         },
+     *         "query": {
+     *           "page": 1,
+     *           "pageSize": 10,
+     *           "sortBy": "version",
+     *           "sortOrder": "desc",
+     *           "q": "áo"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetAdminPagesIdRevisions(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -1753,11 +2144,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostAdminPaymentsIdCodCollection } from '@p4/api-sdk/react';
-     *     import type { PostAdminPaymentsIdCodCollectionInput } from '@p4/api-sdk/shared';
+     *     import type { PostAdminPaymentsIdCodCollectionInput, postAdminPaymentsIdCodCollection } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postAdminPaymentsIdCodCollection>>;
      *
      *     export function useExample(input: PostAdminPaymentsIdCodCollectionInput) {
      *       const mutation = usePostAdminPaymentsIdCodCollection();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -1796,11 +2189,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostAdminPaymentsIdReconcile } from '@p4/api-sdk/react';
-     *     import type { PostAdminPaymentsIdReconcileInput } from '@p4/api-sdk/shared';
+     *     import type { PostAdminPaymentsIdReconcileInput, postAdminPaymentsIdReconcile } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postAdminPaymentsIdReconcile>>;
      *
      *     export function useExample(input: PostAdminPaymentsIdReconcileInput) {
      *       const mutation = usePostAdminPaymentsIdReconcile();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -1839,11 +2234,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostAdminPostCategories } from '@p4/api-sdk/react';
-     *     import type { PostAdminPostCategoriesInput } from '@p4/api-sdk/shared';
+     *     import type { PostAdminPostCategoriesInput, postAdminPostCategories } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postAdminPostCategories>>;
      *
      *     export function useExample(input: PostAdminPostCategoriesInput) {
      *       const mutation = usePostAdminPostCategories();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -1886,11 +2283,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePatchAdminPostCategoriesId } from '@p4/api-sdk/react';
-     *     import type { PatchAdminPostCategoriesIdInput } from '@p4/api-sdk/shared';
+     *     import type { PatchAdminPostCategoriesIdInput, patchAdminPostCategoriesId } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof patchAdminPostCategoriesId>>;
      *
      *     export function useExample(input: PatchAdminPostCategoriesIdInput) {
      *       const mutation = usePatchAdminPostCategoriesId();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -1925,11 +2324,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostAdminPostTags } from '@p4/api-sdk/react';
-     *     import type { PostAdminPostTagsInput } from '@p4/api-sdk/shared';
+     *     import type { PostAdminPostTagsInput, postAdminPostTags } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postAdminPostTags>>;
      *
      *     export function useExample(input: PostAdminPostTagsInput) {
      *       const mutation = usePostAdminPostTags();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -1972,11 +2373,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePatchAdminPostTagsId } from '@p4/api-sdk/react';
-     *     import type { PatchAdminPostTagsIdInput } from '@p4/api-sdk/shared';
+     *     import type { PatchAdminPostTagsIdInput, patchAdminPostTagsId } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof patchAdminPostTagsId>>;
      *
      *     export function useExample(input: PatchAdminPostTagsIdInput) {
      *       const mutation = usePatchAdminPostTagsId();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -2009,10 +2412,28 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetAdminPosts } from '@p4/api-sdk/react';
-     *     import type { GetAdminPostsInput } from '@p4/api-sdk/shared';
+     *     import type { GetAdminPostsInput, getAdminPosts } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetAdminPostsInput) {
-     *       return useGetAdminPosts(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getAdminPosts>>;
+     *     const input: GetAdminPostsInput = {
+     *       "params": {
+     *         "query": {
+     *           "page": 1,
+     *           "pageSize": 10,
+     *           "sortBy": "createdAt",
+     *           "sortOrder": "desc",
+     *           "q": "áo",
+     *           "taxonomyId": "11111111-1111-4111-8111-111111111111",
+     *           "status": "archived"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetAdminPosts(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -2036,11 +2457,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostAdminPosts } from '@p4/api-sdk/react';
-     *     import type { PostAdminPostsInput } from '@p4/api-sdk/shared';
+     *     import type { PostAdminPostsInput, postAdminPosts } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postAdminPosts>>;
      *
      *     export function useExample(input: PostAdminPostsInput) {
      *       const mutation = usePostAdminPosts();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -2077,10 +2500,22 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetAdminPostsId } from '@p4/api-sdk/react';
-     *     import type { GetAdminPostsIdInput } from '@p4/api-sdk/shared';
+     *     import type { GetAdminPostsIdInput, getAdminPostsId } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetAdminPostsIdInput) {
-     *       return useGetAdminPostsId(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getAdminPostsId>>;
+     *     const input: GetAdminPostsIdInput = {
+     *       "params": {
+     *         "path": {
+     *           "id": "11111111-1111-4111-8111-111111111111"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetAdminPostsId(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -2110,11 +2545,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePatchAdminPostsId } from '@p4/api-sdk/react';
-     *     import type { PatchAdminPostsIdInput } from '@p4/api-sdk/shared';
+     *     import type { PatchAdminPostsIdInput, patchAdminPostsId } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof patchAdminPostsId>>;
      *
      *     export function useExample(input: PatchAdminPostsIdInput) {
      *       const mutation = usePatchAdminPostsId();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -2149,11 +2586,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostAdminPostsIdArchive } from '@p4/api-sdk/react';
-     *     import type { PostAdminPostsIdArchiveInput } from '@p4/api-sdk/shared';
+     *     import type { PostAdminPostsIdArchiveInput, postAdminPostsIdArchive } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postAdminPostsIdArchive>>;
      *
      *     export function useExample(input: PostAdminPostsIdArchiveInput) {
      *       const mutation = usePostAdminPostsIdArchive();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -2194,11 +2633,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostAdminPostsIdPublish } from '@p4/api-sdk/react';
-     *     import type { PostAdminPostsIdPublishInput } from '@p4/api-sdk/shared';
+     *     import type { PostAdminPostsIdPublishInput, postAdminPostsIdPublish } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postAdminPostsIdPublish>>;
      *
      *     export function useExample(input: PostAdminPostsIdPublishInput) {
      *       const mutation = usePostAdminPostsIdPublish();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -2235,10 +2676,29 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetAdminPostsIdRevisions } from '@p4/api-sdk/react';
-     *     import type { GetAdminPostsIdRevisionsInput } from '@p4/api-sdk/shared';
+     *     import type { GetAdminPostsIdRevisionsInput, getAdminPostsIdRevisions } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetAdminPostsIdRevisionsInput) {
-     *       return useGetAdminPostsIdRevisions(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getAdminPostsIdRevisions>>;
+     *     const input: GetAdminPostsIdRevisionsInput = {
+     *       "params": {
+     *         "path": {
+     *           "id": "11111111-1111-4111-8111-111111111111"
+     *         },
+     *         "query": {
+     *           "page": 1,
+     *           "pageSize": 10,
+     *           "sortBy": "version",
+     *           "sortOrder": "desc",
+     *           "q": "áo"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetAdminPostsIdRevisions(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -2262,6 +2722,8 @@ export interface paths {
      * Danh sách sản phẩm (Admin, gồm bản nháp)
      * @description **Quyền:** `read:Catalog`.
      *
+     *     Dùng `useProducts`; `useGetAdminProducts` là hook sinh tự động mức thấp.
+     *
      *     ### Platform và SDK
      *     Nhóm sử dụng: **Admin**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
      *
@@ -2276,11 +2738,37 @@ export interface paths {
      *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
-     *     import { useGetAdminProducts } from '@p4/api-sdk/react';
-     *     import type { GetAdminProductsInput } from '@p4/api-sdk/shared';
+     *     import { useProducts } from '@p4/api-sdk/react';
+     *     import type { GetAdminProductsInput, getAdminProducts } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetAdminProductsInput) {
-     *       return useGetAdminProducts(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getAdminProducts>>;
+     *     const input: GetAdminProductsInput = {
+     *       "params": {
+     *         "query": {
+     *           "page": 1,
+     *           "pageSize": 10,
+     *           "sortBy": "createdAt",
+     *           "sortOrder": "asc",
+     *           "q": "áo",
+     *           "categoryId": "11111111-1111-4111-8111-111111111111",
+     *           "size": "M",
+     *           "color": "black",
+     *           "availability": "in_stock",
+     *           "minRating": 4,
+     *           "minPrice": 100000,
+     *           "maxPrice": 500000,
+     *           "minStock": 0,
+     *           "maxStock": 100,
+     *           "status": "active"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useProducts(input.params?.query);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -2304,6 +2792,8 @@ export interface paths {
      * Chi tiết sản phẩm (Admin)
      * @description **Quyền:** `read:Catalog`.
      *
+     *     Dùng `useProduct`; `useGetAdminProductsId` là hook sinh tự động mức thấp.
+     *
      *     ### Platform và SDK
      *     Nhóm sử dụng: **Admin**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
      *
@@ -2318,11 +2808,23 @@ export interface paths {
      *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
-     *     import { useGetAdminProductsId } from '@p4/api-sdk/react';
-     *     import type { GetAdminProductsIdInput } from '@p4/api-sdk/shared';
+     *     import { useProduct } from '@p4/api-sdk/react';
+     *     import type { GetAdminProductsIdInput, getAdminProductsId } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetAdminProductsIdInput) {
-     *       return useGetAdminProductsId(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getAdminProductsId>>;
+     *     const input: GetAdminProductsIdInput = {
+     *       "params": {
+     *         "path": {
+     *           "id": "11111111-1111-4111-8111-111111111111"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useProduct(input.params.path.id);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -2346,6 +2848,8 @@ export interface paths {
      * Danh sách SKU của sản phẩm (Admin)
      * @description **Quyền:** `read:Catalog`.
      *
+     *     Dùng `useProductVariants`; `useGetAdminProductsIdVariants` là hook sinh tự động mức thấp.
+     *
      *     ### Platform và SDK
      *     Nhóm sử dụng: **Admin**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
      *
@@ -2360,11 +2864,23 @@ export interface paths {
      *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
-     *     import { useGetAdminProductsIdVariants } from '@p4/api-sdk/react';
-     *     import type { GetAdminProductsIdVariantsInput } from '@p4/api-sdk/shared';
+     *     import { useProductVariants } from '@p4/api-sdk/react';
+     *     import type { GetAdminProductsIdVariantsInput, getAdminProductsIdVariants } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetAdminProductsIdVariantsInput) {
-     *       return useGetAdminProductsIdVariants(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getAdminProductsIdVariants>>;
+     *     const input: GetAdminProductsIdVariantsInput = {
+     *       "params": {
+     *         "path": {
+     *           "id": "11111111-1111-4111-8111-111111111111"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useProductVariants(input.params.path.id);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -2402,10 +2918,27 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetAdminPromotions } from '@p4/api-sdk/react';
-     *     import type { GetAdminPromotionsInput } from '@p4/api-sdk/shared';
+     *     import type { GetAdminPromotionsInput, getAdminPromotions } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetAdminPromotionsInput) {
-     *       return useGetAdminPromotions(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getAdminPromotions>>;
+     *     const input: GetAdminPromotionsInput = {
+     *       "params": {
+     *         "query": {
+     *           "page": 1,
+     *           "pageSize": 10,
+     *           "sortBy": "createdAt",
+     *           "sortOrder": "desc",
+     *           "q": "áo",
+     *           "isActive": "false"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetAdminPromotions(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -2429,11 +2962,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostAdminPromotions } from '@p4/api-sdk/react';
-     *     import type { PostAdminPromotionsInput } from '@p4/api-sdk/shared';
+     *     import type { PostAdminPromotionsInput, postAdminPromotions } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postAdminPromotions>>;
      *
      *     export function useExample(input: PostAdminPromotionsInput) {
      *       const mutation = usePostAdminPromotions();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -2470,10 +3005,22 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetAdminPromotionsId } from '@p4/api-sdk/react';
-     *     import type { GetAdminPromotionsIdInput } from '@p4/api-sdk/shared';
+     *     import type { GetAdminPromotionsIdInput, getAdminPromotionsId } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetAdminPromotionsIdInput) {
-     *       return useGetAdminPromotionsId(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getAdminPromotionsId>>;
+     *     const input: GetAdminPromotionsIdInput = {
+     *       "params": {
+     *         "path": {
+     *           "id": "11111111-1111-4111-8111-111111111111"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetAdminPromotionsId(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -2501,11 +3048,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePatchAdminPromotionsId } from '@p4/api-sdk/react';
-     *     import type { PatchAdminPromotionsIdInput } from '@p4/api-sdk/shared';
+     *     import type { PatchAdminPromotionsIdInput, patchAdminPromotionsId } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof patchAdminPromotionsId>>;
      *
      *     export function useExample(input: PatchAdminPromotionsIdInput) {
      *       const mutation = usePatchAdminPromotionsId();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -2540,11 +3089,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostAdminRefundsIdManualConfirmation } from '@p4/api-sdk/react';
-     *     import type { PostAdminRefundsIdManualConfirmationInput } from '@p4/api-sdk/shared';
+     *     import type { PostAdminRefundsIdManualConfirmationInput, postAdminRefundsIdManualConfirmation } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postAdminRefundsIdManualConfirmation>>;
      *
      *     export function useExample(input: PostAdminRefundsIdManualConfirmationInput) {
      *       const mutation = usePostAdminRefundsIdManualConfirmation();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -2583,11 +3134,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostAdminRefundsIdReconcile } from '@p4/api-sdk/react';
-     *     import type { PostAdminRefundsIdReconcileInput } from '@p4/api-sdk/shared';
+     *     import type { PostAdminRefundsIdReconcileInput, postAdminRefundsIdReconcile } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postAdminRefundsIdReconcile>>;
      *
      *     export function useExample(input: PostAdminRefundsIdReconcileInput) {
      *       const mutation = usePostAdminRefundsIdReconcile();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -2628,11 +3181,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostAdminRefundsIdRetry } from '@p4/api-sdk/react';
-     *     import type { PostAdminRefundsIdRetryInput } from '@p4/api-sdk/shared';
+     *     import type { PostAdminRefundsIdRetryInput, postAdminRefundsIdRetry } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postAdminRefundsIdRetry>>;
      *
      *     export function useExample(input: PostAdminRefundsIdRetryInput) {
      *       const mutation = usePostAdminRefundsIdRetry();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -2671,11 +3226,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostAdminReportExports } from '@p4/api-sdk/react';
-     *     import type { PostAdminReportExportsInput } from '@p4/api-sdk/shared';
+     *     import type { PostAdminReportExportsInput, postAdminReportExports } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postAdminReportExports>>;
      *
      *     export function useExample(input: PostAdminReportExportsInput) {
      *       const mutation = usePostAdminReportExports();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -2712,10 +3269,22 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetAdminReportExportsId } from '@p4/api-sdk/react';
-     *     import type { GetAdminReportExportsIdInput } from '@p4/api-sdk/shared';
+     *     import type { GetAdminReportExportsIdInput, getAdminReportExportsId } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetAdminReportExportsIdInput) {
-     *       return useGetAdminReportExportsId(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getAdminReportExportsId>>;
+     *     const input: GetAdminReportExportsIdInput = {
+     *       "params": {
+     *         "path": {
+     *           "id": "11111111-1111-4111-8111-111111111111"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetAdminReportExportsId(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -2753,10 +3322,22 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetAdminReportExportsIdDownload } from '@p4/api-sdk/react';
-     *     import type { GetAdminReportExportsIdDownloadInput } from '@p4/api-sdk/shared';
+     *     import type { GetAdminReportExportsIdDownloadInput, getAdminReportExportsIdDownload } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetAdminReportExportsIdDownloadInput) {
-     *       return useGetAdminReportExportsIdDownload(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getAdminReportExportsIdDownload>>;
+     *     const input: GetAdminReportExportsIdDownloadInput = {
+     *       "params": {
+     *         "path": {
+     *           "id": "11111111-1111-4111-8111-111111111111"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetAdminReportExportsIdDownload(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -2794,10 +3375,24 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetAdminReportsInventory } from '@p4/api-sdk/react';
-     *     import type { GetAdminReportsInventoryInput } from '@p4/api-sdk/shared';
+     *     import type { GetAdminReportsInventoryInput, getAdminReportsInventory } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetAdminReportsInventoryInput) {
-     *       return useGetAdminReportsInventory(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getAdminReportsInventory>>;
+     *     const input: GetAdminReportsInventoryInput = {
+     *       "params": {
+     *         "query": {
+     *           "from": "11111111-1111-4111-8111-111111111111",
+     *           "to": "11111111-1111-4111-8111-111111111111",
+     *           "timezone": "UTC"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetAdminReportsInventory(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -2835,10 +3430,24 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetAdminReportsOrders } from '@p4/api-sdk/react';
-     *     import type { GetAdminReportsOrdersInput } from '@p4/api-sdk/shared';
+     *     import type { GetAdminReportsOrdersInput, getAdminReportsOrders } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetAdminReportsOrdersInput) {
-     *       return useGetAdminReportsOrders(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getAdminReportsOrders>>;
+     *     const input: GetAdminReportsOrdersInput = {
+     *       "params": {
+     *         "query": {
+     *           "from": "11111111-1111-4111-8111-111111111111",
+     *           "to": "11111111-1111-4111-8111-111111111111",
+     *           "timezone": "UTC"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetAdminReportsOrders(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -2876,10 +3485,24 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetAdminReportsProducts } from '@p4/api-sdk/react';
-     *     import type { GetAdminReportsProductsInput } from '@p4/api-sdk/shared';
+     *     import type { GetAdminReportsProductsInput, getAdminReportsProducts } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetAdminReportsProductsInput) {
-     *       return useGetAdminReportsProducts(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getAdminReportsProducts>>;
+     *     const input: GetAdminReportsProductsInput = {
+     *       "params": {
+     *         "query": {
+     *           "from": "11111111-1111-4111-8111-111111111111",
+     *           "to": "11111111-1111-4111-8111-111111111111",
+     *           "timezone": "UTC"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetAdminReportsProducts(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -2917,10 +3540,24 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetAdminReportsSales } from '@p4/api-sdk/react';
-     *     import type { GetAdminReportsSalesInput } from '@p4/api-sdk/shared';
+     *     import type { GetAdminReportsSalesInput, getAdminReportsSales } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetAdminReportsSalesInput) {
-     *       return useGetAdminReportsSales(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getAdminReportsSales>>;
+     *     const input: GetAdminReportsSalesInput = {
+     *       "params": {
+     *         "query": {
+     *           "from": "11111111-1111-4111-8111-111111111111",
+     *           "to": "11111111-1111-4111-8111-111111111111",
+     *           "timezone": "UTC"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetAdminReportsSales(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -2958,10 +3595,28 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetAdminReturns } from '@p4/api-sdk/react';
-     *     import type { GetAdminReturnsInput } from '@p4/api-sdk/shared';
+     *     import type { GetAdminReturnsInput, getAdminReturns } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetAdminReturnsInput) {
-     *       return useGetAdminReturns(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getAdminReturns>>;
+     *     const input: GetAdminReturnsInput = {
+     *       "params": {
+     *         "query": {
+     *           "page": 1,
+     *           "pageSize": 10,
+     *           "sortBy": "createdAt",
+     *           "sortOrder": "desc",
+     *           "q": "áo",
+     *           "status": "approved",
+     *           "orderId": "11111111-1111-4111-8111-111111111111"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetAdminReturns(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -2999,10 +3654,29 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetAdminReviews } from '@p4/api-sdk/react';
-     *     import type { GetAdminReviewsInput } from '@p4/api-sdk/shared';
+     *     import type { GetAdminReviewsInput, getAdminReviews } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetAdminReviewsInput) {
-     *       return useGetAdminReviews(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getAdminReviews>>;
+     *     const input: GetAdminReviewsInput = {
+     *       "params": {
+     *         "query": {
+     *           "page": 1,
+     *           "pageSize": 10,
+     *           "sortBy": "createdAt",
+     *           "sortOrder": "desc",
+     *           "q": "áo",
+     *           "rating": 5,
+     *           "status": "hidden",
+     *           "productId": "11111111-1111-4111-8111-111111111111"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetAdminReviews(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -3040,10 +3714,16 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetAdminRoles } from '@p4/api-sdk/react';
-     *     import type { GetAdminRolesInput } from '@p4/api-sdk/shared';
+     *     import type { GetAdminRolesInput, getAdminRoles } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetAdminRolesInput) {
-     *       return useGetAdminRoles(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getAdminRoles>>;
+     *     const input: GetAdminRolesInput = {};
+     *
+     *     export function useExample() {
+     *       const result = useGetAdminRoles(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -3081,10 +3761,16 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetAdminSettingsCommerce } from '@p4/api-sdk/react';
-     *     import type { GetAdminSettingsCommerceInput } from '@p4/api-sdk/shared';
+     *     import type { GetAdminSettingsCommerceInput, getAdminSettingsCommerce } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetAdminSettingsCommerceInput) {
-     *       return useGetAdminSettingsCommerce(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getAdminSettingsCommerce>>;
+     *     const input: GetAdminSettingsCommerceInput = {};
+     *
+     *     export function useExample() {
+     *       const result = useGetAdminSettingsCommerce(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -3112,11 +3798,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePatchAdminSettingsCommerce } from '@p4/api-sdk/react';
-     *     import type { PatchAdminSettingsCommerceInput } from '@p4/api-sdk/shared';
+     *     import type { PatchAdminSettingsCommerceInput, patchAdminSettingsCommerce } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof patchAdminSettingsCommerce>>;
      *
      *     export function useExample(input: PatchAdminSettingsCommerceInput) {
      *       const mutation = usePatchAdminSettingsCommerce();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -3149,10 +3837,16 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetAdminSettingsShop } from '@p4/api-sdk/react';
-     *     import type { GetAdminSettingsShopInput } from '@p4/api-sdk/shared';
+     *     import type { GetAdminSettingsShopInput, getAdminSettingsShop } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetAdminSettingsShopInput) {
-     *       return useGetAdminSettingsShop(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getAdminSettingsShop>>;
+     *     const input: GetAdminSettingsShopInput = {};
+     *
+     *     export function useExample() {
+     *       const result = useGetAdminSettingsShop(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -3180,11 +3874,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePatchAdminSettingsShop } from '@p4/api-sdk/react';
-     *     import type { PatchAdminSettingsShopInput } from '@p4/api-sdk/shared';
+     *     import type { PatchAdminSettingsShopInput, patchAdminSettingsShop } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof patchAdminSettingsShop>>;
      *
      *     export function useExample(input: PatchAdminSettingsShopInput) {
      *       const mutation = usePatchAdminSettingsShop();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -3217,10 +3913,26 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetAdminShippingMethods } from '@p4/api-sdk/react';
-     *     import type { GetAdminShippingMethodsInput } from '@p4/api-sdk/shared';
+     *     import type { GetAdminShippingMethodsInput, getAdminShippingMethods } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetAdminShippingMethodsInput) {
-     *       return useGetAdminShippingMethods(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getAdminShippingMethods>>;
+     *     const input: GetAdminShippingMethodsInput = {
+     *       "params": {
+     *         "query": {
+     *           "page": 1,
+     *           "pageSize": 10,
+     *           "sortBy": "name",
+     *           "sortOrder": "asc",
+     *           "q": "áo"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetAdminShippingMethods(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -3244,11 +3956,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostAdminShippingMethods } from '@p4/api-sdk/react';
-     *     import type { PostAdminShippingMethodsInput } from '@p4/api-sdk/shared';
+     *     import type { PostAdminShippingMethodsInput, postAdminShippingMethods } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postAdminShippingMethods>>;
      *
      *     export function useExample(input: PostAdminShippingMethodsInput) {
      *       const mutation = usePostAdminShippingMethods();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -3285,10 +3999,22 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetAdminShippingMethodsId } from '@p4/api-sdk/react';
-     *     import type { GetAdminShippingMethodsIdInput } from '@p4/api-sdk/shared';
+     *     import type { GetAdminShippingMethodsIdInput, getAdminShippingMethodsId } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetAdminShippingMethodsIdInput) {
-     *       return useGetAdminShippingMethodsId(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getAdminShippingMethodsId>>;
+     *     const input: GetAdminShippingMethodsIdInput = {
+     *       "params": {
+     *         "path": {
+     *           "id": "11111111-1111-4111-8111-111111111111"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetAdminShippingMethodsId(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -3316,11 +4042,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePatchAdminShippingMethodsId } from '@p4/api-sdk/react';
-     *     import type { PatchAdminShippingMethodsIdInput } from '@p4/api-sdk/shared';
+     *     import type { PatchAdminShippingMethodsIdInput, patchAdminShippingMethodsId } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof patchAdminShippingMethodsId>>;
      *
      *     export function useExample(input: PatchAdminShippingMethodsIdInput) {
      *       const mutation = usePatchAdminShippingMethodsId();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -3353,10 +4081,26 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetAdminSizeGuides } from '@p4/api-sdk/react';
-     *     import type { GetAdminSizeGuidesInput } from '@p4/api-sdk/shared';
+     *     import type { GetAdminSizeGuidesInput, getAdminSizeGuides } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetAdminSizeGuidesInput) {
-     *       return useGetAdminSizeGuides(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getAdminSizeGuides>>;
+     *     const input: GetAdminSizeGuidesInput = {
+     *       "params": {
+     *         "query": {
+     *           "page": 1,
+     *           "pageSize": 10,
+     *           "sortBy": "name",
+     *           "sortOrder": "asc",
+     *           "q": "áo"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetAdminSizeGuides(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -3380,11 +4124,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostAdminSizeGuides } from '@p4/api-sdk/react';
-     *     import type { PostAdminSizeGuidesInput } from '@p4/api-sdk/shared';
+     *     import type { PostAdminSizeGuidesInput, postAdminSizeGuides } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postAdminSizeGuides>>;
      *
      *     export function useExample(input: PostAdminSizeGuidesInput) {
      *       const mutation = usePostAdminSizeGuides();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -3421,10 +4167,22 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetAdminSizeGuidesId } from '@p4/api-sdk/react';
-     *     import type { GetAdminSizeGuidesIdInput } from '@p4/api-sdk/shared';
+     *     import type { GetAdminSizeGuidesIdInput, getAdminSizeGuidesId } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetAdminSizeGuidesIdInput) {
-     *       return useGetAdminSizeGuidesId(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getAdminSizeGuidesId>>;
+     *     const input: GetAdminSizeGuidesIdInput = {
+     *       "params": {
+     *         "path": {
+     *           "id": "11111111-1111-4111-8111-111111111111"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetAdminSizeGuidesId(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -3452,11 +4210,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePatchAdminSizeGuidesId } from '@p4/api-sdk/react';
-     *     import type { PatchAdminSizeGuidesIdInput } from '@p4/api-sdk/shared';
+     *     import type { PatchAdminSizeGuidesIdInput, patchAdminSizeGuidesId } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof patchAdminSizeGuidesId>>;
      *
      *     export function useExample(input: PatchAdminSizeGuidesIdInput) {
      *       const mutation = usePatchAdminSizeGuidesId();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -3489,10 +4249,26 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetAdminStaff } from '@p4/api-sdk/react';
-     *     import type { GetAdminStaffInput } from '@p4/api-sdk/shared';
+     *     import type { GetAdminStaffInput, getAdminStaff } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetAdminStaffInput) {
-     *       return useGetAdminStaff(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getAdminStaff>>;
+     *     const input: GetAdminStaffInput = {
+     *       "params": {
+     *         "query": {
+     *           "page": 1,
+     *           "pageSize": 10,
+     *           "sortBy": "createdAt",
+     *           "sortOrder": "desc",
+     *           "q": "áo"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetAdminStaff(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -3536,11 +4312,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePatchAdminStaffIdRole } from '@p4/api-sdk/react';
-     *     import type { PatchAdminStaffIdRoleInput } from '@p4/api-sdk/shared';
+     *     import type { PatchAdminStaffIdRoleInput, patchAdminStaffIdRole } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof patchAdminStaffIdRole>>;
      *
      *     export function useExample(input: PatchAdminStaffIdRoleInput) {
      *       const mutation = usePatchAdminStaffIdRole();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -3579,11 +4357,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePatchAdminStaffIdStatus } from '@p4/api-sdk/react';
-     *     import type { PatchAdminStaffIdStatusInput } from '@p4/api-sdk/shared';
+     *     import type { PatchAdminStaffIdStatusInput, patchAdminStaffIdStatus } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof patchAdminStaffIdStatus>>;
      *
      *     export function useExample(input: PatchAdminStaffIdStatusInput) {
      *       const mutation = usePatchAdminStaffIdStatus();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -3618,11 +4398,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostAdminStaffInvitations } from '@p4/api-sdk/react';
-     *     import type { PostAdminStaffInvitationsInput } from '@p4/api-sdk/shared';
+     *     import type { PostAdminStaffInvitationsInput, postAdminStaffInvitations } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postAdminStaffInvitations>>;
      *
      *     export function useExample(input: PostAdminStaffInvitationsInput) {
      *       const mutation = usePostAdminStaffInvitations();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -3659,10 +4441,30 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetAdminSupportTickets } from '@p4/api-sdk/react';
-     *     import type { GetAdminSupportTicketsInput } from '@p4/api-sdk/shared';
+     *     import type { GetAdminSupportTicketsInput, getAdminSupportTickets } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetAdminSupportTicketsInput) {
-     *       return useGetAdminSupportTickets(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getAdminSupportTickets>>;
+     *     const input: GetAdminSupportTicketsInput = {
+     *       "params": {
+     *         "query": {
+     *           "page": 1,
+     *           "pageSize": 10,
+     *           "sortBy": "createdAt",
+     *           "sortOrder": "desc",
+     *           "q": "áo",
+     *           "status": "closed",
+     *           "category": "order",
+     *           "assigneeId": "11111111-1111-4111-8111-111111111111",
+     *           "orderId": "11111111-1111-4111-8111-111111111111"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetAdminSupportTickets(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -3702,11 +4504,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostAdminSupportTicketsIdAssign } from '@p4/api-sdk/react';
-     *     import type { PostAdminSupportTicketsIdAssignInput } from '@p4/api-sdk/shared';
+     *     import type { PostAdminSupportTicketsIdAssignInput, postAdminSupportTicketsIdAssign } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postAdminSupportTicketsIdAssign>>;
      *
      *     export function useExample(input: PostAdminSupportTicketsIdAssignInput) {
      *       const mutation = usePostAdminSupportTicketsIdAssign();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -3743,10 +4547,16 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetAdminSystemContracts } from '@p4/api-sdk/react';
-     *     import type { GetAdminSystemContractsInput } from '@p4/api-sdk/shared';
+     *     import type { GetAdminSystemContractsInput, getAdminSystemContracts } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetAdminSystemContractsInput) {
-     *       return useGetAdminSystemContracts(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getAdminSystemContracts>>;
+     *     const input: GetAdminSystemContractsInput = {};
+     *
+     *     export function useExample() {
+     *       const result = useGetAdminSystemContracts(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -3784,10 +4594,28 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetAdminVariants } from '@p4/api-sdk/react';
-     *     import type { GetAdminVariantsInput } from '@p4/api-sdk/shared';
+     *     import type { GetAdminVariantsInput, getAdminVariants } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetAdminVariantsInput) {
-     *       return useGetAdminVariants(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getAdminVariants>>;
+     *     const input: GetAdminVariantsInput = {
+     *       "params": {
+     *         "query": {
+     *           "page": 1,
+     *           "pageSize": 10,
+     *           "sortBy": "sku",
+     *           "sortOrder": "asc",
+     *           "q": "áo",
+     *           "productId": "11111111-1111-4111-8111-111111111111",
+     *           "status": "active"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetAdminVariants(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -3825,10 +4653,16 @@ export interface paths {
      *
      *     ```tsx
      *     import { useAuthGetAccountInfo } from '@p4/api-sdk/react';
-     *     import type { AuthGetAccountInfoInput } from '@p4/api-sdk/shared';
+     *     import type { AuthGetAccountInfoInput, authGetAccountInfo } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: AuthGetAccountInfoInput) {
-     *       return useAuthGetAccountInfo(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof authGetAccountInfo>>;
+     *     const input: AuthGetAccountInfoInput = {};
+     *
+     *     export function useExample() {
+     *       const result = useAuthGetAccountInfo(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -3864,10 +4698,22 @@ export interface paths {
      *
      *     ```tsx
      *     import { useAuthGetCallbackId } from '@p4/api-sdk/react';
-     *     import type { AuthGetCallbackIdInput } from '@p4/api-sdk/shared';
+     *     import type { AuthGetCallbackIdInput, authGetCallbackId } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: AuthGetCallbackIdInput) {
-     *       return useAuthGetCallbackId(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof authGetCallbackId>>;
+     *     const input: AuthGetCallbackIdInput = {
+     *       "params": {
+     *         "path": {
+     *           "id": "11111111-1111-4111-8111-111111111111"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useAuthGetCallbackId(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -3889,11 +4735,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { useAuthPostCallbackId } from '@p4/api-sdk/react';
-     *     import type { AuthPostCallbackIdInput } from '@p4/api-sdk/shared';
+     *     import type { AuthPostCallbackIdInput, authPostCallbackId } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof authPostCallbackId>>;
      *
      *     export function useExample(input: AuthPostCallbackIdInput) {
      *       const mutation = useAuthPostCallbackId();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -3930,11 +4778,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { useAuthPostChangeEmail } from '@p4/api-sdk/react';
-     *     import type { AuthPostChangeEmailInput } from '@p4/api-sdk/shared';
+     *     import type { AuthPostChangeEmailInput, authPostChangeEmail } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof authPostChangeEmail>>;
      *
      *     export function useExample(input: AuthPostChangeEmailInput) {
      *       const mutation = useAuthPostChangeEmail();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -3973,11 +4823,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { useAuthPostChangePassword } from '@p4/api-sdk/react';
-     *     import type { AuthPostChangePasswordInput } from '@p4/api-sdk/shared';
+     *     import type { AuthPostChangePasswordInput, authPostChangePassword } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof authPostChangePassword>>;
      *
      *     export function useExample(input: AuthPostChangePasswordInput) {
      *       const mutation = useAuthPostChangePassword();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -4016,11 +4868,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { useAuthPostDeleteUser } from '@p4/api-sdk/react';
-     *     import type { AuthPostDeleteUserInput } from '@p4/api-sdk/shared';
+     *     import type { AuthPostDeleteUserInput, authPostDeleteUser } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof authPostDeleteUser>>;
      *
      *     export function useExample(input: AuthPostDeleteUserInput) {
      *       const mutation = useAuthPostDeleteUser();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -4057,10 +4911,23 @@ export interface paths {
      *
      *     ```tsx
      *     import { useAuthGetDeleteUserCallback } from '@p4/api-sdk/react';
-     *     import type { AuthGetDeleteUserCallbackInput } from '@p4/api-sdk/shared';
+     *     import type { AuthGetDeleteUserCallbackInput, authGetDeleteUserCallback } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: AuthGetDeleteUserCallbackInput) {
-     *       return useAuthGetDeleteUserCallback(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof authGetDeleteUserCallback>>;
+     *     const input: AuthGetDeleteUserCallbackInput = {
+     *       "params": {
+     *         "query": {
+     *           "token": "11111111-1111-4111-8111-111111111111",
+     *           "callbackURL": "11111111-1111-4111-8111-111111111111"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useAuthGetDeleteUserCallback(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -4102,11 +4969,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostAuthEmailVerificationRequests } from '@p4/api-sdk/react';
-     *     import type { PostAuthEmailVerificationRequestsInput } from '@p4/api-sdk/shared';
+     *     import type { PostAuthEmailVerificationRequestsInput, postAuthEmailVerificationRequests } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postAuthEmailVerificationRequests>>;
      *
      *     export function useExample(input: PostAuthEmailVerificationRequestsInput) {
      *       const mutation = usePostAuthEmailVerificationRequests();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -4145,11 +5014,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostAuthEmailVerifications } from '@p4/api-sdk/react';
-     *     import type { PostAuthEmailVerificationsInput } from '@p4/api-sdk/shared';
+     *     import type { PostAuthEmailVerificationsInput, postAuthEmailVerifications } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postAuthEmailVerifications>>;
      *
      *     export function useExample(input: PostAuthEmailVerificationsInput) {
      *       const mutation = usePostAuthEmailVerifications();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -4186,10 +5057,16 @@ export interface paths {
      *
      *     ```tsx
      *     import { useAuthGetError } from '@p4/api-sdk/react';
-     *     import type { AuthGetErrorInput } from '@p4/api-sdk/shared';
+     *     import type { AuthGetErrorInput, authGetError } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: AuthGetErrorInput) {
-     *       return useAuthGetError(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof authGetError>>;
+     *     const input: AuthGetErrorInput = {};
+     *
+     *     export function useExample() {
+     *       const result = useAuthGetError(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -4229,11 +5106,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { useAuthPostGetAccessToken } from '@p4/api-sdk/react';
-     *     import type { AuthPostGetAccessTokenInput } from '@p4/api-sdk/shared';
+     *     import type { AuthPostGetAccessTokenInput, authPostGetAccessToken } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof authPostGetAccessToken>>;
      *
      *     export function useExample(input: AuthPostGetAccessTokenInput) {
      *       const mutation = useAuthPostGetAccessToken();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -4270,10 +5149,16 @@ export interface paths {
      *
      *     ```tsx
      *     import { useAuthGetGetSession } from '@p4/api-sdk/react';
-     *     import type { AuthGetGetSessionInput } from '@p4/api-sdk/shared';
+     *     import type { AuthGetGetSessionInput, authGetGetSession } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: AuthGetGetSessionInput) {
-     *       return useAuthGetGetSession(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof authGetGetSession>>;
+     *     const input: AuthGetGetSessionInput = {};
+     *
+     *     export function useExample() {
+     *       const result = useAuthGetGetSession(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -4297,11 +5182,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { useAuthPostGetSession } from '@p4/api-sdk/react';
-     *     import type { AuthPostGetSessionInput } from '@p4/api-sdk/shared';
+     *     import type { AuthPostGetSessionInput, authPostGetSession } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof authPostGetSession>>;
      *
      *     export function useExample(input: AuthPostGetSessionInput) {
      *       const mutation = useAuthPostGetSession();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -4340,11 +5227,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostAuthGoogle } from '@p4/api-sdk/react';
-     *     import type { PostAuthGoogleInput } from '@p4/api-sdk/shared';
+     *     import type { PostAuthGoogleInput, postAuthGoogle } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postAuthGoogle>>;
      *
      *     export function useExample(input: PostAuthGoogleInput) {
      *       const mutation = usePostAuthGoogle();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -4383,11 +5272,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { useAuthPostLinkSocial } from '@p4/api-sdk/react';
-     *     import type { AuthPostLinkSocialInput } from '@p4/api-sdk/shared';
+     *     import type { AuthPostLinkSocialInput, authPostLinkSocial } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof authPostLinkSocial>>;
      *
      *     export function useExample(input: AuthPostLinkSocialInput) {
      *       const mutation = useAuthPostLinkSocial();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -4424,10 +5315,16 @@ export interface paths {
      *
      *     ```tsx
      *     import { useAuthGetListAccounts } from '@p4/api-sdk/react';
-     *     import type { AuthGetListAccountsInput } from '@p4/api-sdk/shared';
+     *     import type { AuthGetListAccountsInput, authGetListAccounts } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: AuthGetListAccountsInput) {
-     *       return useAuthGetListAccounts(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof authGetListAccounts>>;
+     *     const input: AuthGetListAccountsInput = {};
+     *
+     *     export function useExample() {
+     *       const result = useAuthGetListAccounts(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -4465,10 +5362,16 @@ export interface paths {
      *
      *     ```tsx
      *     import { useAuthGetListSessions } from '@p4/api-sdk/react';
-     *     import type { AuthGetListSessionsInput } from '@p4/api-sdk/shared';
+     *     import type { AuthGetListSessionsInput, authGetListSessions } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: AuthGetListSessionsInput) {
-     *       return useAuthGetListSessions(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof authGetListSessions>>;
+     *     const input: AuthGetListSessionsInput = {};
+     *
+     *     export function useExample() {
+     *       const result = useAuthGetListSessions(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -4508,11 +5411,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostAuthLogin } from '@p4/api-sdk/react';
-     *     import type { PostAuthLoginInput } from '@p4/api-sdk/shared';
+     *     import type { PostAuthLoginInput, postAuthLogin } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postAuthLogin>>;
      *
      *     export function useExample(input: PostAuthLoginInput) {
      *       const mutation = usePostAuthLogin();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -4551,11 +5456,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostAuthLogout } from '@p4/api-sdk/react';
-     *     import type { PostAuthLogoutInput } from '@p4/api-sdk/shared';
+     *     import type { PostAuthLogoutInput, postAuthLogout } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postAuthLogout>>;
      *
      *     export function useExample(input: PostAuthLogoutInput) {
      *       const mutation = usePostAuthLogout();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -4592,10 +5499,16 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetAuthMe } from '@p4/api-sdk/react';
-     *     import type { GetAuthMeInput } from '@p4/api-sdk/shared';
+     *     import type { GetAuthMeInput, getAuthMe } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetAuthMeInput) {
-     *       return useGetAuthMe(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getAuthMe>>;
+     *     const input: GetAuthMeInput = {};
+     *
+     *     export function useExample() {
+     *       const result = useGetAuthMe(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -4623,11 +5536,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePatchAuthMe } from '@p4/api-sdk/react';
-     *     import type { PatchAuthMeInput } from '@p4/api-sdk/shared';
+     *     import type { PatchAuthMeInput, patchAuthMe } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof patchAuthMe>>;
      *
      *     export function useExample(input: PatchAuthMeInput) {
      *       const mutation = usePatchAuthMe();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -4660,10 +5575,16 @@ export interface paths {
      *
      *     ```tsx
      *     import { useAuthGetOk } from '@p4/api-sdk/react';
-     *     import type { AuthGetOkInput } from '@p4/api-sdk/shared';
+     *     import type { AuthGetOkInput, authGetOk } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: AuthGetOkInput) {
-     *       return useAuthGetOk(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof authGetOk>>;
+     *     const input: AuthGetOkInput = {};
+     *
+     *     export function useExample() {
+     *       const result = useAuthGetOk(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -4707,11 +5628,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePatchAuthPassword } from '@p4/api-sdk/react';
-     *     import type { PatchAuthPasswordInput } from '@p4/api-sdk/shared';
+     *     import type { PatchAuthPasswordInput, patchAuthPassword } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof patchAuthPassword>>;
      *
      *     export function useExample(input: PatchAuthPasswordInput) {
      *       const mutation = usePatchAuthPassword();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -4748,11 +5671,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostAuthPasswordResetRequests } from '@p4/api-sdk/react';
-     *     import type { PostAuthPasswordResetRequestsInput } from '@p4/api-sdk/shared';
+     *     import type { PostAuthPasswordResetRequestsInput, postAuthPasswordResetRequests } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postAuthPasswordResetRequests>>;
      *
      *     export function useExample(input: PostAuthPasswordResetRequestsInput) {
      *       const mutation = usePostAuthPasswordResetRequests();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -4791,11 +5716,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostAuthPasswordResets } from '@p4/api-sdk/react';
-     *     import type { PostAuthPasswordResetsInput } from '@p4/api-sdk/shared';
+     *     import type { PostAuthPasswordResetsInput, postAuthPasswordResets } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postAuthPasswordResets>>;
      *
      *     export function useExample(input: PostAuthPasswordResetsInput) {
      *       const mutation = usePostAuthPasswordResets();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -4834,11 +5761,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostAuthRefresh } from '@p4/api-sdk/react';
-     *     import type { PostAuthRefreshInput } from '@p4/api-sdk/shared';
+     *     import type { PostAuthRefreshInput, postAuthRefresh } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postAuthRefresh>>;
      *
      *     export function useExample(input: PostAuthRefreshInput) {
      *       const mutation = usePostAuthRefresh();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -4877,11 +5806,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { useAuthPostRefreshToken } from '@p4/api-sdk/react';
-     *     import type { AuthPostRefreshTokenInput } from '@p4/api-sdk/shared';
+     *     import type { AuthPostRefreshTokenInput, authPostRefreshToken } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof authPostRefreshToken>>;
      *
      *     export function useExample(input: AuthPostRefreshTokenInput) {
      *       const mutation = useAuthPostRefreshToken();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -4920,11 +5851,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostAuthRegister } from '@p4/api-sdk/react';
-     *     import type { PostAuthRegisterInput } from '@p4/api-sdk/shared';
+     *     import type { PostAuthRegisterInput, postAuthRegister } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postAuthRegister>>;
      *
      *     export function useExample(input: PostAuthRegisterInput) {
      *       const mutation = usePostAuthRegister();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -4963,11 +5896,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { useAuthPostRequestPasswordReset } from '@p4/api-sdk/react';
-     *     import type { AuthPostRequestPasswordResetInput } from '@p4/api-sdk/shared';
+     *     import type { AuthPostRequestPasswordResetInput, authPostRequestPasswordReset } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof authPostRequestPasswordReset>>;
      *
      *     export function useExample(input: AuthPostRequestPasswordResetInput) {
      *       const mutation = useAuthPostRequestPasswordReset();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -5006,11 +5941,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { useAuthPostResetPassword } from '@p4/api-sdk/react';
-     *     import type { AuthPostResetPasswordInput } from '@p4/api-sdk/shared';
+     *     import type { AuthPostResetPasswordInput, authPostResetPassword } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof authPostResetPassword>>;
      *
      *     export function useExample(input: AuthPostResetPasswordInput) {
      *       const mutation = useAuthPostResetPassword();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -5047,10 +5984,25 @@ export interface paths {
      *
      *     ```tsx
      *     import { useAuthGetResetPasswordToken } from '@p4/api-sdk/react';
-     *     import type { AuthGetResetPasswordTokenInput } from '@p4/api-sdk/shared';
+     *     import type { AuthGetResetPasswordTokenInput, authGetResetPasswordToken } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: AuthGetResetPasswordTokenInput) {
-     *       return useAuthGetResetPasswordToken(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof authGetResetPasswordToken>>;
+     *     const input: AuthGetResetPasswordTokenInput = {
+     *       "params": {
+     *         "path": {
+     *           "token": "11111111-1111-4111-8111-111111111111"
+     *         },
+     *         "query": {
+     *           "callbackURL": "11111111-1111-4111-8111-111111111111"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useAuthGetResetPasswordToken(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -5090,11 +6042,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { useAuthPostRevokeOtherSessions } from '@p4/api-sdk/react';
-     *     import type { AuthPostRevokeOtherSessionsInput } from '@p4/api-sdk/shared';
+     *     import type { AuthPostRevokeOtherSessionsInput, authPostRevokeOtherSessions } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof authPostRevokeOtherSessions>>;
      *
      *     export function useExample(input: AuthPostRevokeOtherSessionsInput) {
      *       const mutation = useAuthPostRevokeOtherSessions();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -5133,11 +6087,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { useAuthPostRevokeSession } from '@p4/api-sdk/react';
-     *     import type { AuthPostRevokeSessionInput } from '@p4/api-sdk/shared';
+     *     import type { AuthPostRevokeSessionInput, authPostRevokeSession } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof authPostRevokeSession>>;
      *
      *     export function useExample(input: AuthPostRevokeSessionInput) {
      *       const mutation = useAuthPostRevokeSession();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -5176,11 +6132,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { useAuthPostRevokeSessions } from '@p4/api-sdk/react';
-     *     import type { AuthPostRevokeSessionsInput } from '@p4/api-sdk/shared';
+     *     import type { AuthPostRevokeSessionsInput, authPostRevokeSessions } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof authPostRevokeSessions>>;
      *
      *     export function useExample(input: AuthPostRevokeSessionsInput) {
      *       const mutation = useAuthPostRevokeSessions();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -5219,11 +6177,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { useAuthPostSendVerificationEmail } from '@p4/api-sdk/react';
-     *     import type { AuthPostSendVerificationEmailInput } from '@p4/api-sdk/shared';
+     *     import type { AuthPostSendVerificationEmailInput, authPostSendVerificationEmail } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof authPostSendVerificationEmail>>;
      *
      *     export function useExample(input: AuthPostSendVerificationEmailInput) {
      *       const mutation = useAuthPostSendVerificationEmail();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -5262,11 +6222,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { useAuthPostSignInEmail } from '@p4/api-sdk/react';
-     *     import type { AuthPostSignInEmailInput } from '@p4/api-sdk/shared';
+     *     import type { AuthPostSignInEmailInput, authPostSignInEmail } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof authPostSignInEmail>>;
      *
      *     export function useExample(input: AuthPostSignInEmailInput) {
      *       const mutation = useAuthPostSignInEmail();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -5305,11 +6267,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { useAuthPostSignInSocial } from '@p4/api-sdk/react';
-     *     import type { AuthPostSignInSocialInput } from '@p4/api-sdk/shared';
+     *     import type { AuthPostSignInSocialInput, authPostSignInSocial } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof authPostSignInSocial>>;
      *
      *     export function useExample(input: AuthPostSignInSocialInput) {
      *       const mutation = useAuthPostSignInSocial();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -5348,11 +6312,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { useAuthPostSignOut } from '@p4/api-sdk/react';
-     *     import type { AuthPostSignOutInput } from '@p4/api-sdk/shared';
+     *     import type { AuthPostSignOutInput, authPostSignOut } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof authPostSignOut>>;
      *
      *     export function useExample(input: AuthPostSignOutInput) {
      *       const mutation = useAuthPostSignOut();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -5391,11 +6357,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { useAuthPostSignUpEmail } from '@p4/api-sdk/react';
-     *     import type { AuthPostSignUpEmailInput } from '@p4/api-sdk/shared';
+     *     import type { AuthPostSignUpEmailInput, authPostSignUpEmail } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof authPostSignUpEmail>>;
      *
      *     export function useExample(input: AuthPostSignUpEmailInput) {
      *       const mutation = useAuthPostSignUpEmail();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -5434,11 +6402,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { useAuthPostUnlinkAccount } from '@p4/api-sdk/react';
-     *     import type { AuthPostUnlinkAccountInput } from '@p4/api-sdk/shared';
+     *     import type { AuthPostUnlinkAccountInput, authPostUnlinkAccount } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof authPostUnlinkAccount>>;
      *
      *     export function useExample(input: AuthPostUnlinkAccountInput) {
      *       const mutation = useAuthPostUnlinkAccount();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -5477,11 +6447,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { useAuthPostUpdateSession } from '@p4/api-sdk/react';
-     *     import type { AuthPostUpdateSessionInput } from '@p4/api-sdk/shared';
+     *     import type { AuthPostUpdateSessionInput, authPostUpdateSession } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof authPostUpdateSession>>;
      *
      *     export function useExample(input: AuthPostUpdateSessionInput) {
      *       const mutation = useAuthPostUpdateSession();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -5520,11 +6492,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { useAuthPostUpdateUser } from '@p4/api-sdk/react';
-     *     import type { AuthPostUpdateUserInput } from '@p4/api-sdk/shared';
+     *     import type { AuthPostUpdateUserInput, authPostUpdateUser } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof authPostUpdateUser>>;
      *
      *     export function useExample(input: AuthPostUpdateUserInput) {
      *       const mutation = useAuthPostUpdateUser();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -5561,10 +6535,23 @@ export interface paths {
      *
      *     ```tsx
      *     import { useAuthGetVerifyEmail } from '@p4/api-sdk/react';
-     *     import type { AuthGetVerifyEmailInput } from '@p4/api-sdk/shared';
+     *     import type { AuthGetVerifyEmailInput, authGetVerifyEmail } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: AuthGetVerifyEmailInput) {
-     *       return useAuthGetVerifyEmail(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof authGetVerifyEmail>>;
+     *     const input: AuthGetVerifyEmailInput = {
+     *       "params": {
+     *         "query": {
+     *           "token": "11111111-1111-4111-8111-111111111111",
+     *           "callbackURL": "11111111-1111-4111-8111-111111111111"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useAuthGetVerifyEmail(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -5604,11 +6591,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { useAuthPostVerifyPassword } from '@p4/api-sdk/react';
-     *     import type { AuthPostVerifyPasswordInput } from '@p4/api-sdk/shared';
+     *     import type { AuthPostVerifyPasswordInput, authPostVerifyPassword } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof authPostVerifyPassword>>;
      *
      *     export function useExample(input: AuthPostVerifyPasswordInput) {
      *       const mutation = useAuthPostVerifyPassword();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -5645,10 +6634,22 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetCancellationRequestsId } from '@p4/api-sdk/react';
-     *     import type { GetCancellationRequestsIdInput } from '@p4/api-sdk/shared';
+     *     import type { GetCancellationRequestsIdInput, getCancellationRequestsId } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetCancellationRequestsIdInput) {
-     *       return useGetCancellationRequestsId(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getCancellationRequestsId>>;
+     *     const input: GetCancellationRequestsIdInput = {
+     *       "params": {
+     *         "path": {
+     *           "id": "11111111-1111-4111-8111-111111111111"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetCancellationRequestsId(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -5688,11 +6689,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostCancellationRequestsIdApprove } from '@p4/api-sdk/react';
-     *     import type { PostCancellationRequestsIdApproveInput } from '@p4/api-sdk/shared';
+     *     import type { PostCancellationRequestsIdApproveInput, postCancellationRequestsIdApprove } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postCancellationRequestsIdApprove>>;
      *
      *     export function useExample(input: PostCancellationRequestsIdApproveInput) {
      *       const mutation = usePostCancellationRequestsIdApprove();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -5731,11 +6734,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostCancellationRequestsIdReject } from '@p4/api-sdk/react';
-     *     import type { PostCancellationRequestsIdRejectInput } from '@p4/api-sdk/shared';
+     *     import type { PostCancellationRequestsIdRejectInput, postCancellationRequestsIdReject } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postCancellationRequestsIdReject>>;
      *
      *     export function useExample(input: PostCancellationRequestsIdRejectInput) {
      *       const mutation = usePostCancellationRequestsIdReject();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -5772,10 +6777,16 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetCart } from '@p4/api-sdk/react';
-     *     import type { GetCartInput } from '@p4/api-sdk/shared';
+     *     import type { GetCartInput, getCart } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetCartInput) {
-     *       return useGetCart(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getCart>>;
+     *     const input: GetCartInput = {};
+     *
+     *     export function useExample() {
+     *       const result = useGetCart(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -5815,11 +6826,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostCartItems } from '@p4/api-sdk/react';
-     *     import type { PostCartItemsInput } from '@p4/api-sdk/shared';
+     *     import type { PostCartItemsInput, postCartItems } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postCartItems>>;
      *
      *     export function useExample(input: PostCartItemsInput) {
      *       const mutation = usePostCartItems();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -5843,11 +6856,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { useDeleteCartItems } from '@p4/api-sdk/react';
-     *     import type { DeleteCartItemsInput } from '@p4/api-sdk/shared';
+     *     import type { DeleteCartItemsInput, deleteCartItems } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof deleteCartItems>>;
      *
      *     export function useExample(input: DeleteCartItemsInput) {
      *       const mutation = useDeleteCartItems();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -5886,11 +6901,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { useDeleteCartItemsId } from '@p4/api-sdk/react';
-     *     import type { DeleteCartItemsIdInput } from '@p4/api-sdk/shared';
+     *     import type { DeleteCartItemsIdInput, deleteCartItemsId } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof deleteCartItemsId>>;
      *
      *     export function useExample(input: DeleteCartItemsIdInput) {
      *       const mutation = useDeleteCartItemsId();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -5916,11 +6933,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePatchCartItemsId } from '@p4/api-sdk/react';
-     *     import type { PatchCartItemsIdInput } from '@p4/api-sdk/shared';
+     *     import type { PatchCartItemsIdInput, patchCartItemsId } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof patchCartItemsId>>;
      *
      *     export function useExample(input: PatchCartItemsIdInput) {
      *       const mutation = usePatchCartItemsId();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -5955,11 +6974,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostCartMerge } from '@p4/api-sdk/react';
-     *     import type { PostCartMergeInput } from '@p4/api-sdk/shared';
+     *     import type { PostCartMergeInput, postCartMerge } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postCartMerge>>;
      *
      *     export function useExample(input: PostCartMergeInput) {
      *       const mutation = usePostCartMerge();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -5982,6 +7003,8 @@ export interface paths {
      * Danh sách danh mục
      * @description **Công khai.** Không gửi tham số phân trang thì trả toàn bộ dưới dạng mảng, không có `meta`.
      *
+     *     Dùng `useCategories`; `useGetCategories` là hook sinh tự động mức thấp.
+     *
      *     ### Platform và SDK
      *     Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
      *
@@ -5996,11 +7019,28 @@ export interface paths {
      *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
-     *     import { useGetCategories } from '@p4/api-sdk/react';
-     *     import type { GetCategoriesInput } from '@p4/api-sdk/shared';
+     *     import { useCategories } from '@p4/api-sdk/react';
+     *     import type { GetCategoriesInput, getCategories } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetCategoriesInput) {
-     *       return useGetCategories(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getCategories>>;
+     *     const input: GetCategoriesInput = {
+     *       "params": {
+     *         "query": {
+     *           "page": 1,
+     *           "pageSize": 10,
+     *           "sortBy": "name",
+     *           "sortOrder": "asc",
+     *           "q": "áo",
+     *           "description": "all"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useCategories(input.params?.query);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -6009,6 +7049,8 @@ export interface paths {
     /**
      * Tạo danh mục
      * @description **Quyền:** `write:Catalog`.
+     *
+     *     Dùng `useCreateCategory`; `usePostCategories` là hook sinh tự động mức thấp.
      *
      *     ### Platform và SDK
      *     Nhóm sử dụng: **Admin**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
@@ -6024,12 +7066,15 @@ export interface paths {
      *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
-     *     import { usePostCategories } from '@p4/api-sdk/react';
-     *     import type { PostCategoriesInput } from '@p4/api-sdk/shared';
+     *     import { useCreateCategory } from '@p4/api-sdk/react';
+     *     import type { PostCategoriesInput, postCategories } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: PostCategoriesInput) {
-     *       const mutation = usePostCategories();
-     *       const submit = () => mutation.mutateAsync(input);
+     *     type Response = Awaited<ReturnType<typeof postCategories>>;
+     *     type MutationInput = Parameters<ReturnType<typeof useCreateCategory>['mutateAsync']>[0];
+     *
+     *     export function useExample(body: MutationInput) {
+     *       const mutation = useCreateCategory();
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(body);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -6052,6 +7097,8 @@ export interface paths {
      * Chi tiết danh mục
      * @description **Công khai.**
      *
+     *     Dùng `useCategory`; `useGetCategoriesId` là hook sinh tự động mức thấp.
+     *
      *     ### Platform và SDK
      *     Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
      *
@@ -6066,11 +7113,23 @@ export interface paths {
      *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
-     *     import { useGetCategoriesId } from '@p4/api-sdk/react';
-     *     import type { GetCategoriesIdInput } from '@p4/api-sdk/shared';
+     *     import { useCategory } from '@p4/api-sdk/react';
+     *     import type { GetCategoriesIdInput, getCategoriesId } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetCategoriesIdInput) {
-     *       return useGetCategoriesId(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getCategoriesId>>;
+     *     const input: GetCategoriesIdInput = {
+     *       "params": {
+     *         "path": {
+     *           "id": "11111111-1111-4111-8111-111111111111"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useCategory(input.params.path.id);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -6078,6 +7137,8 @@ export interface paths {
     /**
      * Cập nhật danh mục
      * @description **Quyền:** `write:Catalog`.
+     *
+     *     Dùng `useUpdateCategory`; `usePutCategoriesId` là hook sinh tự động mức thấp.
      *
      *     ### Platform và SDK
      *     Nhóm sử dụng: **Admin**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
@@ -6093,12 +7154,15 @@ export interface paths {
      *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
-     *     import { usePutCategoriesId } from '@p4/api-sdk/react';
-     *     import type { PutCategoriesIdInput } from '@p4/api-sdk/shared';
+     *     import { useUpdateCategory } from '@p4/api-sdk/react';
+     *     import type { PutCategoriesIdInput, putCategoriesId } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: PutCategoriesIdInput) {
-     *       const mutation = usePutCategoriesId();
-     *       const submit = () => mutation.mutateAsync(input);
+     *     type Response = Awaited<ReturnType<typeof putCategoriesId>>;
+     *     type MutationInput = Parameters<ReturnType<typeof useUpdateCategory>['mutateAsync']>[0];
+     *
+     *     export function useExample(body: MutationInput['body']) {
+     *       const mutation = useUpdateCategory();
+     *       const submit = (): Promise<Response> => mutation.mutateAsync({ id: "11111111-1111-4111-8111-111111111111", body });
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -6108,6 +7172,8 @@ export interface paths {
     /**
      * Xoá danh mục
      * @description **Quyền:** `write:Catalog`.
+     *
+     *     Dùng `useDeleteCategory`; `useDeleteCategoriesId` là hook sinh tự động mức thấp.
      *
      *     ### Platform và SDK
      *     Nhóm sử dụng: **Admin**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
@@ -6123,12 +7189,15 @@ export interface paths {
      *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
-     *     import { useDeleteCategoriesId } from '@p4/api-sdk/react';
-     *     import type { DeleteCategoriesIdInput } from '@p4/api-sdk/shared';
+     *     import { useDeleteCategory } from '@p4/api-sdk/react';
+     *     import type { DeleteCategoriesIdInput, deleteCategoriesId } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: DeleteCategoriesIdInput) {
-     *       const mutation = useDeleteCategoriesId();
-     *       const submit = () => mutation.mutateAsync(input);
+     *     type Response = Awaited<ReturnType<typeof deleteCategoriesId>>;
+     *     type MutationInput = Parameters<ReturnType<typeof useDeleteCategory>['mutateAsync']>[0];
+     *
+     *     export function useExample() {
+     *       const mutation = useDeleteCategory();
+     *       const submit = (): Promise<Response> => mutation.mutateAsync("11111111-1111-4111-8111-111111111111");
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -6168,11 +7237,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostCheckoutQuotes } from '@p4/api-sdk/react';
-     *     import type { PostCheckoutQuotesInput } from '@p4/api-sdk/shared';
+     *     import type { PostCheckoutQuotesInput, postCheckoutQuotes } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postCheckoutQuotes>>;
      *
      *     export function useExample(input: PostCheckoutQuotesInput) {
      *       const mutation = usePostCheckoutQuotes();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -6209,10 +7280,22 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetCheckoutQuotesId } from '@p4/api-sdk/react';
-     *     import type { GetCheckoutQuotesIdInput } from '@p4/api-sdk/shared';
+     *     import type { GetCheckoutQuotesIdInput, getCheckoutQuotesId } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetCheckoutQuotesIdInput) {
-     *       return useGetCheckoutQuotesId(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getCheckoutQuotesId>>;
+     *     const input: GetCheckoutQuotesIdInput = {
+     *       "params": {
+     *         "path": {
+     *           "id": "11111111-1111-4111-8111-111111111111"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetCheckoutQuotesId(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -6250,10 +7333,26 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetCollections } from '@p4/api-sdk/react';
-     *     import type { GetCollectionsInput } from '@p4/api-sdk/shared';
+     *     import type { GetCollectionsInput, getCollections } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetCollectionsInput) {
-     *       return useGetCollections(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getCollections>>;
+     *     const input: GetCollectionsInput = {
+     *       "params": {
+     *         "query": {
+     *           "page": 1,
+     *           "pageSize": 10,
+     *           "sortBy": "key",
+     *           "sortOrder": "asc",
+     *           "q": "áo"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetCollections(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -6291,10 +7390,22 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetCollectionsSlug } from '@p4/api-sdk/react';
-     *     import type { GetCollectionsSlugInput } from '@p4/api-sdk/shared';
+     *     import type { GetCollectionsSlugInput, getCollectionsSlug } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetCollectionsSlugInput) {
-     *       return useGetCollectionsSlug(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getCollectionsSlug>>;
+     *     const input: GetCollectionsSlugInput = {
+     *       "params": {
+     *         "path": {
+     *           "slug": "ao-thun-cotton-p4"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetCollectionsSlug(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -6332,10 +7443,28 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetCoupons } from '@p4/api-sdk/react';
-     *     import type { GetCouponsInput } from '@p4/api-sdk/shared';
+     *     import type { GetCouponsInput, getCoupons } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetCouponsInput) {
-     *       return useGetCoupons(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getCoupons>>;
+     *     const input: GetCouponsInput = {
+     *       "params": {
+     *         "query": {
+     *           "page": 1,
+     *           "pageSize": 10,
+     *           "sortBy": "createdAt",
+     *           "sortOrder": "desc",
+     *           "q": "áo",
+     *           "type": "fixed",
+     *           "isActive": "false"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetCoupons(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -6359,11 +7488,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostCoupons } from '@p4/api-sdk/react';
-     *     import type { PostCouponsInput } from '@p4/api-sdk/shared';
+     *     import type { PostCouponsInput, postCoupons } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postCoupons>>;
      *
      *     export function useExample(input: PostCouponsInput) {
      *       const mutation = usePostCoupons();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -6401,11 +7532,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePutCouponsId } from '@p4/api-sdk/react';
-     *     import type { PutCouponsIdInput } from '@p4/api-sdk/shared';
+     *     import type { PutCouponsIdInput, putCouponsId } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof putCouponsId>>;
      *
      *     export function useExample(input: PutCouponsIdInput) {
      *       const mutation = usePutCouponsId();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -6430,11 +7563,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { useDeleteCouponsId } from '@p4/api-sdk/react';
-     *     import type { DeleteCouponsIdInput } from '@p4/api-sdk/shared';
+     *     import type { DeleteCouponsIdInput, deleteCouponsId } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof deleteCouponsId>>;
      *
      *     export function useExample(input: DeleteCouponsIdInput) {
      *       const mutation = useDeleteCouponsId();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -6472,11 +7607,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostCouponsPreview } from '@p4/api-sdk/react';
-     *     import type { PostCouponsPreviewInput } from '@p4/api-sdk/shared';
+     *     import type { PostCouponsPreviewInput, postCouponsPreview } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postCouponsPreview>>;
      *
      *     export function useExample(input: PostCouponsPreviewInput) {
      *       const mutation = usePostCouponsPreview();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -6513,10 +7650,16 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetDashboardStats } from '@p4/api-sdk/react';
-     *     import type { GetDashboardStatsInput } from '@p4/api-sdk/shared';
+     *     import type { GetDashboardStatsInput, getDashboardStats } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetDashboardStatsInput) {
-     *       return useGetDashboardStats(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getDashboardStats>>;
+     *     const input: GetDashboardStatsInput = {};
+     *
+     *     export function useExample() {
+     *       const result = useGetDashboardStats(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -6554,10 +7697,22 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetExchangesId } from '@p4/api-sdk/react';
-     *     import type { GetExchangesIdInput } from '@p4/api-sdk/shared';
+     *     import type { GetExchangesIdInput, getExchangesId } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetExchangesIdInput) {
-     *       return useGetExchangesId(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getExchangesId>>;
+     *     const input: GetExchangesIdInput = {
+     *       "params": {
+     *         "path": {
+     *           "id": "11111111-1111-4111-8111-111111111111"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetExchangesId(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -6597,11 +7752,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostExchangesIdApprove } from '@p4/api-sdk/react';
-     *     import type { PostExchangesIdApproveInput } from '@p4/api-sdk/shared';
+     *     import type { PostExchangesIdApproveInput, postExchangesIdApprove } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postExchangesIdApprove>>;
      *
      *     export function useExample(input: PostExchangesIdApproveInput) {
      *       const mutation = usePostExchangesIdApprove();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -6642,11 +7799,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostExchangesIdCreateReplacement } from '@p4/api-sdk/react';
-     *     import type { PostExchangesIdCreateReplacementInput } from '@p4/api-sdk/shared';
+     *     import type { PostExchangesIdCreateReplacementInput, postExchangesIdCreateReplacement } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postExchangesIdCreateReplacement>>;
      *
      *     export function useExample(input: PostExchangesIdCreateReplacementInput) {
      *       const mutation = usePostExchangesIdCreateReplacement();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -6685,11 +7844,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostExchangesIdReject } from '@p4/api-sdk/react';
-     *     import type { PostExchangesIdRejectInput } from '@p4/api-sdk/shared';
+     *     import type { PostExchangesIdRejectInput, postExchangesIdReject } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postExchangesIdReject>>;
      *
      *     export function useExample(input: PostExchangesIdRejectInput) {
      *       const mutation = usePostExchangesIdReject();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -6726,10 +7887,28 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetExchangesMine } from '@p4/api-sdk/react';
-     *     import type { GetExchangesMineInput } from '@p4/api-sdk/shared';
+     *     import type { GetExchangesMineInput, getExchangesMine } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetExchangesMineInput) {
-     *       return useGetExchangesMine(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getExchangesMine>>;
+     *     const input: GetExchangesMineInput = {
+     *       "params": {
+     *         "query": {
+     *           "page": 1,
+     *           "pageSize": 10,
+     *           "sortBy": "createdAt",
+     *           "sortOrder": "desc",
+     *           "q": "áo",
+     *           "status": "approved",
+     *           "orderId": "11111111-1111-4111-8111-111111111111"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetExchangesMine(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -6770,11 +7949,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { useDeleteFilesId } from '@p4/api-sdk/react';
-     *     import type { DeleteFilesIdInput } from '@p4/api-sdk/shared';
+     *     import type { DeleteFilesIdInput, deleteFilesId } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof deleteFilesId>>;
      *
      *     export function useExample(input: DeleteFilesIdInput) {
      *       const mutation = useDeleteFilesId();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -6810,10 +7991,22 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetFilesIdDownload } from '@p4/api-sdk/react';
-     *     import type { GetFilesIdDownloadInput } from '@p4/api-sdk/shared';
+     *     import type { GetFilesIdDownloadInput, getFilesIdDownload } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetFilesIdDownloadInput) {
-     *       return useGetFilesIdDownload(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getFilesIdDownload>>;
+     *     const input: GetFilesIdDownloadInput = {
+     *       "params": {
+     *         "path": {
+     *           "id": "11111111-1111-4111-8111-111111111111"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetFilesIdDownload(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -6851,10 +8044,22 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetFilesSignUploadUrl } from '@p4/api-sdk/react';
-     *     import type { GetFilesSignUploadUrlInput } from '@p4/api-sdk/shared';
+     *     import type { GetFilesSignUploadUrlInput, getFilesSignUploadUrl } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetFilesSignUploadUrlInput) {
-     *       return useGetFilesSignUploadUrl(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getFilesSignUploadUrl>>;
+     *     const input: GetFilesSignUploadUrlInput = {
+     *       "params": {
+     *         "query": {
+     *           "name": "11111111-1111-4111-8111-111111111111"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetFilesSignUploadUrl(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -6892,10 +8097,22 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetFilesSignUploadUrls } from '@p4/api-sdk/react';
-     *     import type { GetFilesSignUploadUrlsInput } from '@p4/api-sdk/shared';
+     *     import type { GetFilesSignUploadUrlsInput, getFilesSignUploadUrls } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetFilesSignUploadUrlsInput) {
-     *       return useGetFilesSignUploadUrls(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getFilesSignUploadUrls>>;
+     *     const input: GetFilesSignUploadUrlsInput = {
+     *       "params": {
+     *         "query": {
+     *           "names": "11111111-1111-4111-8111-111111111111"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetFilesSignUploadUrls(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -6935,11 +8152,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostFilesUploads } from '@p4/api-sdk/react';
-     *     import type { PostFilesUploadsInput } from '@p4/api-sdk/shared';
+     *     import type { PostFilesUploadsInput, postFilesUploads } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postFilesUploads>>;
      *
      *     export function useExample(input: PostFilesUploadsInput) {
      *       const mutation = usePostFilesUploads();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -6976,10 +8195,22 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetFilesUploadsId } from '@p4/api-sdk/react';
-     *     import type { GetFilesUploadsIdInput } from '@p4/api-sdk/shared';
+     *     import type { GetFilesUploadsIdInput, getFilesUploadsId } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetFilesUploadsIdInput) {
-     *       return useGetFilesUploadsId(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getFilesUploadsId>>;
+     *     const input: GetFilesUploadsIdInput = {
+     *       "params": {
+     *         "path": {
+     *           "id": "11111111-1111-4111-8111-111111111111"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetFilesUploadsId(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -7021,11 +8252,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostFilesUploadsIdComplete } from '@p4/api-sdk/react';
-     *     import type { PostFilesUploadsIdCompleteInput } from '@p4/api-sdk/shared';
+     *     import type { PostFilesUploadsIdCompleteInput, postFilesUploadsIdComplete } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postFilesUploadsIdComplete>>;
      *
      *     export function useExample(input: PostFilesUploadsIdCompleteInput) {
      *       const mutation = usePostFilesUploadsIdComplete();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -7064,11 +8297,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostFilesUploadsBatch } from '@p4/api-sdk/react';
-     *     import type { PostFilesUploadsBatchInput } from '@p4/api-sdk/shared';
+     *     import type { PostFilesUploadsBatchInput, postFilesUploadsBatch } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postFilesUploadsBatch>>;
      *
      *     export function useExample(input: PostFilesUploadsBatchInput) {
      *       const mutation = usePostFilesUploadsBatch();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -7109,11 +8344,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostFilesUploadsBatchComplete } from '@p4/api-sdk/react';
-     *     import type { PostFilesUploadsBatchCompleteInput } from '@p4/api-sdk/shared';
+     *     import type { PostFilesUploadsBatchCompleteInput, postFilesUploadsBatchComplete } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postFilesUploadsBatchComplete>>;
      *
      *     export function useExample(input: PostFilesUploadsBatchCompleteInput) {
      *       const mutation = usePostFilesUploadsBatchComplete();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -7150,10 +8387,16 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetInternalMetrics } from '@p4/api-sdk/react';
-     *     import type { GetInternalMetricsInput } from '@p4/api-sdk/shared';
+     *     import type { GetInternalMetricsInput, getInternalMetrics } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetInternalMetricsInput) {
-     *       return useGetInternalMetrics(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getInternalMetrics>>;
+     *     const input: GetInternalMetricsInput = {};
+     *
+     *     export function useExample() {
+     *       const result = useGetInternalMetrics(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -7177,6 +8420,8 @@ export interface paths {
      * Quyền của tôi
      * @description **Yêu cầu đăng nhập.**
      *
+     *     Dùng `useCapabilities`; `useGetMeCapabilities` là hook sinh tự động mức thấp.
+     *
      *     ### Platform và SDK
      *     Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
      *
@@ -7191,11 +8436,17 @@ export interface paths {
      *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
-     *     import { useGetMeCapabilities } from '@p4/api-sdk/react';
-     *     import type { GetMeCapabilitiesInput } from '@p4/api-sdk/shared';
+     *     import { useCapabilities } from '@p4/api-sdk/react';
+     *     import type { GetMeCapabilitiesInput, getMeCapabilities } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetMeCapabilitiesInput) {
-     *       return useGetMeCapabilities(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getMeCapabilities>>;
+     *     const input: GetMeCapabilitiesInput = {};
+     *
+     *     export function useExample() {
+     *       const result = useCapabilities('88888888-8888-4888-8888-888888888888');
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -7235,11 +8486,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostMeEmailChangeRequests } from '@p4/api-sdk/react';
-     *     import type { PostMeEmailChangeRequestsInput } from '@p4/api-sdk/shared';
+     *     import type { PostMeEmailChangeRequestsInput, postMeEmailChangeRequests } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postMeEmailChangeRequests>>;
      *
      *     export function useExample(input: PostMeEmailChangeRequestsInput) {
      *       const mutation = usePostMeEmailChangeRequests();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -7278,11 +8531,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostMeEmailChangesConfirm } from '@p4/api-sdk/react';
-     *     import type { PostMeEmailChangesConfirmInput } from '@p4/api-sdk/shared';
+     *     import type { PostMeEmailChangesConfirmInput, postMeEmailChangesConfirm } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postMeEmailChangesConfirm>>;
      *
      *     export function useExample(input: PostMeEmailChangesConfirmInput) {
      *       const mutation = usePostMeEmailChangesConfirm();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -7319,10 +8574,16 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetMeNotificationPreferences } from '@p4/api-sdk/react';
-     *     import type { GetMeNotificationPreferencesInput } from '@p4/api-sdk/shared';
+     *     import type { GetMeNotificationPreferencesInput, getMeNotificationPreferences } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetMeNotificationPreferencesInput) {
-     *       return useGetMeNotificationPreferences(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getMeNotificationPreferences>>;
+     *     const input: GetMeNotificationPreferencesInput = {};
+     *
+     *     export function useExample() {
+     *       const result = useGetMeNotificationPreferences(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -7350,11 +8611,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePatchMeNotificationPreferences } from '@p4/api-sdk/react';
-     *     import type { PatchMeNotificationPreferencesInput } from '@p4/api-sdk/shared';
+     *     import type { PatchMeNotificationPreferencesInput, patchMeNotificationPreferences } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof patchMeNotificationPreferences>>;
      *
      *     export function useExample(input: PatchMeNotificationPreferencesInput) {
      *       const mutation = usePatchMeNotificationPreferences();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -7387,10 +8650,16 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetMePreferences } from '@p4/api-sdk/react';
-     *     import type { GetMePreferencesInput } from '@p4/api-sdk/shared';
+     *     import type { GetMePreferencesInput, getMePreferences } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetMePreferencesInput) {
-     *       return useGetMePreferences(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getMePreferences>>;
+     *     const input: GetMePreferencesInput = {};
+     *
+     *     export function useExample() {
+     *       const result = useGetMePreferences(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -7418,11 +8687,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePatchMePreferences } from '@p4/api-sdk/react';
-     *     import type { PatchMePreferencesInput } from '@p4/api-sdk/shared';
+     *     import type { PatchMePreferencesInput, patchMePreferences } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof patchMePreferences>>;
      *
      *     export function useExample(input: PatchMePreferencesInput) {
      *       const mutation = usePatchMePreferences();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -7455,10 +8726,16 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetMeProfile } from '@p4/api-sdk/react';
-     *     import type { GetMeProfileInput } from '@p4/api-sdk/shared';
+     *     import type { GetMeProfileInput, getMeProfile } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetMeProfileInput) {
-     *       return useGetMeProfile(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getMeProfile>>;
+     *     const input: GetMeProfileInput = {};
+     *
+     *     export function useExample() {
+     *       const result = useGetMeProfile(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -7486,11 +8763,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePatchMeProfile } from '@p4/api-sdk/react';
-     *     import type { PatchMeProfileInput } from '@p4/api-sdk/shared';
+     *     import type { PatchMeProfileInput, patchMeProfile } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof patchMeProfile>>;
      *
      *     export function useExample(input: PatchMeProfileInput) {
      *       const mutation = usePatchMeProfile();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -7523,10 +8802,16 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetMeSessions } from '@p4/api-sdk/react';
-     *     import type { GetMeSessionsInput } from '@p4/api-sdk/shared';
+     *     import type { GetMeSessionsInput, getMeSessions } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetMeSessionsInput) {
-     *       return useGetMeSessions(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getMeSessions>>;
+     *     const input: GetMeSessionsInput = {};
+     *
+     *     export function useExample() {
+     *       const result = useGetMeSessions(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -7567,11 +8852,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { useDeleteMeSessionsId } from '@p4/api-sdk/react';
-     *     import type { DeleteMeSessionsIdInput } from '@p4/api-sdk/shared';
+     *     import type { DeleteMeSessionsIdInput, deleteMeSessionsId } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof deleteMeSessionsId>>;
      *
      *     export function useExample(input: DeleteMeSessionsIdInput) {
      *       const mutation = useDeleteMeSessionsId();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -7609,11 +8896,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostMeSessionsRevokeOthers } from '@p4/api-sdk/react';
-     *     import type { PostMeSessionsRevokeOthersInput } from '@p4/api-sdk/shared';
+     *     import type { PostMeSessionsRevokeOthersInput, postMeSessionsRevokeOthers } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postMeSessionsRevokeOthers>>;
      *
      *     export function useExample(input: PostMeSessionsRevokeOthersInput) {
      *       const mutation = usePostMeSessionsRevokeOthers();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -7650,10 +8939,22 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetNavigationPlacement } from '@p4/api-sdk/react';
-     *     import type { GetNavigationPlacementInput } from '@p4/api-sdk/shared';
+     *     import type { GetNavigationPlacementInput, getNavigationPlacement } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetNavigationPlacementInput) {
-     *       return useGetNavigationPlacement(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getNavigationPlacement>>;
+     *     const input: GetNavigationPlacementInput = {
+     *       "params": {
+     *         "path": {
+     *           "placement": "11111111-1111-4111-8111-111111111111"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetNavigationPlacement(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -7691,10 +8992,30 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetNotifications } from '@p4/api-sdk/react';
-     *     import type { GetNotificationsInput } from '@p4/api-sdk/shared';
+     *     import type { GetNotificationsInput, getNotifications } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetNotificationsInput) {
-     *       return useGetNotifications(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getNotifications>>;
+     *     const input: GetNotificationsInput = {
+     *       "params": {
+     *         "query": {
+     *           "page": 1,
+     *           "pageSize": 10,
+     *           "sortBy": "createdAt",
+     *           "sortOrder": "desc",
+     *           "q": "áo",
+     *           "readStatus": "all",
+     *           "type": "11111111-1111-4111-8111-111111111111",
+     *           "createdFrom": "11111111-1111-4111-8111-111111111111",
+     *           "createdTo": "11111111-1111-4111-8111-111111111111"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetNotifications(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -7734,11 +9055,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostNotificationsIdRead } from '@p4/api-sdk/react';
-     *     import type { PostNotificationsIdReadInput } from '@p4/api-sdk/shared';
+     *     import type { PostNotificationsIdReadInput, postNotificationsIdRead } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postNotificationsIdRead>>;
      *
      *     export function useExample(input: PostNotificationsIdReadInput) {
      *       const mutation = usePostNotificationsIdRead();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -7777,11 +9100,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostNotificationsReadAll } from '@p4/api-sdk/react';
-     *     import type { PostNotificationsReadAllInput } from '@p4/api-sdk/shared';
+     *     import type { PostNotificationsReadAllInput, postNotificationsReadAll } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postNotificationsReadAll>>;
      *
      *     export function useExample(input: PostNotificationsReadAllInput) {
      *       const mutation = usePostNotificationsReadAll();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -7818,10 +9143,16 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetNotificationsUnreadCount } from '@p4/api-sdk/react';
-     *     import type { GetNotificationsUnreadCountInput } from '@p4/api-sdk/shared';
+     *     import type { GetNotificationsUnreadCountInput, getNotificationsUnreadCount } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetNotificationsUnreadCountInput) {
-     *       return useGetNotificationsUnreadCount(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getNotificationsUnreadCount>>;
+     *     const input: GetNotificationsUnreadCountInput = {};
+     *
+     *     export function useExample() {
+     *       const result = useGetNotificationsUnreadCount(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -7863,11 +9194,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostOrderItemsIdReviews } from '@p4/api-sdk/react';
-     *     import type { PostOrderItemsIdReviewsInput } from '@p4/api-sdk/shared';
+     *     import type { PostOrderItemsIdReviewsInput, postOrderItemsIdReviews } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postOrderItemsIdReviews>>;
      *
      *     export function useExample(input: PostOrderItemsIdReviewsInput) {
      *       const mutation = usePostOrderItemsIdReviews();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -7904,10 +9237,33 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetOrders } from '@p4/api-sdk/react';
-     *     import type { GetOrdersInput } from '@p4/api-sdk/shared';
+     *     import type { GetOrdersInput, getOrders } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetOrdersInput) {
-     *       return useGetOrders(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getOrders>>;
+     *     const input: GetOrdersInput = {
+     *       "params": {
+     *         "query": {
+     *           "page": 1,
+     *           "pageSize": 10,
+     *           "sortBy": "createdAt",
+     *           "sortOrder": "desc",
+     *           "q": "áo",
+     *           "status": "cancelled",
+     *           "paymentStatus": "failed",
+     *           "shipmentStatus": "cancelled",
+     *           "createdFrom": "11111111-1111-4111-8111-111111111111",
+     *           "createdTo": "11111111-1111-4111-8111-111111111111",
+     *           "minTotal": 0,
+     *           "maxTotal": 0
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetOrders(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -7933,11 +9289,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostOrders } from '@p4/api-sdk/react';
-     *     import type { PostOrdersInput } from '@p4/api-sdk/shared';
+     *     import type { PostOrdersInput, postOrders } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postOrders>>;
      *
      *     export function useExample(input: PostOrdersInput) {
      *       const mutation = usePostOrders();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -7974,10 +9332,22 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetOrdersId } from '@p4/api-sdk/react';
-     *     import type { GetOrdersIdInput } from '@p4/api-sdk/shared';
+     *     import type { GetOrdersIdInput, getOrdersId } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetOrdersIdInput) {
-     *       return useGetOrdersId(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getOrdersId>>;
+     *     const input: GetOrdersIdInput = {
+     *       "params": {
+     *         "path": {
+     *           "id": "11111111-1111-4111-8111-111111111111"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetOrdersId(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -8017,11 +9387,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostOrdersIdCancel } from '@p4/api-sdk/react';
-     *     import type { PostOrdersIdCancelInput } from '@p4/api-sdk/shared';
+     *     import type { PostOrdersIdCancelInput, postOrdersIdCancel } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postOrdersIdCancel>>;
      *
      *     export function useExample(input: PostOrdersIdCancelInput) {
      *       const mutation = usePostOrdersIdCancel();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -8060,11 +9432,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostOrdersIdCancellationRequests } from '@p4/api-sdk/react';
-     *     import type { PostOrdersIdCancellationRequestsInput } from '@p4/api-sdk/shared';
+     *     import type { PostOrdersIdCancellationRequestsInput, postOrdersIdCancellationRequests } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postOrdersIdCancellationRequests>>;
      *
      *     export function useExample(input: PostOrdersIdCancellationRequestsInput) {
      *       const mutation = usePostOrdersIdCancellationRequests();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -8103,11 +9477,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostOrdersIdConfirm } from '@p4/api-sdk/react';
-     *     import type { PostOrdersIdConfirmInput } from '@p4/api-sdk/shared';
+     *     import type { PostOrdersIdConfirmInput, postOrdersIdConfirm } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postOrdersIdConfirm>>;
      *
      *     export function useExample(input: PostOrdersIdConfirmInput) {
      *       const mutation = usePostOrdersIdConfirm();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -8144,10 +9520,29 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetOrdersIdEvents } from '@p4/api-sdk/react';
-     *     import type { GetOrdersIdEventsInput } from '@p4/api-sdk/shared';
+     *     import type { GetOrdersIdEventsInput, getOrdersIdEvents } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetOrdersIdEventsInput) {
-     *       return useGetOrdersIdEvents(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getOrdersIdEvents>>;
+     *     const input: GetOrdersIdEventsInput = {
+     *       "params": {
+     *         "path": {
+     *           "id": "11111111-1111-4111-8111-111111111111"
+     *         },
+     *         "query": {
+     *           "page": 1,
+     *           "pageSize": 10,
+     *           "sortBy": "createdAt",
+     *           "sortOrder": "asc",
+     *           "q": "áo"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetOrdersIdEvents(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -8187,11 +9582,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostOrdersIdExchanges } from '@p4/api-sdk/react';
-     *     import type { PostOrdersIdExchangesInput } from '@p4/api-sdk/shared';
+     *     import type { PostOrdersIdExchangesInput, postOrdersIdExchanges } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postOrdersIdExchanges>>;
      *
      *     export function useExample(input: PostOrdersIdExchangesInput) {
      *       const mutation = usePostOrdersIdExchanges();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -8230,11 +9627,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostOrdersIdPaymentAttempts } from '@p4/api-sdk/react';
-     *     import type { PostOrdersIdPaymentAttemptsInput } from '@p4/api-sdk/shared';
+     *     import type { PostOrdersIdPaymentAttemptsInput, postOrdersIdPaymentAttempts } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postOrdersIdPaymentAttempts>>;
      *
      *     export function useExample(input: PostOrdersIdPaymentAttemptsInput) {
      *       const mutation = usePostOrdersIdPaymentAttempts();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -8271,10 +9670,22 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetOrdersIdPayments } from '@p4/api-sdk/react';
-     *     import type { GetOrdersIdPaymentsInput } from '@p4/api-sdk/shared';
+     *     import type { GetOrdersIdPaymentsInput, getOrdersIdPayments } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetOrdersIdPaymentsInput) {
-     *       return useGetOrdersIdPayments(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getOrdersIdPayments>>;
+     *     const input: GetOrdersIdPaymentsInput = {
+     *       "params": {
+     *         "path": {
+     *           "id": "11111111-1111-4111-8111-111111111111"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetOrdersIdPayments(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -8316,11 +9727,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostOrdersIdRefunds } from '@p4/api-sdk/react';
-     *     import type { PostOrdersIdRefundsInput } from '@p4/api-sdk/shared';
+     *     import type { PostOrdersIdRefundsInput, postOrdersIdRefunds } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postOrdersIdRefunds>>;
      *
      *     export function useExample(input: PostOrdersIdRefundsInput) {
      *       const mutation = usePostOrdersIdRefunds();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -8359,11 +9772,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostOrdersIdReturns } from '@p4/api-sdk/react';
-     *     import type { PostOrdersIdReturnsInput } from '@p4/api-sdk/shared';
+     *     import type { PostOrdersIdReturnsInput, postOrdersIdReturns } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postOrdersIdReturns>>;
      *
      *     export function useExample(input: PostOrdersIdReturnsInput) {
      *       const mutation = usePostOrdersIdReturns();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -8400,10 +9815,22 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetOrdersIdShipments } from '@p4/api-sdk/react';
-     *     import type { GetOrdersIdShipmentsInput } from '@p4/api-sdk/shared';
+     *     import type { GetOrdersIdShipmentsInput, getOrdersIdShipments } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetOrdersIdShipmentsInput) {
-     *       return useGetOrdersIdShipments(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getOrdersIdShipments>>;
+     *     const input: GetOrdersIdShipmentsInput = {
+     *       "params": {
+     *         "path": {
+     *           "id": "11111111-1111-4111-8111-111111111111"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetOrdersIdShipments(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -8429,11 +9856,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostOrdersIdShipments } from '@p4/api-sdk/react';
-     *     import type { PostOrdersIdShipmentsInput } from '@p4/api-sdk/shared';
+     *     import type { PostOrdersIdShipmentsInput, postOrdersIdShipments } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postOrdersIdShipments>>;
      *
      *     export function useExample(input: PostOrdersIdShipmentsInput) {
      *       const mutation = usePostOrdersIdShipments();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -8472,11 +9901,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostOrdersIdStartProcessing } from '@p4/api-sdk/react';
-     *     import type { PostOrdersIdStartProcessingInput } from '@p4/api-sdk/shared';
+     *     import type { PostOrdersIdStartProcessingInput, postOrdersIdStartProcessing } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postOrdersIdStartProcessing>>;
      *
      *     export function useExample(input: PostOrdersIdStartProcessingInput) {
      *       const mutation = usePostOrdersIdStartProcessing();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -8513,10 +9944,33 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetOrdersMine } from '@p4/api-sdk/react';
-     *     import type { GetOrdersMineInput } from '@p4/api-sdk/shared';
+     *     import type { GetOrdersMineInput, getOrdersMine } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetOrdersMineInput) {
-     *       return useGetOrdersMine(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getOrdersMine>>;
+     *     const input: GetOrdersMineInput = {
+     *       "params": {
+     *         "query": {
+     *           "page": 1,
+     *           "pageSize": 10,
+     *           "sortBy": "createdAt",
+     *           "sortOrder": "desc",
+     *           "q": "áo",
+     *           "status": "cancelled",
+     *           "paymentStatus": "failed",
+     *           "shipmentStatus": "cancelled",
+     *           "createdFrom": "11111111-1111-4111-8111-111111111111",
+     *           "createdTo": "11111111-1111-4111-8111-111111111111",
+     *           "minTotal": 0,
+     *           "maxTotal": 0
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetOrdersMine(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -8554,10 +10008,22 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetPagesSlug } from '@p4/api-sdk/react';
-     *     import type { GetPagesSlugInput } from '@p4/api-sdk/shared';
+     *     import type { GetPagesSlugInput, getPagesSlug } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetPagesSlugInput) {
-     *       return useGetPagesSlug(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getPagesSlug>>;
+     *     const input: GetPagesSlugInput = {
+     *       "params": {
+     *         "path": {
+     *           "slug": "ao-thun-cotton-p4"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetPagesSlug(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -8599,11 +10065,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostPaymentsIdMockPay } from '@p4/api-sdk/react';
-     *     import type { PostPaymentsIdMockPayInput } from '@p4/api-sdk/shared';
+     *     import type { PostPaymentsIdMockPayInput, postPaymentsIdMockPay } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postPaymentsIdMockPay>>;
      *
      *     export function useExample(input: PostPaymentsIdMockPayInput) {
      *       const mutation = usePostPaymentsIdMockPay();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -8644,11 +10112,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostPaymentsWebhookStripe } from '@p4/api-sdk/react';
-     *     import type { PostPaymentsWebhookStripeInput } from '@p4/api-sdk/shared';
+     *     import type { PostPaymentsWebhookStripeInput, postPaymentsWebhookStripe } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postPaymentsWebhookStripe>>;
      *
      *     export function useExample(input: PostPaymentsWebhookStripeInput) {
      *       const mutation = usePostPaymentsWebhookStripe();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -8685,10 +10155,16 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetPoliciesCurrent } from '@p4/api-sdk/react';
-     *     import type { GetPoliciesCurrentInput } from '@p4/api-sdk/shared';
+     *     import type { GetPoliciesCurrentInput, getPoliciesCurrent } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetPoliciesCurrentInput) {
-     *       return useGetPoliciesCurrent(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getPoliciesCurrent>>;
+     *     const input: GetPoliciesCurrentInput = {};
+     *
+     *     export function useExample() {
+     *       const result = useGetPoliciesCurrent(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -8726,10 +10202,26 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetPostCategories } from '@p4/api-sdk/react';
-     *     import type { GetPostCategoriesInput } from '@p4/api-sdk/shared';
+     *     import type { GetPostCategoriesInput, getPostCategories } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetPostCategoriesInput) {
-     *       return useGetPostCategories(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getPostCategories>>;
+     *     const input: GetPostCategoriesInput = {
+     *       "params": {
+     *         "query": {
+     *           "page": 1,
+     *           "pageSize": 10,
+     *           "sortBy": "name",
+     *           "sortOrder": "asc",
+     *           "q": "áo"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetPostCategories(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -8767,10 +10259,26 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetPostTags } from '@p4/api-sdk/react';
-     *     import type { GetPostTagsInput } from '@p4/api-sdk/shared';
+     *     import type { GetPostTagsInput, getPostTags } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetPostTagsInput) {
-     *       return useGetPostTags(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getPostTags>>;
+     *     const input: GetPostTagsInput = {
+     *       "params": {
+     *         "query": {
+     *           "page": 1,
+     *           "pageSize": 10,
+     *           "sortBy": "name",
+     *           "sortOrder": "asc",
+     *           "q": "áo"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetPostTags(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -8808,10 +10316,27 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetPosts } from '@p4/api-sdk/react';
-     *     import type { GetPostsInput } from '@p4/api-sdk/shared';
+     *     import type { GetPostsInput, getPosts } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetPostsInput) {
-     *       return useGetPosts(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getPosts>>;
+     *     const input: GetPostsInput = {
+     *       "params": {
+     *         "query": {
+     *           "page": 1,
+     *           "pageSize": 10,
+     *           "sortBy": "createdAt",
+     *           "sortOrder": "desc",
+     *           "q": "áo",
+     *           "taxonomyId": "11111111-1111-4111-8111-111111111111"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetPosts(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -8849,10 +10374,22 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetPostsSlug } from '@p4/api-sdk/react';
-     *     import type { GetPostsSlugInput } from '@p4/api-sdk/shared';
+     *     import type { GetPostsSlugInput, getPostsSlug } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetPostsSlugInput) {
-     *       return useGetPostsSlug(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getPostsSlug>>;
+     *     const input: GetPostsSlugInput = {
+     *       "params": {
+     *         "path": {
+     *           "slug": "ao-thun-cotton-p4"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetPostsSlug(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -8890,10 +10427,26 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetProcesses } from '@p4/api-sdk/react';
-     *     import type { GetProcessesInput } from '@p4/api-sdk/shared';
+     *     import type { GetProcessesInput, getProcesses } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetProcessesInput) {
-     *       return useGetProcesses(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getProcesses>>;
+     *     const input: GetProcessesInput = {
+     *       "params": {
+     *         "query": {
+     *           "page": 1,
+     *           "pageSize": 10,
+     *           "sortBy": "createdAt",
+     *           "sortOrder": "desc",
+     *           "q": "áo"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetProcesses(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -8931,10 +10484,22 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetProcessesId } from '@p4/api-sdk/react';
-     *     import type { GetProcessesIdInput } from '@p4/api-sdk/shared';
+     *     import type { GetProcessesIdInput, getProcessesId } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetProcessesIdInput) {
-     *       return useGetProcessesId(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getProcessesId>>;
+     *     const input: GetProcessesIdInput = {
+     *       "params": {
+     *         "path": {
+     *           "id": "11111111-1111-4111-8111-111111111111"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetProcessesId(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -8974,11 +10539,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostProcessesIdCancel } from '@p4/api-sdk/react';
-     *     import type { PostProcessesIdCancelInput } from '@p4/api-sdk/shared';
+     *     import type { PostProcessesIdCancelInput, postProcessesIdCancel } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postProcessesIdCancel>>;
      *
      *     export function useExample(input: PostProcessesIdCancelInput) {
      *       const mutation = usePostProcessesIdCancel();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -9017,11 +10584,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostProcessesIdConfirm } from '@p4/api-sdk/react';
-     *     import type { PostProcessesIdConfirmInput } from '@p4/api-sdk/shared';
+     *     import type { PostProcessesIdConfirmInput, postProcessesIdConfirm } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postProcessesIdConfirm>>;
      *
      *     export function useExample(input: PostProcessesIdConfirmInput) {
      *       const mutation = usePostProcessesIdConfirm();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -9058,10 +10627,22 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetProcessesIdDownload } from '@p4/api-sdk/react';
-     *     import type { GetProcessesIdDownloadInput } from '@p4/api-sdk/shared';
+     *     import type { GetProcessesIdDownloadInput, getProcessesIdDownload } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetProcessesIdDownloadInput) {
-     *       return useGetProcessesIdDownload(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getProcessesIdDownload>>;
+     *     const input: GetProcessesIdDownloadInput = {
+     *       "params": {
+     *         "path": {
+     *           "id": "11111111-1111-4111-8111-111111111111"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetProcessesIdDownload(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -9099,10 +10680,29 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetProcessesIdItems } from '@p4/api-sdk/react';
-     *     import type { GetProcessesIdItemsInput } from '@p4/api-sdk/shared';
+     *     import type { GetProcessesIdItemsInput, getProcessesIdItems } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetProcessesIdItemsInput) {
-     *       return useGetProcessesIdItems(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getProcessesIdItems>>;
+     *     const input: GetProcessesIdItemsInput = {
+     *       "params": {
+     *         "path": {
+     *           "id": "11111111-1111-4111-8111-111111111111"
+     *         },
+     *         "query": {
+     *           "page": 1,
+     *           "pageSize": 10,
+     *           "sortBy": "index",
+     *           "sortOrder": "asc",
+     *           "q": "áo"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetProcessesIdItems(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -9124,7 +10724,11 @@ export interface paths {
     };
     /**
      * Danh sách sản phẩm
-     * @description **Công khai.**
+     * @description Storefront chỉ liệt kê sản phẩm status=active có ít nhất một SKU active đủ điều kiện. Giá, size, color và availability phải khớp trên cùng SKU; không ghép điều kiện từ nhiều SKU. size được viết HOA, color viết thường. q tìm chuỗi con literal trong tên hoặc mô tả. Product.price là giá cơ sở; filter giá dùng giá SKU. Sort price/stock dùng trường Product, không phải riêng SKU khớp filter.
+     *
+     *     **Công khai.**
+     *
+     *     Dùng `useStorefrontProducts`; `useGetProducts` là hook sinh tự động mức thấp.
      *
      *     ### Platform và SDK
      *     Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
@@ -9140,11 +10744,32 @@ export interface paths {
      *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
-     *     import { useGetProducts } from '@p4/api-sdk/react';
-     *     import type { GetProductsInput } from '@p4/api-sdk/shared';
+     *     import { useStorefrontProducts } from '@p4/api-sdk/react';
+     *     import type { StorefrontProductListQuery, getProducts } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetProductsInput) {
-     *       return useGetProducts(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getProducts>>;
+     *     const query: StorefrontProductListQuery = {
+     *       "page": 1,
+     *       "pageSize": 10,
+     *       "sortBy": "createdAt",
+     *       "sortOrder": "asc",
+     *       "q": "áo",
+     *       "categoryId": "11111111-1111-4111-8111-111111111111",
+     *       "size": "M",
+     *       "color": "black",
+     *       "availability": "in_stock",
+     *       "minRating": 4,
+     *       "minPrice": 100000,
+     *       "maxPrice": 500000,
+     *       "minStock": 0,
+     *       "maxStock": 100
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useStorefrontProducts(query);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -9153,6 +10778,8 @@ export interface paths {
     /**
      * Tạo sản phẩm
      * @description **Quyền:** `write:Catalog`.
+     *
+     *     Dùng `useCreateProduct`; `usePostProducts` là hook sinh tự động mức thấp.
      *
      *     ### Platform và SDK
      *     Nhóm sử dụng: **Admin**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
@@ -9168,12 +10795,15 @@ export interface paths {
      *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
-     *     import { usePostProducts } from '@p4/api-sdk/react';
-     *     import type { PostProductsInput } from '@p4/api-sdk/shared';
+     *     import { useCreateProduct } from '@p4/api-sdk/react';
+     *     import type { PostProductsInput, postProducts } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: PostProductsInput) {
-     *       const mutation = usePostProducts();
-     *       const submit = () => mutation.mutateAsync(input);
+     *     type Response = Awaited<ReturnType<typeof postProducts>>;
+     *     type MutationInput = Parameters<ReturnType<typeof useCreateProduct>['mutateAsync']>[0];
+     *
+     *     export function useExample(body: MutationInput) {
+     *       const mutation = useCreateProduct();
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(body);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -9196,6 +10826,8 @@ export interface paths {
      * Chi tiết sản phẩm
      * @description **Công khai.**
      *
+     *     Dùng `useStorefrontProduct`; `useGetProductsId` là hook sinh tự động mức thấp.
+     *
      *     ### Platform và SDK
      *     Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
      *
@@ -9210,11 +10842,23 @@ export interface paths {
      *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
-     *     import { useGetProductsId } from '@p4/api-sdk/react';
-     *     import type { GetProductsIdInput } from '@p4/api-sdk/shared';
+     *     import { useStorefrontProduct } from '@p4/api-sdk/react';
+     *     import type { GetProductsIdInput, getProductsId } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetProductsIdInput) {
-     *       return useGetProductsId(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getProductsId>>;
+     *     const input: GetProductsIdInput = {
+     *       "params": {
+     *         "path": {
+     *           "id": "11111111-1111-4111-8111-111111111111"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useStorefrontProduct(input.params.path.id);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -9232,17 +10876,18 @@ export interface paths {
      *     | Helper | `putProductsId` |
      *     | Input | `PutProductsIdInput` |
      *     | Options | `putProductsIdMutationOptions` |
-     *     | Resource hook | `useUpdateProduct` |
      *
      *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePutProductsId } from '@p4/api-sdk/react';
-     *     import type { PutProductsIdInput } from '@p4/api-sdk/shared';
+     *     import type { PutProductsIdInput, putProductsId } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof putProductsId>>;
      *
      *     export function useExample(input: PutProductsIdInput) {
      *       const mutation = usePutProductsId();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -9252,6 +10897,8 @@ export interface paths {
     /**
      * Xoá sản phẩm
      * @description **Quyền:** `write:Catalog`.
+     *
+     *     Dùng `useDeleteProduct`; `useDeleteProductsId` là hook sinh tự động mức thấp.
      *
      *     ### Platform và SDK
      *     Nhóm sử dụng: **Admin**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
@@ -9267,12 +10914,15 @@ export interface paths {
      *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
-     *     import { useDeleteProductsId } from '@p4/api-sdk/react';
-     *     import type { DeleteProductsIdInput } from '@p4/api-sdk/shared';
+     *     import { useDeleteProduct } from '@p4/api-sdk/react';
+     *     import type { DeleteProductsIdInput, deleteProductsId } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: DeleteProductsIdInput) {
-     *       const mutation = useDeleteProductsId();
-     *       const submit = () => mutation.mutateAsync(input);
+     *     type Response = Awaited<ReturnType<typeof deleteProductsId>>;
+     *     type MutationInput = Parameters<ReturnType<typeof useDeleteProduct>['mutateAsync']>[0];
+     *
+     *     export function useExample() {
+     *       const mutation = useDeleteProduct();
+     *       const submit = (): Promise<Response> => mutation.mutateAsync("11111111-1111-4111-8111-111111111111");
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -9284,6 +10934,8 @@ export interface paths {
      * Cập nhật sản phẩm
      * @description **Quyền:** `write:Catalog`.
      *
+     *     Dùng `useUpdateProduct`; `usePatchProductsId` là hook sinh tự động mức thấp.
+     *
      *     ### Platform và SDK
      *     Nhóm sử dụng: **Admin**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
      *
@@ -9293,16 +10945,20 @@ export interface paths {
      *     | Helper | `patchProductsId` |
      *     | Input | `PatchProductsIdInput` |
      *     | Options | `patchProductsIdMutationOptions` |
+     *     | Resource hook | `useUpdateProduct` |
      *
      *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
-     *     import { usePatchProductsId } from '@p4/api-sdk/react';
-     *     import type { PatchProductsIdInput } from '@p4/api-sdk/shared';
+     *     import { useUpdateProduct } from '@p4/api-sdk/react';
+     *     import type { PatchProductsIdInput, patchProductsId } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: PatchProductsIdInput) {
-     *       const mutation = usePatchProductsId();
-     *       const submit = () => mutation.mutateAsync(input);
+     *     type Response = Awaited<ReturnType<typeof patchProductsId>>;
+     *     type MutationInput = Parameters<ReturnType<typeof useUpdateProduct>['mutateAsync']>[0];
+     *
+     *     export function useExample(body: MutationInput['body']) {
+     *       const mutation = useUpdateProduct();
+     *       const submit = (): Promise<Response> => mutation.mutateAsync({ id: "11111111-1111-4111-8111-111111111111", body });
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -9323,6 +10979,8 @@ export interface paths {
      * Thêm ảnh sản phẩm
      * @description **Quyền:** `write:Catalog`.
      *
+     *     Dùng `useAddProductImage`; `usePostProductsIdImages` là hook sinh tự động mức thấp.
+     *
      *     ### Platform và SDK
      *     Nhóm sử dụng: **Admin**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
      *
@@ -9337,12 +10995,15 @@ export interface paths {
      *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
-     *     import { usePostProductsIdImages } from '@p4/api-sdk/react';
-     *     import type { PostProductsIdImagesInput } from '@p4/api-sdk/shared';
+     *     import { useAddProductImage } from '@p4/api-sdk/react';
+     *     import type { PostProductsIdImagesInput, postProductsIdImages } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: PostProductsIdImagesInput) {
-     *       const mutation = usePostProductsIdImages();
-     *       const submit = () => mutation.mutateAsync(input);
+     *     type Response = Awaited<ReturnType<typeof postProductsIdImages>>;
+     *     type MutationInput = Parameters<ReturnType<typeof useAddProductImage>['mutateAsync']>[0];
+     *
+     *     export function useExample(body: MutationInput['body']) {
+     *       const mutation = useAddProductImage();
+     *       const submit = (): Promise<Response> => mutation.mutateAsync({ id: "11111111-1111-4111-8111-111111111111", body });
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -9368,6 +11029,8 @@ export interface paths {
      * Xoá ảnh sản phẩm
      * @description **Quyền:** `write:Catalog`.
      *
+     *     Dùng `useRemoveProductImage`; `useDeleteProductsIdImagesImageId` là hook sinh tự động mức thấp.
+     *
      *     ### Platform và SDK
      *     Nhóm sử dụng: **Admin**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
      *
@@ -9382,12 +11045,15 @@ export interface paths {
      *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
-     *     import { useDeleteProductsIdImagesImageId } from '@p4/api-sdk/react';
-     *     import type { DeleteProductsIdImagesImageIdInput } from '@p4/api-sdk/shared';
+     *     import { useRemoveProductImage } from '@p4/api-sdk/react';
+     *     import type { DeleteProductsIdImagesImageIdInput, deleteProductsIdImagesImageId } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: DeleteProductsIdImagesImageIdInput) {
-     *       const mutation = useDeleteProductsIdImagesImageId();
-     *       const submit = () => mutation.mutateAsync(input);
+     *     type Response = Awaited<ReturnType<typeof deleteProductsIdImagesImageId>>;
+     *     type MutationInput = Parameters<ReturnType<typeof useRemoveProductImage>['mutateAsync']>[0];
+     *
+     *     export function useExample() {
+     *       const mutation = useRemoveProductImage();
+     *       const submit = (): Promise<Response> => mutation.mutateAsync({ id: "11111111-1111-4111-8111-111111111111", imageId: "11111111-1111-4111-8111-111111111111" });
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -9415,6 +11081,8 @@ export interface paths {
      * Đổi trạng thái xuất bản sản phẩm
      * @description **Quyền:** `write:Catalog`.
      *
+     *     Dùng `useUpdateProductPublication`; `usePatchProductsIdPublication` là hook sinh tự động mức thấp.
+     *
      *     ### Platform và SDK
      *     Nhóm sử dụng: **Admin**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
      *
@@ -9429,12 +11097,15 @@ export interface paths {
      *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
-     *     import { usePatchProductsIdPublication } from '@p4/api-sdk/react';
-     *     import type { PatchProductsIdPublicationInput } from '@p4/api-sdk/shared';
+     *     import { useUpdateProductPublication } from '@p4/api-sdk/react';
+     *     import type { PatchProductsIdPublicationInput, patchProductsIdPublication } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: PatchProductsIdPublicationInput) {
-     *       const mutation = usePatchProductsIdPublication();
-     *       const submit = () => mutation.mutateAsync(input);
+     *     type Response = Awaited<ReturnType<typeof patchProductsIdPublication>>;
+     *     type MutationInput = Parameters<ReturnType<typeof useUpdateProductPublication>['mutateAsync']>[0];
+     *
+     *     export function useExample(body: MutationInput['body']) {
+     *       const mutation = useUpdateProductPublication();
+     *       const submit = (): Promise<Response> => mutation.mutateAsync({ id: "11111111-1111-4111-8111-111111111111", body });
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -9467,10 +11138,22 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetProductsIdReviewSummary } from '@p4/api-sdk/react';
-     *     import type { GetProductsIdReviewSummaryInput } from '@p4/api-sdk/shared';
+     *     import type { GetProductsIdReviewSummaryInput, getProductsIdReviewSummary } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetProductsIdReviewSummaryInput) {
-     *       return useGetProductsIdReviewSummary(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getProductsIdReviewSummary>>;
+     *     const input: GetProductsIdReviewSummaryInput = {
+     *       "params": {
+     *         "path": {
+     *           "id": "11111111-1111-4111-8111-111111111111"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetProductsIdReviewSummary(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -9508,10 +11191,30 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetProductsIdReviews } from '@p4/api-sdk/react';
-     *     import type { GetProductsIdReviewsInput } from '@p4/api-sdk/shared';
+     *     import type { GetProductsIdReviewsInput, getProductsIdReviews } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetProductsIdReviewsInput) {
-     *       return useGetProductsIdReviews(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getProductsIdReviews>>;
+     *     const input: GetProductsIdReviewsInput = {
+     *       "params": {
+     *         "path": {
+     *           "id": "11111111-1111-4111-8111-111111111111"
+     *         },
+     *         "query": {
+     *           "page": 1,
+     *           "pageSize": 10,
+     *           "sortBy": "createdAt",
+     *           "sortOrder": "desc",
+     *           "q": "áo",
+     *           "rating": 5
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetProductsIdReviews(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -9535,11 +11238,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostProductsIdReviews } from '@p4/api-sdk/react';
-     *     import type { PostProductsIdReviewsInput } from '@p4/api-sdk/shared';
+     *     import type { PostProductsIdReviewsInput, postProductsIdReviews } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postProductsIdReviews>>;
      *
      *     export function useExample(input: PostProductsIdReviewsInput) {
      *       const mutation = usePostProductsIdReviews();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -9579,11 +11284,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { useDeleteProductsIdReviewsReviewId } from '@p4/api-sdk/react';
-     *     import type { DeleteProductsIdReviewsReviewIdInput } from '@p4/api-sdk/shared';
+     *     import type { DeleteProductsIdReviewsReviewIdInput, deleteProductsIdReviewsReviewId } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof deleteProductsIdReviewsReviewId>>;
      *
      *     export function useExample(input: DeleteProductsIdReviewsReviewIdInput) {
      *       const mutation = useDeleteProductsIdReviewsReviewId();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -9619,10 +11326,22 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetProductsIdVariants } from '@p4/api-sdk/react';
-     *     import type { GetProductsIdVariantsInput } from '@p4/api-sdk/shared';
+     *     import type { GetProductsIdVariantsInput, getProductsIdVariants } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetProductsIdVariantsInput) {
-     *       return useGetProductsIdVariants(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getProductsIdVariants>>;
+     *     const input: GetProductsIdVariantsInput = {
+     *       "params": {
+     *         "path": {
+     *           "id": "11111111-1111-4111-8111-111111111111"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetProductsIdVariants(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -9631,6 +11350,8 @@ export interface paths {
     /**
      * Tạo SKU
      * @description **Quyền:** `write:Catalog`.
+     *
+     *     Dùng `useCreateProductVariant`; `usePostProductsIdVariants` là hook sinh tự động mức thấp.
      *
      *     ### Platform và SDK
      *     Nhóm sử dụng: **Admin**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
@@ -9646,12 +11367,15 @@ export interface paths {
      *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
-     *     import { usePostProductsIdVariants } from '@p4/api-sdk/react';
-     *     import type { PostProductsIdVariantsInput } from '@p4/api-sdk/shared';
+     *     import { useCreateProductVariant } from '@p4/api-sdk/react';
+     *     import type { PostProductsIdVariantsInput, postProductsIdVariants } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: PostProductsIdVariantsInput) {
-     *       const mutation = usePostProductsIdVariants();
-     *       const submit = () => mutation.mutateAsync(input);
+     *     type Response = Awaited<ReturnType<typeof postProductsIdVariants>>;
+     *     type MutationInput = Parameters<ReturnType<typeof useCreateProductVariant>['mutateAsync']>[0];
+     *
+     *     export function useExample(body: MutationInput['body']) {
+     *       const mutation = useCreateProductVariant();
+     *       const submit = (): Promise<Response> => mutation.mutateAsync({ id: "11111111-1111-4111-8111-111111111111", body });
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -9682,6 +11406,8 @@ export interface paths {
      *
      *     **Quyền:** `write:Catalog`.
      *
+     *     Dùng `useUpdateProductVariant`; `usePatchProductsIdVariantsVariantId` là hook sinh tự động mức thấp.
+     *
      *     ### Platform và SDK
      *     Nhóm sử dụng: **Admin**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
      *
@@ -9696,12 +11422,15 @@ export interface paths {
      *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
-     *     import { usePatchProductsIdVariantsVariantId } from '@p4/api-sdk/react';
-     *     import type { PatchProductsIdVariantsVariantIdInput } from '@p4/api-sdk/shared';
+     *     import { useUpdateProductVariant } from '@p4/api-sdk/react';
+     *     import type { PatchProductsIdVariantsVariantIdInput, patchProductsIdVariantsVariantId } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: PatchProductsIdVariantsVariantIdInput) {
-     *       const mutation = usePatchProductsIdVariantsVariantId();
-     *       const submit = () => mutation.mutateAsync(input);
+     *     type Response = Awaited<ReturnType<typeof patchProductsIdVariantsVariantId>>;
+     *     type MutationInput = Parameters<ReturnType<typeof useUpdateProductVariant>['mutateAsync']>[0];
+     *
+     *     export function useExample(body: MutationInput['body']) {
+     *       const mutation = useUpdateProductVariant();
+     *       const submit = (): Promise<Response> => mutation.mutateAsync({ id: "11111111-1111-4111-8111-111111111111", variantId: "11111111-1111-4111-8111-111111111111", body });
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -9726,6 +11455,8 @@ export interface paths {
      * Gán ảnh cho SKU
      * @description **Quyền:** `write:Catalog`.
      *
+     *     Dùng `useUpdateProductVariantImages`; `usePatchProductsIdVariantsVariantIdImages` là hook sinh tự động mức thấp.
+     *
      *     ### Platform và SDK
      *     Nhóm sử dụng: **Admin**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
      *
@@ -9740,12 +11471,15 @@ export interface paths {
      *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
-     *     import { usePatchProductsIdVariantsVariantIdImages } from '@p4/api-sdk/react';
-     *     import type { PatchProductsIdVariantsVariantIdImagesInput } from '@p4/api-sdk/shared';
+     *     import { useUpdateProductVariantImages } from '@p4/api-sdk/react';
+     *     import type { PatchProductsIdVariantsVariantIdImagesInput, patchProductsIdVariantsVariantIdImages } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: PatchProductsIdVariantsVariantIdImagesInput) {
-     *       const mutation = usePatchProductsIdVariantsVariantIdImages();
-     *       const submit = () => mutation.mutateAsync(input);
+     *     type Response = Awaited<ReturnType<typeof patchProductsIdVariantsVariantIdImages>>;
+     *     type MutationInput = Parameters<ReturnType<typeof useUpdateProductVariantImages>['mutateAsync']>[0];
+     *
+     *     export function useExample(body: MutationInput['body']) {
+     *       const mutation = useUpdateProductVariantImages();
+     *       const submit = (): Promise<Response> => mutation.mutateAsync({ id: "11111111-1111-4111-8111-111111111111", variantId: "11111111-1111-4111-8111-111111111111", body });
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -9766,6 +11500,8 @@ export interface paths {
      *
      *     **Công khai.**
      *
+     *     Dùng `useProductBySlug`; `useGetProductsBySlugSlug` là hook sinh tự động mức thấp.
+     *
      *     ### Platform và SDK
      *     Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
      *
@@ -9780,11 +11516,23 @@ export interface paths {
      *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
-     *     import { useGetProductsBySlugSlug } from '@p4/api-sdk/react';
-     *     import type { GetProductsBySlugSlugInput } from '@p4/api-sdk/shared';
+     *     import { useProductBySlug } from '@p4/api-sdk/react';
+     *     import type { GetProductsBySlugSlugInput, getProductsBySlugSlug } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetProductsBySlugSlugInput) {
-     *       return useGetProductsBySlugSlug(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getProductsBySlugSlug>>;
+     *     const input: GetProductsBySlugSlugInput = {
+     *       "params": {
+     *         "path": {
+     *           "slug": "ao-thun-cotton-p4"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useProductBySlug(input.params.path.slug);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -9806,7 +11554,11 @@ export interface paths {
     };
     /**
      * Bộ lọc khả dụng của sản phẩm
-     * @description **Công khai.**
+     * @description Mỗi nhóm bỏ qua filter của chính nó: `sizes` bỏ `size`, `colors` bỏ `color`, `categories` bỏ `categoryId`, `range.minPrice/maxPrice` bỏ `minPrice`/`maxPrice`; các filter khác vẫn áp dụng và filter variant phải khớp trên cùng một variant active. `range.total` đếm sản phẩm khớp mọi filter (kể cả giá), bằng `meta.total` của `GET /api/products` cùng query. Giá trị `default` (variant không có size/màu thật) không được liệt kê. Một request đủ cho cả bộ lọc.
+     *
+     *     **Công khai.**
+     *
+     *     Dùng `useStorefrontProductFacets`; `useGetProductsFacets` là hook sinh tự động mức thấp.
      *
      *     ### Platform và SDK
      *     Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
@@ -9817,15 +11569,37 @@ export interface paths {
      *     | Helper | `getProductsFacets` |
      *     | Input | `GetProductsFacetsInput` |
      *     | Options | `getProductsFacetsQueryOptions` |
+     *     | Resource hook | `useStorefrontProductFacets` |
      *
      *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
-     *     import { useGetProductsFacets } from '@p4/api-sdk/react';
-     *     import type { GetProductsFacetsInput } from '@p4/api-sdk/shared';
+     *     import { useStorefrontProductFacets } from '@p4/api-sdk/react';
+     *     import type { StorefrontProductFacetsQuery, getProductsFacets } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetProductsFacetsInput) {
-     *       return useGetProductsFacets(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getProductsFacets>>;
+     *     const query: StorefrontProductFacetsQuery = {
+     *       "page": 1,
+     *       "pageSize": 10,
+     *       "sortBy": "createdAt",
+     *       "sortOrder": "asc",
+     *       "q": "áo",
+     *       "categoryId": "11111111-1111-4111-8111-111111111111",
+     *       "size": "M",
+     *       "color": "black",
+     *       "availability": "in_stock",
+     *       "minRating": 4,
+     *       "minPrice": 100000,
+     *       "maxPrice": 500000,
+     *       "minStock": 0,
+     *       "maxStock": 100
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useStorefrontProductFacets(query);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -9863,10 +11637,32 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetRefunds } from '@p4/api-sdk/react';
-     *     import type { GetRefundsInput } from '@p4/api-sdk/shared';
+     *     import type { GetRefundsInput, getRefunds } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetRefundsInput) {
-     *       return useGetRefunds(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getRefunds>>;
+     *     const input: GetRefundsInput = {
+     *       "params": {
+     *         "query": {
+     *           "page": 1,
+     *           "pageSize": 10,
+     *           "sortBy": "createdAt",
+     *           "sortOrder": "desc",
+     *           "q": "áo",
+     *           "orderId": "11111111-1111-4111-8111-111111111111",
+     *           "status": "completed",
+     *           "minAmount": 0,
+     *           "maxAmount": 0,
+     *           "createdFrom": "11111111-1111-4111-8111-111111111111",
+     *           "createdTo": "11111111-1111-4111-8111-111111111111"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetRefunds(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -9904,10 +11700,22 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetRefundsId } from '@p4/api-sdk/react';
-     *     import type { GetRefundsIdInput } from '@p4/api-sdk/shared';
+     *     import type { GetRefundsIdInput, getRefundsId } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetRefundsIdInput) {
-     *       return useGetRefundsId(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getRefundsId>>;
+     *     const input: GetRefundsIdInput = {
+     *       "params": {
+     *         "path": {
+     *           "id": "11111111-1111-4111-8111-111111111111"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetRefundsId(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -9945,10 +11753,22 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetReturnsId } from '@p4/api-sdk/react';
-     *     import type { GetReturnsIdInput } from '@p4/api-sdk/shared';
+     *     import type { GetReturnsIdInput, getReturnsId } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetReturnsIdInput) {
-     *       return useGetReturnsId(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getReturnsId>>;
+     *     const input: GetReturnsIdInput = {
+     *       "params": {
+     *         "path": {
+     *           "id": "11111111-1111-4111-8111-111111111111"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetReturnsId(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -9988,11 +11808,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostReturnsIdApprove } from '@p4/api-sdk/react';
-     *     import type { PostReturnsIdApproveInput } from '@p4/api-sdk/shared';
+     *     import type { PostReturnsIdApproveInput, postReturnsIdApprove } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postReturnsIdApprove>>;
      *
      *     export function useExample(input: PostReturnsIdApproveInput) {
      *       const mutation = usePostReturnsIdApprove();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -10031,11 +11853,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostReturnsIdComplete } from '@p4/api-sdk/react';
-     *     import type { PostReturnsIdCompleteInput } from '@p4/api-sdk/shared';
+     *     import type { PostReturnsIdCompleteInput, postReturnsIdComplete } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postReturnsIdComplete>>;
      *
      *     export function useExample(input: PostReturnsIdCompleteInput) {
      *       const mutation = usePostReturnsIdComplete();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -10074,11 +11898,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostReturnsIdInTransit } from '@p4/api-sdk/react';
-     *     import type { PostReturnsIdInTransitInput } from '@p4/api-sdk/shared';
+     *     import type { PostReturnsIdInTransitInput, postReturnsIdInTransit } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postReturnsIdInTransit>>;
      *
      *     export function useExample(input: PostReturnsIdInTransitInput) {
      *       const mutation = usePostReturnsIdInTransit();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -10119,11 +11945,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostReturnsIdInspect } from '@p4/api-sdk/react';
-     *     import type { PostReturnsIdInspectInput } from '@p4/api-sdk/shared';
+     *     import type { PostReturnsIdInspectInput, postReturnsIdInspect } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postReturnsIdInspect>>;
      *
      *     export function useExample(input: PostReturnsIdInspectInput) {
      *       const mutation = usePostReturnsIdInspect();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -10162,11 +11990,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostReturnsIdReceive } from '@p4/api-sdk/react';
-     *     import type { PostReturnsIdReceiveInput } from '@p4/api-sdk/shared';
+     *     import type { PostReturnsIdReceiveInput, postReturnsIdReceive } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postReturnsIdReceive>>;
      *
      *     export function useExample(input: PostReturnsIdReceiveInput) {
      *       const mutation = usePostReturnsIdReceive();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -10205,11 +12035,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostReturnsIdReject } from '@p4/api-sdk/react';
-     *     import type { PostReturnsIdRejectInput } from '@p4/api-sdk/shared';
+     *     import type { PostReturnsIdRejectInput, postReturnsIdReject } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postReturnsIdReject>>;
      *
      *     export function useExample(input: PostReturnsIdRejectInput) {
      *       const mutation = usePostReturnsIdReject();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -10246,10 +12078,28 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetReturnsMine } from '@p4/api-sdk/react';
-     *     import type { GetReturnsMineInput } from '@p4/api-sdk/shared';
+     *     import type { GetReturnsMineInput, getReturnsMine } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetReturnsMineInput) {
-     *       return useGetReturnsMine(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getReturnsMine>>;
+     *     const input: GetReturnsMineInput = {
+     *       "params": {
+     *         "query": {
+     *           "page": 1,
+     *           "pageSize": 10,
+     *           "sortBy": "createdAt",
+     *           "sortOrder": "desc",
+     *           "q": "áo",
+     *           "status": "approved",
+     *           "orderId": "11111111-1111-4111-8111-111111111111"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetReturnsMine(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -10293,11 +12143,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePatchReviewsId } from '@p4/api-sdk/react';
-     *     import type { PatchReviewsIdInput } from '@p4/api-sdk/shared';
+     *     import type { PatchReviewsIdInput, patchReviewsId } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof patchReviewsId>>;
      *
      *     export function useExample(input: PatchReviewsIdInput) {
      *       const mutation = usePatchReviewsId();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -10332,11 +12184,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostReviewsIdModeration } from '@p4/api-sdk/react';
-     *     import type { PostReviewsIdModerationInput } from '@p4/api-sdk/shared';
+     *     import type { PostReviewsIdModerationInput, postReviewsIdModeration } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postReviewsIdModeration>>;
      *
      *     export function useExample(input: PostReviewsIdModerationInput) {
      *       const mutation = usePostReviewsIdModeration();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -10374,11 +12228,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePutReviewsIdReply } from '@p4/api-sdk/react';
-     *     import type { PutReviewsIdReplyInput } from '@p4/api-sdk/shared';
+     *     import type { PutReviewsIdReplyInput, putReviewsIdReply } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof putReviewsIdReply>>;
      *
      *     export function useExample(input: PutReviewsIdReplyInput) {
      *       const mutation = usePutReviewsIdReply();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -10418,11 +12274,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostReviewsIdReports } from '@p4/api-sdk/react';
-     *     import type { PostReviewsIdReportsInput } from '@p4/api-sdk/shared';
+     *     import type { PostReviewsIdReportsInput, postReviewsIdReports } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postReviewsIdReports>>;
      *
      *     export function useExample(input: PostReviewsIdReportsInput) {
      *       const mutation = usePostReviewsIdReports();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -10459,10 +12317,22 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetSearchSuggestions } from '@p4/api-sdk/react';
-     *     import type { GetSearchSuggestionsInput } from '@p4/api-sdk/shared';
+     *     import type { GetSearchSuggestionsInput, getSearchSuggestions } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetSearchSuggestionsInput) {
-     *       return useGetSearchSuggestions(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getSearchSuggestions>>;
+     *     const input: GetSearchSuggestionsInput = {
+     *       "params": {
+     *         "query": {
+     *           "q": "áo"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetSearchSuggestions(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -10502,11 +12372,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostShipmentsIdCancel } from '@p4/api-sdk/react';
-     *     import type { PostShipmentsIdCancelInput } from '@p4/api-sdk/shared';
+     *     import type { PostShipmentsIdCancelInput, postShipmentsIdCancel } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postShipmentsIdCancel>>;
      *
      *     export function useExample(input: PostShipmentsIdCancelInput) {
      *       const mutation = usePostShipmentsIdCancel();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -10547,11 +12419,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostShipmentsIdDeliver } from '@p4/api-sdk/react';
-     *     import type { PostShipmentsIdDeliverInput } from '@p4/api-sdk/shared';
+     *     import type { PostShipmentsIdDeliverInput, postShipmentsIdDeliver } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postShipmentsIdDeliver>>;
      *
      *     export function useExample(input: PostShipmentsIdDeliverInput) {
      *       const mutation = usePostShipmentsIdDeliver();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -10588,10 +12462,22 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetShipmentsIdEvents } from '@p4/api-sdk/react';
-     *     import type { GetShipmentsIdEventsInput } from '@p4/api-sdk/shared';
+     *     import type { GetShipmentsIdEventsInput, getShipmentsIdEvents } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetShipmentsIdEventsInput) {
-     *       return useGetShipmentsIdEvents(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getShipmentsIdEvents>>;
+     *     const input: GetShipmentsIdEventsInput = {
+     *       "params": {
+     *         "path": {
+     *           "id": "11111111-1111-4111-8111-111111111111"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetShipmentsIdEvents(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -10631,11 +12517,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostShipmentsIdFail } from '@p4/api-sdk/react';
-     *     import type { PostShipmentsIdFailInput } from '@p4/api-sdk/shared';
+     *     import type { PostShipmentsIdFailInput, postShipmentsIdFail } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postShipmentsIdFail>>;
      *
      *     export function useExample(input: PostShipmentsIdFailInput) {
      *       const mutation = usePostShipmentsIdFail();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -10674,11 +12562,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostShipmentsIdHandover } from '@p4/api-sdk/react';
-     *     import type { PostShipmentsIdHandoverInput } from '@p4/api-sdk/shared';
+     *     import type { PostShipmentsIdHandoverInput, postShipmentsIdHandover } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postShipmentsIdHandover>>;
      *
      *     export function useExample(input: PostShipmentsIdHandoverInput) {
      *       const mutation = usePostShipmentsIdHandover();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -10717,11 +12607,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostShipmentsIdLose } from '@p4/api-sdk/react';
-     *     import type { PostShipmentsIdLoseInput } from '@p4/api-sdk/shared';
+     *     import type { PostShipmentsIdLoseInput, postShipmentsIdLose } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postShipmentsIdLose>>;
      *
      *     export function useExample(input: PostShipmentsIdLoseInput) {
      *       const mutation = usePostShipmentsIdLose();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -10760,11 +12652,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostShipmentsIdOutForDelivery } from '@p4/api-sdk/react';
-     *     import type { PostShipmentsIdOutForDeliveryInput } from '@p4/api-sdk/shared';
+     *     import type { PostShipmentsIdOutForDeliveryInput, postShipmentsIdOutForDelivery } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postShipmentsIdOutForDelivery>>;
      *
      *     export function useExample(input: PostShipmentsIdOutForDeliveryInput) {
      *       const mutation = usePostShipmentsIdOutForDelivery();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -10803,11 +12697,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostShipmentsIdPack } from '@p4/api-sdk/react';
-     *     import type { PostShipmentsIdPackInput } from '@p4/api-sdk/shared';
+     *     import type { PostShipmentsIdPackInput, postShipmentsIdPack } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postShipmentsIdPack>>;
      *
      *     export function useExample(input: PostShipmentsIdPackInput) {
      *       const mutation = usePostShipmentsIdPack();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -10846,11 +12742,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostShipmentsIdReady } from '@p4/api-sdk/react';
-     *     import type { PostShipmentsIdReadyInput } from '@p4/api-sdk/shared';
+     *     import type { PostShipmentsIdReadyInput, postShipmentsIdReady } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postShipmentsIdReady>>;
      *
      *     export function useExample(input: PostShipmentsIdReadyInput) {
      *       const mutation = usePostShipmentsIdReady();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -10889,11 +12787,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostShipmentsIdReturn } from '@p4/api-sdk/react';
-     *     import type { PostShipmentsIdReturnInput } from '@p4/api-sdk/shared';
+     *     import type { PostShipmentsIdReturnInput, postShipmentsIdReturn } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postShipmentsIdReturn>>;
      *
      *     export function useExample(input: PostShipmentsIdReturnInput) {
      *       const mutation = usePostShipmentsIdReturn();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -10932,11 +12832,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostShippingQuotes } from '@p4/api-sdk/react';
-     *     import type { PostShippingQuotesInput } from '@p4/api-sdk/shared';
+     *     import type { PostShippingQuotesInput, postShippingQuotes } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postShippingQuotes>>;
      *
      *     export function useExample(input: PostShippingQuotesInput) {
      *       const mutation = usePostShippingQuotes();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -10973,10 +12875,16 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetShopConfig } from '@p4/api-sdk/react';
-     *     import type { GetShopConfigInput } from '@p4/api-sdk/shared';
+     *     import type { GetShopConfigInput, getShopConfig } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetShopConfigInput) {
-     *       return useGetShopConfig(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getShopConfig>>;
+     *     const input: GetShopConfigInput = {};
+     *
+     *     export function useExample() {
+     *       const result = useGetShopConfig(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -11016,11 +12924,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostStaffInvitationsAccept } from '@p4/api-sdk/react';
-     *     import type { PostStaffInvitationsAcceptInput } from '@p4/api-sdk/shared';
+     *     import type { PostStaffInvitationsAcceptInput, postStaffInvitationsAccept } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postStaffInvitationsAccept>>;
      *
      *     export function useExample(input: PostStaffInvitationsAcceptInput) {
      *       const mutation = usePostStaffInvitationsAccept();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -11059,11 +12969,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostStockAlertSubscriptions } from '@p4/api-sdk/react';
-     *     import type { PostStockAlertSubscriptionsInput } from '@p4/api-sdk/shared';
+     *     import type { PostStockAlertSubscriptionsInput, postStockAlertSubscriptions } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postStockAlertSubscriptions>>;
      *
      *     export function useExample(input: PostStockAlertSubscriptionsInput) {
      *       const mutation = usePostStockAlertSubscriptions();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -11103,11 +13015,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { useDeleteStockAlertSubscriptionsId } from '@p4/api-sdk/react';
-     *     import type { DeleteStockAlertSubscriptionsIdInput } from '@p4/api-sdk/shared';
+     *     import type { DeleteStockAlertSubscriptionsIdInput, deleteStockAlertSubscriptionsId } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof deleteStockAlertSubscriptionsId>>;
      *
      *     export function useExample(input: DeleteStockAlertSubscriptionsIdInput) {
      *       const mutation = useDeleteStockAlertSubscriptionsId();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -11143,10 +13057,26 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetStockAlertSubscriptionsMine } from '@p4/api-sdk/react';
-     *     import type { GetStockAlertSubscriptionsMineInput } from '@p4/api-sdk/shared';
+     *     import type { GetStockAlertSubscriptionsMineInput, getStockAlertSubscriptionsMine } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetStockAlertSubscriptionsMineInput) {
-     *       return useGetStockAlertSubscriptionsMine(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getStockAlertSubscriptionsMine>>;
+     *     const input: GetStockAlertSubscriptionsMineInput = {
+     *       "params": {
+     *         "query": {
+     *           "page": 1,
+     *           "pageSize": 10,
+     *           "sortBy": "createdAt",
+     *           "sortOrder": "desc",
+     *           "q": "áo"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetStockAlertSubscriptionsMine(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -11184,10 +13114,16 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetStorefrontHome } from '@p4/api-sdk/react';
-     *     import type { GetStorefrontHomeInput } from '@p4/api-sdk/shared';
+     *     import type { GetStorefrontHomeInput, getStorefrontHome } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetStorefrontHomeInput) {
-     *       return useGetStorefrontHome(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getStorefrontHome>>;
+     *     const input: GetStorefrontHomeInput = {};
+     *
+     *     export function useExample() {
+     *       const result = useGetStorefrontHome(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -11227,11 +13163,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostSupportTickets } from '@p4/api-sdk/react';
-     *     import type { PostSupportTicketsInput } from '@p4/api-sdk/shared';
+     *     import type { PostSupportTicketsInput, postSupportTickets } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postSupportTickets>>;
      *
      *     export function useExample(input: PostSupportTicketsInput) {
      *       const mutation = usePostSupportTickets();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -11268,10 +13206,22 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetSupportTicketsId } from '@p4/api-sdk/react';
-     *     import type { GetSupportTicketsIdInput } from '@p4/api-sdk/shared';
+     *     import type { GetSupportTicketsIdInput, getSupportTicketsId } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetSupportTicketsIdInput) {
-     *       return useGetSupportTicketsId(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getSupportTicketsId>>;
+     *     const input: GetSupportTicketsIdInput = {
+     *       "params": {
+     *         "path": {
+     *           "id": "11111111-1111-4111-8111-111111111111"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetSupportTicketsId(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -11311,11 +13261,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostSupportTicketsIdClose } from '@p4/api-sdk/react';
-     *     import type { PostSupportTicketsIdCloseInput } from '@p4/api-sdk/shared';
+     *     import type { PostSupportTicketsIdCloseInput, postSupportTicketsIdClose } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postSupportTicketsIdClose>>;
      *
      *     export function useExample(input: PostSupportTicketsIdCloseInput) {
      *       const mutation = usePostSupportTicketsIdClose();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -11354,10 +13306,29 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetSupportTicketsIdMessages } from '@p4/api-sdk/react';
-     *     import type { GetSupportTicketsIdMessagesInput } from '@p4/api-sdk/shared';
+     *     import type { GetSupportTicketsIdMessagesInput, getSupportTicketsIdMessages } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetSupportTicketsIdMessagesInput) {
-     *       return useGetSupportTicketsIdMessages(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getSupportTicketsIdMessages>>;
+     *     const input: GetSupportTicketsIdMessagesInput = {
+     *       "params": {
+     *         "path": {
+     *           "id": "11111111-1111-4111-8111-111111111111"
+     *         },
+     *         "query": {
+     *           "page": 1,
+     *           "pageSize": 10,
+     *           "sortBy": "createdAt",
+     *           "sortOrder": "asc",
+     *           "q": "áo"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetSupportTicketsIdMessages(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -11381,11 +13352,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePostSupportTicketsIdMessages } from '@p4/api-sdk/react';
-     *     import type { PostSupportTicketsIdMessagesInput } from '@p4/api-sdk/shared';
+     *     import type { PostSupportTicketsIdMessagesInput, postSupportTicketsIdMessages } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof postSupportTicketsIdMessages>>;
      *
      *     export function useExample(input: PostSupportTicketsIdMessagesInput) {
      *       const mutation = usePostSupportTicketsIdMessages();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -11422,10 +13395,30 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetSupportTicketsMine } from '@p4/api-sdk/react';
-     *     import type { GetSupportTicketsMineInput } from '@p4/api-sdk/shared';
+     *     import type { GetSupportTicketsMineInput, getSupportTicketsMine } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetSupportTicketsMineInput) {
-     *       return useGetSupportTicketsMine(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getSupportTicketsMine>>;
+     *     const input: GetSupportTicketsMineInput = {
+     *       "params": {
+     *         "query": {
+     *           "page": 1,
+     *           "pageSize": 10,
+     *           "sortBy": "createdAt",
+     *           "sortOrder": "desc",
+     *           "q": "áo",
+     *           "status": "closed",
+     *           "category": "order",
+     *           "assigneeId": "11111111-1111-4111-8111-111111111111",
+     *           "orderId": "11111111-1111-4111-8111-111111111111"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetSupportTicketsMine(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -11463,10 +13456,26 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetWishlist } from '@p4/api-sdk/react';
-     *     import type { GetWishlistInput } from '@p4/api-sdk/shared';
+     *     import type { GetWishlistInput, getWishlist } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetWishlistInput) {
-     *       return useGetWishlist(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getWishlist>>;
+     *     const input: GetWishlistInput = {
+     *       "params": {
+     *         "query": {
+     *           "page": 1,
+     *           "pageSize": 10,
+     *           "sortBy": "createdAt",
+     *           "sortOrder": "desc",
+     *           "q": "áo"
+     *         }
+     *       }
+     *     };
+     *
+     *     export function useExample() {
+     *       const result = useGetWishlist(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -11505,11 +13514,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { usePutWishlistItemsProductId } from '@p4/api-sdk/react';
-     *     import type { PutWishlistItemsProductIdInput } from '@p4/api-sdk/shared';
+     *     import type { PutWishlistItemsProductIdInput, putWishlistItemsProductId } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof putWishlistItemsProductId>>;
      *
      *     export function useExample(input: PutWishlistItemsProductIdInput) {
      *       const mutation = usePutWishlistItemsProductId();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -11534,11 +13545,13 @@ export interface paths {
      *
      *     ```tsx
      *     import { useDeleteWishlistItemsProductId } from '@p4/api-sdk/react';
-     *     import type { DeleteWishlistItemsProductIdInput } from '@p4/api-sdk/shared';
+     *     import type { DeleteWishlistItemsProductIdInput, deleteWishlistItemsProductId } from '@p4/api-sdk/shared';
+     *
+     *     type Response = Awaited<ReturnType<typeof deleteWishlistItemsProductId>>;
      *
      *     export function useExample(input: DeleteWishlistItemsProductIdInput) {
      *       const mutation = useDeleteWishlistItemsProductId();
-     *       const submit = () => mutation.mutateAsync(input);
+     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -11574,10 +13587,16 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetHealth } from '@p4/api-sdk/react';
-     *     import type { GetHealthInput } from '@p4/api-sdk/shared';
+     *     import type { GetHealthInput, getHealth } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetHealthInput) {
-     *       return useGetHealth(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getHealth>>;
+     *     const input: GetHealthInput = {};
+     *
+     *     export function useExample() {
+     *       const result = useGetHealth(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -11615,10 +13634,16 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetHealthLive } from '@p4/api-sdk/react';
-     *     import type { GetHealthLiveInput } from '@p4/api-sdk/shared';
+     *     import type { GetHealthLiveInput, getHealthLive } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetHealthLiveInput) {
-     *       return useGetHealthLive(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getHealthLive>>;
+     *     const input: GetHealthLiveInput = {};
+     *
+     *     export function useExample() {
+     *       const result = useGetHealthLive(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -11656,10 +13681,16 @@ export interface paths {
      *
      *     ```tsx
      *     import { useGetHealthReady } from '@p4/api-sdk/react';
-     *     import type { GetHealthReadyInput } from '@p4/api-sdk/shared';
+     *     import type { GetHealthReadyInput, getHealthReady } from '@p4/api-sdk/shared';
      *
-     *     export function useExample(input: GetHealthReadyInput) {
-     *       return useGetHealthReady(input, { enabled: true });
+     *     type Response = Awaited<ReturnType<typeof getHealthReady>>;
+     *     const input: GetHealthReadyInput = {};
+     *
+     *     export function useExample() {
+     *       const result = useGetHealthReady(input);
+     *       const response: Response | undefined = result.data;
+     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       return { ...result, response };
      *     }
      *     ```
      */
@@ -11740,92 +13771,175 @@ export interface components {
     Address: {
       city: string;
       fullName: string;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       id: string;
       isDefault: boolean;
       line1: string;
       phone: string;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       userId: string;
     };
     ApiError: {
+      /** @description Mã lỗi nghiệp vụ ổn định nếu có. */
       code?: string;
+      /** @description Map tên field (có thể là đường dẫn lồng như variants.create.0.price) tới mảng thông báo string[] khi validation lỗi. Các lỗi nghiệp vụ khác có thể chứa metadata khác; SDK ánh xạ mảng thông báo vào ApiSdkError.fieldErrors. */
       extensions?: {
         [key: string]: unknown;
       };
+      /** @description Thông báo lỗi để hiển thị; dùng getErrorMessage(error, fallback) trong SDK. */
       message: string;
     };
     Auth_Account: {
       accessToken?: string;
-      /** Format: date-time */
+      /**
+       * Format: date-time
+       * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+       */
       accessTokenExpiresAt?: string;
       accountId: string;
-      /** Format: date-time */
+      /**
+       * Format: date-time
+       * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+       */
       createdAt: string;
       readonly id: string;
       idToken?: string;
       password?: string;
       providerId: string;
       refreshToken?: string;
-      /** Format: date-time */
+      /**
+       * Format: date-time
+       * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+       */
       refreshTokenExpiresAt?: string;
       scope?: string;
-      /** Format: date-time */
+      /**
+       * Format: date-time
+       * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+       */
       updatedAt: string;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       userId: string;
     };
     Auth_Session: {
-      /** Format: date-time */
+      /**
+       * Format: date-time
+       * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+       */
       createdAt: string;
-      /** Format: date-time */
+      /**
+       * Format: date-time
+       * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+       */
       expiresAt: string;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       readonly id: string;
       ipAddress?: string;
       token: string;
-      /** Format: date-time */
+      /**
+       * Format: date-time
+       * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+       */
       updatedAt: string;
       userAgent?: string;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       userId: string;
     };
     Auth_User: {
       /** @default active */
       readonly accountStatus: string;
-      /** Format: date-time */
+      /**
+       * Format: date-time
+       * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+       */
       createdAt: string;
       email: string;
       /** @default false */
       readonly emailVerified: boolean;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       readonly id: string;
       image?: string;
       name: string;
       /** @default user */
       readonly role: string;
-      /** Format: date-time */
+      /**
+       * Format: date-time
+       * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+       */
       updatedAt: string;
     };
     Auth_Verification: {
-      /** Format: date-time */
+      /**
+       * Format: date-time
+       * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+       */
       createdAt: string;
-      /** Format: date-time */
+      /**
+       * Format: date-time
+       * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+       */
       expiresAt: string;
       readonly id: string;
       identifier: string;
-      /** Format: date-time */
+      /**
+       * Format: date-time
+       * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+       */
       updatedAt: string;
       value: string;
     };
     CancellationRequest: {
+      /**
+       * Format: date-time
+       * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+       */
       createdAt: string;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       id: string;
       items: components['schemas']['OrderQuantityInput'][];
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       orderId: string;
       reason: string;
       resolution: string | null;
       /** @enum {string} */
       status: 'approved' | 'rejected' | 'requested';
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       userId: string;
       version: number;
     };
     Cart: {
       currency: string;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       id: string;
       items: components['schemas']['CartItem'][];
       subtotal: number;
@@ -11834,6 +13948,10 @@ export interface components {
     CartItem: {
       available: number;
       color: string;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       id: string;
       productId: string | null;
       productName: string;
@@ -11843,17 +13961,29 @@ export interface components {
       sku: string;
       thumbnailUrl: string;
       unitPrice: number;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       variantId: string;
       warnings: components['schemas']['CartWarning'][];
     };
     CartLineInput: {
       quantity: number;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       variantId: string;
     };
     /** @enum {string} */
     CartWarning: 'insufficient_stock' | 'price_changed' | 'unavailable';
     Category: {
       description: string;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       id: string;
       name: string;
       slug: string;
@@ -11864,11 +13994,23 @@ export interface components {
       slug: string;
     };
     CheckoutQuote: {
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       addressId: string | null;
       currency: string;
       discount: components['schemas']['DiscountResult'];
       discountAmount: number;
+      /**
+       * Format: date-time
+       * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+       */
       expiresAt: string;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       id: string;
       items: components['schemas']['QuoteItemSnapshot'][];
       policyVersion: number;
@@ -11883,6 +14025,10 @@ export interface components {
       total: number;
     };
     CheckoutQuoteSnapshot: {
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       addressId: string | null;
       currency: string;
       discount: components['schemas']['DiscountResult'];
@@ -11911,6 +14057,10 @@ export interface components {
         }
       | {
           alt: string;
+          /**
+           * Format: uuid
+           * @description Định danh UUID.
+           */
           fileId: string;
           /** @enum {string} */
           type: 'image';
@@ -11924,15 +14074,31 @@ export interface components {
     ContentEntry: {
       body: components['schemas']['ContentBlock'][];
       excerpt: string;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       id: string;
       kind: components['schemas']['ContentKind'];
+      /**
+       * Format: date-time
+       * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+       */
       publishedAt: string | null;
+      /**
+       * Format: date-time
+       * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+       */
       scheduledAt: string | null;
       seoDescription: string;
       seoTitle: string;
       slug: string;
       status: components['schemas']['ContentStatus'];
       taxonomyIds: string[];
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       thumbnailFileId: string | null;
       title: string;
       version: number;
@@ -11944,12 +14110,24 @@ export interface components {
     Coupon: {
       categoryIds?: string[];
       code: string;
+      /**
+       * Format: date-time
+       * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+       */
       endsAt?: string | null;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       id: string;
       isActive: boolean;
       maxDiscount?: number | null;
       minOrderAmount: number;
       perUserLimit?: number | null;
+      /**
+       * Format: date-time
+       * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+       */
       startsAt?: string | null;
       type: components['schemas']['CouponType'];
       usageLimit?: number | null;
@@ -11969,29 +14147,73 @@ export interface components {
       allocations: number[];
       amount: number;
       code: string | null;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       couponId: string | null;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       promotionId: string | null;
       ruleVersion: number | null;
     };
     ExchangeLine: {
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       orderItemId: string;
       quantity: number;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       variantId: string;
     };
     ExchangeRequest: {
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       id: string;
       items: components['schemas']['ExchangeLine'][];
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       orderId: string;
       originalRefundAmount: number | null;
       priceDifference: number | null;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       quoteId: string | null;
       reason: string;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       refundId: string | null;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       replacementOrderId: string | null;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       returnId: string;
       /** @enum {string} */
       settlementPolicy: 'refund_and_repurchase';
       status: components['schemas']['ExchangeStatus'];
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       userId: string;
       version: number;
     };
@@ -12007,15 +14229,39 @@ export interface components {
       | 'return_received';
     FulfillmentShipment: {
       carrier: string | null;
+      /**
+       * Format: date-time
+       * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+       */
       deliveredAt: string | null;
       fulfillmentStatus: components['schemas']['FulfillmentStatus'];
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       id: string;
       items: {
+        /**
+         * Format: uuid
+         * @description Định danh UUID.
+         */
         id: string;
+        /**
+         * Format: uuid
+         * @description Định danh UUID.
+         */
         orderItemId: string;
         quantity: number;
       }[];
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       orderId: string;
+      /**
+       * Format: date-time
+       * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+       */
       shippedAt: string | null;
       trackingCode: string | null;
       version: number;
@@ -12036,9 +14282,17 @@ export interface components {
       available: number;
       barcode: string | null;
       color: string;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       id: string;
       imageIds: string[];
       images?: {
+        /**
+         * Format: uuid
+         * @description Định danh UUID.
+         */
         fileId: string;
         storageId: string;
         url: string;
@@ -12071,10 +14325,22 @@ export interface components {
     };
     MerchandisingEntry: {
       active: boolean;
+      /**
+       * Format: date-time
+       * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+       */
       endsAt: string | null;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       id: string;
       key: string;
       payload: components['schemas']['MerchandisingPayload'];
+      /**
+       * Format: date-time
+       * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+       */
       startsAt: string | null;
       version: number;
     };
@@ -12091,6 +14357,10 @@ export interface components {
           kind: 'banner';
           /** @enum {string} */
           placement: 'home' | 'shop';
+          /**
+           * Format: uuid
+           * @description Định danh UUID.
+           */
           thumbnailFileId: string;
           title: string;
         }
@@ -12103,6 +14373,10 @@ export interface components {
           /** @enum {string} */
           kind: 'home';
           sections: {
+            /**
+             * Format: uuid
+             * @description Định danh UUID.
+             */
             entryId: string;
             id: string;
             /** @enum {string} */
@@ -12117,9 +14391,21 @@ export interface components {
     };
     Notification: {
       body: string;
+      /**
+       * Format: date-time
+       * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+       */
       createdAt: string;
       href: string;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       id: string;
+      /**
+       * Format: date-time
+       * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+       */
       readAt: string | null;
       title: string;
       type: string;
@@ -12132,9 +14418,17 @@ export interface components {
     };
     Order: {
       coupon?: components['schemas']['OrderCouponInfo'] | null;
+      /**
+       * Format: date-time
+       * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+       */
       createdAt: string;
       currency?: string;
       discountAmount: number;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       id: string;
       items: components['schemas']['OrderItem'][];
       /** @enum {string} */
@@ -12153,11 +14447,19 @@ export interface components {
       subtotal: number;
       total: number;
       userEmail: string;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       userId: string;
       version?: number;
     };
     OrderCouponInfo: {
       code: string;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       couponId: string;
       discountAmount: number;
     };
@@ -12166,6 +14468,10 @@ export interface components {
       color?: string;
       discountAmount?: number;
       fulfilledQuantity?: number;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       id?: string;
       lineTotal?: number;
       productId: string;
@@ -12176,6 +14482,10 @@ export interface components {
       sku?: string;
       thumbnailUrl?: string;
       unitPrice: number;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       variantId?: string | null;
     };
     /** @enum {string} */
@@ -12186,23 +14496,43 @@ export interface components {
       | 'pending_confirmation'
       | 'processing';
     OrderQuantityInput: {
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       orderItemId: string;
       quantity: number;
     };
     /** @enum {string} */
     OrderStatus: 'cancelled' | 'completed' | 'paid' | 'pending' | 'shipping';
     PaginationMeta: {
+      /** @description Trang hiện tại, bắt đầu từ 1. */
       page: number;
+      /** @description Số phần tử tối đa mỗi trang. */
       pageSize: number;
+      /** @description Tổng số phần tử khớp filter trước phân trang. */
       total: number;
+      /** @description Tổng số trang = ceil(total / pageSize); 0 khi không có kết quả. */
       totalPages: number;
     };
     Payment: {
       amount: number;
       checkoutUrl?: string;
       externalId?: string | null;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       id: string;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       orderId: string;
+      /**
+       * Format: date-time
+       * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+       */
       paidAt?: string | null;
       provider: components['schemas']['PaymentProvider'];
       status: components['schemas']['PaymentStatus'];
@@ -12211,9 +14541,25 @@ export interface components {
       amount: number;
       checkoutUrl: string | null;
       currency: string;
+      /**
+       * Format: date-time
+       * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+       */
       expiresAt: string;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       id: string;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       orderId: string;
+      /**
+       * Format: date-time
+       * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+       */
       paidAt: string | null;
       provider: components['schemas']['PaymentProvider'];
       /** @enum {string} */
@@ -12230,33 +14576,72 @@ export interface components {
     Product: {
       brand: string;
       careInstructions: string;
+      /** @description Danh mục nhúng để hiển thị; null khi sản phẩm không thuộc danh mục. */
       category?: components['schemas']['Category'] | null;
+      /**
+       * Format: uuid
+       * @description UUID danh mục hoặc null khi không có danh mục.
+       */
       categoryId?: string | null;
+      /**
+       * Format: date-time
+       * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+       */
       createdAt: string;
       description: string;
       id: string;
+      /** @description Gallery có thứ tự sortOrder, không lặp ảnh đại diện; mỗi ảnh gồm id, fileId, storageId và url. */
       images?: components['schemas']['ProductImage'][];
       material: string;
       name: string;
+      /** @description Giá cơ sở của sản phẩm, số nguyên VND. Đồng bộ tồn kho cập nhật về giá thấp nhất của SKU active; filter giá và facets luôn dùng giá SKU, không dùng trực tiếp trường này. */
       price: number;
       seoDescription: string;
       seoTitle: string;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       sizeGuideId: string | null;
       slug: string;
+      /** @description Trạng thái xuất bản draft/active/inactive/archived. Storefront list chỉ trả active và có ít nhất một SKU active đủ điều kiện lọc. */
       status: components['schemas']['ProductPublicationStatus'];
+      /** @description Tồn khả dụng tổng hợp: tổng (onHand - reserved) của mọi SKU active sau đồng bộ ledger; không phải tồn của riêng SKU đang lọc. */
       stock: number;
+      /** @description Ảnh đại diện { fileId, url, storageId } hoặc null. fileId là UUID; storageId là chuỗi storage, không phải UUID. */
       thumbnail: {
+        /**
+         * Format: uuid
+         * @description Định danh UUID.
+         */
         fileId: string;
         storageId: string;
         url: string;
       } | null;
+      /**
+       * Format: uuid
+       * @description UUID file ảnh đại diện hoặc null.
+       */
       thumbnailId?: string | null;
+      /** @description URL hiển thị: ưu tiên thumbnail, rồi ảnh gallery đầu tiên, hoặc chuỗi rỗng nếu không có ảnh. */
       thumbnailUrl: string;
+      /**
+       * Format: date-time
+       * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+       */
       updatedAt: string;
       version: number;
     };
     ProductImage: {
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       fileId: string;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       id: string;
       sortOrder: number;
       storageId: string;
@@ -12265,23 +14650,45 @@ export interface components {
     /** @enum {string} */
     ProductPublicationStatus: 'active' | 'archived' | 'draft' | 'inactive';
     ProductVariant: {
+      /** @description Tồn khả dụng của SKU = onHand - reserved; > 0 là còn hàng. */
       available: number;
+      /** @description Mã vạch hoặc null. */
       barcode: string | null;
+      /** @description Màu của SKU, dùng chữ thường khi lọc. */
       color: string;
+      /**
+       * Format: uuid
+       * @description UUID của SKU.
+       */
       id: string;
+      /** @description Danh sách UUID file ảnh của SKU. */
       imageIds: string[];
+      /** @description Ảnh SKU theo thứ tự, chứa fileId, url và storageId. */
       images?: {
+        /**
+         * Format: uuid
+         * @description Định danh UUID.
+         */
         fileId: string;
         storageId: string;
         url: string;
       }[];
+      /** @description SKU mặc định của sản phẩm. */
       isDefault: boolean;
+      /** @description Giá bán riêng SKU, số nguyên VND; dùng cho lọc giá và range facets. */
       price: number;
+      /** @description ID sản phẩm cha (cột STRING). */
       productId: string;
+      /** @description Size của SKU, dùng chữ HOA khi lọc. */
       size: string;
+      /** @description Mã SKU duy nhất. */
       sku: string;
-      /** @enum {string} */
+      /**
+       * @description active: đang bán; inactive: ngừng bán. Storefront chỉ trả SKU active.
+       * @enum {string}
+       */
       status: 'active' | 'inactive';
+      /** @description Version snapshot để gửi expectedVersion khi cập nhật. */
       version: number;
     };
     ProductVariantChanges: {
@@ -12304,13 +14711,25 @@ export interface components {
     };
     Promotion: {
       categoryIds: string[];
+      /**
+       * Format: date-time
+       * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+       */
       endsAt: string | null;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       id: string;
       isActive: boolean;
       maxDiscount: number | null;
       minOrderAmount: number;
       name: string;
       priority: number;
+      /**
+       * Format: date-time
+       * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+       */
       startsAt: string | null;
       type: components['schemas']['CouponType'];
       value: number;
@@ -12318,6 +14737,10 @@ export interface components {
       version: number;
     };
     QuoteItemSnapshot: {
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       categoryId: string | null;
       color: string;
       discountAmount: number;
@@ -12329,20 +14752,48 @@ export interface components {
       sku: string;
       thumbnailUrl: string;
       unitPrice: number;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       variantId: string;
     };
     Refund: {
       amount: number;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       attemptId: string | null;
       attemptNumber: number;
+      /**
+       * Format: date-time
+       * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+       */
       createdAt: string;
       externalId: string | null;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       id: string;
       manualReference: string | null;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       orderId: string;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       paymentId: string;
       processingStatus: components['schemas']['RefundAttemptStatus'];
       reason?: string | null;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       returnId: string | null;
       status: components['schemas']['RefundStatus'];
       version: number;
@@ -12353,7 +14804,15 @@ export interface components {
     RefundStatus: 'completed' | 'failed' | 'pending';
     ReportExport: {
       downloadUrl: string | null;
+      /**
+       * Format: date-time
+       * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+       */
       expiresAt: string;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       id: string;
       report: components['schemas']['ReportKind'];
       /** @enum {string} */
@@ -12368,19 +14827,39 @@ export interface components {
     };
     ReturnInspection: {
       damagedQuantity: number;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       orderItemId: string;
       saleableQuantity: number;
     };
     ReturnRequest: {
+      /**
+       * Format: date-time
+       * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+       */
       createdAt: string;
       evidenceIds: string[];
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       id: string;
       inspection: components['schemas']['ReturnInspection'][] | null;
       items: components['schemas']['OrderQuantityInput'][];
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       orderId: string;
       reason: string;
       resolution: string | null;
       status: components['schemas']['ReturnStatus'];
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       userId: string;
       version: number;
     };
@@ -12396,7 +14875,15 @@ export interface components {
       | 'requested';
     Review: {
       comment: string;
+      /**
+       * Format: date-time
+       * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+       */
       createdAt: string;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       id: string;
       imageIds?: string[];
       /** @enum {string} */
@@ -12405,6 +14892,10 @@ export interface components {
       rating: number;
       reply?: string | null;
       userEmail?: string;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       userId: string;
       verifiedPurchase?: boolean;
       version?: number;
@@ -12413,10 +14904,26 @@ export interface components {
     Role: 'admin' | 'user';
     Shipment: {
       carrier?: string | null;
+      /**
+       * Format: date-time
+       * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+       */
       deliveredAt?: string | null;
       fulfillmentStatus: components['schemas']['FulfillmentStatus'];
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       id: string;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       orderId: string;
+      /**
+       * Format: date-time
+       * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+       */
       shippedAt?: string | null;
       status: components['schemas']['ShipmentStatus'];
       trackingCode?: string | null;
@@ -12437,6 +14944,10 @@ export interface components {
       estimatedDays: number;
       fee: number;
       freeAbove: number | null;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       id: string;
       name: string;
       version: number;
@@ -12446,6 +14957,10 @@ export interface components {
       currency: string;
       estimatedDays: number;
       fee: number;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       methodId: string;
       methodName: string;
       methodVersion: number;
@@ -12453,6 +14968,10 @@ export interface components {
     ShopSettings: {
       currency: string;
       defaultLocale: string;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       logoFileId: string | null;
       logoUrl: string;
       name: string;
@@ -12462,6 +14981,10 @@ export interface components {
       version: number;
     };
     SizeGuide: {
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       id: string;
       measurements: components['schemas']['JsonValue'];
       name: string;
@@ -12469,21 +14992,57 @@ export interface components {
     };
     SupportMessage: {
       attachmentIds: string[];
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       authorId: string;
       body: string;
+      /**
+       * Format: date-time
+       * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+       */
       createdAt: string;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       id: string;
       internal: boolean;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       ticketId: string;
     };
     SupportTicket: {
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       assigneeId: string | null;
       category: string;
+      /**
+       * Format: date-time
+       * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+       */
       createdAt: string;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       id: string;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       orderId: string | null;
       status: components['schemas']['SupportTicketStatus'];
       subject: string;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       userId: string;
       version: number;
     };
@@ -12499,8 +15058,20 @@ export interface components {
       phone?: string | null;
     };
     UploadTicket: {
+      /**
+       * Format: date-time
+       * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+       */
       expiresAt: string;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       fileId: string | null;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       id: string;
       maxBytes: number;
       private: boolean;
@@ -12513,12 +15084,20 @@ export interface components {
     User: {
       /** @enum {string} */
       accountStatus?: 'active' | 'blocked' | 'closed';
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       avatarId?: string | null;
       avatarUrl?: string;
       displayName?: string | null;
       email: string;
       emailVerified?: boolean;
       hasPassword?: boolean;
+      /**
+       * Format: uuid
+       * @description Định danh UUID.
+       */
       id: string;
       locale?: string;
       phone?: string | null;
@@ -12601,6 +15180,19 @@ export interface components {
         [name: string]: unknown;
       };
       content: {
+        /**
+         * @example {
+         *       "message": "Dữ liệu không hợp lệ",
+         *       "extensions": {
+         *         "minPrice": [
+         *           "Giá tối thiểu phải lớn hơn hoặc bằng 0."
+         *         ],
+         *         "categoryId": [
+         *           "Danh mục phải là UUID hợp lệ."
+         *         ]
+         *       }
+         *     }
+         */
         'application/json': components['schemas']['ApiError'];
       };
     };
@@ -12619,10 +15211,15 @@ export interface operations {
       query?: {
         city?: string;
         isDefault?: 'false' | 'true';
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'fullName' | 'city' | 'isDefault' | 'createdAt';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
       };
       header?: never;
@@ -12797,13 +15394,18 @@ export interface operations {
         createdFrom?: string;
         createdTo?: string;
         outcome?: 'failure' | 'success';
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
         requestId?: string;
         resourceId?: string;
         resourceType?: string;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'createdAt' | 'action' | 'resourceType';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
       };
       header?: never;
@@ -12821,8 +15423,16 @@ export interface operations {
           'application/json': {
             data: {
               action: string;
+              /**
+               * Format: uuid
+               * @description Định danh UUID.
+               */
               actorId: string | null;
               changes: components['schemas']['JsonValue'];
+              /**
+               * Format: date-time
+               * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+               */
               createdAt: string;
               id: string;
               /** @enum {string} */
@@ -12863,8 +15473,16 @@ export interface operations {
           'application/json': {
             data: {
               action: string;
+              /**
+               * Format: uuid
+               * @description Định danh UUID.
+               */
               actorId: string | null;
               changes: components['schemas']['JsonValue'];
+              /**
+               * Format: date-time
+               * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+               */
               createdAt: string;
               id: string;
               /** @enum {string} */
@@ -12888,10 +15506,15 @@ export interface operations {
     parameters: {
       query?: {
         active?: 'false' | 'true';
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'key' | 'active' | 'createdAt';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
       };
       header?: never;
@@ -13036,10 +15659,15 @@ export interface operations {
     parameters: {
       query?: {
         active?: 'false' | 'true';
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'key' | 'active' | 'createdAt';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
       };
       header?: never;
@@ -13206,10 +15834,15 @@ export interface operations {
   get_api_admin_coupons_id_redemptions: {
     parameters: {
       query?: {
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'createdAt' | 'amount';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
       };
       header?: never;
@@ -13229,13 +15862,29 @@ export interface operations {
           'application/json': {
             data: {
               amount: number;
+              /**
+               * Format: uuid
+               * @description Định danh UUID.
+               */
               couponId: string;
+              /**
+               * Format: date-time
+               * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+               */
               createdAt: string;
               id: string;
+              /**
+               * Format: uuid
+               * @description Định danh UUID.
+               */
               orderId: string;
               ruleVersion: number;
               /** @enum {string} */
               status: 'committed' | 'released' | 'reserved';
+              /**
+               * Format: uuid
+               * @description Định danh UUID.
+               */
               userId: string;
             }[];
             message?: string;
@@ -13253,10 +15902,15 @@ export interface operations {
   get_api_admin_customers: {
     parameters: {
       query?: {
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'email' | 'displayName' | 'createdAt';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
       };
       header?: never;
@@ -13357,10 +16011,15 @@ export interface operations {
     parameters: {
       query?: {
         orderId?: string;
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'createdAt' | 'status';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
         status?:
           | 'approved'
@@ -13436,8 +16095,16 @@ export interface operations {
         content: {
           'application/json': {
             data: {
+              /**
+               * Format: date-time
+               * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+               */
               createdAt: string;
               errorCode: string | null;
+              /**
+               * Format: date-time
+               * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+               */
               expiresAt: string;
               failed: number;
               id: string;
@@ -13465,6 +16132,10 @@ export interface operations {
                 | 'running';
               succeeded: number;
               total: number;
+              /**
+               * Format: date-time
+               * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+               */
               updatedAt: string;
               version: number;
             };
@@ -13609,8 +16280,16 @@ export interface operations {
         content: {
           'application/json': {
             data: {
+              /**
+               * Format: date-time
+               * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+               */
               createdAt: string;
               errorCode: string | null;
+              /**
+               * Format: date-time
+               * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+               */
               expiresAt: string;
               failed: number;
               id: string;
@@ -13638,6 +16317,10 @@ export interface operations {
                 | 'running';
               succeeded: number;
               total: number;
+              /**
+               * Format: date-time
+               * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+               */
               updatedAt: string;
               version: number;
             };
@@ -13656,11 +16339,16 @@ export interface operations {
   get_api_admin_inventory: {
     parameters: {
       query?: {
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
         productId?: string;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'sku' | 'price' | 'onHand' | 'reserved' | 'createdAt';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
         status?: 'active' | 'inactive';
       };
@@ -13737,10 +16425,15 @@ export interface operations {
         createdFrom?: string;
         createdTo?: string;
         kind?: 'adjust' | 'commit' | 'opening' | 'receipt' | 'release' | 'reserve' | 'return';
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'createdAt' | 'quantity';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
         variantId?: string;
       };
@@ -13758,7 +16451,15 @@ export interface operations {
         content: {
           'application/json': {
             data: {
+              /**
+               * Format: uuid
+               * @description Định danh UUID.
+               */
               actorId: string | null;
+              /**
+               * Format: date-time
+               * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+               */
               createdAt: string;
               id: string;
               kind: components['schemas']['InventoryMovementKind'];
@@ -13769,6 +16470,10 @@ export interface operations {
               reference: string;
               reservedAfter: number;
               reservedDelta: number;
+              /**
+               * Format: uuid
+               * @description Định danh UUID.
+               */
               variantId: string;
             }[];
             message?: string;
@@ -13858,10 +16563,15 @@ export interface operations {
   get_api_admin_jobs: {
     parameters: {
       query?: {
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'createdAt' | 'attempts';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
         status?: 'dead_letter' | 'delivered' | 'pending' | 'processing';
       };
@@ -13882,8 +16592,20 @@ export interface operations {
               aggregateId: string;
               aggregateType: string;
               attempts: number;
+              /**
+               * Format: date-time
+               * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+               */
               availableAt: string;
+              /**
+               * Format: date-time
+               * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+               */
               createdAt: string;
+              /**
+               * Format: date-time
+               * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+               */
               deliveredAt: string | null;
               id: string;
               lastErrorCode: string | null;
@@ -13926,14 +16648,29 @@ export interface operations {
               aggregateType: string;
               attempts: {
                 attempt: number;
-                /** Format: date-time */
+                /**
+                 * Format: date-time
+                 * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+                 */
                 created_at: string;
                 error_code: string | null;
                 id: string;
                 status: string;
               }[];
+              /**
+               * Format: date-time
+               * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+               */
               availableAt: string;
+              /**
+               * Format: date-time
+               * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+               */
               createdAt: string;
+              /**
+               * Format: date-time
+               * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+               */
               deliveredAt: string | null;
               id: string;
               lastErrorCode: string | null;
@@ -13974,8 +16711,20 @@ export interface operations {
               aggregateId: string;
               aggregateType: string;
               attempts: number;
+              /**
+               * Format: date-time
+               * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+               */
               availableAt: string;
+              /**
+               * Format: date-time
+               * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+               */
               createdAt: string;
+              /**
+               * Format: date-time
+               * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+               */
               deliveredAt: string | null;
               id: string;
               lastErrorCode: string | null;
@@ -14066,10 +16815,15 @@ export interface operations {
     parameters: {
       query?: {
         locale?: 'en' | 'vi';
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'type' | 'locale' | 'updatedAt';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
         type?: string;
       };
@@ -14193,10 +16947,15 @@ export interface operations {
   get_api_admin_pages: {
     parameters: {
       query?: {
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'title' | 'createdAt';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
         status?: 'archived' | 'draft' | 'published' | 'scheduled';
         taxonomyId?: string;
@@ -14419,10 +17178,15 @@ export interface operations {
   get_api_admin_pages_id_revisions: {
     parameters: {
       query?: {
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'version' | 'createdAt';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
       };
       header?: never;
@@ -14441,6 +17205,10 @@ export interface operations {
         content: {
           'application/json': {
             data: {
+              /**
+               * Format: date-time
+               * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+               */
               createdAt: string;
               id: string;
               snapshot: components['schemas']['ContentEntry'];
@@ -14733,10 +17501,15 @@ export interface operations {
   get_api_admin_posts: {
     parameters: {
       query?: {
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'title' | 'createdAt';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
         status?: 'archived' | 'draft' | 'published' | 'scheduled';
         taxonomyId?: string;
@@ -14959,10 +17732,15 @@ export interface operations {
   get_api_admin_posts_id_revisions: {
     parameters: {
       query?: {
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'version' | 'createdAt';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
       };
       header?: never;
@@ -14981,6 +17759,10 @@ export interface operations {
         content: {
           'application/json': {
             data: {
+              /**
+               * Format: date-time
+               * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+               */
               createdAt: string;
               id: string;
               snapshot: components['schemas']['ContentEntry'];
@@ -15002,18 +17784,23 @@ export interface operations {
     parameters: {
       query?: {
         availability?: 'in_stock' | 'out_of_stock';
-        categoryId?: string;
-        color?: string;
+        categoryId?: string[];
+        color?: string[];
         maxPrice?: number;
         maxStock?: number;
         minPrice?: number;
         minRating?: number;
         minStock?: number;
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
-        size?: string;
+        size?: string[];
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'name' | 'price' | 'stock' | 'createdAt';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
         status?: 'active' | 'archived' | 'draft' | 'inactive';
       };
@@ -15104,10 +17891,15 @@ export interface operations {
     parameters: {
       query?: {
         isActive?: 'false' | 'true';
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'name' | 'priority' | 'createdAt';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
       };
       header?: never;
@@ -15609,10 +18401,15 @@ export interface operations {
     parameters: {
       query?: {
         orderId?: string;
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'createdAt' | 'status';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
         status?:
           | 'approved'
@@ -15652,12 +18449,17 @@ export interface operations {
   get_api_admin_reviews: {
     parameters: {
       query?: {
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
         productId?: string;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
         rating?: number;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'rating' | 'createdAt';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
         status?: 'hidden' | 'pending' | 'published';
       };
@@ -15848,10 +18650,15 @@ export interface operations {
   get_api_admin_shipping_methods: {
     parameters: {
       query?: {
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'name' | 'fee' | 'createdAt';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
       };
       header?: never;
@@ -15995,10 +18802,15 @@ export interface operations {
   get_api_admin_size_guides: {
     parameters: {
       query?: {
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'name' | 'createdAt';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
       };
       header?: never;
@@ -16140,10 +18952,15 @@ export interface operations {
   get_api_admin_staff: {
     parameters: {
       query?: {
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'email' | 'displayName' | 'createdAt';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
       };
       header?: never;
@@ -16338,10 +19155,15 @@ export interface operations {
         assigneeId?: string;
         category?: 'order' | 'other' | 'payment' | 'product' | 'return';
         orderId?: string;
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'createdAt' | 'subject' | 'status';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
         status?: 'closed' | 'in_progress' | 'open' | 'resolved';
       };
@@ -16455,11 +19277,16 @@ export interface operations {
   get_api_admin_variants: {
     parameters: {
       query?: {
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
         productId?: string;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'sku' | 'price' | 'onHand' | 'reserved' | 'createdAt';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
         status?: 'active' | 'inactive';
       };
@@ -16905,7 +19732,10 @@ export interface operations {
               email: string;
               /** @description Whether the email has been verified */
               emailVerified: boolean;
-              /** @description The unique identifier of the user */
+              /**
+               * Format: uuid
+               * @description The unique identifier of the user
+               */
               id: string;
               /**
                * Format: uri
@@ -17384,7 +20214,10 @@ export interface operations {
         content: {
           'application/json': {
             accessToken?: string;
-            /** Format: date-time */
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+             */
             accessTokenExpiresAt?: string;
             idToken?: string;
             tokenType?: string;
@@ -17847,13 +20680,23 @@ export interface operations {
         content: {
           'application/json': {
             accountId: string;
-            /** Format: date-time */
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+             */
             createdAt: string;
             id: string;
             providerId: string;
             scopes: string[];
-            /** Format: date-time */
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+             */
             updatedAt: string;
+            /**
+             * Format: uuid
+             * @description Định danh UUID.
+             */
             userId: string;
           }[];
         };
@@ -18402,11 +21245,17 @@ export interface operations {
         content: {
           'application/json': {
             accessToken?: string;
-            /** Format: date-time */
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+             */
             accessTokenExpiresAt?: string;
             idToken?: string;
             refreshToken?: string;
-            /** Format: date-time */
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+             */
             refreshTokenExpiresAt?: string;
             tokenType?: string;
           };
@@ -19628,7 +22477,10 @@ export interface operations {
               email: string;
               /** @description Whether the email has been verified */
               emailVerified: boolean;
-              /** @description The unique identifier of the user */
+              /**
+               * Format: uuid
+               * @description The unique identifier of the user
+               */
               id: string;
               /**
                * Format: uri
@@ -20521,11 +23373,17 @@ export interface operations {
   get_api_categories: {
     parameters: {
       query?: {
+        /** @description all: tất cả; has: mô tả không rỗng sau trim; none: mô tả rỗng sau trim. */
         description?: 'all' | 'has' | 'none';
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Tìm chuỗi con literal trong name, slug hoặc description, không phân biệt hoa thường. */
         q?: string;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'name' | 'slug' | 'description';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
       };
       header?: never;
@@ -20540,6 +23398,24 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
+          /**
+           * @example {
+           *       "data": [
+           *         {
+           *           "id": "22222222-2222-4222-8222-222222222222",
+           *           "name": "Áo thun",
+           *           "slug": "ao-thun",
+           *           "description": "Áo thun cotton hằng ngày"
+           *         }
+           *       ],
+           *       "meta": {
+           *         "page": 1,
+           *         "pageSize": 10,
+           *         "total": 1,
+           *         "totalPages": 1
+           *       }
+           *     }
+           */
           'application/json': {
             data: components['schemas']['Category'][];
             message?: string;
@@ -20752,10 +23628,15 @@ export interface operations {
   get_api_collections: {
     parameters: {
       query?: {
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'key' | 'createdAt';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
       };
       header?: never;
@@ -20813,6 +23694,10 @@ export interface operations {
                   placement?: null;
                   products?: null;
                   sections: {
+                    /**
+                     * Format: uuid
+                     * @description Định danh UUID.
+                     */
                     entryId: string;
                     id: string;
                     /** @enum {string} */
@@ -20892,6 +23777,10 @@ export interface operations {
                   placement?: null;
                   products?: null;
                   sections: {
+                    /**
+                     * Format: uuid
+                     * @description Định danh UUID.
+                     */
                     entryId: string;
                     id: string;
                     /** @enum {string} */
@@ -20913,10 +23802,15 @@ export interface operations {
     parameters: {
       query?: {
         isActive?: 'false' | 'true';
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'code' | 'type' | 'value' | 'usedCount' | 'startsAt' | 'endsAt' | 'createdAt';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
         type?: 'fixed' | 'percent';
       };
@@ -21089,6 +23983,10 @@ export interface operations {
             data: {
               allocations: number[];
               code: string | null;
+              /**
+               * Format: uuid
+               * @description Định danh UUID.
+               */
               couponId: string | null;
               discountAmount: number;
             };
@@ -21274,10 +24172,15 @@ export interface operations {
     parameters: {
       query?: {
         orderId?: string;
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'createdAt' | 'status';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
         status?:
           | 'approved'
@@ -21399,7 +24302,15 @@ export interface operations {
           'application/json': {
             data: {
               allowedMimeTypes: string[];
+              /**
+               * Format: date-time
+               * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+               */
               expiresAt: string;
+              /**
+               * Format: uuid
+               * @description Định danh UUID.
+               */
               fileId: string | null;
               id: string;
               maxBytes: number;
@@ -21442,7 +24353,15 @@ export interface operations {
           'application/json': {
             data: {
               allowedMimeTypes: string[];
+              /**
+               * Format: date-time
+               * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+               */
               expiresAt: string;
+              /**
+               * Format: uuid
+               * @description Định danh UUID.
+               */
               fileId: string | null;
               id: string;
               maxBytes: number;
@@ -21491,7 +24410,15 @@ export interface operations {
           'application/json': {
             data: {
               allowedMimeTypes: string[];
+              /**
+               * Format: date-time
+               * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+               */
               expiresAt: string;
+              /**
+               * Format: uuid
+               * @description Định danh UUID.
+               */
               fileId: string | null;
               id: string;
               maxBytes: number;
@@ -21603,7 +24530,15 @@ export interface operations {
               batchId: string;
               tickets: {
                 allowedMimeTypes: string[];
+                /**
+                 * Format: date-time
+                 * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+                 */
                 expiresAt: string;
+                /**
+                 * Format: uuid
+                 * @description Định danh UUID.
+                 */
                 fileId: string | null;
                 id: string;
                 maxBytes: number;
@@ -21655,8 +24590,16 @@ export interface operations {
         content: {
           'application/json': {
             data: {
+              /**
+               * Format: date-time
+               * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+               */
               createdAt: string;
               errorCode: string | null;
+              /**
+               * Format: date-time
+               * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+               */
               expiresAt: string;
               failed: number;
               id: string;
@@ -21684,6 +24627,10 @@ export interface operations {
                 | 'running';
               succeeded: number;
               total: number;
+              /**
+               * Format: date-time
+               * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+               */
               updatedAt: string;
               version: number;
             };
@@ -21720,6 +24667,10 @@ export interface operations {
                 overdue: number;
                 pending: number;
               };
+              /**
+               * Format: date-time
+               * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+               */
               workerLastSeenAt: string | null;
             };
             message?: string;
@@ -22046,7 +24997,15 @@ export interface operations {
         content: {
           'application/json': {
             data: {
+              /**
+               * Format: date-time
+               * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+               */
               createdAt: string;
+              /**
+               * Format: date-time
+               * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+               */
               expiresAt: string;
               id: string;
               revokedAt: null;
@@ -22156,11 +25115,16 @@ export interface operations {
       query?: {
         createdFrom?: string;
         createdTo?: string;
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
         readStatus?: 'all' | 'read' | 'unread';
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'createdAt' | 'title' | 'type';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
         type?: string;
       };
@@ -22324,12 +25288,17 @@ export interface operations {
         createdTo?: string;
         maxTotal?: number;
         minTotal?: number;
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
         paymentStatus?: 'failed' | 'paid' | 'pending';
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
         shipmentStatus?: 'cancelled' | 'delivered' | 'pending' | 'shipped';
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'id' | 'userEmail' | 'status' | 'total' | 'createdAt';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
         status?: 'cancelled' | 'completed' | 'paid' | 'pending' | 'shipping';
       };
@@ -22544,10 +25513,15 @@ export interface operations {
   get_api_orders_id_events: {
     parameters: {
       query?: {
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'createdAt';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
       };
       header?: never;
@@ -22566,6 +25540,10 @@ export interface operations {
         content: {
           'application/json': {
             data: {
+              /**
+               * Format: date-time
+               * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+               */
               createdAt: string;
               detail: components['schemas']['JsonValue'];
               id: string;
@@ -22660,9 +25638,21 @@ export interface operations {
               amount: number;
               checkoutUrl: string | null;
               currency: string;
+              /**
+               * Format: date-time
+               * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+               */
               expiresAt: string;
               id: string;
+              /**
+               * Format: uuid
+               * @description Định danh UUID.
+               */
               orderId: string;
+              /**
+               * Format: date-time
+               * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+               */
               paidAt: string | null;
               provider: components['schemas']['PaymentProvider'];
               /** @enum {string} */
@@ -22748,17 +25738,37 @@ export interface operations {
           'application/json': {
             data: {
               amount: number;
+              /**
+               * Format: uuid
+               * @description Định danh UUID.
+               */
               attemptId: string | null;
               attemptNumber: number;
+              /**
+               * Format: date-time
+               * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+               */
               createdAt: string;
               externalId: string | null;
               id: string;
               manualReference: string | null;
+              /**
+               * Format: uuid
+               * @description Định danh UUID.
+               */
               orderId: string;
+              /**
+               * Format: uuid
+               * @description Định danh UUID.
+               */
               paymentId: string;
               processingStatus: components['schemas']['RefundAttemptStatus'];
               reason?: string | null;
               replayed: boolean;
+              /**
+               * Format: uuid
+               * @description Định danh UUID.
+               */
               returnId: string | null;
               status: components['schemas']['RefundStatus'];
               version: number;
@@ -22931,12 +25941,17 @@ export interface operations {
         createdTo?: string;
         maxTotal?: number;
         minTotal?: number;
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
         paymentStatus?: 'failed' | 'paid' | 'pending';
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
         shipmentStatus?: 'cancelled' | 'delivered' | 'pending' | 'shipped';
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'id' | 'userEmail' | 'status' | 'total' | 'createdAt';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
         status?: 'cancelled' | 'completed' | 'paid' | 'pending' | 'shipping';
       };
@@ -22992,12 +26007,20 @@ export interface operations {
                 url: string;
               }[];
               kind: components['schemas']['ContentKind'];
+              /**
+               * Format: date-time
+               * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+               */
               publishedAt: string;
               redirect: string | null;
               seoDescription: string;
               seoTitle: string;
               slug: string;
               taxonomyIds: string[];
+              /**
+               * Format: uuid
+               * @description Định danh UUID.
+               */
               thumbnailFileId: string | null;
               thumbnailUrl: string;
               title: string;
@@ -23112,11 +26135,19 @@ export interface operations {
                 url: string;
               }[];
               kind: components['schemas']['ContentKind'];
+              /**
+               * Format: date-time
+               * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+               */
               publishedAt: string;
               seoDescription: string;
               seoTitle: string;
               slug: string;
               taxonomyIds: string[];
+              /**
+               * Format: uuid
+               * @description Định danh UUID.
+               */
               thumbnailFileId: string | null;
               thumbnailUrl: string;
               title: string;
@@ -23132,10 +26163,15 @@ export interface operations {
   get_api_post_categories: {
     parameters: {
       query?: {
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'name' | 'slug' | 'createdAt';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
       };
       header?: never;
@@ -23168,10 +26204,15 @@ export interface operations {
   get_api_post_tags: {
     parameters: {
       query?: {
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'name' | 'slug' | 'createdAt';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
       };
       header?: never;
@@ -23204,10 +26245,15 @@ export interface operations {
   get_api_posts: {
     parameters: {
       query?: {
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'title' | 'createdAt';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
         taxonomyId?: string;
       };
@@ -23233,11 +26279,19 @@ export interface operations {
                 url: string;
               }[];
               kind: components['schemas']['ContentKind'];
+              /**
+               * Format: date-time
+               * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+               */
               publishedAt: string;
               seoDescription: string;
               seoTitle: string;
               slug: string;
               taxonomyIds: string[];
+              /**
+               * Format: uuid
+               * @description Định danh UUID.
+               */
               thumbnailFileId: string | null;
               thumbnailUrl: string;
               title: string;
@@ -23279,12 +26333,20 @@ export interface operations {
                 url: string;
               }[];
               kind: components['schemas']['ContentKind'];
+              /**
+               * Format: date-time
+               * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+               */
               publishedAt: string;
               redirect: string | null;
               seoDescription: string;
               seoTitle: string;
               slug: string;
               taxonomyIds: string[];
+              /**
+               * Format: uuid
+               * @description Định danh UUID.
+               */
               thumbnailFileId: string | null;
               thumbnailUrl: string;
               title: string;
@@ -23301,10 +26363,15 @@ export interface operations {
   get_api_processes: {
     parameters: {
       query?: {
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'createdAt';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
       };
       header?: never;
@@ -23321,8 +26388,16 @@ export interface operations {
         content: {
           'application/json': {
             data: {
+              /**
+               * Format: date-time
+               * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+               */
               createdAt: string;
               errorCode: string | null;
+              /**
+               * Format: date-time
+               * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+               */
               expiresAt: string;
               failed: number;
               id: string;
@@ -23350,6 +26425,10 @@ export interface operations {
                 | 'running';
               succeeded: number;
               total: number;
+              /**
+               * Format: date-time
+               * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+               */
               updatedAt: string;
               version: number;
             }[];
@@ -23383,8 +26462,16 @@ export interface operations {
         content: {
           'application/json': {
             data: {
+              /**
+               * Format: date-time
+               * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+               */
               createdAt: string;
               errorCode: string | null;
+              /**
+               * Format: date-time
+               * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+               */
               expiresAt: string;
               failed: number;
               id: string;
@@ -23412,6 +26499,10 @@ export interface operations {
                 | 'running';
               succeeded: number;
               total: number;
+              /**
+               * Format: date-time
+               * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+               */
               updatedAt: string;
               version: number;
             };
@@ -23450,8 +26541,16 @@ export interface operations {
         content: {
           'application/json': {
             data: {
+              /**
+               * Format: date-time
+               * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+               */
               createdAt: string;
               errorCode: string | null;
+              /**
+               * Format: date-time
+               * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+               */
               expiresAt: string;
               failed: number;
               id: string;
@@ -23479,6 +26578,10 @@ export interface operations {
                 | 'running';
               succeeded: number;
               total: number;
+              /**
+               * Format: date-time
+               * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+               */
               updatedAt: string;
               version: number;
             };
@@ -23519,8 +26622,16 @@ export interface operations {
         content: {
           'application/json': {
             data: {
+              /**
+               * Format: date-time
+               * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+               */
               createdAt: string;
               errorCode: string | null;
+              /**
+               * Format: date-time
+               * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+               */
               expiresAt: string;
               failed: number;
               id: string;
@@ -23548,6 +26659,10 @@ export interface operations {
                 | 'running';
               succeeded: number;
               total: number;
+              /**
+               * Format: date-time
+               * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+               */
               updatedAt: string;
               version: number;
             };
@@ -23592,10 +26707,15 @@ export interface operations {
   get_api_processes_id_items: {
     parameters: {
       query?: {
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'index' | 'state' | 'createdAt';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
       };
       header?: never;
@@ -23642,19 +26762,33 @@ export interface operations {
   get_api_products: {
     parameters: {
       query?: {
+        /** @description Tồn khả dụng của cùng SKU active: in_stock khi on_hand - reserved > 0; out_of_stock khi <= 0. */
         availability?: 'in_stock' | 'out_of_stock';
-        categoryId?: string;
-        color?: string;
+        /** @description UUID danh mục, lặp tham số để chọn nhiều (`?categoryId=a&categoryId=b`, tối đa 20); sản phẩm thuộc một trong các danh mục. */
+        categoryId?: string[];
+        /** @description Lặp tham số để chọn nhiều màu (`?color=black&color=white`, OR trong nhóm, tối đa 20); API chuyển thành chữ thường. Size, màu, giá và availability phải khớp trên cùng một SKU active. */
+        color?: string[];
+        /** @description Giá SKU active tối đa (VND), bao gồm biên; phải >= minPrice. Validator numeric cho phép số thập phân. */
         maxPrice?: number;
+        /** @description Tồn khả dụng tổng hợp Product.stock tối đa, bao gồm biên; phải >= minStock. */
         maxStock?: number;
+        /** @description Giá SKU active tối thiểu (VND), bao gồm biên; cùng SKU phải khớp mọi filter variant. Validator numeric cho phép số thập phân. */
         minPrice?: number;
+        /** @description Điểm trung bình tối thiểu (1–5) của các đánh giá published; sản phẩm chưa có đánh giá không khớp. */
         minRating?: number;
+        /** @description Tồn khả dụng tổng hợp Product.stock tối thiểu, bao gồm biên; khác tồn của SKU dùng cho availability. */
         minStock?: number;
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Tìm chuỗi con literal, không phân biệt hoa thường, trong tên hoặc mô tả; %, _ không phải wildcard. */
         q?: string;
-        size?: string;
+        /** @description Lặp tham số để chọn nhiều size (`?size=M&size=L`, OR trong nhóm, tối đa 20); API chuyển thành chữ HOA. Size, màu, giá và availability phải khớp trên cùng một SKU active. */
+        size?: string[];
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'name' | 'price' | 'stock' | 'createdAt';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
       };
       header?: never;
@@ -23669,6 +26803,59 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
+          /**
+           * @example {
+           *       "data": [
+           *         {
+           *           "id": "11111111-1111-4111-8111-111111111111",
+           *           "name": "Áo thun cotton P4",
+           *           "slug": "ao-thun-cotton-p4",
+           *           "status": "active",
+           *           "price": 250000,
+           *           "stock": 12,
+           *           "description": "Áo thun cotton thoáng mát",
+           *           "brand": "P4",
+           *           "material": "Cotton",
+           *           "careInstructions": "Giặt nhẹ ở 30°C",
+           *           "seoTitle": "Áo thun cotton P4",
+           *           "seoDescription": "Áo thun cotton cho mỗi ngày",
+           *           "sizeGuideId": null,
+           *           "version": 1,
+           *           "createdAt": "2026-12-01T08:00:00.000Z",
+           *           "updatedAt": "2026-12-01T08:00:00.000Z",
+           *           "categoryId": "22222222-2222-4222-8222-222222222222",
+           *           "category": {
+           *             "id": "22222222-2222-4222-8222-222222222222",
+           *             "name": "Áo thun",
+           *             "slug": "ao-thun",
+           *             "description": "Áo thun cotton hằng ngày"
+           *           },
+           *           "thumbnailId": "33333333-3333-4333-8333-333333333333",
+           *           "thumbnailUrl": "https://images.example.com/p4/ao-thun.jpg",
+           *           "thumbnail": {
+           *             "fileId": "33333333-3333-4333-8333-333333333333",
+           *             "url": "https://images.example.com/p4/ao-thun.jpg",
+           *             "storageId": "p4/products/ao-thun"
+           *           },
+           *           "images": [
+           *             {
+           *               "id": "44444444-4444-4444-8444-444444444444",
+           *               "fileId": "55555555-5555-4555-8555-555555555555",
+           *               "storageId": "p4/products/ao-thun-back",
+           *               "url": "https://images.example.com/p4/ao-thun-back.jpg",
+           *               "sortOrder": 0
+           *             }
+           *           ]
+           *         }
+           *       ],
+           *       "meta": {
+           *         "page": 1,
+           *         "pageSize": 10,
+           *         "total": 1,
+           *         "totalPages": 1
+           *       }
+           *     }
+           */
           'application/json': {
             data: components['schemas']['Product'][];
             message?: string;
@@ -23768,6 +26955,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID sản phẩm (cột STRING, không bắt buộc UUID); lấy từ data của danh sách sản phẩm. */
         id: string;
       };
       cookie?: never;
@@ -23780,6 +26968,51 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
+          /**
+           * @example {
+           *       "data": {
+           *         "id": "11111111-1111-4111-8111-111111111111",
+           *         "name": "Áo thun cotton P4",
+           *         "slug": "ao-thun-cotton-p4",
+           *         "status": "active",
+           *         "price": 250000,
+           *         "stock": 12,
+           *         "description": "Áo thun cotton thoáng mát",
+           *         "brand": "P4",
+           *         "material": "Cotton",
+           *         "careInstructions": "Giặt nhẹ ở 30°C",
+           *         "seoTitle": "Áo thun cotton P4",
+           *         "seoDescription": "Áo thun cotton cho mỗi ngày",
+           *         "sizeGuideId": null,
+           *         "version": 1,
+           *         "createdAt": "2026-12-01T08:00:00.000Z",
+           *         "updatedAt": "2026-12-01T08:00:00.000Z",
+           *         "categoryId": "22222222-2222-4222-8222-222222222222",
+           *         "category": {
+           *           "id": "22222222-2222-4222-8222-222222222222",
+           *           "name": "Áo thun",
+           *           "slug": "ao-thun",
+           *           "description": "Áo thun cotton hằng ngày"
+           *         },
+           *         "thumbnailId": "33333333-3333-4333-8333-333333333333",
+           *         "thumbnailUrl": "https://images.example.com/p4/ao-thun.jpg",
+           *         "thumbnail": {
+           *           "fileId": "33333333-3333-4333-8333-333333333333",
+           *           "url": "https://images.example.com/p4/ao-thun.jpg",
+           *           "storageId": "p4/products/ao-thun"
+           *         },
+           *         "images": [
+           *           {
+           *             "id": "44444444-4444-4444-8444-444444444444",
+           *             "fileId": "55555555-5555-4555-8555-555555555555",
+           *             "storageId": "p4/products/ao-thun-back",
+           *             "url": "https://images.example.com/p4/ao-thun-back.jpg",
+           *             "sortOrder": 0
+           *           }
+           *         ]
+           *       }
+           *     }
+           */
           'application/json': {
             data: components['schemas']['Product'];
             message?: string;
@@ -24114,6 +27347,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID sản phẩm (cột STRING, không bắt buộc UUID); lấy từ data của danh sách sản phẩm. */
         id: string;
       };
       cookie?: never;
@@ -24126,6 +27360,36 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
+          /**
+           * @example {
+           *       "data": {
+           *         "count": 1,
+           *         "average": 5,
+           *         "distribution": [
+           *           {
+           *             "rating": 1,
+           *             "count": 0
+           *           },
+           *           {
+           *             "rating": 2,
+           *             "count": 0
+           *           },
+           *           {
+           *             "rating": 3,
+           *             "count": 0
+           *           },
+           *           {
+           *             "rating": 4,
+           *             "count": 0
+           *           },
+           *           {
+           *             "rating": 5,
+           *             "count": 1
+           *           }
+           *         ]
+           *       }
+           *     }
+           */
           'application/json': {
             data: {
               average: number;
@@ -24146,15 +27410,22 @@ export interface operations {
   get_api_products_id_reviews: {
     parameters: {
       query?: {
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Tìm chuỗi con literal trong comment của đánh giá published, không phân biệt hoa thường. */
         q?: string;
+        /** @description Chỉ lấy đánh giá có đúng số sao này (số nguyên 1–5). */
         rating?: number;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'rating' | 'createdAt';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
       };
       header?: never;
       path: {
+        /** @description ID sản phẩm (cột STRING, không bắt buộc UUID); lấy từ data của danh sách sản phẩm. */
         id: string;
       };
       cookie?: never;
@@ -24167,6 +27438,31 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
+          /**
+           * @example {
+           *       "data": [
+           *         {
+           *           "id": "77777777-7777-4777-8777-777777777777",
+           *           "productId": "11111111-1111-4111-8111-111111111111",
+           *           "userId": "88888888-8888-4888-8888-888888888888",
+           *           "rating": 5,
+           *           "comment": "Vải mềm, đúng size.",
+           *           "createdAt": "2026-12-02T08:00:00.000Z",
+           *           "moderationStatus": "published",
+           *           "verifiedPurchase": true,
+           *           "imageIds": [],
+           *           "reply": null,
+           *           "version": 1
+           *         }
+           *       ],
+           *       "meta": {
+           *         "page": 1,
+           *         "pageSize": 10,
+           *         "total": 1,
+           *         "totalPages": 1
+           *       }
+           *     }
+           */
           'application/json': {
             data: components['schemas']['Review'][];
             message?: string;
@@ -24257,6 +27553,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description ID sản phẩm (cột STRING, không bắt buộc UUID); lấy từ data của danh sách sản phẩm. */
         id: string;
       };
       cookie?: never;
@@ -24269,6 +27566,27 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
+          /**
+           * @example {
+           *       "data": [
+           *         {
+           *           "id": "66666666-6666-4666-8666-666666666666",
+           *           "productId": "11111111-1111-4111-8111-111111111111",
+           *           "sku": "P4-COTTON-M-BLACK",
+           *           "barcode": null,
+           *           "size": "M",
+           *           "color": "black",
+           *           "price": 250000,
+           *           "status": "active",
+           *           "isDefault": true,
+           *           "images": [],
+           *           "imageIds": [],
+           *           "available": 12,
+           *           "version": 1
+           *         }
+           *       ]
+           *     }
+           */
           'application/json': {
             data: components['schemas']['ProductVariant'][];
             message?: string;
@@ -24413,6 +27731,7 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /** @description Slug hiện tại hoặc slug cũ. Đọc data.product; data.redirect là slug hiện tại nếu dùng slug cũ, ngược lại null (không phải HTTP redirect). */
         slug: string;
       };
       cookie?: never;
@@ -24425,6 +27744,54 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
+          /**
+           * @example {
+           *       "data": {
+           *         "product": {
+           *           "id": "11111111-1111-4111-8111-111111111111",
+           *           "name": "Áo thun cotton P4",
+           *           "slug": "ao-thun-cotton-p4",
+           *           "status": "active",
+           *           "price": 250000,
+           *           "stock": 12,
+           *           "description": "Áo thun cotton thoáng mát",
+           *           "brand": "P4",
+           *           "material": "Cotton",
+           *           "careInstructions": "Giặt nhẹ ở 30°C",
+           *           "seoTitle": "Áo thun cotton P4",
+           *           "seoDescription": "Áo thun cotton cho mỗi ngày",
+           *           "sizeGuideId": null,
+           *           "version": 1,
+           *           "createdAt": "2026-12-01T08:00:00.000Z",
+           *           "updatedAt": "2026-12-01T08:00:00.000Z",
+           *           "categoryId": "22222222-2222-4222-8222-222222222222",
+           *           "category": {
+           *             "id": "22222222-2222-4222-8222-222222222222",
+           *             "name": "Áo thun",
+           *             "slug": "ao-thun",
+           *             "description": "Áo thun cotton hằng ngày"
+           *           },
+           *           "thumbnailId": "33333333-3333-4333-8333-333333333333",
+           *           "thumbnailUrl": "https://images.example.com/p4/ao-thun.jpg",
+           *           "thumbnail": {
+           *             "fileId": "33333333-3333-4333-8333-333333333333",
+           *             "url": "https://images.example.com/p4/ao-thun.jpg",
+           *             "storageId": "p4/products/ao-thun"
+           *           },
+           *           "images": [
+           *             {
+           *               "id": "44444444-4444-4444-8444-444444444444",
+           *               "fileId": "55555555-5555-4555-8555-555555555555",
+           *               "storageId": "p4/products/ao-thun-back",
+           *               "url": "https://images.example.com/p4/ao-thun-back.jpg",
+           *               "sortOrder": 0
+           *             }
+           *           ]
+           *         },
+           *         "redirect": null
+           *       }
+           *     }
+           */
           'application/json': {
             data:
               | {
@@ -24446,19 +27813,33 @@ export interface operations {
   get_api_products_facets: {
     parameters: {
       query?: {
+        /** @description Tồn khả dụng của cùng SKU active: in_stock khi on_hand - reserved > 0; out_of_stock khi <= 0. */
         availability?: 'in_stock' | 'out_of_stock';
-        categoryId?: string;
-        color?: string;
+        /** @description UUID danh mục, lặp tham số để chọn nhiều (`?categoryId=a&categoryId=b`, tối đa 20); sản phẩm thuộc một trong các danh mục. */
+        categoryId?: string[];
+        /** @description Lặp tham số để chọn nhiều màu (`?color=black&color=white`, OR trong nhóm, tối đa 20); API chuyển thành chữ thường. Size, màu, giá và availability phải khớp trên cùng một SKU active. */
+        color?: string[];
+        /** @description Giá SKU active tối đa (VND), bao gồm biên; phải >= minPrice. Validator numeric cho phép số thập phân. */
         maxPrice?: number;
+        /** @description Tồn khả dụng tổng hợp Product.stock tối đa, bao gồm biên; phải >= minStock. */
         maxStock?: number;
+        /** @description Giá SKU active tối thiểu (VND), bao gồm biên; cùng SKU phải khớp mọi filter variant. Validator numeric cho phép số thập phân. */
         minPrice?: number;
+        /** @description Điểm trung bình tối thiểu (1–5) của các đánh giá published; sản phẩm chưa có đánh giá không khớp. */
         minRating?: number;
+        /** @description Tồn khả dụng tổng hợp Product.stock tối thiểu, bao gồm biên; khác tồn của SKU dùng cho availability. */
         minStock?: number;
+        /** @description Được validator chấp nhận nhưng không phân trang facets. */
         page?: number;
+        /** @description Được validator chấp nhận nhưng không giới hạn số facet. */
         pageSize?: number;
+        /** @description Tìm chuỗi con literal, không phân biệt hoa thường, trong tên hoặc mô tả; %, _ không phải wildcard. */
         q?: string;
-        size?: string;
+        /** @description Lặp tham số để chọn nhiều size (`?size=M&size=L`, OR trong nhóm, tối đa 20); API chuyển thành chữ HOA. Size, màu, giá và availability phải khớp trên cùng một SKU active. */
+        size?: string[];
+        /** @description Được validator chấp nhận nhưng facets có thứ tự riêng theo size/màu/tên danh mục. */
         sortBy?: 'name' | 'price' | 'stock' | 'createdAt';
+        /** @description Được validator chấp nhận nhưng không đổi thứ tự facets. */
         sortOrder?: 'asc' | 'desc';
       };
       header?: never;
@@ -24473,20 +27854,71 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
+          /**
+           * @example {
+           *       "data": {
+           *         "sizes": [
+           *           {
+           *             "value": "M",
+           *             "count": 1
+           *           }
+           *         ],
+           *         "colors": [
+           *           {
+           *             "value": "black",
+           *             "count": 1
+           *           }
+           *         ],
+           *         "categories": [
+           *           {
+           *             "id": "22222222-2222-4222-8222-222222222222",
+           *             "name": "Áo thun",
+           *             "count": 1
+           *           }
+           *         ],
+           *         "range": {
+           *           "minPrice": 250000,
+           *           "maxPrice": 250000,
+           *           "total": 1
+           *         }
+           *       }
+           *     }
+           */
           'application/json': {
             data: {
+              /** @description Danh mục khả dụng: bỏ categoryId, giữ các filter khác. */
               categories: {
+                /** @description Số sản phẩm phân biệt khớp giá trị này, không phải số SKU. */
                 count: number;
+                /**
+                 * Format: uuid
+                 * @description UUID danh mục.
+                 */
                 id: string;
+                /** @description Tên danh mục để hiển thị. */
                 name: string;
               }[];
+              /** @description Màu khả dụng: bỏ filter color, giữ các filter khác; không liệt kê default. */
               colors: {
+                /** @description Số sản phẩm phân biệt khớp giá trị này, không phải số SKU. */
                 count: number;
+                /** @description Giá trị gửi lại vào filter tương ứng. */
                 value: string;
               }[];
-              range: unknown | null;
+              /** @description Khoảng giá SKU active bỏ minPrice/maxPrice; total vẫn áp dụng mọi filter. Không có SKU: minPrice/maxPrice null, total 0. */
+              range: {
+                /** @description Giá SKU active lớn nhất, số nguyên VND; null nếu không có SKU. */
+                maxPrice: number | null;
+                /** @description Giá SKU active nhỏ nhất, số nguyên VND; null nếu không có SKU. */
+                minPrice: number | null;
+                /** @description Số sản phẩm khớp mọi filter, bằng meta.total của list cùng query. */
+                total: number;
+              } | null;
+              /** @description Size khả dụng: bỏ filter size, giữ các filter khác; không liệt kê default. */
               sizes: {
+                /** @description Số sản phẩm phân biệt khớp giá trị này, không phải số SKU. */
                 count: number;
+                /** @description Giá trị gửi lại vào filter tương ứng. */
                 value: string;
               }[];
             };
@@ -24506,10 +27938,15 @@ export interface operations {
         maxAmount?: number;
         minAmount?: number;
         orderId?: string;
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'amount' | 'status' | 'createdAt';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
         status?: 'completed' | 'failed' | 'pending';
       };
@@ -24829,10 +28266,15 @@ export interface operations {
     parameters: {
       query?: {
         orderId?: string;
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'createdAt' | 'status';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
         status?:
           | 'approved'
@@ -25028,6 +28470,7 @@ export interface operations {
   get_api_search_suggestions: {
     parameters: {
       query: {
+        /** @description Tìm chuỗi con literal trong tên, không phân biệt hoa thường; trim, dưới 2 ký tự trả hai mảng rỗng. Tối đa 6 sản phẩm active và 4 danh mục, sắp tên tăng dần; không kiểm tra SKU như list. */
         q: string;
       };
       header?: never;
@@ -25042,9 +28485,34 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
+          /**
+           * @example {
+           *       "data": {
+           *         "products": [
+           *           {
+           *             "id": "11111111-1111-4111-8111-111111111111",
+           *             "slug": "ao-thun-cotton-p4",
+           *             "name": "Áo thun cotton P4",
+           *             "price": 250000
+           *           }
+           *         ],
+           *         "categories": [
+           *           {
+           *             "id": "22222222-2222-4222-8222-222222222222",
+           *             "slug": "ao-thun",
+           *             "name": "Áo thun"
+           *           }
+           *         ]
+           *       }
+           *     }
+           */
           'application/json': {
             data: {
               categories: {
+                /**
+                 * Format: uuid
+                 * @description Định danh UUID.
+                 */
                 id: string;
                 name: string;
                 slug: string;
@@ -25162,6 +28630,10 @@ export interface operations {
           'application/json': {
             data: {
               id: string;
+              /**
+               * Format: date-time
+               * @description Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
+               */
               occurredAt: string;
               type: components['schemas']['FulfillmentStatus'];
             }[];
@@ -25569,6 +29041,10 @@ export interface operations {
               id: string;
               /** @enum {string} */
               status: 'active' | 'cancelled' | 'notified';
+              /**
+               * Format: uuid
+               * @description Định danh UUID.
+               */
               variantId: string;
             };
             message?: string;
@@ -25617,10 +29093,15 @@ export interface operations {
   get_api_stock_alert_subscriptions_mine: {
     parameters: {
       query?: {
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'createdAt';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
       };
       header?: never;
@@ -25640,6 +29121,10 @@ export interface operations {
               id: string;
               /** @enum {string} */
               status: 'active' | 'cancelled' | 'notified';
+              /**
+               * Format: uuid
+               * @description Định danh UUID.
+               */
               variantId: string;
             }[];
             message?: string;
@@ -25713,6 +29198,10 @@ export interface operations {
                       placement?: null;
                       products?: null;
                       sections: {
+                        /**
+                         * Format: uuid
+                         * @description Định danh UUID.
+                         */
                         entryId: string;
                         id: string;
                         /** @enum {string} */
@@ -25843,10 +29332,15 @@ export interface operations {
   get_api_support_tickets_id_messages: {
     parameters: {
       query?: {
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'createdAt';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
       };
       header?: never;
@@ -25923,10 +29417,15 @@ export interface operations {
         assigneeId?: string;
         category?: 'order' | 'other' | 'payment' | 'product' | 'return';
         orderId?: string;
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'createdAt' | 'subject' | 'status';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
         status?: 'closed' | 'in_progress' | 'open' | 'resolved';
       };
@@ -25958,10 +29457,15 @@ export interface operations {
   get_api_wishlist: {
     parameters: {
       query?: {
+        /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
+        /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */
         pageSize?: number;
+        /** @description Chuỗi tìm kiếm; phạm vi tìm theo từng resource. */
         q?: string;
+        /** @description Trường sắp xếp trong enum cho phép; mặc định theo schema. */
         sortBy?: 'createdAt';
+        /** @description Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema. */
         sortOrder?: 'asc' | 'desc';
       };
       header?: never;

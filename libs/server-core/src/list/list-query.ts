@@ -18,6 +18,21 @@ export function queryText(query: Request['query'], field: string) {
   return typeof value === 'string' ? value.trim() : undefined;
 }
 
+/** Distinct trimmed (then normalized) values of a query field that may repeat (`?size=M&size=L`). */
+export function queryList(
+  query: Request['query'],
+  field: string,
+  normalize: (value: string) => string = (value) => value,
+) {
+  const value = query[field];
+  const values = (Array.isArray(value) ? value : [value])
+    .filter((item): item is string => typeof item === 'string')
+    .map((item) => normalize(item.trim()))
+    .filter(Boolean);
+
+  return values.length ? [...new Set(values)] : undefined;
+}
+
 export function queryNumber(query: Request['query'], field: string) {
   const value = queryText(query, field);
   return value === undefined ? undefined : Number(value);
@@ -48,6 +63,8 @@ export function validateListQuery<
   normalize: (query: Request['query'], base: ListQuery<SortField>, req: Request) => Query;
   legacy?: boolean;
   unpaginatedFields?: readonly string[];
+  /** Filters that accept repeated values; normalize them with `queryList`. */
+  arrayFields?: readonly string[];
 }) {
   const middleware = (
     req: Request,
@@ -80,35 +97,39 @@ export function validateListQuery<
         ),
       );
 
-    validate({ source: 'query', rules })(req, res, (error?: unknown) => {
-      if (error) return next(error);
+    validate({ source: 'query', rules, arrayFields: options.arrayFields })(
+      req,
+      res,
+      (error?: unknown) => {
+        if (error) return next(error);
 
-      const hasListQuery = Object.keys(rules).some(
-        (field) => !options.unpaginatedFields?.includes(field) && req.query[field] !== undefined,
-      );
-      res.locals.listQuery =
-        options.legacy && !hasListQuery
-          ? undefined
-          : options.normalize(
-              req.query,
-              {
-                page: Number(req.query.page ?? 1),
-                pageSize,
-                q: queryText(req.query, 'q') ?? '',
-                sortBy:
-                  options.sortFields.find((field) => field === queryText(req.query, 'sortBy')) ??
-                  options.defaultSort,
-                sortOrder:
-                  queryText(req.query, 'sortOrder') === 'desc'
-                    ? 'desc'
-                    : queryText(req.query, 'sortOrder') === 'asc'
-                      ? 'asc'
-                      : (options.defaultOrder ?? 'asc'),
-              },
-              req,
-            );
-      next();
-    });
+        const hasListQuery = Object.keys(rules).some(
+          (field) => !options.unpaginatedFields?.includes(field) && req.query[field] !== undefined,
+        );
+        res.locals.listQuery =
+          options.legacy && !hasListQuery
+            ? undefined
+            : options.normalize(
+                req.query,
+                {
+                  page: Number(req.query.page ?? 1),
+                  pageSize,
+                  q: queryText(req.query, 'q') ?? '',
+                  sortBy:
+                    options.sortFields.find((field) => field === queryText(req.query, 'sortBy')) ??
+                    options.defaultSort,
+                  sortOrder:
+                    queryText(req.query, 'sortOrder') === 'desc'
+                      ? 'desc'
+                      : queryText(req.query, 'sortOrder') === 'asc'
+                        ? 'asc'
+                        : (options.defaultOrder ?? 'asc'),
+                },
+                req,
+              );
+        next();
+      },
+    );
   };
   return Object.assign(middleware, { querySpec: options });
 }
