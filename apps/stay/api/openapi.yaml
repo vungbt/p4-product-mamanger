@@ -158,6 +158,7 @@ paths:
             type: integer
             minimum: 1
             default: 1
+          description: Trang bắt đầu từ 1; mặc định 1.
         - name: pageSize
           in: query
           schema:
@@ -165,6 +166,7 @@ paths:
             minimum: 1
             maximum: 100
             default: 10
+          description: Số phần tử mỗi trang; mặc định 10, tối đa 100.
         - name: sortBy
           in: query
           schema:
@@ -174,6 +176,7 @@ paths:
               - action
               - resourceType
             default: createdAt
+          description: Trường sắp xếp trong enum cho phép; mặc định theo schema.
         - name: sortOrder
           in: query
           schema:
@@ -182,19 +185,23 @@ paths:
               - asc
               - desc
             default: desc
+          description: "Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema."
         - name: q
           in: query
           schema:
             type: string
             maxLength: 255
+          description: Chuỗi tìm kiếm; phạm vi tìm theo từng resource.
         - name: actorId
           in: query
           schema:
             type: string
+            format: uuid
         - name: buildingId
           in: query
           schema:
             type: string
+            format: uuid
         - name: action
           in: query
           schema:
@@ -1236,6 +1243,7 @@ paths:
             type: integer
             minimum: 1
             default: 1
+          description: Trang bắt đầu từ 1; mặc định 1.
         - name: pageSize
           in: query
           schema:
@@ -1243,6 +1251,7 @@ paths:
             minimum: 1
             maximum: 100
             default: 10
+          description: Số phần tử mỗi trang; mặc định 10, tối đa 100.
         - name: sortBy
           in: query
           schema:
@@ -1255,6 +1264,7 @@ paths:
               - dueOn
               - issuedOn
             default: createdAt
+          description: Trường sắp xếp trong enum cho phép; mặc định theo schema.
         - name: sortOrder
           in: query
           schema:
@@ -1263,23 +1273,28 @@ paths:
               - asc
               - desc
             default: asc
+          description: "Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema."
         - name: q
           in: query
           schema:
             type: string
             maxLength: 255
+          description: Chuỗi tìm kiếm; phạm vi tìm theo từng resource.
         - name: buildingId
           in: query
           schema:
             type: string
+            format: uuid
         - name: contractId
           in: query
           schema:
             type: string
+            format: uuid
         - name: roomId
           in: query
           schema:
             type: string
+            format: uuid
         - name: period
           in: query
           schema:
@@ -1751,6 +1766,7 @@ paths:
             type: integer
             minimum: 1
             default: 1
+          description: Trang bắt đầu từ 1; mặc định 1.
         - name: pageSize
           in: query
           schema:
@@ -1758,6 +1774,7 @@ paths:
             minimum: 1
             maximum: 100
             default: 10
+          description: Số phần tử mỗi trang; mặc định 10, tối đa 100.
         - name: sortBy
           in: query
           schema:
@@ -1767,6 +1784,7 @@ paths:
               - amount
               - createdAt
             default: paidOn
+          description: Trường sắp xếp trong enum cho phép; mặc định theo schema.
         - name: sortOrder
           in: query
           schema:
@@ -1775,19 +1793,23 @@ paths:
               - asc
               - desc
             default: desc
+          description: "Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema."
         - name: q
           in: query
           schema:
             type: string
             maxLength: 255
+          description: Chuỗi tìm kiếm; phạm vi tìm theo từng resource.
         - name: buildingId
           in: query
           schema:
             type: string
+            format: uuid
         - name: invoiceId
           in: query
           schema:
             type: string
+            format: uuid
         - name: method
           in: query
           schema:
@@ -2041,6 +2063,7 @@ paths:
             type: integer
             minimum: 1
             default: 1
+          description: Trang bắt đầu từ 1; mặc định 1.
         - name: pageSize
           in: query
           schema:
@@ -2048,6 +2071,7 @@ paths:
             minimum: 1
             maximum: 100
             default: 10
+          description: Số phần tử mỗi trang; mặc định 10, tối đa 100.
         - name: sortBy
           in: query
           schema:
@@ -2057,6 +2081,7 @@ paths:
               - overdueDays
               - roomCode
             default: remaining
+          description: Trường sắp xếp trong enum cho phép; mặc định theo schema.
         - name: sortOrder
           in: query
           schema:
@@ -2065,11 +2090,13 @@ paths:
               - asc
               - desc
             default: desc
+          description: "Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema."
         - name: q
           in: query
           schema:
             type: string
             maxLength: 255
+          description: Chuỗi tìm kiếm; phạm vi tìm theo từng resource.
         - name: bucket
           in: query
           schema:
@@ -2972,6 +2999,7 @@ paths:
             type: integer
             minimum: 1
             default: 1
+          description: Trang bắt đầu từ 1; mặc định 1.
         - name: pageSize
           in: query
           schema:
@@ -2979,6 +3007,7 @@ paths:
             minimum: 1
             maximum: 100
             default: 10
+          description: Số phần tử mỗi trang; mặc định 10, tối đa 100.
         - name: sortBy
           in: query
           schema:
@@ -2988,6 +3017,7 @@ paths:
               - amount
               - createdAt
             default: spentOn
+          description: Trường sắp xếp trong enum cho phép; mặc định theo schema.
         - name: sortOrder
           in: query
           schema:
@@ -2996,23 +3026,28 @@ paths:
               - asc
               - desc
             default: desc
+          description: "Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema."
         - name: q
           in: query
           schema:
             type: string
             maxLength: 255
+          description: Chuỗi tìm kiếm; phạm vi tìm theo từng resource.
         - name: buildingId
           in: query
           schema:
             type: string
+            format: uuid
         - name: categoryId
           in: query
           schema:
             type: string
+            format: uuid
         - name: roomId
           in: query
           schema:
             type: string
+            format: uuid
         - name: period
           in: query
           schema:
@@ -3296,6 +3331,7 @@ paths:
             type: integer
             minimum: 1
             default: 1
+          description: Trang bắt đầu từ 1; mặc định 1.
         - name: pageSize
           in: query
           schema:
@@ -3303,6 +3339,7 @@ paths:
             minimum: 1
             maximum: 100
             default: 10
+          description: Số phần tử mỗi trang; mặc định 10, tối đa 100.
         - name: sortBy
           in: query
           schema:
@@ -3311,6 +3348,7 @@ paths:
               - code
               - createdAt
             default: createdAt
+          description: Trường sắp xếp trong enum cho phép; mặc định theo schema.
         - name: sortOrder
           in: query
           schema:
@@ -3319,15 +3357,18 @@ paths:
               - asc
               - desc
             default: asc
+          description: "Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema."
         - name: q
           in: query
           schema:
             type: string
             maxLength: 255
+          description: Chuỗi tìm kiếm; phạm vi tìm theo từng resource.
         - name: buildingId
           in: query
           schema:
             type: string
+            format: uuid
         - name: status
           in: query
           schema:
@@ -3510,6 +3551,7 @@ paths:
             type: integer
             minimum: 1
             default: 1
+          description: Trang bắt đầu từ 1; mặc định 1.
         - name: pageSize
           in: query
           schema:
@@ -3517,6 +3559,7 @@ paths:
             minimum: 1
             maximum: 100
             default: 10
+          description: Số phần tử mỗi trang; mặc định 10, tối đa 100.
         - name: sortBy
           in: query
           schema:
@@ -3527,6 +3570,7 @@ paths:
               - endDate
               - createdAt
             default: createdAt
+          description: Trường sắp xếp trong enum cho phép; mặc định theo schema.
         - name: sortOrder
           in: query
           schema:
@@ -3535,19 +3579,23 @@ paths:
               - asc
               - desc
             default: asc
+          description: "Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema."
         - name: q
           in: query
           schema:
             type: string
             maxLength: 255
+          description: Chuỗi tìm kiếm; phạm vi tìm theo từng resource.
         - name: buildingId
           in: query
           schema:
             type: string
+            format: uuid
         - name: roomId
           in: query
           schema:
             type: string
+            format: uuid
         - name: status
           in: query
           schema:
@@ -4698,6 +4746,7 @@ paths:
             type: integer
             minimum: 1
             default: 1
+          description: Trang bắt đầu từ 1; mặc định 1.
         - name: pageSize
           in: query
           schema:
@@ -4705,6 +4754,7 @@ paths:
             minimum: 1
             maximum: 100
             default: 10
+          description: Số phần tử mỗi trang; mặc định 10, tối đa 100.
         - name: sortBy
           in: query
           schema:
@@ -4713,6 +4763,7 @@ paths:
               - email
               - displayName
             default: email
+          description: Trường sắp xếp trong enum cho phép; mặc định theo schema.
         - name: sortOrder
           in: query
           schema:
@@ -4721,11 +4772,13 @@ paths:
               - asc
               - desc
             default: asc
+          description: "Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema."
         - name: q
           in: query
           schema:
             type: string
             maxLength: 255
+          description: Chuỗi tìm kiếm; phạm vi tìm theo từng resource.
       responses:
         "200":
           description: Thành công
@@ -4916,6 +4969,7 @@ paths:
             type: integer
             minimum: 1
             default: 1
+          description: Trang bắt đầu từ 1; mặc định 1.
         - name: pageSize
           in: query
           schema:
@@ -4923,6 +4977,7 @@ paths:
             minimum: 1
             maximum: 100
             default: 10
+          description: Số phần tử mỗi trang; mặc định 10, tối đa 100.
         - name: sortBy
           in: query
           schema:
@@ -4930,6 +4985,7 @@ paths:
             enum:
               - createdAt
             default: createdAt
+          description: Trường sắp xếp trong enum cho phép; mặc định theo schema.
         - name: sortOrder
           in: query
           schema:
@@ -4938,19 +4994,23 @@ paths:
               - asc
               - desc
             default: desc
+          description: "Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema."
         - name: q
           in: query
           schema:
             type: string
             maxLength: 255
+          description: Chuỗi tìm kiếm; phạm vi tìm theo từng resource.
         - name: buildingId
           in: query
           schema:
             type: string
+            format: uuid
         - name: roomId
           in: query
           schema:
             type: string
+            format: uuid
         - name: status
           in: query
           schema:
@@ -5612,6 +5672,7 @@ paths:
             type: integer
             minimum: 1
             default: 1
+          description: Trang bắt đầu từ 1; mặc định 1.
         - name: pageSize
           in: query
           schema:
@@ -5619,6 +5680,7 @@ paths:
             minimum: 1
             maximum: 100
             default: 10
+          description: Số phần tử mỗi trang; mặc định 10, tối đa 100.
         - name: sortBy
           in: query
           schema:
@@ -5628,6 +5690,7 @@ paths:
               - name
               - createdAt
             default: code
+          description: Trường sắp xếp trong enum cho phép; mặc định theo schema.
         - name: sortOrder
           in: query
           schema:
@@ -5636,11 +5699,13 @@ paths:
               - asc
               - desc
             default: asc
+          description: "Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema."
         - name: q
           in: query
           schema:
             type: string
             maxLength: 255
+          description: Chuỗi tìm kiếm; phạm vi tìm theo từng resource.
         - name: status
           in: query
           schema:
@@ -6205,6 +6270,7 @@ paths:
             type: integer
             minimum: 1
             default: 1
+          description: Trang bắt đầu từ 1; mặc định 1.
         - name: pageSize
           in: query
           schema:
@@ -6212,6 +6278,7 @@ paths:
             minimum: 1
             maximum: 100
             default: 10
+          description: Số phần tử mỗi trang; mặc định 10, tối đa 100.
         - name: sortBy
           in: query
           schema:
@@ -6222,6 +6289,7 @@ paths:
               - listPrice
               - createdAt
             default: floor
+          description: Trường sắp xếp trong enum cho phép; mặc định theo schema.
         - name: sortOrder
           in: query
           schema:
@@ -6230,11 +6298,13 @@ paths:
               - asc
               - desc
             default: asc
+          description: "Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema."
         - name: q
           in: query
           schema:
             type: string
             maxLength: 255
+          description: Chuỗi tìm kiếm; phạm vi tìm theo từng resource.
         - name: floor
           in: query
           schema:
@@ -6913,6 +6983,7 @@ paths:
             type: integer
             minimum: 1
             default: 1
+          description: Trang bắt đầu từ 1; mặc định 1.
         - name: pageSize
           in: query
           schema:
@@ -6920,6 +6991,7 @@ paths:
             minimum: 1
             maximum: 100
             default: 10
+          description: Số phần tử mỗi trang; mặc định 10, tối đa 100.
         - name: sortBy
           in: query
           schema:
@@ -6927,6 +6999,7 @@ paths:
             enum:
               - fullName
             default: fullName
+          description: Trường sắp xếp trong enum cho phép; mặc định theo schema.
         - name: sortOrder
           in: query
           schema:
@@ -6935,11 +7008,13 @@ paths:
               - asc
               - desc
             default: asc
+          description: "Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema."
         - name: q
           in: query
           schema:
             type: string
             maxLength: 255
+          description: Chuỗi tìm kiếm; phạm vi tìm theo từng resource.
         - name: date
           in: query
           required: true
@@ -7535,6 +7610,7 @@ paths:
             type: integer
             minimum: 1
             default: 1
+          description: Trang bắt đầu từ 1; mặc định 1.
         - name: pageSize
           in: query
           schema:
@@ -7542,6 +7618,7 @@ paths:
             minimum: 1
             maximum: 100
             default: 10
+          description: Số phần tử mỗi trang; mặc định 10, tối đa 100.
         - name: sortBy
           in: query
           schema:
@@ -7550,6 +7627,7 @@ paths:
               - fullName
               - createdAt
             default: fullName
+          description: Trường sắp xếp trong enum cho phép; mặc định theo schema.
         - name: sortOrder
           in: query
           schema:
@@ -7558,11 +7636,13 @@ paths:
               - asc
               - desc
             default: asc
+          description: "Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema."
         - name: q
           in: query
           schema:
             type: string
             maxLength: 255
+          description: Chuỗi tìm kiếm; phạm vi tìm theo từng resource.
         - name: status
           in: query
           schema:
@@ -8560,6 +8640,7 @@ paths:
             type: integer
             minimum: 1
             default: 1
+          description: Trang bắt đầu từ 1; mặc định 1.
         - name: pageSize
           in: query
           schema:
@@ -8567,6 +8648,7 @@ paths:
             minimum: 1
             maximum: 100
             default: 10
+          description: Số phần tử mỗi trang; mặc định 10, tối đa 100.
         - name: sortBy
           in: query
           schema:
@@ -8574,6 +8656,7 @@ paths:
             enum:
               - createdAt
             default: createdAt
+          description: Trường sắp xếp trong enum cho phép; mặc định theo schema.
         - name: sortOrder
           in: query
           schema:
@@ -8582,19 +8665,23 @@ paths:
               - asc
               - desc
             default: desc
+          description: "Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema."
         - name: q
           in: query
           schema:
             type: string
             maxLength: 255
+          description: Chuỗi tìm kiếm; phạm vi tìm theo từng resource.
         - name: buildingId
           in: query
           schema:
             type: string
+            format: uuid
         - name: contractId
           in: query
           schema:
             type: string
+            format: uuid
         - name: kind
           in: query
           schema:
@@ -8984,6 +9071,7 @@ paths:
             type: integer
             minimum: 1
             default: 1
+          description: Trang bắt đầu từ 1; mặc định 1.
         - name: pageSize
           in: query
           schema:
@@ -8991,6 +9079,7 @@ paths:
             minimum: 1
             maximum: 100
             default: 10
+          description: Số phần tử mỗi trang; mặc định 10, tối đa 100.
         - name: sortBy
           in: query
           schema:
@@ -8999,6 +9088,7 @@ paths:
               - createdAt
               - expiresAt
             default: createdAt
+          description: Trường sắp xếp trong enum cho phép; mặc định theo schema.
         - name: sortOrder
           in: query
           schema:
@@ -9007,15 +9097,18 @@ paths:
               - asc
               - desc
             default: desc
+          description: "Chiều sắp xếp: asc tăng dần, desc giảm dần; mặc định theo schema."
         - name: q
           in: query
           schema:
             type: string
             maxLength: 255
+          description: Chuỗi tìm kiếm; phạm vi tìm theo từng resource.
         - name: buildingId
           in: query
           schema:
             type: string
+            format: uuid
         - name: status
           in: query
           schema:
