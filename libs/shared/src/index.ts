@@ -377,7 +377,7 @@ export type ProductSortField = (typeof PRODUCT_SORT_FIELDS)[number];
 
 export const PRODUCT_AVAILABILITY_VALUES = ['in_stock', 'out_of_stock'] as const;
 
-export type ProductAvailability = (typeof PRODUCT_AVAILABILITY_VALUES)[number];
+type ProductAvailability = (typeof PRODUCT_AVAILABILITY_VALUES)[number];
 
 /** Repeated filters: OR inside one field, AND between fields. */
 export const PRODUCT_LIST_ARRAY_FIELDS = ['categoryId', 'size', 'color'] as const;

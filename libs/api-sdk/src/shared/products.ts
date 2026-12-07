@@ -41,9 +41,6 @@ export type ProductImageInput =
 export type Product =
   paths['/api/admin/products']['get']['responses'][200]['content']['application/json']['data'][number];
 
-export type StorefrontProduct =
-  paths['/api/products']['get']['responses'][200]['content']['application/json']['data'][number];
-
 export type StorefrontProductFacets =
   paths['/api/products/facets']['get']['responses'][200]['content']['application/json']['data'];
 

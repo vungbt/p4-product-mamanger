@@ -16,7 +16,7 @@ import AppliedFilters from '@/modules/storefront/shop/components/applied-filters
 import FilterPanel from '@/modules/storefront/shop/components/filter-panel';
 import FilterSheet from '@/modules/storefront/shop/components/filter-sheet';
 import ShopToolbar from '@/modules/storefront/shop/components/shop-toolbar';
-import useShopPage, { countFilters } from '@/modules/storefront/shop/hooks/use-shop-page';
+import useShopPage from '@/modules/storefront/shop/hooks/use-shop-page';
 import { facetOptions } from '@/utils/facet-options';
 
 const PRODUCT_GRID = 'grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-4';
@@ -44,6 +44,7 @@ export default function ShopPage() {
     totalPages,
     facets,
     categories,
+    filterCount,
     hasFilters,
     loading,
     refreshing,
@@ -116,7 +117,7 @@ export default function ShopPage() {
             sortOrder={params.sortOrder}
             page={params.page}
             totalPages={totalPages}
-            filterCount={countFilters(filters)}
+            filterCount={filterCount}
             onSortChange={changeSort}
             onPageChange={changePage}
             onOpenFilters={() => setFiltersOpen(true)}

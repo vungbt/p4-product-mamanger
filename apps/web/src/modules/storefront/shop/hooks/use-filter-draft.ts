@@ -1,6 +1,6 @@
 import { keepPreviousData, useStorefrontProductFacets } from '@p4/api-sdk/react';
 import { useState } from 'react';
-import { EMPTY_FILTERS, type ShopFilters } from '@/modules/storefront/shop/hooks/use-shop-page';
+import type { ShopFilters } from '@/modules/storefront/shop/hooks/use-shop-page';
 
 /**
  * Mobile filter sheet: choices stay in a draft until "Xem N sản phẩm". The facets request for
@@ -24,7 +24,7 @@ export default function useFilterDraft(applied: ShopFilters, q: string | undefin
 
   const update = (patch: ShopFilters) => setDraft((current) => ({ ...current, ...patch }));
 
-  const clear = () => setDraft(EMPTY_FILTERS);
+  const clear = () => setDraft({});
 
   return {
     draft,

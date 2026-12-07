@@ -33,7 +33,7 @@ export type ShopFilters = Pick<
   'categoryId' | 'size' | 'color' | 'availability' | 'minPrice' | 'maxPrice' | 'minRating'
 >;
 
-export const EMPTY_FILTERS = {
+const EMPTY_FILTERS = {
   categoryId: undefined,
   size: undefined,
   color: undefined,
@@ -42,9 +42,6 @@ export const EMPTY_FILTERS = {
   maxPrice: undefined,
   minRating: undefined,
 } satisfies Record<keyof ShopFilters, undefined>;
-
-/** Rating thresholds offered in the filter ("from N stars"). */
-export const RATING_OPTIONS = [4, 3] as const;
 
 const optionalPriceSchema = v.fallback(
   v.optional(v.pipe(v.string(), v.trim(), v.regex(/^\d+$/), v.transform(Number), v.safeInteger())),
@@ -94,11 +91,7 @@ const shopQuerySchema = v.pipe(
     maxPrice: optionalPriceSchema,
     minRating: v.fallback(
       v.optional(
-        v.pipe(
-          v.string(),
-          v.transform(Number),
-          v.check((value) => RATING_OPTIONS.some((rating) => rating === value)),
-        ),
+        v.pipe(v.string(), v.transform(Number), v.safeInteger(), v.minValue(1), v.maxValue(5)),
       ),
       undefined,
     ),
@@ -118,10 +111,8 @@ const shopQuerySchema = v.pipe(
   ),
 );
 
-export type ShopParams = v.InferOutput<typeof shopQuerySchema>;
-
 /** Number of applied filter values, as shown on the mobile "Lọc (n)" button. */
-export function countFilters(filters: ShopFilters) {
+function countFilters(filters: ShopFilters) {
   return [
     filters.categoryId?.length ?? 0,
     filters.size?.length ?? 0,
@@ -177,7 +168,9 @@ export default function useShopPage() {
     if (isClampingPage) setQuery({ page: totalPages }, { replace: true });
   }, [isClampingPage, totalPages, setQuery]);
 
-  const activeFilterCount = countFilters(filters) + (params.q ? 1 : 0);
+  const filterCount = countFilters(filters);
+
+  const activeFilterCount = filterCount + (params.q ? 1 : 0);
 
   const updateFilters = (patch: ShopFilters & { q?: string }) => setQuery({ ...patch, page: 1 });
 
@@ -201,7 +194,7 @@ export default function useShopPage() {
     totalPages,
     facets: facetsQuery.data?.data,
     categories: categoriesQuery.data?.data ?? [],
-    activeFilterCount,
+    filterCount,
     hasFilters: activeFilterCount > 0,
     loading: productsQuery.isPending || isClampingPage,
     refreshing: productsQuery.isFetching && !productsQuery.isPending,

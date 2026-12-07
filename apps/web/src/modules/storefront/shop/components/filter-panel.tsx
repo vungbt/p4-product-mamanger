@@ -3,7 +3,7 @@ import type { Category, StorefrontProductFacets } from '@p4/api-sdk/shared';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import PriceFilter from '@/modules/storefront/shop/components/price-filter';
-import { RATING_OPTIONS, type ShopFilters } from '@/modules/storefront/shop/hooks/use-shop-page';
+import type { ShopFilters } from '@/modules/storefront/shop/hooks/use-shop-page';
 import { colorSwatch } from '@/utils/color-swatch';
 import { facetOptions } from '@/utils/facet-options';
 
@@ -13,6 +13,9 @@ type FilterPanelProps = {
   categories: readonly Category[];
   onChange: (patch: ShopFilters) => void;
 };
+
+/** Rating thresholds offered as "from N stars"; the API accepts any 1–5. */
+const RATING_OPTIONS = [4, 3];
 
 /** Visible category chips before the "+N" menu. */
 const VISIBLE_CATEGORIES = 8;

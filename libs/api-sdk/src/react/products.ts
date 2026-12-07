@@ -29,7 +29,7 @@ import {
 } from './resources.js';
 
 /** React Query options a screen may tune, e.g. `placeholderData: keepPreviousData`; key and fetcher stay SDK-owned. */
-export type ProductQuerySettings<T> = Omit<UseQueryOptions<T>, 'queryFn' | 'queryKey'>;
+type ProductQuerySettings<T> = Omit<UseQueryOptions<T>, 'queryFn' | 'queryKey'>;
 
 type StorefrontProductsResponse = Awaited<ReturnType<typeof getProducts>>;
 
