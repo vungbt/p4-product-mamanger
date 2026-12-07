@@ -46,6 +46,12 @@ const shortHooks = {
   get_api_me_capabilities: 'useCapabilities',
 };
 
+/** Resource hooks whose body is narrower than the OpenAPI schema; the sample uses the hook's type. */
+const resourceBodyTypes = {
+  useUpdateCategory: 'CategoryInput',
+  useUpdateProduct: 'ProductUpdateInput',
+};
+
 const parameterExamples = {
   q: 'áo',
   slug: 'ao-thun-cotton-p4',
@@ -61,85 +67,108 @@ const parameterExamples = {
   pageSize: 10,
 };
 
+function scalarExample(name, schema) {
+  if (parameterExamples[name] !== undefined) return parameterExamples[name];
+  if (schema.example !== undefined) return schema.example;
+  if (schema.enum?.length) return schema.enum[0];
+  if (schema.default !== undefined) return schema.default;
+  if (schema.type === 'integer' || schema.type === 'number') return schema.minimum ?? 1;
+  if (schema.type === 'boolean') return true;
+  if (schema.format === 'date-time') return '2026-01-01T00:00:00.000Z';
+  if (schema.format === 'date') return '2026-01-01';
+  if (schema.format === 'uuid' || /Id$/.test(name)) return '11111111-1111-4111-8111-111111111111';
+  return 'string';
+}
+
+/** A value of the parameter's own type: arrays stay arrays, dates stay dates. */
 function parameterExample(parameter) {
   const schema = parameter.schema ?? {};
 
-  return (
-    parameter.example ??
-    schema.example ??
-    parameterExamples[parameter.name] ??
-    schema.default ??
-    schema.enum?.[0] ??
-    (schema.type === 'integer' || schema.type === 'number'
-      ? (schema.minimum ?? 1)
-      : schema.type === 'boolean'
-        ? true
-        : '11111111-1111-4111-8111-111111111111')
-  );
+  if (parameter.example !== undefined) return parameter.example;
+  if (schema.type === 'array') return [scalarExample(parameter.name, schema.items ?? {})];
+  return scalarExample(parameter.name, schema);
 }
 
-/** Parameter values come from the operation; resource hooks unwrap query/path inputs. */
+/** A TypeScript object literal in the repo's style: bare keys, single quotes, trailing commas. */
+function literal(value, indent = '') {
+  const inner = `${indent}  `;
+
+  if (Array.isArray(value)) return `[${value.map((item) => literal(item, indent)).join(', ')}]`;
+  if (value && typeof value === 'object') {
+    const entries = Object.entries(value).map(
+      ([key, item]) =>
+        `${inner}${/^[A-Za-z_$][\w$]*$/.test(key) ? key : `'${key}'`}: ${literal(item, inner)},`,
+    );
+
+    return entries.length ? `{\n${entries.join('\n')}\n${indent}}` : '{}';
+  }
+  if (typeof value === 'string')
+    return `'${value.replaceAll('\\', '\\\\').replaceAll("'", "\\'")}'`;
+  return String(value);
+}
+
+/**
+ * One shape for every operation: a typed `query` constant, the hook call, and the named
+ * `…Response` type. Resource hooks take the query/id directly; generated hooks take
+ * `{ params: { path, query } }`.
+ */
 function sdkSample(operation, method, names, alias) {
   const hook = alias ?? names.hook;
   const parameters = operation.parameters ?? [];
-  const query = Object.fromEntries(
-    parameters.filter((p) => p.in === 'query').map((p) => [p.name, parameterExample(p)]),
-  );
-  const path = Object.fromEntries(
-    parameters.filter((p) => p.in === 'path').map((p) => [p.name, parameterExample(p)]),
-  );
-  const params = {
-    ...(Object.keys(path).length ? { path } : {}),
-    ...(Object.keys(query).length ? { query } : {}),
-  };
-  const input = Object.keys(params).length ? { params } : {};
-  const response = `type Response = Awaited<ReturnType<typeof ${names.helper}>>;`;
-  const imports = `import { ${hook} } from '@p4/api-sdk/react';\nimport type { ${names.input}, ${names.helper} } from '@p4/api-sdk/shared';`;
+  const queryEntries = parameters
+    .filter((p) => p.in === 'query')
+    .map((p) => [p.name, parameterExample(p)]);
+  // useCapabilities scopes the cache by account although the endpoint reads the session.
+  const pathNames =
+    alias === 'useCapabilities'
+      ? ['accountId']
+      : parameters.filter((p) => p.in === 'path').map((p) => p.name);
+  const hasQuery = queryEntries.length > 0;
+  const types = [...(hasQuery ? [names.query] : []), names.response];
+  const imports = `import { ${hook} } from '@p4/api-sdk/react';\nimport type { ${types.join(', ')} } from '@p4/api-sdk/shared';`;
+  const queryConst = hasQuery
+    ? `\n\nconst query: ${names.query} = ${literal(Object.fromEntries(queryEntries))};`
+    : '';
+  const pathArgs = pathNames.map((name) => `${name}: string`).join(', ');
+  const params = [
+    ...(pathNames.length ? [`path: { ${pathNames.join(', ')} }`] : []),
+    ...(hasQuery ? ['query'] : []),
+  ];
+  const generatedInput = params.length ? `{ params: { ${params.join(', ')} } }` : '';
 
   if (method !== 'get') {
-    if (!alias)
-      return `${imports}\n\n${response}\n\nexport function useExample(input: ${names.input}) {\n  const mutation = ${hook}();\n  const submit = (): Promise<Response> => mutation.mutateAsync(input);\n  return { ...mutation, submit };\n}`;
-
     const hasBody = Boolean(operation.requestBody);
-    const fields = Object.entries(path).map(([name, value]) => `${name}: ${JSON.stringify(value)}`);
+    const jsonBody = Boolean(operation.requestBody?.content?.['application/json']);
+    // Multipart uploads take FormData; everything else has a generated …Body type.
+    const bodyType = resourceBodyTypes[alias] ?? (jsonBody ? names.body : 'FormData');
+    // Resource mutations take the body, `{ id, body }` or just the id; generated ones take FetchOptions.
+    const argument = !alias
+      ? 'input'
+      : !pathNames.length
+        ? 'body'
+        : !hasBody && pathNames.length === 1
+          ? pathNames[0]
+          : `{ ${[...pathNames, ...(hasBody ? ['body'] : [])].join(', ')} }`;
+    const submitArgs = !alias
+      ? `input: ${names.input}`
+      : [
+          ...pathNames.map((name) => `${name}: string`),
+          ...(hasBody ? [`body: ${bodyType}`] : []),
+        ].join(', ');
+    const mutationTypes = [
+      ...(alias ? (jsonBody ? [bodyType] : []) : [names.input]),
+      names.response,
+    ];
+    const mutationImports = `import { ${hook} } from '@p4/api-sdk/react';\nimport type { ${mutationTypes.join(', ')} } from '@p4/api-sdk/shared';`;
 
-    if (hasBody && fields.length) fields.push('body');
-
-    const argument = !Object.keys(path).length
-      ? 'body'
-      : !hasBody && fields.length === 1
-        ? JSON.stringify(Object.values(path)[0])
-        : `{ ${fields.join(', ')} }`;
-    const bodyType = Object.keys(path).length ? "MutationInput['body']" : 'MutationInput';
-    const functionInput = hasBody ? `body: ${bodyType}` : '';
-
-    return `${imports}\n\n${response}\ntype MutationInput = Parameters<ReturnType<typeof ${hook}>['mutateAsync']>[0];\n\nexport function useExample(${functionInput}) {\n  const mutation = ${hook}();\n  const submit = (): Promise<Response> => mutation.mutateAsync(${argument});\n  return { ...mutation, submit };\n}`;
+    return `${mutationImports}\n\nexport function useExample() {\n  const mutation = ${hook}();\n\n  const submit = (${submitArgs}): Promise<${names.response}> =>\n    mutation.mutateAsync(${argument});\n\n  return { ...mutation, submit };\n}`;
   }
 
-  const queryType =
-    alias === 'useStorefrontProducts'
-      ? 'StorefrontProductListQuery'
-      : alias === 'useStorefrontProductFacets'
-        ? 'StorefrontProductFacetsQuery'
-        : null;
-  const typedImports = queryType ? imports.replace(`${names.input},`, `${queryType},`) : imports;
-  const declaration = queryType
-    ? `const query: ${queryType} = ${JSON.stringify(query, null, 2)};`
-    : `const input: ${names.input} = ${JSON.stringify(input, null, 2)};`;
-  const argument =
-    alias === 'useCapabilities'
-      ? "'88888888-8888-4888-8888-888888888888'"
-      : alias && Object.keys(path).length
-        ? Object.keys(path)
-            .map((key) => `input.params.path.${key}`)
-            .join(', ')
-        : queryType
-          ? 'query'
-          : alias
-            ? 'input.params?.query'
-            : 'input';
+  const argument = alias
+    ? [...pathNames, ...(hasQuery ? ['query'] : [])].join(', ')
+    : generatedInput;
 
-  return `${typedImports}\n\n${response}\n${declaration}\n\nexport function useExample() {\n  const result = ${hook}(${argument});\n  const response: Response | undefined = result.data;\n  // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.\n  return { ...result, response };\n}`;
+  return `${imports}${queryConst}\n\nexport function useExample(${pathArgs}) {\n  const result = ${hook}(${argument});\n\n  // data: dữ liệu; meta: phân trang (chỉ API danh sách).\n  const response: ${names.response} | undefined = result.data;\n\n  return { ...result, response };\n}`;
 }
 
 function platformFor(path, method, operation) {
@@ -203,7 +232,7 @@ export function decoratePlatformDocs(spec) {
       operation.description = [
         operation.description,
         alias ? `Dùng \`${alias}\`; \`${names.hook}\` là hook sinh tự động mức thấp.` : '',
-        `### Platform và SDK\nNhóm sử dụng: **${platforms[platform].name}**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.\n\n| Export | Tên |\n| --- | --- |\n| Hook | \`${names.hook}\` |\n| Helper | \`${names.helper}\` |\n| Input | \`${names.input}\` |\n| Options | \`${names.options}\` |${alias ? `\n| Resource hook | \`${alias}\` |` : ''}\n\nHooks import từ \`@p4/api-sdk/react\`; helper/input từ \`@p4/api-sdk/shared\`. Hooks không tự gate permission; dùng capabilities và \`enabled\` khi cần.`,
+        `### Platform và SDK\nNhóm sử dụng: **${platforms[platform].name}**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.\n\n| Export | Tên |\n| --- | --- |\n| Hook | \`${names.hook}\` |\n| Helper | \`${names.helper}\` |\n| Input | \`${names.input}\` |${operation.parameters?.some((p) => p.in === 'query') ? `\n| Query | \`${names.query}\` |` : ''}\n| Response | \`${names.response}\` |\n| Options | \`${names.options}\` |${alias ? `\n| Resource hook | \`${alias}\` |` : ''}\n\nHooks import từ \`@p4/api-sdk/react\`; helper và các type Input/Query/Response từ \`@p4/api-sdk/shared\`. Hooks không tự gate permission; dùng capabilities và \`enabled\` khi cần.`,
         `\`\`\`tsx\n${sample}\n\`\`\``,
       ]
         .filter(Boolean)

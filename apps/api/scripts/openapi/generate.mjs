@@ -531,6 +531,11 @@ function ruleSchema(rule) {
 
   if (enumeration) schema.enum = enumeration[1].split(',').sort();
   if (/email/.test(rule)) schema.format = 'email';
+  // dateQueryRule accepts YYYY-MM-DD or a UTC ISO timestamp.
+  if (/(?:^|\|)date(?:\||$)/.test(rule)) {
+    schema.format = 'date';
+    schema.example = '2026-01-31';
+  }
   if (/uuid/.test(rule) || (rule.includes('[0-9a-fA-F]{8}') && rule.includes('{12}')))
     schema.format = 'uuid';
   if (min) {

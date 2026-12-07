@@ -26,33 +26,32 @@ export interface paths {
      *     | Hook | `useGetAddresses` |
      *     | Helper | `getAddresses` |
      *     | Input | `GetAddressesInput` |
+     *     | Query | `GetAddressesQuery` |
+     *     | Response | `GetAddressesResponse` |
      *     | Options | `getAddressesQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetAddresses } from '@p4/api-sdk/react';
-     *     import type { GetAddressesInput, getAddresses } from '@p4/api-sdk/shared';
+     *     import type { GetAddressesQuery, GetAddressesResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getAddresses>>;
-     *     const input: GetAddressesInput = {
-     *       "params": {
-     *         "query": {
-     *           "page": 1,
-     *           "pageSize": 10,
-     *           "sortBy": "createdAt",
-     *           "sortOrder": "desc",
-     *           "q": "áo",
-     *           "city": "11111111-1111-4111-8111-111111111111",
-     *           "isDefault": "false"
-     *         }
-     *       }
+     *     const query: GetAddressesQuery = {
+     *       page: 1,
+     *       pageSize: 10,
+     *       sortBy: 'fullName',
+     *       sortOrder: 'asc',
+     *       q: 'áo',
+     *       city: 'string',
+     *       isDefault: 'false',
      *     };
      *
      *     export function useExample() {
-     *       const result = useGetAddresses(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetAddresses({ params: { query } });
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetAddressesResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -71,19 +70,21 @@ export interface paths {
      *     | Hook | `usePostAddresses` |
      *     | Helper | `postAddresses` |
      *     | Input | `PostAddressesInput` |
+     *     | Response | `PostAddressesResponse` |
      *     | Options | `postAddressesMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostAddresses } from '@p4/api-sdk/react';
-     *     import type { PostAddressesInput, postAddresses } from '@p4/api-sdk/shared';
+     *     import type { PostAddressesInput, PostAddressesResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postAddresses>>;
-     *
-     *     export function useExample(input: PostAddressesInput) {
+     *     export function useExample() {
      *       const mutation = usePostAddresses();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostAddressesInput): Promise<PostAddressesResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -115,19 +116,21 @@ export interface paths {
      *     | Hook | `usePutAddressesId` |
      *     | Helper | `putAddressesId` |
      *     | Input | `PutAddressesIdInput` |
+     *     | Response | `PutAddressesIdResponse` |
      *     | Options | `putAddressesIdMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePutAddressesId } from '@p4/api-sdk/react';
-     *     import type { PutAddressesIdInput, putAddressesId } from '@p4/api-sdk/shared';
+     *     import type { PutAddressesIdInput, PutAddressesIdResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof putAddressesId>>;
-     *
-     *     export function useExample(input: PutAddressesIdInput) {
+     *     export function useExample() {
      *       const mutation = usePutAddressesId();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PutAddressesIdInput): Promise<PutAddressesIdResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -146,19 +149,21 @@ export interface paths {
      *     | Hook | `useDeleteAddressesId` |
      *     | Helper | `deleteAddressesId` |
      *     | Input | `DeleteAddressesIdInput` |
+     *     | Response | `DeleteAddressesIdResponse` |
      *     | Options | `deleteAddressesIdMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useDeleteAddressesId } from '@p4/api-sdk/react';
-     *     import type { DeleteAddressesIdInput, deleteAddressesId } from '@p4/api-sdk/shared';
+     *     import type { DeleteAddressesIdInput, DeleteAddressesIdResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof deleteAddressesId>>;
-     *
-     *     export function useExample(input: DeleteAddressesIdInput) {
+     *     export function useExample() {
      *       const mutation = useDeleteAddressesId();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: DeleteAddressesIdInput): Promise<DeleteAddressesIdResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -194,19 +199,21 @@ export interface paths {
      *     | Hook | `usePatchAddressesIdDefault` |
      *     | Helper | `patchAddressesIdDefault` |
      *     | Input | `PatchAddressesIdDefaultInput` |
+     *     | Response | `PatchAddressesIdDefaultResponse` |
      *     | Options | `patchAddressesIdDefaultMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePatchAddressesIdDefault } from '@p4/api-sdk/react';
-     *     import type { PatchAddressesIdDefaultInput, patchAddressesIdDefault } from '@p4/api-sdk/shared';
+     *     import type { PatchAddressesIdDefaultInput, PatchAddressesIdDefaultResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof patchAddressesIdDefault>>;
-     *
-     *     export function useExample(input: PatchAddressesIdDefaultInput) {
+     *     export function useExample() {
      *       const mutation = usePatchAddressesIdDefault();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PatchAddressesIdDefaultInput): Promise<PatchAddressesIdDefaultResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -233,39 +240,38 @@ export interface paths {
      *     | Hook | `useGetAdminAuditLogs` |
      *     | Helper | `getAdminAuditLogs` |
      *     | Input | `GetAdminAuditLogsInput` |
+     *     | Query | `GetAdminAuditLogsQuery` |
+     *     | Response | `GetAdminAuditLogsResponse` |
      *     | Options | `getAdminAuditLogsQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetAdminAuditLogs } from '@p4/api-sdk/react';
-     *     import type { GetAdminAuditLogsInput, getAdminAuditLogs } from '@p4/api-sdk/shared';
+     *     import type { GetAdminAuditLogsQuery, GetAdminAuditLogsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getAdminAuditLogs>>;
-     *     const input: GetAdminAuditLogsInput = {
-     *       "params": {
-     *         "query": {
-     *           "page": 1,
-     *           "pageSize": 10,
-     *           "sortBy": "createdAt",
-     *           "sortOrder": "desc",
-     *           "q": "áo",
-     *           "actorId": "11111111-1111-4111-8111-111111111111",
-     *           "action": "11111111-1111-4111-8111-111111111111",
-     *           "resourceType": "11111111-1111-4111-8111-111111111111",
-     *           "resourceId": "11111111-1111-4111-8111-111111111111",
-     *           "outcome": "failure",
-     *           "requestId": "11111111-1111-4111-8111-111111111111",
-     *           "createdFrom": "11111111-1111-4111-8111-111111111111",
-     *           "createdTo": "11111111-1111-4111-8111-111111111111"
-     *         }
-     *       }
+     *     const query: GetAdminAuditLogsQuery = {
+     *       page: 1,
+     *       pageSize: 10,
+     *       sortBy: 'createdAt',
+     *       sortOrder: 'asc',
+     *       q: 'áo',
+     *       actorId: '11111111-1111-4111-8111-111111111111',
+     *       action: 'string',
+     *       resourceType: 'string',
+     *       resourceId: '11111111-1111-4111-8111-111111111111',
+     *       outcome: 'failure',
+     *       requestId: '11111111-1111-4111-8111-111111111111',
+     *       createdFrom: '2026-01-31',
+     *       createdTo: '2026-01-31',
      *     };
      *
      *     export function useExample() {
-     *       const result = useGetAdminAuditLogs(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetAdminAuditLogs({ params: { query } });
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetAdminAuditLogsResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -298,27 +304,21 @@ export interface paths {
      *     | Hook | `useGetAdminAuditLogsId` |
      *     | Helper | `getAdminAuditLogsId` |
      *     | Input | `GetAdminAuditLogsIdInput` |
+     *     | Response | `GetAdminAuditLogsIdResponse` |
      *     | Options | `getAdminAuditLogsIdQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetAdminAuditLogsId } from '@p4/api-sdk/react';
-     *     import type { GetAdminAuditLogsIdInput, getAdminAuditLogsId } from '@p4/api-sdk/shared';
+     *     import type { GetAdminAuditLogsIdResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getAdminAuditLogsId>>;
-     *     const input: GetAdminAuditLogsIdInput = {
-     *       "params": {
-     *         "path": {
-     *           "id": "11111111-1111-4111-8111-111111111111"
-     *         }
-     *       }
-     *     };
+     *     export function useExample(id: string) {
+     *       const result = useGetAdminAuditLogsId({ params: { path: { id } } });
      *
-     *     export function useExample() {
-     *       const result = useGetAdminAuditLogsId(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetAdminAuditLogsIdResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -351,32 +351,31 @@ export interface paths {
      *     | Hook | `useGetAdminBanners` |
      *     | Helper | `getAdminBanners` |
      *     | Input | `GetAdminBannersInput` |
+     *     | Query | `GetAdminBannersQuery` |
+     *     | Response | `GetAdminBannersResponse` |
      *     | Options | `getAdminBannersQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetAdminBanners } from '@p4/api-sdk/react';
-     *     import type { GetAdminBannersInput, getAdminBanners } from '@p4/api-sdk/shared';
+     *     import type { GetAdminBannersQuery, GetAdminBannersResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getAdminBanners>>;
-     *     const input: GetAdminBannersInput = {
-     *       "params": {
-     *         "query": {
-     *           "page": 1,
-     *           "pageSize": 10,
-     *           "sortBy": "createdAt",
-     *           "sortOrder": "desc",
-     *           "q": "áo",
-     *           "active": "false"
-     *         }
-     *       }
+     *     const query: GetAdminBannersQuery = {
+     *       page: 1,
+     *       pageSize: 10,
+     *       sortBy: 'key',
+     *       sortOrder: 'asc',
+     *       q: 'áo',
+     *       active: 'false',
      *     };
      *
      *     export function useExample() {
-     *       const result = useGetAdminBanners(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetAdminBanners({ params: { query } });
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetAdminBannersResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -395,19 +394,21 @@ export interface paths {
      *     | Hook | `usePostAdminBanners` |
      *     | Helper | `postAdminBanners` |
      *     | Input | `PostAdminBannersInput` |
+     *     | Response | `PostAdminBannersResponse` |
      *     | Options | `postAdminBannersMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostAdminBanners } from '@p4/api-sdk/react';
-     *     import type { PostAdminBannersInput, postAdminBanners } from '@p4/api-sdk/shared';
+     *     import type { PostAdminBannersInput, PostAdminBannersResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postAdminBanners>>;
-     *
-     *     export function useExample(input: PostAdminBannersInput) {
+     *     export function useExample() {
      *       const mutation = usePostAdminBanners();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostAdminBannersInput): Promise<PostAdminBannersResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -438,27 +439,21 @@ export interface paths {
      *     | Hook | `useGetAdminBannersId` |
      *     | Helper | `getAdminBannersId` |
      *     | Input | `GetAdminBannersIdInput` |
+     *     | Response | `GetAdminBannersIdResponse` |
      *     | Options | `getAdminBannersIdQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetAdminBannersId } from '@p4/api-sdk/react';
-     *     import type { GetAdminBannersIdInput, getAdminBannersId } from '@p4/api-sdk/shared';
+     *     import type { GetAdminBannersIdResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getAdminBannersId>>;
-     *     const input: GetAdminBannersIdInput = {
-     *       "params": {
-     *         "path": {
-     *           "id": "11111111-1111-4111-8111-111111111111"
-     *         }
-     *       }
-     *     };
+     *     export function useExample(id: string) {
+     *       const result = useGetAdminBannersId({ params: { path: { id } } });
      *
-     *     export function useExample() {
-     *       const result = useGetAdminBannersId(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetAdminBannersIdResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -481,19 +476,21 @@ export interface paths {
      *     | Hook | `usePatchAdminBannersId` |
      *     | Helper | `patchAdminBannersId` |
      *     | Input | `PatchAdminBannersIdInput` |
+     *     | Response | `PatchAdminBannersIdResponse` |
      *     | Options | `patchAdminBannersIdMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePatchAdminBannersId } from '@p4/api-sdk/react';
-     *     import type { PatchAdminBannersIdInput, patchAdminBannersId } from '@p4/api-sdk/shared';
+     *     import type { PatchAdminBannersIdInput, PatchAdminBannersIdResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof patchAdminBannersId>>;
-     *
-     *     export function useExample(input: PatchAdminBannersIdInput) {
+     *     export function useExample() {
      *       const mutation = usePatchAdminBannersId();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PatchAdminBannersIdInput): Promise<PatchAdminBannersIdResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -520,32 +517,31 @@ export interface paths {
      *     | Hook | `useGetAdminCollections` |
      *     | Helper | `getAdminCollections` |
      *     | Input | `GetAdminCollectionsInput` |
+     *     | Query | `GetAdminCollectionsQuery` |
+     *     | Response | `GetAdminCollectionsResponse` |
      *     | Options | `getAdminCollectionsQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetAdminCollections } from '@p4/api-sdk/react';
-     *     import type { GetAdminCollectionsInput, getAdminCollections } from '@p4/api-sdk/shared';
+     *     import type { GetAdminCollectionsQuery, GetAdminCollectionsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getAdminCollections>>;
-     *     const input: GetAdminCollectionsInput = {
-     *       "params": {
-     *         "query": {
-     *           "page": 1,
-     *           "pageSize": 10,
-     *           "sortBy": "createdAt",
-     *           "sortOrder": "desc",
-     *           "q": "áo",
-     *           "active": "false"
-     *         }
-     *       }
+     *     const query: GetAdminCollectionsQuery = {
+     *       page: 1,
+     *       pageSize: 10,
+     *       sortBy: 'key',
+     *       sortOrder: 'asc',
+     *       q: 'áo',
+     *       active: 'false',
      *     };
      *
      *     export function useExample() {
-     *       const result = useGetAdminCollections(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetAdminCollections({ params: { query } });
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetAdminCollectionsResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -564,19 +560,21 @@ export interface paths {
      *     | Hook | `usePostAdminCollections` |
      *     | Helper | `postAdminCollections` |
      *     | Input | `PostAdminCollectionsInput` |
+     *     | Response | `PostAdminCollectionsResponse` |
      *     | Options | `postAdminCollectionsMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostAdminCollections } from '@p4/api-sdk/react';
-     *     import type { PostAdminCollectionsInput, postAdminCollections } from '@p4/api-sdk/shared';
+     *     import type { PostAdminCollectionsInput, PostAdminCollectionsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postAdminCollections>>;
-     *
-     *     export function useExample(input: PostAdminCollectionsInput) {
+     *     export function useExample() {
      *       const mutation = usePostAdminCollections();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostAdminCollectionsInput): Promise<PostAdminCollectionsResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -607,27 +605,21 @@ export interface paths {
      *     | Hook | `useGetAdminCollectionsId` |
      *     | Helper | `getAdminCollectionsId` |
      *     | Input | `GetAdminCollectionsIdInput` |
+     *     | Response | `GetAdminCollectionsIdResponse` |
      *     | Options | `getAdminCollectionsIdQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetAdminCollectionsId } from '@p4/api-sdk/react';
-     *     import type { GetAdminCollectionsIdInput, getAdminCollectionsId } from '@p4/api-sdk/shared';
+     *     import type { GetAdminCollectionsIdResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getAdminCollectionsId>>;
-     *     const input: GetAdminCollectionsIdInput = {
-     *       "params": {
-     *         "path": {
-     *           "id": "11111111-1111-4111-8111-111111111111"
-     *         }
-     *       }
-     *     };
+     *     export function useExample(id: string) {
+     *       const result = useGetAdminCollectionsId({ params: { path: { id } } });
      *
-     *     export function useExample() {
-     *       const result = useGetAdminCollectionsId(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetAdminCollectionsIdResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -650,19 +642,21 @@ export interface paths {
      *     | Hook | `usePatchAdminCollectionsId` |
      *     | Helper | `patchAdminCollectionsId` |
      *     | Input | `PatchAdminCollectionsIdInput` |
+     *     | Response | `PatchAdminCollectionsIdResponse` |
      *     | Options | `patchAdminCollectionsIdMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePatchAdminCollectionsId } from '@p4/api-sdk/react';
-     *     import type { PatchAdminCollectionsIdInput, patchAdminCollectionsId } from '@p4/api-sdk/shared';
+     *     import type { PatchAdminCollectionsIdInput, PatchAdminCollectionsIdResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof patchAdminCollectionsId>>;
-     *
-     *     export function useExample(input: PatchAdminCollectionsIdInput) {
+     *     export function useExample() {
      *       const mutation = usePatchAdminCollectionsId();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PatchAdminCollectionsIdInput): Promise<PatchAdminCollectionsIdResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -689,27 +683,21 @@ export interface paths {
      *     | Hook | `useGetAdminCouponsId` |
      *     | Helper | `getAdminCouponsId` |
      *     | Input | `GetAdminCouponsIdInput` |
+     *     | Response | `GetAdminCouponsIdResponse` |
      *     | Options | `getAdminCouponsIdQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetAdminCouponsId } from '@p4/api-sdk/react';
-     *     import type { GetAdminCouponsIdInput, getAdminCouponsId } from '@p4/api-sdk/shared';
+     *     import type { GetAdminCouponsIdResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getAdminCouponsId>>;
-     *     const input: GetAdminCouponsIdInput = {
-     *       "params": {
-     *         "path": {
-     *           "id": "11111111-1111-4111-8111-111111111111"
-     *         }
-     *       }
-     *     };
+     *     export function useExample(id: string) {
+     *       const result = useGetAdminCouponsId({ params: { path: { id } } });
      *
-     *     export function useExample() {
-     *       const result = useGetAdminCouponsId(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetAdminCouponsIdResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -742,34 +730,30 @@ export interface paths {
      *     | Hook | `useGetAdminCouponsIdRedemptions` |
      *     | Helper | `getAdminCouponsIdRedemptions` |
      *     | Input | `GetAdminCouponsIdRedemptionsInput` |
+     *     | Query | `GetAdminCouponsIdRedemptionsQuery` |
+     *     | Response | `GetAdminCouponsIdRedemptionsResponse` |
      *     | Options | `getAdminCouponsIdRedemptionsQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetAdminCouponsIdRedemptions } from '@p4/api-sdk/react';
-     *     import type { GetAdminCouponsIdRedemptionsInput, getAdminCouponsIdRedemptions } from '@p4/api-sdk/shared';
+     *     import type { GetAdminCouponsIdRedemptionsQuery, GetAdminCouponsIdRedemptionsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getAdminCouponsIdRedemptions>>;
-     *     const input: GetAdminCouponsIdRedemptionsInput = {
-     *       "params": {
-     *         "path": {
-     *           "id": "11111111-1111-4111-8111-111111111111"
-     *         },
-     *         "query": {
-     *           "page": 1,
-     *           "pageSize": 10,
-     *           "sortBy": "createdAt",
-     *           "sortOrder": "desc",
-     *           "q": "áo"
-     *         }
-     *       }
+     *     const query: GetAdminCouponsIdRedemptionsQuery = {
+     *       page: 1,
+     *       pageSize: 10,
+     *       sortBy: 'createdAt',
+     *       sortOrder: 'asc',
+     *       q: 'áo',
      *     };
      *
-     *     export function useExample() {
-     *       const result = useGetAdminCouponsIdRedemptions(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *     export function useExample(id: string) {
+     *       const result = useGetAdminCouponsIdRedemptions({ params: { path: { id }, query } });
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetAdminCouponsIdRedemptionsResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -802,31 +786,30 @@ export interface paths {
      *     | Hook | `useGetAdminCustomers` |
      *     | Helper | `getAdminCustomers` |
      *     | Input | `GetAdminCustomersInput` |
+     *     | Query | `GetAdminCustomersQuery` |
+     *     | Response | `GetAdminCustomersResponse` |
      *     | Options | `getAdminCustomersQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetAdminCustomers } from '@p4/api-sdk/react';
-     *     import type { GetAdminCustomersInput, getAdminCustomers } from '@p4/api-sdk/shared';
+     *     import type { GetAdminCustomersQuery, GetAdminCustomersResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getAdminCustomers>>;
-     *     const input: GetAdminCustomersInput = {
-     *       "params": {
-     *         "query": {
-     *           "page": 1,
-     *           "pageSize": 10,
-     *           "sortBy": "createdAt",
-     *           "sortOrder": "desc",
-     *           "q": "áo"
-     *         }
-     *       }
+     *     const query: GetAdminCustomersQuery = {
+     *       page: 1,
+     *       pageSize: 10,
+     *       sortBy: 'email',
+     *       sortOrder: 'asc',
+     *       q: 'áo',
      *     };
      *
      *     export function useExample() {
-     *       const result = useGetAdminCustomers(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetAdminCustomers({ params: { query } });
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetAdminCustomersResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -865,19 +848,21 @@ export interface paths {
      *     | Hook | `usePatchAdminCustomersIdStatus` |
      *     | Helper | `patchAdminCustomersIdStatus` |
      *     | Input | `PatchAdminCustomersIdStatusInput` |
+     *     | Response | `PatchAdminCustomersIdStatusResponse` |
      *     | Options | `patchAdminCustomersIdStatusMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePatchAdminCustomersIdStatus } from '@p4/api-sdk/react';
-     *     import type { PatchAdminCustomersIdStatusInput, patchAdminCustomersIdStatus } from '@p4/api-sdk/shared';
+     *     import type { PatchAdminCustomersIdStatusInput, PatchAdminCustomersIdStatusResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof patchAdminCustomersIdStatus>>;
-     *
-     *     export function useExample(input: PatchAdminCustomersIdStatusInput) {
+     *     export function useExample() {
      *       const mutation = usePatchAdminCustomersIdStatus();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PatchAdminCustomersIdStatusInput): Promise<PatchAdminCustomersIdStatusResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -904,33 +889,32 @@ export interface paths {
      *     | Hook | `useGetAdminExchanges` |
      *     | Helper | `getAdminExchanges` |
      *     | Input | `GetAdminExchangesInput` |
+     *     | Query | `GetAdminExchangesQuery` |
+     *     | Response | `GetAdminExchangesResponse` |
      *     | Options | `getAdminExchangesQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetAdminExchanges } from '@p4/api-sdk/react';
-     *     import type { GetAdminExchangesInput, getAdminExchanges } from '@p4/api-sdk/shared';
+     *     import type { GetAdminExchangesQuery, GetAdminExchangesResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getAdminExchanges>>;
-     *     const input: GetAdminExchangesInput = {
-     *       "params": {
-     *         "query": {
-     *           "page": 1,
-     *           "pageSize": 10,
-     *           "sortBy": "createdAt",
-     *           "sortOrder": "desc",
-     *           "q": "áo",
-     *           "status": "approved",
-     *           "orderId": "11111111-1111-4111-8111-111111111111"
-     *         }
-     *       }
+     *     const query: GetAdminExchangesQuery = {
+     *       page: 1,
+     *       pageSize: 10,
+     *       sortBy: 'createdAt',
+     *       sortOrder: 'asc',
+     *       q: 'áo',
+     *       status: 'approved',
+     *       orderId: '11111111-1111-4111-8111-111111111111',
      *     };
      *
      *     export function useExample() {
-     *       const result = useGetAdminExchanges(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetAdminExchanges({ params: { query } });
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetAdminExchangesResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -965,19 +949,21 @@ export interface paths {
      *     | Hook | `usePostAdminExports` |
      *     | Helper | `postAdminExports` |
      *     | Input | `PostAdminExportsInput` |
+     *     | Response | `PostAdminExportsResponse` |
      *     | Options | `postAdminExportsMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostAdminExports } from '@p4/api-sdk/react';
-     *     import type { PostAdminExportsInput, postAdminExports } from '@p4/api-sdk/shared';
+     *     import type { PostAdminExportsInput, PostAdminExportsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postAdminExports>>;
-     *
-     *     export function useExample(input: PostAdminExportsInput) {
+     *     export function useExample() {
      *       const mutation = usePostAdminExports();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostAdminExportsInput): Promise<PostAdminExportsResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -1008,21 +994,21 @@ export interface paths {
      *     | Hook | `useGetAdminHomeLayout` |
      *     | Helper | `getAdminHomeLayout` |
      *     | Input | `GetAdminHomeLayoutInput` |
+     *     | Response | `GetAdminHomeLayoutResponse` |
      *     | Options | `getAdminHomeLayoutQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetAdminHomeLayout } from '@p4/api-sdk/react';
-     *     import type { GetAdminHomeLayoutInput, getAdminHomeLayout } from '@p4/api-sdk/shared';
-     *
-     *     type Response = Awaited<ReturnType<typeof getAdminHomeLayout>>;
-     *     const input: GetAdminHomeLayoutInput = {};
+     *     import type { GetAdminHomeLayoutResponse } from '@p4/api-sdk/shared';
      *
      *     export function useExample() {
-     *       const result = useGetAdminHomeLayout(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetAdminHomeLayout();
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetAdminHomeLayoutResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -1045,19 +1031,21 @@ export interface paths {
      *     | Hook | `usePatchAdminHomeLayout` |
      *     | Helper | `patchAdminHomeLayout` |
      *     | Input | `PatchAdminHomeLayoutInput` |
+     *     | Response | `PatchAdminHomeLayoutResponse` |
      *     | Options | `patchAdminHomeLayoutMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePatchAdminHomeLayout } from '@p4/api-sdk/react';
-     *     import type { PatchAdminHomeLayoutInput, patchAdminHomeLayout } from '@p4/api-sdk/shared';
+     *     import type { PatchAdminHomeLayoutInput, PatchAdminHomeLayoutResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof patchAdminHomeLayout>>;
-     *
-     *     export function useExample(input: PatchAdminHomeLayoutInput) {
+     *     export function useExample() {
      *       const mutation = usePatchAdminHomeLayout();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PatchAdminHomeLayoutInput): Promise<PatchAdminHomeLayoutResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -1084,27 +1072,21 @@ export interface paths {
      *     | Hook | `useGetAdminImportTemplatesResource` |
      *     | Helper | `getAdminImportTemplatesResource` |
      *     | Input | `GetAdminImportTemplatesResourceInput` |
+     *     | Response | `GetAdminImportTemplatesResourceResponse` |
      *     | Options | `getAdminImportTemplatesResourceQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetAdminImportTemplatesResource } from '@p4/api-sdk/react';
-     *     import type { GetAdminImportTemplatesResourceInput, getAdminImportTemplatesResource } from '@p4/api-sdk/shared';
+     *     import type { GetAdminImportTemplatesResourceResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getAdminImportTemplatesResource>>;
-     *     const input: GetAdminImportTemplatesResourceInput = {
-     *       "params": {
-     *         "path": {
-     *           "resource": "11111111-1111-4111-8111-111111111111"
-     *         }
-     *       }
-     *     };
+     *     export function useExample(resource: string) {
+     *       const result = useGetAdminImportTemplatesResource({ params: { path: { resource } } });
      *
-     *     export function useExample() {
-     *       const result = useGetAdminImportTemplatesResource(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetAdminImportTemplatesResourceResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -1141,19 +1123,21 @@ export interface paths {
      *     | Hook | `usePostAdminImportsResource` |
      *     | Helper | `postAdminImportsResource` |
      *     | Input | `PostAdminImportsResourceInput` |
+     *     | Response | `PostAdminImportsResourceResponse` |
      *     | Options | `postAdminImportsResourceMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostAdminImportsResource } from '@p4/api-sdk/react';
-     *     import type { PostAdminImportsResourceInput, postAdminImportsResource } from '@p4/api-sdk/shared';
+     *     import type { PostAdminImportsResourceInput, PostAdminImportsResourceResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postAdminImportsResource>>;
-     *
-     *     export function useExample(input: PostAdminImportsResourceInput) {
+     *     export function useExample() {
      *       const mutation = usePostAdminImportsResource();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostAdminImportsResourceInput): Promise<PostAdminImportsResourceResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -1184,33 +1168,32 @@ export interface paths {
      *     | Hook | `useGetAdminInventory` |
      *     | Helper | `getAdminInventory` |
      *     | Input | `GetAdminInventoryInput` |
+     *     | Query | `GetAdminInventoryQuery` |
+     *     | Response | `GetAdminInventoryResponse` |
      *     | Options | `getAdminInventoryQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetAdminInventory } from '@p4/api-sdk/react';
-     *     import type { GetAdminInventoryInput, getAdminInventory } from '@p4/api-sdk/shared';
+     *     import type { GetAdminInventoryQuery, GetAdminInventoryResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getAdminInventory>>;
-     *     const input: GetAdminInventoryInput = {
-     *       "params": {
-     *         "query": {
-     *           "page": 1,
-     *           "pageSize": 10,
-     *           "sortBy": "sku",
-     *           "sortOrder": "asc",
-     *           "q": "áo",
-     *           "productId": "11111111-1111-4111-8111-111111111111",
-     *           "status": "active"
-     *         }
-     *       }
+     *     const query: GetAdminInventoryQuery = {
+     *       page: 1,
+     *       pageSize: 10,
+     *       sortBy: 'sku',
+     *       sortOrder: 'asc',
+     *       q: 'áo',
+     *       productId: '11111111-1111-4111-8111-111111111111',
+     *       status: 'active',
      *     };
      *
      *     export function useExample() {
-     *       const result = useGetAdminInventory(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetAdminInventory({ params: { query } });
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetAdminInventoryResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -1245,19 +1228,21 @@ export interface paths {
      *     | Hook | `usePostAdminInventoryAdjustments` |
      *     | Helper | `postAdminInventoryAdjustments` |
      *     | Input | `PostAdminInventoryAdjustmentsInput` |
+     *     | Response | `PostAdminInventoryAdjustmentsResponse` |
      *     | Options | `postAdminInventoryAdjustmentsMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostAdminInventoryAdjustments } from '@p4/api-sdk/react';
-     *     import type { PostAdminInventoryAdjustmentsInput, postAdminInventoryAdjustments } from '@p4/api-sdk/shared';
+     *     import type { PostAdminInventoryAdjustmentsInput, PostAdminInventoryAdjustmentsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postAdminInventoryAdjustments>>;
-     *
-     *     export function useExample(input: PostAdminInventoryAdjustmentsInput) {
+     *     export function useExample() {
      *       const mutation = usePostAdminInventoryAdjustments();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostAdminInventoryAdjustmentsInput): Promise<PostAdminInventoryAdjustmentsResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -1288,35 +1273,34 @@ export interface paths {
      *     | Hook | `useGetAdminInventoryMovements` |
      *     | Helper | `getAdminInventoryMovements` |
      *     | Input | `GetAdminInventoryMovementsInput` |
+     *     | Query | `GetAdminInventoryMovementsQuery` |
+     *     | Response | `GetAdminInventoryMovementsResponse` |
      *     | Options | `getAdminInventoryMovementsQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetAdminInventoryMovements } from '@p4/api-sdk/react';
-     *     import type { GetAdminInventoryMovementsInput, getAdminInventoryMovements } from '@p4/api-sdk/shared';
+     *     import type { GetAdminInventoryMovementsQuery, GetAdminInventoryMovementsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getAdminInventoryMovements>>;
-     *     const input: GetAdminInventoryMovementsInput = {
-     *       "params": {
-     *         "query": {
-     *           "page": 1,
-     *           "pageSize": 10,
-     *           "sortBy": "createdAt",
-     *           "sortOrder": "desc",
-     *           "q": "áo",
-     *           "variantId": "11111111-1111-4111-8111-111111111111",
-     *           "kind": "adjust",
-     *           "createdFrom": "11111111-1111-4111-8111-111111111111",
-     *           "createdTo": "11111111-1111-4111-8111-111111111111"
-     *         }
-     *       }
+     *     const query: GetAdminInventoryMovementsQuery = {
+     *       page: 1,
+     *       pageSize: 10,
+     *       sortBy: 'createdAt',
+     *       sortOrder: 'asc',
+     *       q: 'áo',
+     *       variantId: '11111111-1111-4111-8111-111111111111',
+     *       kind: 'adjust',
+     *       createdFrom: '2026-01-31',
+     *       createdTo: '2026-01-31',
      *     };
      *
      *     export function useExample() {
-     *       const result = useGetAdminInventoryMovements(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetAdminInventoryMovements({ params: { query } });
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetAdminInventoryMovementsResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -1351,19 +1335,21 @@ export interface paths {
      *     | Hook | `usePostAdminInventoryReceipts` |
      *     | Helper | `postAdminInventoryReceipts` |
      *     | Input | `PostAdminInventoryReceiptsInput` |
+     *     | Response | `PostAdminInventoryReceiptsResponse` |
      *     | Options | `postAdminInventoryReceiptsMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostAdminInventoryReceipts } from '@p4/api-sdk/react';
-     *     import type { PostAdminInventoryReceiptsInput, postAdminInventoryReceipts } from '@p4/api-sdk/shared';
+     *     import type { PostAdminInventoryReceiptsInput, PostAdminInventoryReceiptsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postAdminInventoryReceipts>>;
-     *
-     *     export function useExample(input: PostAdminInventoryReceiptsInput) {
+     *     export function useExample() {
      *       const mutation = usePostAdminInventoryReceipts();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostAdminInventoryReceiptsInput): Promise<PostAdminInventoryReceiptsResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -1394,21 +1380,21 @@ export interface paths {
      *     | Hook | `useGetAdminInventoryReconciliation` |
      *     | Helper | `getAdminInventoryReconciliation` |
      *     | Input | `GetAdminInventoryReconciliationInput` |
+     *     | Response | `GetAdminInventoryReconciliationResponse` |
      *     | Options | `getAdminInventoryReconciliationQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetAdminInventoryReconciliation } from '@p4/api-sdk/react';
-     *     import type { GetAdminInventoryReconciliationInput, getAdminInventoryReconciliation } from '@p4/api-sdk/shared';
-     *
-     *     type Response = Awaited<ReturnType<typeof getAdminInventoryReconciliation>>;
-     *     const input: GetAdminInventoryReconciliationInput = {};
+     *     import type { GetAdminInventoryReconciliationResponse } from '@p4/api-sdk/shared';
      *
      *     export function useExample() {
-     *       const result = useGetAdminInventoryReconciliation(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetAdminInventoryReconciliation();
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetAdminInventoryReconciliationResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -1441,32 +1427,31 @@ export interface paths {
      *     | Hook | `useGetAdminJobs` |
      *     | Helper | `getAdminJobs` |
      *     | Input | `GetAdminJobsInput` |
+     *     | Query | `GetAdminJobsQuery` |
+     *     | Response | `GetAdminJobsResponse` |
      *     | Options | `getAdminJobsQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetAdminJobs } from '@p4/api-sdk/react';
-     *     import type { GetAdminJobsInput, getAdminJobs } from '@p4/api-sdk/shared';
+     *     import type { GetAdminJobsQuery, GetAdminJobsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getAdminJobs>>;
-     *     const input: GetAdminJobsInput = {
-     *       "params": {
-     *         "query": {
-     *           "page": 1,
-     *           "pageSize": 10,
-     *           "sortBy": "createdAt",
-     *           "sortOrder": "desc",
-     *           "q": "áo",
-     *           "status": "dead_letter"
-     *         }
-     *       }
+     *     const query: GetAdminJobsQuery = {
+     *       page: 1,
+     *       pageSize: 10,
+     *       sortBy: 'createdAt',
+     *       sortOrder: 'asc',
+     *       q: 'áo',
+     *       status: 'dead_letter',
      *     };
      *
      *     export function useExample() {
-     *       const result = useGetAdminJobs(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetAdminJobs({ params: { query } });
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetAdminJobsResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -1499,27 +1484,21 @@ export interface paths {
      *     | Hook | `useGetAdminJobsId` |
      *     | Helper | `getAdminJobsId` |
      *     | Input | `GetAdminJobsIdInput` |
+     *     | Response | `GetAdminJobsIdResponse` |
      *     | Options | `getAdminJobsIdQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetAdminJobsId } from '@p4/api-sdk/react';
-     *     import type { GetAdminJobsIdInput, getAdminJobsId } from '@p4/api-sdk/shared';
+     *     import type { GetAdminJobsIdResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getAdminJobsId>>;
-     *     const input: GetAdminJobsIdInput = {
-     *       "params": {
-     *         "path": {
-     *           "id": "11111111-1111-4111-8111-111111111111"
-     *         }
-     *       }
-     *     };
+     *     export function useExample(id: string) {
+     *       const result = useGetAdminJobsId({ params: { path: { id } } });
      *
-     *     export function useExample() {
-     *       const result = useGetAdminJobsId(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetAdminJobsIdResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -1554,19 +1533,21 @@ export interface paths {
      *     | Hook | `usePostAdminJobsIdRetry` |
      *     | Helper | `postAdminJobsIdRetry` |
      *     | Input | `PostAdminJobsIdRetryInput` |
+     *     | Response | `PostAdminJobsIdRetryResponse` |
      *     | Options | `postAdminJobsIdRetryMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostAdminJobsIdRetry } from '@p4/api-sdk/react';
-     *     import type { PostAdminJobsIdRetryInput, postAdminJobsIdRetry } from '@p4/api-sdk/shared';
+     *     import type { PostAdminJobsIdRetryInput, PostAdminJobsIdRetryResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postAdminJobsIdRetry>>;
-     *
-     *     export function useExample(input: PostAdminJobsIdRetryInput) {
+     *     export function useExample() {
      *       const mutation = usePostAdminJobsIdRetry();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostAdminJobsIdRetryInput): Promise<PostAdminJobsIdRetryResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -1597,27 +1578,21 @@ export interface paths {
      *     | Hook | `useGetAdminNavigationPlacement` |
      *     | Helper | `getAdminNavigationPlacement` |
      *     | Input | `GetAdminNavigationPlacementInput` |
+     *     | Response | `GetAdminNavigationPlacementResponse` |
      *     | Options | `getAdminNavigationPlacementQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetAdminNavigationPlacement } from '@p4/api-sdk/react';
-     *     import type { GetAdminNavigationPlacementInput, getAdminNavigationPlacement } from '@p4/api-sdk/shared';
+     *     import type { GetAdminNavigationPlacementResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getAdminNavigationPlacement>>;
-     *     const input: GetAdminNavigationPlacementInput = {
-     *       "params": {
-     *         "path": {
-     *           "placement": "11111111-1111-4111-8111-111111111111"
-     *         }
-     *       }
-     *     };
+     *     export function useExample(placement: string) {
+     *       const result = useGetAdminNavigationPlacement({ params: { path: { placement } } });
      *
-     *     export function useExample() {
-     *       const result = useGetAdminNavigationPlacement(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetAdminNavigationPlacementResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -1640,19 +1615,21 @@ export interface paths {
      *     | Hook | `usePatchAdminNavigationPlacement` |
      *     | Helper | `patchAdminNavigationPlacement` |
      *     | Input | `PatchAdminNavigationPlacementInput` |
+     *     | Response | `PatchAdminNavigationPlacementResponse` |
      *     | Options | `patchAdminNavigationPlacementMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePatchAdminNavigationPlacement } from '@p4/api-sdk/react';
-     *     import type { PatchAdminNavigationPlacementInput, patchAdminNavigationPlacement } from '@p4/api-sdk/shared';
+     *     import type { PatchAdminNavigationPlacementInput, PatchAdminNavigationPlacementResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof patchAdminNavigationPlacement>>;
-     *
-     *     export function useExample(input: PatchAdminNavigationPlacementInput) {
+     *     export function useExample() {
      *       const mutation = usePatchAdminNavigationPlacement();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PatchAdminNavigationPlacementInput): Promise<PatchAdminNavigationPlacementResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -1679,33 +1656,32 @@ export interface paths {
      *     | Hook | `useGetAdminNotificationTemplates` |
      *     | Helper | `getAdminNotificationTemplates` |
      *     | Input | `GetAdminNotificationTemplatesInput` |
+     *     | Query | `GetAdminNotificationTemplatesQuery` |
+     *     | Response | `GetAdminNotificationTemplatesResponse` |
      *     | Options | `getAdminNotificationTemplatesQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetAdminNotificationTemplates } from '@p4/api-sdk/react';
-     *     import type { GetAdminNotificationTemplatesInput, getAdminNotificationTemplates } from '@p4/api-sdk/shared';
+     *     import type { GetAdminNotificationTemplatesQuery, GetAdminNotificationTemplatesResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getAdminNotificationTemplates>>;
-     *     const input: GetAdminNotificationTemplatesInput = {
-     *       "params": {
-     *         "query": {
-     *           "page": 1,
-     *           "pageSize": 10,
-     *           "sortBy": "type",
-     *           "sortOrder": "asc",
-     *           "q": "áo",
-     *           "locale": "en",
-     *           "type": "11111111-1111-4111-8111-111111111111"
-     *         }
-     *       }
+     *     const query: GetAdminNotificationTemplatesQuery = {
+     *       page: 1,
+     *       pageSize: 10,
+     *       sortBy: 'type',
+     *       sortOrder: 'asc',
+     *       q: 'áo',
+     *       locale: 'en',
+     *       type: 'string',
      *     };
      *
      *     export function useExample() {
-     *       const result = useGetAdminNotificationTemplates(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetAdminNotificationTemplates({ params: { query } });
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetAdminNotificationTemplatesResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -1723,19 +1699,21 @@ export interface paths {
      *     | Hook | `usePutAdminNotificationTemplates` |
      *     | Helper | `putAdminNotificationTemplates` |
      *     | Input | `PutAdminNotificationTemplatesInput` |
+     *     | Response | `PutAdminNotificationTemplatesResponse` |
      *     | Options | `putAdminNotificationTemplatesMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePutAdminNotificationTemplates } from '@p4/api-sdk/react';
-     *     import type { PutAdminNotificationTemplatesInput, putAdminNotificationTemplates } from '@p4/api-sdk/shared';
+     *     import type { PutAdminNotificationTemplatesInput, PutAdminNotificationTemplatesResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof putAdminNotificationTemplates>>;
-     *
-     *     export function useExample(input: PutAdminNotificationTemplatesInput) {
+     *     export function useExample() {
      *       const mutation = usePutAdminNotificationTemplates();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PutAdminNotificationTemplatesInput): Promise<PutAdminNotificationTemplatesResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -1769,19 +1747,21 @@ export interface paths {
      *     | Hook | `usePostAdminOperationsInventoryReconciliation` |
      *     | Helper | `postAdminOperationsInventoryReconciliation` |
      *     | Input | `PostAdminOperationsInventoryReconciliationInput` |
+     *     | Response | `PostAdminOperationsInventoryReconciliationResponse` |
      *     | Options | `postAdminOperationsInventoryReconciliationMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostAdminOperationsInventoryReconciliation } from '@p4/api-sdk/react';
-     *     import type { PostAdminOperationsInventoryReconciliationInput, postAdminOperationsInventoryReconciliation } from '@p4/api-sdk/shared';
+     *     import type { PostAdminOperationsInventoryReconciliationInput, PostAdminOperationsInventoryReconciliationResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postAdminOperationsInventoryReconciliation>>;
-     *
-     *     export function useExample(input: PostAdminOperationsInventoryReconciliationInput) {
+     *     export function useExample() {
      *       const mutation = usePostAdminOperationsInventoryReconciliation();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostAdminOperationsInventoryReconciliationInput): Promise<PostAdminOperationsInventoryReconciliationResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -1812,33 +1792,32 @@ export interface paths {
      *     | Hook | `useGetAdminPages` |
      *     | Helper | `getAdminPages` |
      *     | Input | `GetAdminPagesInput` |
+     *     | Query | `GetAdminPagesQuery` |
+     *     | Response | `GetAdminPagesResponse` |
      *     | Options | `getAdminPagesQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetAdminPages } from '@p4/api-sdk/react';
-     *     import type { GetAdminPagesInput, getAdminPages } from '@p4/api-sdk/shared';
+     *     import type { GetAdminPagesQuery, GetAdminPagesResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getAdminPages>>;
-     *     const input: GetAdminPagesInput = {
-     *       "params": {
-     *         "query": {
-     *           "page": 1,
-     *           "pageSize": 10,
-     *           "sortBy": "createdAt",
-     *           "sortOrder": "desc",
-     *           "q": "áo",
-     *           "taxonomyId": "11111111-1111-4111-8111-111111111111",
-     *           "status": "archived"
-     *         }
-     *       }
+     *     const query: GetAdminPagesQuery = {
+     *       page: 1,
+     *       pageSize: 10,
+     *       sortBy: 'title',
+     *       sortOrder: 'asc',
+     *       q: 'áo',
+     *       taxonomyId: '11111111-1111-4111-8111-111111111111',
+     *       status: 'archived',
      *     };
      *
      *     export function useExample() {
-     *       const result = useGetAdminPages(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetAdminPages({ params: { query } });
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetAdminPagesResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -1857,19 +1836,21 @@ export interface paths {
      *     | Hook | `usePostAdminPages` |
      *     | Helper | `postAdminPages` |
      *     | Input | `PostAdminPagesInput` |
+     *     | Response | `PostAdminPagesResponse` |
      *     | Options | `postAdminPagesMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostAdminPages } from '@p4/api-sdk/react';
-     *     import type { PostAdminPagesInput, postAdminPages } from '@p4/api-sdk/shared';
+     *     import type { PostAdminPagesInput, PostAdminPagesResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postAdminPages>>;
-     *
-     *     export function useExample(input: PostAdminPagesInput) {
+     *     export function useExample() {
      *       const mutation = usePostAdminPages();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostAdminPagesInput): Promise<PostAdminPagesResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -1900,27 +1881,21 @@ export interface paths {
      *     | Hook | `useGetAdminPagesId` |
      *     | Helper | `getAdminPagesId` |
      *     | Input | `GetAdminPagesIdInput` |
+     *     | Response | `GetAdminPagesIdResponse` |
      *     | Options | `getAdminPagesIdQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetAdminPagesId } from '@p4/api-sdk/react';
-     *     import type { GetAdminPagesIdInput, getAdminPagesId } from '@p4/api-sdk/shared';
+     *     import type { GetAdminPagesIdResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getAdminPagesId>>;
-     *     const input: GetAdminPagesIdInput = {
-     *       "params": {
-     *         "path": {
-     *           "id": "11111111-1111-4111-8111-111111111111"
-     *         }
-     *       }
-     *     };
+     *     export function useExample(id: string) {
+     *       const result = useGetAdminPagesId({ params: { path: { id } } });
      *
-     *     export function useExample() {
-     *       const result = useGetAdminPagesId(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetAdminPagesIdResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -1945,19 +1920,21 @@ export interface paths {
      *     | Hook | `usePatchAdminPagesId` |
      *     | Helper | `patchAdminPagesId` |
      *     | Input | `PatchAdminPagesIdInput` |
+     *     | Response | `PatchAdminPagesIdResponse` |
      *     | Options | `patchAdminPagesIdMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePatchAdminPagesId } from '@p4/api-sdk/react';
-     *     import type { PatchAdminPagesIdInput, patchAdminPagesId } from '@p4/api-sdk/shared';
+     *     import type { PatchAdminPagesIdInput, PatchAdminPagesIdResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof patchAdminPagesId>>;
-     *
-     *     export function useExample(input: PatchAdminPagesIdInput) {
+     *     export function useExample() {
      *       const mutation = usePatchAdminPagesId();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PatchAdminPagesIdInput): Promise<PatchAdminPagesIdResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -1986,19 +1963,21 @@ export interface paths {
      *     | Hook | `usePostAdminPagesIdArchive` |
      *     | Helper | `postAdminPagesIdArchive` |
      *     | Input | `PostAdminPagesIdArchiveInput` |
+     *     | Response | `PostAdminPagesIdArchiveResponse` |
      *     | Options | `postAdminPagesIdArchiveMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostAdminPagesIdArchive } from '@p4/api-sdk/react';
-     *     import type { PostAdminPagesIdArchiveInput, postAdminPagesIdArchive } from '@p4/api-sdk/shared';
+     *     import type { PostAdminPagesIdArchiveInput, PostAdminPagesIdArchiveResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postAdminPagesIdArchive>>;
-     *
-     *     export function useExample(input: PostAdminPagesIdArchiveInput) {
+     *     export function useExample() {
      *       const mutation = usePostAdminPagesIdArchive();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostAdminPagesIdArchiveInput): Promise<PostAdminPagesIdArchiveResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -2033,19 +2012,21 @@ export interface paths {
      *     | Hook | `usePostAdminPagesIdPublish` |
      *     | Helper | `postAdminPagesIdPublish` |
      *     | Input | `PostAdminPagesIdPublishInput` |
+     *     | Response | `PostAdminPagesIdPublishResponse` |
      *     | Options | `postAdminPagesIdPublishMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostAdminPagesIdPublish } from '@p4/api-sdk/react';
-     *     import type { PostAdminPagesIdPublishInput, postAdminPagesIdPublish } from '@p4/api-sdk/shared';
+     *     import type { PostAdminPagesIdPublishInput, PostAdminPagesIdPublishResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postAdminPagesIdPublish>>;
-     *
-     *     export function useExample(input: PostAdminPagesIdPublishInput) {
+     *     export function useExample() {
      *       const mutation = usePostAdminPagesIdPublish();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostAdminPagesIdPublishInput): Promise<PostAdminPagesIdPublishResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -2076,34 +2057,30 @@ export interface paths {
      *     | Hook | `useGetAdminPagesIdRevisions` |
      *     | Helper | `getAdminPagesIdRevisions` |
      *     | Input | `GetAdminPagesIdRevisionsInput` |
+     *     | Query | `GetAdminPagesIdRevisionsQuery` |
+     *     | Response | `GetAdminPagesIdRevisionsResponse` |
      *     | Options | `getAdminPagesIdRevisionsQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetAdminPagesIdRevisions } from '@p4/api-sdk/react';
-     *     import type { GetAdminPagesIdRevisionsInput, getAdminPagesIdRevisions } from '@p4/api-sdk/shared';
+     *     import type { GetAdminPagesIdRevisionsQuery, GetAdminPagesIdRevisionsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getAdminPagesIdRevisions>>;
-     *     const input: GetAdminPagesIdRevisionsInput = {
-     *       "params": {
-     *         "path": {
-     *           "id": "11111111-1111-4111-8111-111111111111"
-     *         },
-     *         "query": {
-     *           "page": 1,
-     *           "pageSize": 10,
-     *           "sortBy": "version",
-     *           "sortOrder": "desc",
-     *           "q": "áo"
-     *         }
-     *       }
+     *     const query: GetAdminPagesIdRevisionsQuery = {
+     *       page: 1,
+     *       pageSize: 10,
+     *       sortBy: 'version',
+     *       sortOrder: 'asc',
+     *       q: 'áo',
      *     };
      *
-     *     export function useExample() {
-     *       const result = useGetAdminPagesIdRevisions(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *     export function useExample(id: string) {
+     *       const result = useGetAdminPagesIdRevisions({ params: { path: { id }, query } });
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetAdminPagesIdRevisionsResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -2138,19 +2115,21 @@ export interface paths {
      *     | Hook | `usePostAdminPaymentsIdCodCollection` |
      *     | Helper | `postAdminPaymentsIdCodCollection` |
      *     | Input | `PostAdminPaymentsIdCodCollectionInput` |
+     *     | Response | `PostAdminPaymentsIdCodCollectionResponse` |
      *     | Options | `postAdminPaymentsIdCodCollectionMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostAdminPaymentsIdCodCollection } from '@p4/api-sdk/react';
-     *     import type { PostAdminPaymentsIdCodCollectionInput, postAdminPaymentsIdCodCollection } from '@p4/api-sdk/shared';
+     *     import type { PostAdminPaymentsIdCodCollectionInput, PostAdminPaymentsIdCodCollectionResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postAdminPaymentsIdCodCollection>>;
-     *
-     *     export function useExample(input: PostAdminPaymentsIdCodCollectionInput) {
+     *     export function useExample() {
      *       const mutation = usePostAdminPaymentsIdCodCollection();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostAdminPaymentsIdCodCollectionInput): Promise<PostAdminPaymentsIdCodCollectionResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -2183,19 +2162,21 @@ export interface paths {
      *     | Hook | `usePostAdminPaymentsIdReconcile` |
      *     | Helper | `postAdminPaymentsIdReconcile` |
      *     | Input | `PostAdminPaymentsIdReconcileInput` |
+     *     | Response | `PostAdminPaymentsIdReconcileResponse` |
      *     | Options | `postAdminPaymentsIdReconcileMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostAdminPaymentsIdReconcile } from '@p4/api-sdk/react';
-     *     import type { PostAdminPaymentsIdReconcileInput, postAdminPaymentsIdReconcile } from '@p4/api-sdk/shared';
+     *     import type { PostAdminPaymentsIdReconcileInput, PostAdminPaymentsIdReconcileResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postAdminPaymentsIdReconcile>>;
-     *
-     *     export function useExample(input: PostAdminPaymentsIdReconcileInput) {
+     *     export function useExample() {
      *       const mutation = usePostAdminPaymentsIdReconcile();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostAdminPaymentsIdReconcileInput): Promise<PostAdminPaymentsIdReconcileResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -2228,19 +2209,21 @@ export interface paths {
      *     | Hook | `usePostAdminPostCategories` |
      *     | Helper | `postAdminPostCategories` |
      *     | Input | `PostAdminPostCategoriesInput` |
+     *     | Response | `PostAdminPostCategoriesResponse` |
      *     | Options | `postAdminPostCategoriesMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostAdminPostCategories } from '@p4/api-sdk/react';
-     *     import type { PostAdminPostCategoriesInput, postAdminPostCategories } from '@p4/api-sdk/shared';
+     *     import type { PostAdminPostCategoriesInput, PostAdminPostCategoriesResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postAdminPostCategories>>;
-     *
-     *     export function useExample(input: PostAdminPostCategoriesInput) {
+     *     export function useExample() {
      *       const mutation = usePostAdminPostCategories();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostAdminPostCategoriesInput): Promise<PostAdminPostCategoriesResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -2277,19 +2260,21 @@ export interface paths {
      *     | Hook | `usePatchAdminPostCategoriesId` |
      *     | Helper | `patchAdminPostCategoriesId` |
      *     | Input | `PatchAdminPostCategoriesIdInput` |
+     *     | Response | `PatchAdminPostCategoriesIdResponse` |
      *     | Options | `patchAdminPostCategoriesIdMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePatchAdminPostCategoriesId } from '@p4/api-sdk/react';
-     *     import type { PatchAdminPostCategoriesIdInput, patchAdminPostCategoriesId } from '@p4/api-sdk/shared';
+     *     import type { PatchAdminPostCategoriesIdInput, PatchAdminPostCategoriesIdResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof patchAdminPostCategoriesId>>;
-     *
-     *     export function useExample(input: PatchAdminPostCategoriesIdInput) {
+     *     export function useExample() {
      *       const mutation = usePatchAdminPostCategoriesId();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PatchAdminPostCategoriesIdInput): Promise<PatchAdminPostCategoriesIdResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -2318,19 +2303,21 @@ export interface paths {
      *     | Hook | `usePostAdminPostTags` |
      *     | Helper | `postAdminPostTags` |
      *     | Input | `PostAdminPostTagsInput` |
+     *     | Response | `PostAdminPostTagsResponse` |
      *     | Options | `postAdminPostTagsMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostAdminPostTags } from '@p4/api-sdk/react';
-     *     import type { PostAdminPostTagsInput, postAdminPostTags } from '@p4/api-sdk/shared';
+     *     import type { PostAdminPostTagsInput, PostAdminPostTagsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postAdminPostTags>>;
-     *
-     *     export function useExample(input: PostAdminPostTagsInput) {
+     *     export function useExample() {
      *       const mutation = usePostAdminPostTags();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostAdminPostTagsInput): Promise<PostAdminPostTagsResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -2367,19 +2354,21 @@ export interface paths {
      *     | Hook | `usePatchAdminPostTagsId` |
      *     | Helper | `patchAdminPostTagsId` |
      *     | Input | `PatchAdminPostTagsIdInput` |
+     *     | Response | `PatchAdminPostTagsIdResponse` |
      *     | Options | `patchAdminPostTagsIdMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePatchAdminPostTagsId } from '@p4/api-sdk/react';
-     *     import type { PatchAdminPostTagsIdInput, patchAdminPostTagsId } from '@p4/api-sdk/shared';
+     *     import type { PatchAdminPostTagsIdInput, PatchAdminPostTagsIdResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof patchAdminPostTagsId>>;
-     *
-     *     export function useExample(input: PatchAdminPostTagsIdInput) {
+     *     export function useExample() {
      *       const mutation = usePatchAdminPostTagsId();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PatchAdminPostTagsIdInput): Promise<PatchAdminPostTagsIdResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -2406,33 +2395,32 @@ export interface paths {
      *     | Hook | `useGetAdminPosts` |
      *     | Helper | `getAdminPosts` |
      *     | Input | `GetAdminPostsInput` |
+     *     | Query | `GetAdminPostsQuery` |
+     *     | Response | `GetAdminPostsResponse` |
      *     | Options | `getAdminPostsQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetAdminPosts } from '@p4/api-sdk/react';
-     *     import type { GetAdminPostsInput, getAdminPosts } from '@p4/api-sdk/shared';
+     *     import type { GetAdminPostsQuery, GetAdminPostsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getAdminPosts>>;
-     *     const input: GetAdminPostsInput = {
-     *       "params": {
-     *         "query": {
-     *           "page": 1,
-     *           "pageSize": 10,
-     *           "sortBy": "createdAt",
-     *           "sortOrder": "desc",
-     *           "q": "áo",
-     *           "taxonomyId": "11111111-1111-4111-8111-111111111111",
-     *           "status": "archived"
-     *         }
-     *       }
+     *     const query: GetAdminPostsQuery = {
+     *       page: 1,
+     *       pageSize: 10,
+     *       sortBy: 'title',
+     *       sortOrder: 'asc',
+     *       q: 'áo',
+     *       taxonomyId: '11111111-1111-4111-8111-111111111111',
+     *       status: 'archived',
      *     };
      *
      *     export function useExample() {
-     *       const result = useGetAdminPosts(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetAdminPosts({ params: { query } });
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetAdminPostsResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -2451,19 +2439,21 @@ export interface paths {
      *     | Hook | `usePostAdminPosts` |
      *     | Helper | `postAdminPosts` |
      *     | Input | `PostAdminPostsInput` |
+     *     | Response | `PostAdminPostsResponse` |
      *     | Options | `postAdminPostsMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostAdminPosts } from '@p4/api-sdk/react';
-     *     import type { PostAdminPostsInput, postAdminPosts } from '@p4/api-sdk/shared';
+     *     import type { PostAdminPostsInput, PostAdminPostsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postAdminPosts>>;
-     *
-     *     export function useExample(input: PostAdminPostsInput) {
+     *     export function useExample() {
      *       const mutation = usePostAdminPosts();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostAdminPostsInput): Promise<PostAdminPostsResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -2494,27 +2484,21 @@ export interface paths {
      *     | Hook | `useGetAdminPostsId` |
      *     | Helper | `getAdminPostsId` |
      *     | Input | `GetAdminPostsIdInput` |
+     *     | Response | `GetAdminPostsIdResponse` |
      *     | Options | `getAdminPostsIdQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetAdminPostsId } from '@p4/api-sdk/react';
-     *     import type { GetAdminPostsIdInput, getAdminPostsId } from '@p4/api-sdk/shared';
+     *     import type { GetAdminPostsIdResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getAdminPostsId>>;
-     *     const input: GetAdminPostsIdInput = {
-     *       "params": {
-     *         "path": {
-     *           "id": "11111111-1111-4111-8111-111111111111"
-     *         }
-     *       }
-     *     };
+     *     export function useExample(id: string) {
+     *       const result = useGetAdminPostsId({ params: { path: { id } } });
      *
-     *     export function useExample() {
-     *       const result = useGetAdminPostsId(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetAdminPostsIdResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -2539,19 +2523,21 @@ export interface paths {
      *     | Hook | `usePatchAdminPostsId` |
      *     | Helper | `patchAdminPostsId` |
      *     | Input | `PatchAdminPostsIdInput` |
+     *     | Response | `PatchAdminPostsIdResponse` |
      *     | Options | `patchAdminPostsIdMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePatchAdminPostsId } from '@p4/api-sdk/react';
-     *     import type { PatchAdminPostsIdInput, patchAdminPostsId } from '@p4/api-sdk/shared';
+     *     import type { PatchAdminPostsIdInput, PatchAdminPostsIdResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof patchAdminPostsId>>;
-     *
-     *     export function useExample(input: PatchAdminPostsIdInput) {
+     *     export function useExample() {
      *       const mutation = usePatchAdminPostsId();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PatchAdminPostsIdInput): Promise<PatchAdminPostsIdResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -2580,19 +2566,21 @@ export interface paths {
      *     | Hook | `usePostAdminPostsIdArchive` |
      *     | Helper | `postAdminPostsIdArchive` |
      *     | Input | `PostAdminPostsIdArchiveInput` |
+     *     | Response | `PostAdminPostsIdArchiveResponse` |
      *     | Options | `postAdminPostsIdArchiveMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostAdminPostsIdArchive } from '@p4/api-sdk/react';
-     *     import type { PostAdminPostsIdArchiveInput, postAdminPostsIdArchive } from '@p4/api-sdk/shared';
+     *     import type { PostAdminPostsIdArchiveInput, PostAdminPostsIdArchiveResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postAdminPostsIdArchive>>;
-     *
-     *     export function useExample(input: PostAdminPostsIdArchiveInput) {
+     *     export function useExample() {
      *       const mutation = usePostAdminPostsIdArchive();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostAdminPostsIdArchiveInput): Promise<PostAdminPostsIdArchiveResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -2627,19 +2615,21 @@ export interface paths {
      *     | Hook | `usePostAdminPostsIdPublish` |
      *     | Helper | `postAdminPostsIdPublish` |
      *     | Input | `PostAdminPostsIdPublishInput` |
+     *     | Response | `PostAdminPostsIdPublishResponse` |
      *     | Options | `postAdminPostsIdPublishMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostAdminPostsIdPublish } from '@p4/api-sdk/react';
-     *     import type { PostAdminPostsIdPublishInput, postAdminPostsIdPublish } from '@p4/api-sdk/shared';
+     *     import type { PostAdminPostsIdPublishInput, PostAdminPostsIdPublishResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postAdminPostsIdPublish>>;
-     *
-     *     export function useExample(input: PostAdminPostsIdPublishInput) {
+     *     export function useExample() {
      *       const mutation = usePostAdminPostsIdPublish();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostAdminPostsIdPublishInput): Promise<PostAdminPostsIdPublishResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -2670,34 +2660,30 @@ export interface paths {
      *     | Hook | `useGetAdminPostsIdRevisions` |
      *     | Helper | `getAdminPostsIdRevisions` |
      *     | Input | `GetAdminPostsIdRevisionsInput` |
+     *     | Query | `GetAdminPostsIdRevisionsQuery` |
+     *     | Response | `GetAdminPostsIdRevisionsResponse` |
      *     | Options | `getAdminPostsIdRevisionsQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetAdminPostsIdRevisions } from '@p4/api-sdk/react';
-     *     import type { GetAdminPostsIdRevisionsInput, getAdminPostsIdRevisions } from '@p4/api-sdk/shared';
+     *     import type { GetAdminPostsIdRevisionsQuery, GetAdminPostsIdRevisionsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getAdminPostsIdRevisions>>;
-     *     const input: GetAdminPostsIdRevisionsInput = {
-     *       "params": {
-     *         "path": {
-     *           "id": "11111111-1111-4111-8111-111111111111"
-     *         },
-     *         "query": {
-     *           "page": 1,
-     *           "pageSize": 10,
-     *           "sortBy": "version",
-     *           "sortOrder": "desc",
-     *           "q": "áo"
-     *         }
-     *       }
+     *     const query: GetAdminPostsIdRevisionsQuery = {
+     *       page: 1,
+     *       pageSize: 10,
+     *       sortBy: 'version',
+     *       sortOrder: 'asc',
+     *       q: 'áo',
      *     };
      *
-     *     export function useExample() {
-     *       const result = useGetAdminPostsIdRevisions(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *     export function useExample(id: string) {
+     *       const result = useGetAdminPostsIdRevisions({ params: { path: { id }, query } });
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetAdminPostsIdRevisionsResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -2732,42 +2718,41 @@ export interface paths {
      *     | Hook | `useGetAdminProducts` |
      *     | Helper | `getAdminProducts` |
      *     | Input | `GetAdminProductsInput` |
+     *     | Query | `GetAdminProductsQuery` |
+     *     | Response | `GetAdminProductsResponse` |
      *     | Options | `getAdminProductsQueryOptions` |
      *     | Resource hook | `useProducts` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useProducts } from '@p4/api-sdk/react';
-     *     import type { GetAdminProductsInput, getAdminProducts } from '@p4/api-sdk/shared';
+     *     import type { GetAdminProductsQuery, GetAdminProductsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getAdminProducts>>;
-     *     const input: GetAdminProductsInput = {
-     *       "params": {
-     *         "query": {
-     *           "page": 1,
-     *           "pageSize": 10,
-     *           "sortBy": "createdAt",
-     *           "sortOrder": "asc",
-     *           "q": "áo",
-     *           "categoryId": "11111111-1111-4111-8111-111111111111",
-     *           "size": "M",
-     *           "color": "black",
-     *           "availability": "in_stock",
-     *           "minRating": 4,
-     *           "minPrice": 100000,
-     *           "maxPrice": 500000,
-     *           "minStock": 0,
-     *           "maxStock": 100,
-     *           "status": "active"
-     *         }
-     *       }
+     *     const query: GetAdminProductsQuery = {
+     *       page: 1,
+     *       pageSize: 10,
+     *       sortBy: 'name',
+     *       sortOrder: 'asc',
+     *       q: 'áo',
+     *       categoryId: ['11111111-1111-4111-8111-111111111111'],
+     *       size: ['M'],
+     *       color: ['black'],
+     *       availability: 'in_stock',
+     *       minRating: 4,
+     *       minPrice: 100000,
+     *       maxPrice: 500000,
+     *       minStock: 0,
+     *       maxStock: 100,
+     *       status: 'active',
      *     };
      *
      *     export function useExample() {
-     *       const result = useProducts(input.params?.query);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useProducts(query);
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetAdminProductsResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -2802,28 +2787,22 @@ export interface paths {
      *     | Hook | `useGetAdminProductsId` |
      *     | Helper | `getAdminProductsId` |
      *     | Input | `GetAdminProductsIdInput` |
+     *     | Response | `GetAdminProductsIdResponse` |
      *     | Options | `getAdminProductsIdQueryOptions` |
      *     | Resource hook | `useProduct` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useProduct } from '@p4/api-sdk/react';
-     *     import type { GetAdminProductsIdInput, getAdminProductsId } from '@p4/api-sdk/shared';
+     *     import type { GetAdminProductsIdResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getAdminProductsId>>;
-     *     const input: GetAdminProductsIdInput = {
-     *       "params": {
-     *         "path": {
-     *           "id": "11111111-1111-4111-8111-111111111111"
-     *         }
-     *       }
-     *     };
+     *     export function useExample(id: string) {
+     *       const result = useProduct(id);
      *
-     *     export function useExample() {
-     *       const result = useProduct(input.params.path.id);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetAdminProductsIdResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -2858,28 +2837,22 @@ export interface paths {
      *     | Hook | `useGetAdminProductsIdVariants` |
      *     | Helper | `getAdminProductsIdVariants` |
      *     | Input | `GetAdminProductsIdVariantsInput` |
+     *     | Response | `GetAdminProductsIdVariantsResponse` |
      *     | Options | `getAdminProductsIdVariantsQueryOptions` |
      *     | Resource hook | `useProductVariants` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useProductVariants } from '@p4/api-sdk/react';
-     *     import type { GetAdminProductsIdVariantsInput, getAdminProductsIdVariants } from '@p4/api-sdk/shared';
+     *     import type { GetAdminProductsIdVariantsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getAdminProductsIdVariants>>;
-     *     const input: GetAdminProductsIdVariantsInput = {
-     *       "params": {
-     *         "path": {
-     *           "id": "11111111-1111-4111-8111-111111111111"
-     *         }
-     *       }
-     *     };
+     *     export function useExample(id: string) {
+     *       const result = useProductVariants(id);
      *
-     *     export function useExample() {
-     *       const result = useProductVariants(input.params.path.id);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetAdminProductsIdVariantsResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -2912,32 +2885,31 @@ export interface paths {
      *     | Hook | `useGetAdminPromotions` |
      *     | Helper | `getAdminPromotions` |
      *     | Input | `GetAdminPromotionsInput` |
+     *     | Query | `GetAdminPromotionsQuery` |
+     *     | Response | `GetAdminPromotionsResponse` |
      *     | Options | `getAdminPromotionsQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetAdminPromotions } from '@p4/api-sdk/react';
-     *     import type { GetAdminPromotionsInput, getAdminPromotions } from '@p4/api-sdk/shared';
+     *     import type { GetAdminPromotionsQuery, GetAdminPromotionsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getAdminPromotions>>;
-     *     const input: GetAdminPromotionsInput = {
-     *       "params": {
-     *         "query": {
-     *           "page": 1,
-     *           "pageSize": 10,
-     *           "sortBy": "createdAt",
-     *           "sortOrder": "desc",
-     *           "q": "áo",
-     *           "isActive": "false"
-     *         }
-     *       }
+     *     const query: GetAdminPromotionsQuery = {
+     *       page: 1,
+     *       pageSize: 10,
+     *       sortBy: 'name',
+     *       sortOrder: 'asc',
+     *       q: 'áo',
+     *       isActive: 'false',
      *     };
      *
      *     export function useExample() {
-     *       const result = useGetAdminPromotions(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetAdminPromotions({ params: { query } });
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetAdminPromotionsResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -2956,19 +2928,21 @@ export interface paths {
      *     | Hook | `usePostAdminPromotions` |
      *     | Helper | `postAdminPromotions` |
      *     | Input | `PostAdminPromotionsInput` |
+     *     | Response | `PostAdminPromotionsResponse` |
      *     | Options | `postAdminPromotionsMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostAdminPromotions } from '@p4/api-sdk/react';
-     *     import type { PostAdminPromotionsInput, postAdminPromotions } from '@p4/api-sdk/shared';
+     *     import type { PostAdminPromotionsInput, PostAdminPromotionsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postAdminPromotions>>;
-     *
-     *     export function useExample(input: PostAdminPromotionsInput) {
+     *     export function useExample() {
      *       const mutation = usePostAdminPromotions();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostAdminPromotionsInput): Promise<PostAdminPromotionsResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -2999,27 +2973,21 @@ export interface paths {
      *     | Hook | `useGetAdminPromotionsId` |
      *     | Helper | `getAdminPromotionsId` |
      *     | Input | `GetAdminPromotionsIdInput` |
+     *     | Response | `GetAdminPromotionsIdResponse` |
      *     | Options | `getAdminPromotionsIdQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetAdminPromotionsId } from '@p4/api-sdk/react';
-     *     import type { GetAdminPromotionsIdInput, getAdminPromotionsId } from '@p4/api-sdk/shared';
+     *     import type { GetAdminPromotionsIdResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getAdminPromotionsId>>;
-     *     const input: GetAdminPromotionsIdInput = {
-     *       "params": {
-     *         "path": {
-     *           "id": "11111111-1111-4111-8111-111111111111"
-     *         }
-     *       }
-     *     };
+     *     export function useExample(id: string) {
+     *       const result = useGetAdminPromotionsId({ params: { path: { id } } });
      *
-     *     export function useExample() {
-     *       const result = useGetAdminPromotionsId(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetAdminPromotionsIdResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -3042,19 +3010,21 @@ export interface paths {
      *     | Hook | `usePatchAdminPromotionsId` |
      *     | Helper | `patchAdminPromotionsId` |
      *     | Input | `PatchAdminPromotionsIdInput` |
+     *     | Response | `PatchAdminPromotionsIdResponse` |
      *     | Options | `patchAdminPromotionsIdMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePatchAdminPromotionsId } from '@p4/api-sdk/react';
-     *     import type { PatchAdminPromotionsIdInput, patchAdminPromotionsId } from '@p4/api-sdk/shared';
+     *     import type { PatchAdminPromotionsIdInput, PatchAdminPromotionsIdResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof patchAdminPromotionsId>>;
-     *
-     *     export function useExample(input: PatchAdminPromotionsIdInput) {
+     *     export function useExample() {
      *       const mutation = usePatchAdminPromotionsId();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PatchAdminPromotionsIdInput): Promise<PatchAdminPromotionsIdResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -3083,19 +3053,21 @@ export interface paths {
      *     | Hook | `usePostAdminRefundsIdManualConfirmation` |
      *     | Helper | `postAdminRefundsIdManualConfirmation` |
      *     | Input | `PostAdminRefundsIdManualConfirmationInput` |
+     *     | Response | `PostAdminRefundsIdManualConfirmationResponse` |
      *     | Options | `postAdminRefundsIdManualConfirmationMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostAdminRefundsIdManualConfirmation } from '@p4/api-sdk/react';
-     *     import type { PostAdminRefundsIdManualConfirmationInput, postAdminRefundsIdManualConfirmation } from '@p4/api-sdk/shared';
+     *     import type { PostAdminRefundsIdManualConfirmationInput, PostAdminRefundsIdManualConfirmationResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postAdminRefundsIdManualConfirmation>>;
-     *
-     *     export function useExample(input: PostAdminRefundsIdManualConfirmationInput) {
+     *     export function useExample() {
      *       const mutation = usePostAdminRefundsIdManualConfirmation();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostAdminRefundsIdManualConfirmationInput): Promise<PostAdminRefundsIdManualConfirmationResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -3128,19 +3100,21 @@ export interface paths {
      *     | Hook | `usePostAdminRefundsIdReconcile` |
      *     | Helper | `postAdminRefundsIdReconcile` |
      *     | Input | `PostAdminRefundsIdReconcileInput` |
+     *     | Response | `PostAdminRefundsIdReconcileResponse` |
      *     | Options | `postAdminRefundsIdReconcileMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostAdminRefundsIdReconcile } from '@p4/api-sdk/react';
-     *     import type { PostAdminRefundsIdReconcileInput, postAdminRefundsIdReconcile } from '@p4/api-sdk/shared';
+     *     import type { PostAdminRefundsIdReconcileInput, PostAdminRefundsIdReconcileResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postAdminRefundsIdReconcile>>;
-     *
-     *     export function useExample(input: PostAdminRefundsIdReconcileInput) {
+     *     export function useExample() {
      *       const mutation = usePostAdminRefundsIdReconcile();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostAdminRefundsIdReconcileInput): Promise<PostAdminRefundsIdReconcileResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -3175,19 +3149,21 @@ export interface paths {
      *     | Hook | `usePostAdminRefundsIdRetry` |
      *     | Helper | `postAdminRefundsIdRetry` |
      *     | Input | `PostAdminRefundsIdRetryInput` |
+     *     | Response | `PostAdminRefundsIdRetryResponse` |
      *     | Options | `postAdminRefundsIdRetryMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostAdminRefundsIdRetry } from '@p4/api-sdk/react';
-     *     import type { PostAdminRefundsIdRetryInput, postAdminRefundsIdRetry } from '@p4/api-sdk/shared';
+     *     import type { PostAdminRefundsIdRetryInput, PostAdminRefundsIdRetryResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postAdminRefundsIdRetry>>;
-     *
-     *     export function useExample(input: PostAdminRefundsIdRetryInput) {
+     *     export function useExample() {
      *       const mutation = usePostAdminRefundsIdRetry();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostAdminRefundsIdRetryInput): Promise<PostAdminRefundsIdRetryResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -3220,19 +3196,21 @@ export interface paths {
      *     | Hook | `usePostAdminReportExports` |
      *     | Helper | `postAdminReportExports` |
      *     | Input | `PostAdminReportExportsInput` |
+     *     | Response | `PostAdminReportExportsResponse` |
      *     | Options | `postAdminReportExportsMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostAdminReportExports } from '@p4/api-sdk/react';
-     *     import type { PostAdminReportExportsInput, postAdminReportExports } from '@p4/api-sdk/shared';
+     *     import type { PostAdminReportExportsInput, PostAdminReportExportsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postAdminReportExports>>;
-     *
-     *     export function useExample(input: PostAdminReportExportsInput) {
+     *     export function useExample() {
      *       const mutation = usePostAdminReportExports();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostAdminReportExportsInput): Promise<PostAdminReportExportsResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -3263,27 +3241,21 @@ export interface paths {
      *     | Hook | `useGetAdminReportExportsId` |
      *     | Helper | `getAdminReportExportsId` |
      *     | Input | `GetAdminReportExportsIdInput` |
+     *     | Response | `GetAdminReportExportsIdResponse` |
      *     | Options | `getAdminReportExportsIdQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetAdminReportExportsId } from '@p4/api-sdk/react';
-     *     import type { GetAdminReportExportsIdInput, getAdminReportExportsId } from '@p4/api-sdk/shared';
+     *     import type { GetAdminReportExportsIdResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getAdminReportExportsId>>;
-     *     const input: GetAdminReportExportsIdInput = {
-     *       "params": {
-     *         "path": {
-     *           "id": "11111111-1111-4111-8111-111111111111"
-     *         }
-     *       }
-     *     };
+     *     export function useExample(id: string) {
+     *       const result = useGetAdminReportExportsId({ params: { path: { id } } });
      *
-     *     export function useExample() {
-     *       const result = useGetAdminReportExportsId(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetAdminReportExportsIdResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -3316,27 +3288,21 @@ export interface paths {
      *     | Hook | `useGetAdminReportExportsIdDownload` |
      *     | Helper | `getAdminReportExportsIdDownload` |
      *     | Input | `GetAdminReportExportsIdDownloadInput` |
+     *     | Response | `GetAdminReportExportsIdDownloadResponse` |
      *     | Options | `getAdminReportExportsIdDownloadQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetAdminReportExportsIdDownload } from '@p4/api-sdk/react';
-     *     import type { GetAdminReportExportsIdDownloadInput, getAdminReportExportsIdDownload } from '@p4/api-sdk/shared';
+     *     import type { GetAdminReportExportsIdDownloadResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getAdminReportExportsIdDownload>>;
-     *     const input: GetAdminReportExportsIdDownloadInput = {
-     *       "params": {
-     *         "path": {
-     *           "id": "11111111-1111-4111-8111-111111111111"
-     *         }
-     *       }
-     *     };
+     *     export function useExample(id: string) {
+     *       const result = useGetAdminReportExportsIdDownload({ params: { path: { id } } });
      *
-     *     export function useExample() {
-     *       const result = useGetAdminReportExportsIdDownload(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetAdminReportExportsIdDownloadResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -3369,29 +3335,28 @@ export interface paths {
      *     | Hook | `useGetAdminReportsInventory` |
      *     | Helper | `getAdminReportsInventory` |
      *     | Input | `GetAdminReportsInventoryInput` |
+     *     | Query | `GetAdminReportsInventoryQuery` |
+     *     | Response | `GetAdminReportsInventoryResponse` |
      *     | Options | `getAdminReportsInventoryQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetAdminReportsInventory } from '@p4/api-sdk/react';
-     *     import type { GetAdminReportsInventoryInput, getAdminReportsInventory } from '@p4/api-sdk/shared';
+     *     import type { GetAdminReportsInventoryQuery, GetAdminReportsInventoryResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getAdminReportsInventory>>;
-     *     const input: GetAdminReportsInventoryInput = {
-     *       "params": {
-     *         "query": {
-     *           "from": "11111111-1111-4111-8111-111111111111",
-     *           "to": "11111111-1111-4111-8111-111111111111",
-     *           "timezone": "UTC"
-     *         }
-     *       }
+     *     const query: GetAdminReportsInventoryQuery = {
+     *       from: '2026-01-01T00:00:00.000Z',
+     *       to: '2026-01-01T00:00:00.000Z',
+     *       timezone: 'UTC',
      *     };
      *
      *     export function useExample() {
-     *       const result = useGetAdminReportsInventory(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetAdminReportsInventory({ params: { query } });
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetAdminReportsInventoryResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -3424,29 +3389,28 @@ export interface paths {
      *     | Hook | `useGetAdminReportsOrders` |
      *     | Helper | `getAdminReportsOrders` |
      *     | Input | `GetAdminReportsOrdersInput` |
+     *     | Query | `GetAdminReportsOrdersQuery` |
+     *     | Response | `GetAdminReportsOrdersResponse` |
      *     | Options | `getAdminReportsOrdersQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetAdminReportsOrders } from '@p4/api-sdk/react';
-     *     import type { GetAdminReportsOrdersInput, getAdminReportsOrders } from '@p4/api-sdk/shared';
+     *     import type { GetAdminReportsOrdersQuery, GetAdminReportsOrdersResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getAdminReportsOrders>>;
-     *     const input: GetAdminReportsOrdersInput = {
-     *       "params": {
-     *         "query": {
-     *           "from": "11111111-1111-4111-8111-111111111111",
-     *           "to": "11111111-1111-4111-8111-111111111111",
-     *           "timezone": "UTC"
-     *         }
-     *       }
+     *     const query: GetAdminReportsOrdersQuery = {
+     *       from: '2026-01-01T00:00:00.000Z',
+     *       to: '2026-01-01T00:00:00.000Z',
+     *       timezone: 'UTC',
      *     };
      *
      *     export function useExample() {
-     *       const result = useGetAdminReportsOrders(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetAdminReportsOrders({ params: { query } });
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetAdminReportsOrdersResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -3479,29 +3443,28 @@ export interface paths {
      *     | Hook | `useGetAdminReportsProducts` |
      *     | Helper | `getAdminReportsProducts` |
      *     | Input | `GetAdminReportsProductsInput` |
+     *     | Query | `GetAdminReportsProductsQuery` |
+     *     | Response | `GetAdminReportsProductsResponse` |
      *     | Options | `getAdminReportsProductsQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetAdminReportsProducts } from '@p4/api-sdk/react';
-     *     import type { GetAdminReportsProductsInput, getAdminReportsProducts } from '@p4/api-sdk/shared';
+     *     import type { GetAdminReportsProductsQuery, GetAdminReportsProductsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getAdminReportsProducts>>;
-     *     const input: GetAdminReportsProductsInput = {
-     *       "params": {
-     *         "query": {
-     *           "from": "11111111-1111-4111-8111-111111111111",
-     *           "to": "11111111-1111-4111-8111-111111111111",
-     *           "timezone": "UTC"
-     *         }
-     *       }
+     *     const query: GetAdminReportsProductsQuery = {
+     *       from: '2026-01-01T00:00:00.000Z',
+     *       to: '2026-01-01T00:00:00.000Z',
+     *       timezone: 'UTC',
      *     };
      *
      *     export function useExample() {
-     *       const result = useGetAdminReportsProducts(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetAdminReportsProducts({ params: { query } });
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetAdminReportsProductsResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -3534,29 +3497,28 @@ export interface paths {
      *     | Hook | `useGetAdminReportsSales` |
      *     | Helper | `getAdminReportsSales` |
      *     | Input | `GetAdminReportsSalesInput` |
+     *     | Query | `GetAdminReportsSalesQuery` |
+     *     | Response | `GetAdminReportsSalesResponse` |
      *     | Options | `getAdminReportsSalesQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetAdminReportsSales } from '@p4/api-sdk/react';
-     *     import type { GetAdminReportsSalesInput, getAdminReportsSales } from '@p4/api-sdk/shared';
+     *     import type { GetAdminReportsSalesQuery, GetAdminReportsSalesResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getAdminReportsSales>>;
-     *     const input: GetAdminReportsSalesInput = {
-     *       "params": {
-     *         "query": {
-     *           "from": "11111111-1111-4111-8111-111111111111",
-     *           "to": "11111111-1111-4111-8111-111111111111",
-     *           "timezone": "UTC"
-     *         }
-     *       }
+     *     const query: GetAdminReportsSalesQuery = {
+     *       from: '2026-01-01T00:00:00.000Z',
+     *       to: '2026-01-01T00:00:00.000Z',
+     *       timezone: 'UTC',
      *     };
      *
      *     export function useExample() {
-     *       const result = useGetAdminReportsSales(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetAdminReportsSales({ params: { query } });
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetAdminReportsSalesResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -3589,33 +3551,32 @@ export interface paths {
      *     | Hook | `useGetAdminReturns` |
      *     | Helper | `getAdminReturns` |
      *     | Input | `GetAdminReturnsInput` |
+     *     | Query | `GetAdminReturnsQuery` |
+     *     | Response | `GetAdminReturnsResponse` |
      *     | Options | `getAdminReturnsQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetAdminReturns } from '@p4/api-sdk/react';
-     *     import type { GetAdminReturnsInput, getAdminReturns } from '@p4/api-sdk/shared';
+     *     import type { GetAdminReturnsQuery, GetAdminReturnsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getAdminReturns>>;
-     *     const input: GetAdminReturnsInput = {
-     *       "params": {
-     *         "query": {
-     *           "page": 1,
-     *           "pageSize": 10,
-     *           "sortBy": "createdAt",
-     *           "sortOrder": "desc",
-     *           "q": "áo",
-     *           "status": "approved",
-     *           "orderId": "11111111-1111-4111-8111-111111111111"
-     *         }
-     *       }
+     *     const query: GetAdminReturnsQuery = {
+     *       page: 1,
+     *       pageSize: 10,
+     *       sortBy: 'createdAt',
+     *       sortOrder: 'asc',
+     *       q: 'áo',
+     *       status: 'approved',
+     *       orderId: '11111111-1111-4111-8111-111111111111',
      *     };
      *
      *     export function useExample() {
-     *       const result = useGetAdminReturns(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetAdminReturns({ params: { query } });
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetAdminReturnsResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -3648,34 +3609,33 @@ export interface paths {
      *     | Hook | `useGetAdminReviews` |
      *     | Helper | `getAdminReviews` |
      *     | Input | `GetAdminReviewsInput` |
+     *     | Query | `GetAdminReviewsQuery` |
+     *     | Response | `GetAdminReviewsResponse` |
      *     | Options | `getAdminReviewsQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetAdminReviews } from '@p4/api-sdk/react';
-     *     import type { GetAdminReviewsInput, getAdminReviews } from '@p4/api-sdk/shared';
+     *     import type { GetAdminReviewsQuery, GetAdminReviewsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getAdminReviews>>;
-     *     const input: GetAdminReviewsInput = {
-     *       "params": {
-     *         "query": {
-     *           "page": 1,
-     *           "pageSize": 10,
-     *           "sortBy": "createdAt",
-     *           "sortOrder": "desc",
-     *           "q": "áo",
-     *           "rating": 5,
-     *           "status": "hidden",
-     *           "productId": "11111111-1111-4111-8111-111111111111"
-     *         }
-     *       }
+     *     const query: GetAdminReviewsQuery = {
+     *       page: 1,
+     *       pageSize: 10,
+     *       sortBy: 'rating',
+     *       sortOrder: 'asc',
+     *       q: 'áo',
+     *       rating: 5,
+     *       status: 'hidden',
+     *       productId: '11111111-1111-4111-8111-111111111111',
      *     };
      *
      *     export function useExample() {
-     *       const result = useGetAdminReviews(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetAdminReviews({ params: { query } });
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetAdminReviewsResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -3708,21 +3668,21 @@ export interface paths {
      *     | Hook | `useGetAdminRoles` |
      *     | Helper | `getAdminRoles` |
      *     | Input | `GetAdminRolesInput` |
+     *     | Response | `GetAdminRolesResponse` |
      *     | Options | `getAdminRolesQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetAdminRoles } from '@p4/api-sdk/react';
-     *     import type { GetAdminRolesInput, getAdminRoles } from '@p4/api-sdk/shared';
-     *
-     *     type Response = Awaited<ReturnType<typeof getAdminRoles>>;
-     *     const input: GetAdminRolesInput = {};
+     *     import type { GetAdminRolesResponse } from '@p4/api-sdk/shared';
      *
      *     export function useExample() {
-     *       const result = useGetAdminRoles(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetAdminRoles();
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetAdminRolesResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -3755,21 +3715,21 @@ export interface paths {
      *     | Hook | `useGetAdminSettingsCommerce` |
      *     | Helper | `getAdminSettingsCommerce` |
      *     | Input | `GetAdminSettingsCommerceInput` |
+     *     | Response | `GetAdminSettingsCommerceResponse` |
      *     | Options | `getAdminSettingsCommerceQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetAdminSettingsCommerce } from '@p4/api-sdk/react';
-     *     import type { GetAdminSettingsCommerceInput, getAdminSettingsCommerce } from '@p4/api-sdk/shared';
-     *
-     *     type Response = Awaited<ReturnType<typeof getAdminSettingsCommerce>>;
-     *     const input: GetAdminSettingsCommerceInput = {};
+     *     import type { GetAdminSettingsCommerceResponse } from '@p4/api-sdk/shared';
      *
      *     export function useExample() {
-     *       const result = useGetAdminSettingsCommerce(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetAdminSettingsCommerce();
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetAdminSettingsCommerceResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -3792,19 +3752,21 @@ export interface paths {
      *     | Hook | `usePatchAdminSettingsCommerce` |
      *     | Helper | `patchAdminSettingsCommerce` |
      *     | Input | `PatchAdminSettingsCommerceInput` |
+     *     | Response | `PatchAdminSettingsCommerceResponse` |
      *     | Options | `patchAdminSettingsCommerceMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePatchAdminSettingsCommerce } from '@p4/api-sdk/react';
-     *     import type { PatchAdminSettingsCommerceInput, patchAdminSettingsCommerce } from '@p4/api-sdk/shared';
+     *     import type { PatchAdminSettingsCommerceInput, PatchAdminSettingsCommerceResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof patchAdminSettingsCommerce>>;
-     *
-     *     export function useExample(input: PatchAdminSettingsCommerceInput) {
+     *     export function useExample() {
      *       const mutation = usePatchAdminSettingsCommerce();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PatchAdminSettingsCommerceInput): Promise<PatchAdminSettingsCommerceResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -3831,21 +3793,21 @@ export interface paths {
      *     | Hook | `useGetAdminSettingsShop` |
      *     | Helper | `getAdminSettingsShop` |
      *     | Input | `GetAdminSettingsShopInput` |
+     *     | Response | `GetAdminSettingsShopResponse` |
      *     | Options | `getAdminSettingsShopQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetAdminSettingsShop } from '@p4/api-sdk/react';
-     *     import type { GetAdminSettingsShopInput, getAdminSettingsShop } from '@p4/api-sdk/shared';
-     *
-     *     type Response = Awaited<ReturnType<typeof getAdminSettingsShop>>;
-     *     const input: GetAdminSettingsShopInput = {};
+     *     import type { GetAdminSettingsShopResponse } from '@p4/api-sdk/shared';
      *
      *     export function useExample() {
-     *       const result = useGetAdminSettingsShop(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetAdminSettingsShop();
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetAdminSettingsShopResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -3868,19 +3830,21 @@ export interface paths {
      *     | Hook | `usePatchAdminSettingsShop` |
      *     | Helper | `patchAdminSettingsShop` |
      *     | Input | `PatchAdminSettingsShopInput` |
+     *     | Response | `PatchAdminSettingsShopResponse` |
      *     | Options | `patchAdminSettingsShopMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePatchAdminSettingsShop } from '@p4/api-sdk/react';
-     *     import type { PatchAdminSettingsShopInput, patchAdminSettingsShop } from '@p4/api-sdk/shared';
+     *     import type { PatchAdminSettingsShopInput, PatchAdminSettingsShopResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof patchAdminSettingsShop>>;
-     *
-     *     export function useExample(input: PatchAdminSettingsShopInput) {
+     *     export function useExample() {
      *       const mutation = usePatchAdminSettingsShop();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PatchAdminSettingsShopInput): Promise<PatchAdminSettingsShopResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -3907,31 +3871,30 @@ export interface paths {
      *     | Hook | `useGetAdminShippingMethods` |
      *     | Helper | `getAdminShippingMethods` |
      *     | Input | `GetAdminShippingMethodsInput` |
+     *     | Query | `GetAdminShippingMethodsQuery` |
+     *     | Response | `GetAdminShippingMethodsResponse` |
      *     | Options | `getAdminShippingMethodsQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetAdminShippingMethods } from '@p4/api-sdk/react';
-     *     import type { GetAdminShippingMethodsInput, getAdminShippingMethods } from '@p4/api-sdk/shared';
+     *     import type { GetAdminShippingMethodsQuery, GetAdminShippingMethodsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getAdminShippingMethods>>;
-     *     const input: GetAdminShippingMethodsInput = {
-     *       "params": {
-     *         "query": {
-     *           "page": 1,
-     *           "pageSize": 10,
-     *           "sortBy": "name",
-     *           "sortOrder": "asc",
-     *           "q": "áo"
-     *         }
-     *       }
+     *     const query: GetAdminShippingMethodsQuery = {
+     *       page: 1,
+     *       pageSize: 10,
+     *       sortBy: 'name',
+     *       sortOrder: 'asc',
+     *       q: 'áo',
      *     };
      *
      *     export function useExample() {
-     *       const result = useGetAdminShippingMethods(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetAdminShippingMethods({ params: { query } });
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetAdminShippingMethodsResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -3950,19 +3913,21 @@ export interface paths {
      *     | Hook | `usePostAdminShippingMethods` |
      *     | Helper | `postAdminShippingMethods` |
      *     | Input | `PostAdminShippingMethodsInput` |
+     *     | Response | `PostAdminShippingMethodsResponse` |
      *     | Options | `postAdminShippingMethodsMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostAdminShippingMethods } from '@p4/api-sdk/react';
-     *     import type { PostAdminShippingMethodsInput, postAdminShippingMethods } from '@p4/api-sdk/shared';
+     *     import type { PostAdminShippingMethodsInput, PostAdminShippingMethodsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postAdminShippingMethods>>;
-     *
-     *     export function useExample(input: PostAdminShippingMethodsInput) {
+     *     export function useExample() {
      *       const mutation = usePostAdminShippingMethods();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostAdminShippingMethodsInput): Promise<PostAdminShippingMethodsResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -3993,27 +3958,21 @@ export interface paths {
      *     | Hook | `useGetAdminShippingMethodsId` |
      *     | Helper | `getAdminShippingMethodsId` |
      *     | Input | `GetAdminShippingMethodsIdInput` |
+     *     | Response | `GetAdminShippingMethodsIdResponse` |
      *     | Options | `getAdminShippingMethodsIdQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetAdminShippingMethodsId } from '@p4/api-sdk/react';
-     *     import type { GetAdminShippingMethodsIdInput, getAdminShippingMethodsId } from '@p4/api-sdk/shared';
+     *     import type { GetAdminShippingMethodsIdResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getAdminShippingMethodsId>>;
-     *     const input: GetAdminShippingMethodsIdInput = {
-     *       "params": {
-     *         "path": {
-     *           "id": "11111111-1111-4111-8111-111111111111"
-     *         }
-     *       }
-     *     };
+     *     export function useExample(id: string) {
+     *       const result = useGetAdminShippingMethodsId({ params: { path: { id } } });
      *
-     *     export function useExample() {
-     *       const result = useGetAdminShippingMethodsId(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetAdminShippingMethodsIdResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -4036,19 +3995,21 @@ export interface paths {
      *     | Hook | `usePatchAdminShippingMethodsId` |
      *     | Helper | `patchAdminShippingMethodsId` |
      *     | Input | `PatchAdminShippingMethodsIdInput` |
+     *     | Response | `PatchAdminShippingMethodsIdResponse` |
      *     | Options | `patchAdminShippingMethodsIdMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePatchAdminShippingMethodsId } from '@p4/api-sdk/react';
-     *     import type { PatchAdminShippingMethodsIdInput, patchAdminShippingMethodsId } from '@p4/api-sdk/shared';
+     *     import type { PatchAdminShippingMethodsIdInput, PatchAdminShippingMethodsIdResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof patchAdminShippingMethodsId>>;
-     *
-     *     export function useExample(input: PatchAdminShippingMethodsIdInput) {
+     *     export function useExample() {
      *       const mutation = usePatchAdminShippingMethodsId();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PatchAdminShippingMethodsIdInput): Promise<PatchAdminShippingMethodsIdResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -4075,31 +4036,30 @@ export interface paths {
      *     | Hook | `useGetAdminSizeGuides` |
      *     | Helper | `getAdminSizeGuides` |
      *     | Input | `GetAdminSizeGuidesInput` |
+     *     | Query | `GetAdminSizeGuidesQuery` |
+     *     | Response | `GetAdminSizeGuidesResponse` |
      *     | Options | `getAdminSizeGuidesQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetAdminSizeGuides } from '@p4/api-sdk/react';
-     *     import type { GetAdminSizeGuidesInput, getAdminSizeGuides } from '@p4/api-sdk/shared';
+     *     import type { GetAdminSizeGuidesQuery, GetAdminSizeGuidesResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getAdminSizeGuides>>;
-     *     const input: GetAdminSizeGuidesInput = {
-     *       "params": {
-     *         "query": {
-     *           "page": 1,
-     *           "pageSize": 10,
-     *           "sortBy": "name",
-     *           "sortOrder": "asc",
-     *           "q": "áo"
-     *         }
-     *       }
+     *     const query: GetAdminSizeGuidesQuery = {
+     *       page: 1,
+     *       pageSize: 10,
+     *       sortBy: 'name',
+     *       sortOrder: 'asc',
+     *       q: 'áo',
      *     };
      *
      *     export function useExample() {
-     *       const result = useGetAdminSizeGuides(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetAdminSizeGuides({ params: { query } });
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetAdminSizeGuidesResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -4118,19 +4078,21 @@ export interface paths {
      *     | Hook | `usePostAdminSizeGuides` |
      *     | Helper | `postAdminSizeGuides` |
      *     | Input | `PostAdminSizeGuidesInput` |
+     *     | Response | `PostAdminSizeGuidesResponse` |
      *     | Options | `postAdminSizeGuidesMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostAdminSizeGuides } from '@p4/api-sdk/react';
-     *     import type { PostAdminSizeGuidesInput, postAdminSizeGuides } from '@p4/api-sdk/shared';
+     *     import type { PostAdminSizeGuidesInput, PostAdminSizeGuidesResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postAdminSizeGuides>>;
-     *
-     *     export function useExample(input: PostAdminSizeGuidesInput) {
+     *     export function useExample() {
      *       const mutation = usePostAdminSizeGuides();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostAdminSizeGuidesInput): Promise<PostAdminSizeGuidesResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -4161,27 +4123,21 @@ export interface paths {
      *     | Hook | `useGetAdminSizeGuidesId` |
      *     | Helper | `getAdminSizeGuidesId` |
      *     | Input | `GetAdminSizeGuidesIdInput` |
+     *     | Response | `GetAdminSizeGuidesIdResponse` |
      *     | Options | `getAdminSizeGuidesIdQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetAdminSizeGuidesId } from '@p4/api-sdk/react';
-     *     import type { GetAdminSizeGuidesIdInput, getAdminSizeGuidesId } from '@p4/api-sdk/shared';
+     *     import type { GetAdminSizeGuidesIdResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getAdminSizeGuidesId>>;
-     *     const input: GetAdminSizeGuidesIdInput = {
-     *       "params": {
-     *         "path": {
-     *           "id": "11111111-1111-4111-8111-111111111111"
-     *         }
-     *       }
-     *     };
+     *     export function useExample(id: string) {
+     *       const result = useGetAdminSizeGuidesId({ params: { path: { id } } });
      *
-     *     export function useExample() {
-     *       const result = useGetAdminSizeGuidesId(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetAdminSizeGuidesIdResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -4204,19 +4160,21 @@ export interface paths {
      *     | Hook | `usePatchAdminSizeGuidesId` |
      *     | Helper | `patchAdminSizeGuidesId` |
      *     | Input | `PatchAdminSizeGuidesIdInput` |
+     *     | Response | `PatchAdminSizeGuidesIdResponse` |
      *     | Options | `patchAdminSizeGuidesIdMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePatchAdminSizeGuidesId } from '@p4/api-sdk/react';
-     *     import type { PatchAdminSizeGuidesIdInput, patchAdminSizeGuidesId } from '@p4/api-sdk/shared';
+     *     import type { PatchAdminSizeGuidesIdInput, PatchAdminSizeGuidesIdResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof patchAdminSizeGuidesId>>;
-     *
-     *     export function useExample(input: PatchAdminSizeGuidesIdInput) {
+     *     export function useExample() {
      *       const mutation = usePatchAdminSizeGuidesId();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PatchAdminSizeGuidesIdInput): Promise<PatchAdminSizeGuidesIdResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -4243,31 +4201,30 @@ export interface paths {
      *     | Hook | `useGetAdminStaff` |
      *     | Helper | `getAdminStaff` |
      *     | Input | `GetAdminStaffInput` |
+     *     | Query | `GetAdminStaffQuery` |
+     *     | Response | `GetAdminStaffResponse` |
      *     | Options | `getAdminStaffQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetAdminStaff } from '@p4/api-sdk/react';
-     *     import type { GetAdminStaffInput, getAdminStaff } from '@p4/api-sdk/shared';
+     *     import type { GetAdminStaffQuery, GetAdminStaffResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getAdminStaff>>;
-     *     const input: GetAdminStaffInput = {
-     *       "params": {
-     *         "query": {
-     *           "page": 1,
-     *           "pageSize": 10,
-     *           "sortBy": "createdAt",
-     *           "sortOrder": "desc",
-     *           "q": "áo"
-     *         }
-     *       }
+     *     const query: GetAdminStaffQuery = {
+     *       page: 1,
+     *       pageSize: 10,
+     *       sortBy: 'email',
+     *       sortOrder: 'asc',
+     *       q: 'áo',
      *     };
      *
      *     export function useExample() {
-     *       const result = useGetAdminStaff(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetAdminStaff({ params: { query } });
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetAdminStaffResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -4306,19 +4263,21 @@ export interface paths {
      *     | Hook | `usePatchAdminStaffIdRole` |
      *     | Helper | `patchAdminStaffIdRole` |
      *     | Input | `PatchAdminStaffIdRoleInput` |
+     *     | Response | `PatchAdminStaffIdRoleResponse` |
      *     | Options | `patchAdminStaffIdRoleMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePatchAdminStaffIdRole } from '@p4/api-sdk/react';
-     *     import type { PatchAdminStaffIdRoleInput, patchAdminStaffIdRole } from '@p4/api-sdk/shared';
+     *     import type { PatchAdminStaffIdRoleInput, PatchAdminStaffIdRoleResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof patchAdminStaffIdRole>>;
-     *
-     *     export function useExample(input: PatchAdminStaffIdRoleInput) {
+     *     export function useExample() {
      *       const mutation = usePatchAdminStaffIdRole();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PatchAdminStaffIdRoleInput): Promise<PatchAdminStaffIdRoleResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -4351,19 +4310,21 @@ export interface paths {
      *     | Hook | `usePatchAdminStaffIdStatus` |
      *     | Helper | `patchAdminStaffIdStatus` |
      *     | Input | `PatchAdminStaffIdStatusInput` |
+     *     | Response | `PatchAdminStaffIdStatusResponse` |
      *     | Options | `patchAdminStaffIdStatusMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePatchAdminStaffIdStatus } from '@p4/api-sdk/react';
-     *     import type { PatchAdminStaffIdStatusInput, patchAdminStaffIdStatus } from '@p4/api-sdk/shared';
+     *     import type { PatchAdminStaffIdStatusInput, PatchAdminStaffIdStatusResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof patchAdminStaffIdStatus>>;
-     *
-     *     export function useExample(input: PatchAdminStaffIdStatusInput) {
+     *     export function useExample() {
      *       const mutation = usePatchAdminStaffIdStatus();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PatchAdminStaffIdStatusInput): Promise<PatchAdminStaffIdStatusResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -4392,19 +4353,21 @@ export interface paths {
      *     | Hook | `usePostAdminStaffInvitations` |
      *     | Helper | `postAdminStaffInvitations` |
      *     | Input | `PostAdminStaffInvitationsInput` |
+     *     | Response | `PostAdminStaffInvitationsResponse` |
      *     | Options | `postAdminStaffInvitationsMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostAdminStaffInvitations } from '@p4/api-sdk/react';
-     *     import type { PostAdminStaffInvitationsInput, postAdminStaffInvitations } from '@p4/api-sdk/shared';
+     *     import type { PostAdminStaffInvitationsInput, PostAdminStaffInvitationsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postAdminStaffInvitations>>;
-     *
-     *     export function useExample(input: PostAdminStaffInvitationsInput) {
+     *     export function useExample() {
      *       const mutation = usePostAdminStaffInvitations();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostAdminStaffInvitationsInput): Promise<PostAdminStaffInvitationsResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -4435,35 +4398,34 @@ export interface paths {
      *     | Hook | `useGetAdminSupportTickets` |
      *     | Helper | `getAdminSupportTickets` |
      *     | Input | `GetAdminSupportTicketsInput` |
+     *     | Query | `GetAdminSupportTicketsQuery` |
+     *     | Response | `GetAdminSupportTicketsResponse` |
      *     | Options | `getAdminSupportTicketsQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetAdminSupportTickets } from '@p4/api-sdk/react';
-     *     import type { GetAdminSupportTicketsInput, getAdminSupportTickets } from '@p4/api-sdk/shared';
+     *     import type { GetAdminSupportTicketsQuery, GetAdminSupportTicketsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getAdminSupportTickets>>;
-     *     const input: GetAdminSupportTicketsInput = {
-     *       "params": {
-     *         "query": {
-     *           "page": 1,
-     *           "pageSize": 10,
-     *           "sortBy": "createdAt",
-     *           "sortOrder": "desc",
-     *           "q": "áo",
-     *           "status": "closed",
-     *           "category": "order",
-     *           "assigneeId": "11111111-1111-4111-8111-111111111111",
-     *           "orderId": "11111111-1111-4111-8111-111111111111"
-     *         }
-     *       }
+     *     const query: GetAdminSupportTicketsQuery = {
+     *       page: 1,
+     *       pageSize: 10,
+     *       sortBy: 'createdAt',
+     *       sortOrder: 'asc',
+     *       q: 'áo',
+     *       status: 'closed',
+     *       category: 'order',
+     *       assigneeId: '11111111-1111-4111-8111-111111111111',
+     *       orderId: '11111111-1111-4111-8111-111111111111',
      *     };
      *
      *     export function useExample() {
-     *       const result = useGetAdminSupportTickets(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetAdminSupportTickets({ params: { query } });
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetAdminSupportTicketsResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -4498,19 +4460,21 @@ export interface paths {
      *     | Hook | `usePostAdminSupportTicketsIdAssign` |
      *     | Helper | `postAdminSupportTicketsIdAssign` |
      *     | Input | `PostAdminSupportTicketsIdAssignInput` |
+     *     | Response | `PostAdminSupportTicketsIdAssignResponse` |
      *     | Options | `postAdminSupportTicketsIdAssignMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostAdminSupportTicketsIdAssign } from '@p4/api-sdk/react';
-     *     import type { PostAdminSupportTicketsIdAssignInput, postAdminSupportTicketsIdAssign } from '@p4/api-sdk/shared';
+     *     import type { PostAdminSupportTicketsIdAssignInput, PostAdminSupportTicketsIdAssignResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postAdminSupportTicketsIdAssign>>;
-     *
-     *     export function useExample(input: PostAdminSupportTicketsIdAssignInput) {
+     *     export function useExample() {
      *       const mutation = usePostAdminSupportTicketsIdAssign();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostAdminSupportTicketsIdAssignInput): Promise<PostAdminSupportTicketsIdAssignResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -4541,21 +4505,21 @@ export interface paths {
      *     | Hook | `useGetAdminSystemContracts` |
      *     | Helper | `getAdminSystemContracts` |
      *     | Input | `GetAdminSystemContractsInput` |
+     *     | Response | `GetAdminSystemContractsResponse` |
      *     | Options | `getAdminSystemContractsQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetAdminSystemContracts } from '@p4/api-sdk/react';
-     *     import type { GetAdminSystemContractsInput, getAdminSystemContracts } from '@p4/api-sdk/shared';
-     *
-     *     type Response = Awaited<ReturnType<typeof getAdminSystemContracts>>;
-     *     const input: GetAdminSystemContractsInput = {};
+     *     import type { GetAdminSystemContractsResponse } from '@p4/api-sdk/shared';
      *
      *     export function useExample() {
-     *       const result = useGetAdminSystemContracts(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetAdminSystemContracts();
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetAdminSystemContractsResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -4588,33 +4552,32 @@ export interface paths {
      *     | Hook | `useGetAdminVariants` |
      *     | Helper | `getAdminVariants` |
      *     | Input | `GetAdminVariantsInput` |
+     *     | Query | `GetAdminVariantsQuery` |
+     *     | Response | `GetAdminVariantsResponse` |
      *     | Options | `getAdminVariantsQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetAdminVariants } from '@p4/api-sdk/react';
-     *     import type { GetAdminVariantsInput, getAdminVariants } from '@p4/api-sdk/shared';
+     *     import type { GetAdminVariantsQuery, GetAdminVariantsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getAdminVariants>>;
-     *     const input: GetAdminVariantsInput = {
-     *       "params": {
-     *         "query": {
-     *           "page": 1,
-     *           "pageSize": 10,
-     *           "sortBy": "sku",
-     *           "sortOrder": "asc",
-     *           "q": "áo",
-     *           "productId": "11111111-1111-4111-8111-111111111111",
-     *           "status": "active"
-     *         }
-     *       }
+     *     const query: GetAdminVariantsQuery = {
+     *       page: 1,
+     *       pageSize: 10,
+     *       sortBy: 'sku',
+     *       sortOrder: 'asc',
+     *       q: 'áo',
+     *       productId: '11111111-1111-4111-8111-111111111111',
+     *       status: 'active',
      *     };
      *
      *     export function useExample() {
-     *       const result = useGetAdminVariants(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetAdminVariants({ params: { query } });
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetAdminVariantsResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -4647,21 +4610,21 @@ export interface paths {
      *     | Hook | `useAuthGetAccountInfo` |
      *     | Helper | `authGetAccountInfo` |
      *     | Input | `AuthGetAccountInfoInput` |
+     *     | Response | `AuthGetAccountInfoResponse` |
      *     | Options | `authGetAccountInfoQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useAuthGetAccountInfo } from '@p4/api-sdk/react';
-     *     import type { AuthGetAccountInfoInput, authGetAccountInfo } from '@p4/api-sdk/shared';
-     *
-     *     type Response = Awaited<ReturnType<typeof authGetAccountInfo>>;
-     *     const input: AuthGetAccountInfoInput = {};
+     *     import type { AuthGetAccountInfoResponse } from '@p4/api-sdk/shared';
      *
      *     export function useExample() {
-     *       const result = useAuthGetAccountInfo(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useAuthGetAccountInfo();
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: AuthGetAccountInfoResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -4692,27 +4655,21 @@ export interface paths {
      *     | Hook | `useAuthGetCallbackId` |
      *     | Helper | `authGetCallbackId` |
      *     | Input | `AuthGetCallbackIdInput` |
+     *     | Response | `AuthGetCallbackIdResponse` |
      *     | Options | `authGetCallbackIdQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useAuthGetCallbackId } from '@p4/api-sdk/react';
-     *     import type { AuthGetCallbackIdInput, authGetCallbackId } from '@p4/api-sdk/shared';
+     *     import type { AuthGetCallbackIdResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof authGetCallbackId>>;
-     *     const input: AuthGetCallbackIdInput = {
-     *       "params": {
-     *         "path": {
-     *           "id": "11111111-1111-4111-8111-111111111111"
-     *         }
-     *       }
-     *     };
+     *     export function useExample(id: string) {
+     *       const result = useAuthGetCallbackId({ params: { path: { id } } });
      *
-     *     export function useExample() {
-     *       const result = useAuthGetCallbackId(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: AuthGetCallbackIdResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -4729,19 +4686,21 @@ export interface paths {
      *     | Hook | `useAuthPostCallbackId` |
      *     | Helper | `authPostCallbackId` |
      *     | Input | `AuthPostCallbackIdInput` |
+     *     | Response | `AuthPostCallbackIdResponse` |
      *     | Options | `authPostCallbackIdMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useAuthPostCallbackId } from '@p4/api-sdk/react';
-     *     import type { AuthPostCallbackIdInput, authPostCallbackId } from '@p4/api-sdk/shared';
+     *     import type { AuthPostCallbackIdInput, AuthPostCallbackIdResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof authPostCallbackId>>;
-     *
-     *     export function useExample(input: AuthPostCallbackIdInput) {
+     *     export function useExample() {
      *       const mutation = useAuthPostCallbackId();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: AuthPostCallbackIdInput): Promise<AuthPostCallbackIdResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -4772,19 +4731,21 @@ export interface paths {
      *     | Hook | `useAuthPostChangeEmail` |
      *     | Helper | `authPostChangeEmail` |
      *     | Input | `AuthPostChangeEmailInput` |
+     *     | Response | `AuthPostChangeEmailResponse` |
      *     | Options | `authPostChangeEmailMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useAuthPostChangeEmail } from '@p4/api-sdk/react';
-     *     import type { AuthPostChangeEmailInput, authPostChangeEmail } from '@p4/api-sdk/shared';
+     *     import type { AuthPostChangeEmailInput, AuthPostChangeEmailResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof authPostChangeEmail>>;
-     *
-     *     export function useExample(input: AuthPostChangeEmailInput) {
+     *     export function useExample() {
      *       const mutation = useAuthPostChangeEmail();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: AuthPostChangeEmailInput): Promise<AuthPostChangeEmailResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -4817,19 +4778,21 @@ export interface paths {
      *     | Hook | `useAuthPostChangePassword` |
      *     | Helper | `authPostChangePassword` |
      *     | Input | `AuthPostChangePasswordInput` |
+     *     | Response | `AuthPostChangePasswordResponse` |
      *     | Options | `authPostChangePasswordMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useAuthPostChangePassword } from '@p4/api-sdk/react';
-     *     import type { AuthPostChangePasswordInput, authPostChangePassword } from '@p4/api-sdk/shared';
+     *     import type { AuthPostChangePasswordInput, AuthPostChangePasswordResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof authPostChangePassword>>;
-     *
-     *     export function useExample(input: AuthPostChangePasswordInput) {
+     *     export function useExample() {
      *       const mutation = useAuthPostChangePassword();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: AuthPostChangePasswordInput): Promise<AuthPostChangePasswordResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -4862,19 +4825,21 @@ export interface paths {
      *     | Hook | `useAuthPostDeleteUser` |
      *     | Helper | `authPostDeleteUser` |
      *     | Input | `AuthPostDeleteUserInput` |
+     *     | Response | `AuthPostDeleteUserResponse` |
      *     | Options | `authPostDeleteUserMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useAuthPostDeleteUser } from '@p4/api-sdk/react';
-     *     import type { AuthPostDeleteUserInput, authPostDeleteUser } from '@p4/api-sdk/shared';
+     *     import type { AuthPostDeleteUserInput, AuthPostDeleteUserResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof authPostDeleteUser>>;
-     *
-     *     export function useExample(input: AuthPostDeleteUserInput) {
+     *     export function useExample() {
      *       const mutation = useAuthPostDeleteUser();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: AuthPostDeleteUserInput): Promise<AuthPostDeleteUserResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -4905,28 +4870,27 @@ export interface paths {
      *     | Hook | `useAuthGetDeleteUserCallback` |
      *     | Helper | `authGetDeleteUserCallback` |
      *     | Input | `AuthGetDeleteUserCallbackInput` |
+     *     | Query | `AuthGetDeleteUserCallbackQuery` |
+     *     | Response | `AuthGetDeleteUserCallbackResponse` |
      *     | Options | `authGetDeleteUserCallbackQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useAuthGetDeleteUserCallback } from '@p4/api-sdk/react';
-     *     import type { AuthGetDeleteUserCallbackInput, authGetDeleteUserCallback } from '@p4/api-sdk/shared';
+     *     import type { AuthGetDeleteUserCallbackQuery, AuthGetDeleteUserCallbackResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof authGetDeleteUserCallback>>;
-     *     const input: AuthGetDeleteUserCallbackInput = {
-     *       "params": {
-     *         "query": {
-     *           "token": "11111111-1111-4111-8111-111111111111",
-     *           "callbackURL": "11111111-1111-4111-8111-111111111111"
-     *         }
-     *       }
+     *     const query: AuthGetDeleteUserCallbackQuery = {
+     *       token: 'string',
+     *       callbackURL: 'string',
      *     };
      *
      *     export function useExample() {
-     *       const result = useAuthGetDeleteUserCallback(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useAuthGetDeleteUserCallback({ params: { query } });
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: AuthGetDeleteUserCallbackResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -4963,19 +4927,21 @@ export interface paths {
      *     | Hook | `usePostAuthEmailVerificationRequests` |
      *     | Helper | `postAuthEmailVerificationRequests` |
      *     | Input | `PostAuthEmailVerificationRequestsInput` |
+     *     | Response | `PostAuthEmailVerificationRequestsResponse` |
      *     | Options | `postAuthEmailVerificationRequestsMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostAuthEmailVerificationRequests } from '@p4/api-sdk/react';
-     *     import type { PostAuthEmailVerificationRequestsInput, postAuthEmailVerificationRequests } from '@p4/api-sdk/shared';
+     *     import type { PostAuthEmailVerificationRequestsInput, PostAuthEmailVerificationRequestsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postAuthEmailVerificationRequests>>;
-     *
-     *     export function useExample(input: PostAuthEmailVerificationRequestsInput) {
+     *     export function useExample() {
      *       const mutation = usePostAuthEmailVerificationRequests();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostAuthEmailVerificationRequestsInput): Promise<PostAuthEmailVerificationRequestsResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -5008,19 +4974,21 @@ export interface paths {
      *     | Hook | `usePostAuthEmailVerifications` |
      *     | Helper | `postAuthEmailVerifications` |
      *     | Input | `PostAuthEmailVerificationsInput` |
+     *     | Response | `PostAuthEmailVerificationsResponse` |
      *     | Options | `postAuthEmailVerificationsMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostAuthEmailVerifications } from '@p4/api-sdk/react';
-     *     import type { PostAuthEmailVerificationsInput, postAuthEmailVerifications } from '@p4/api-sdk/shared';
+     *     import type { PostAuthEmailVerificationsInput, PostAuthEmailVerificationsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postAuthEmailVerifications>>;
-     *
-     *     export function useExample(input: PostAuthEmailVerificationsInput) {
+     *     export function useExample() {
      *       const mutation = usePostAuthEmailVerifications();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostAuthEmailVerificationsInput): Promise<PostAuthEmailVerificationsResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -5051,21 +5019,21 @@ export interface paths {
      *     | Hook | `useAuthGetError` |
      *     | Helper | `authGetError` |
      *     | Input | `AuthGetErrorInput` |
+     *     | Response | `AuthGetErrorResponse` |
      *     | Options | `authGetErrorQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useAuthGetError } from '@p4/api-sdk/react';
-     *     import type { AuthGetErrorInput, authGetError } from '@p4/api-sdk/shared';
-     *
-     *     type Response = Awaited<ReturnType<typeof authGetError>>;
-     *     const input: AuthGetErrorInput = {};
+     *     import type { AuthGetErrorResponse } from '@p4/api-sdk/shared';
      *
      *     export function useExample() {
-     *       const result = useAuthGetError(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useAuthGetError();
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: AuthGetErrorResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -5100,19 +5068,21 @@ export interface paths {
      *     | Hook | `useAuthPostGetAccessToken` |
      *     | Helper | `authPostGetAccessToken` |
      *     | Input | `AuthPostGetAccessTokenInput` |
+     *     | Response | `AuthPostGetAccessTokenResponse` |
      *     | Options | `authPostGetAccessTokenMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useAuthPostGetAccessToken } from '@p4/api-sdk/react';
-     *     import type { AuthPostGetAccessTokenInput, authPostGetAccessToken } from '@p4/api-sdk/shared';
+     *     import type { AuthPostGetAccessTokenInput, AuthPostGetAccessTokenResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof authPostGetAccessToken>>;
-     *
-     *     export function useExample(input: AuthPostGetAccessTokenInput) {
+     *     export function useExample() {
      *       const mutation = useAuthPostGetAccessToken();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: AuthPostGetAccessTokenInput): Promise<AuthPostGetAccessTokenResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -5143,21 +5113,21 @@ export interface paths {
      *     | Hook | `useAuthGetGetSession` |
      *     | Helper | `authGetGetSession` |
      *     | Input | `AuthGetGetSessionInput` |
+     *     | Response | `AuthGetGetSessionResponse` |
      *     | Options | `authGetGetSessionQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useAuthGetGetSession } from '@p4/api-sdk/react';
-     *     import type { AuthGetGetSessionInput, authGetGetSession } from '@p4/api-sdk/shared';
-     *
-     *     type Response = Awaited<ReturnType<typeof authGetGetSession>>;
-     *     const input: AuthGetGetSessionInput = {};
+     *     import type { AuthGetGetSessionResponse } from '@p4/api-sdk/shared';
      *
      *     export function useExample() {
-     *       const result = useAuthGetGetSession(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useAuthGetGetSession();
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: AuthGetGetSessionResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -5176,19 +5146,21 @@ export interface paths {
      *     | Hook | `useAuthPostGetSession` |
      *     | Helper | `authPostGetSession` |
      *     | Input | `AuthPostGetSessionInput` |
+     *     | Response | `AuthPostGetSessionResponse` |
      *     | Options | `authPostGetSessionMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useAuthPostGetSession } from '@p4/api-sdk/react';
-     *     import type { AuthPostGetSessionInput, authPostGetSession } from '@p4/api-sdk/shared';
+     *     import type { AuthPostGetSessionInput, AuthPostGetSessionResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof authPostGetSession>>;
-     *
-     *     export function useExample(input: AuthPostGetSessionInput) {
+     *     export function useExample() {
      *       const mutation = useAuthPostGetSession();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: AuthPostGetSessionInput): Promise<AuthPostGetSessionResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -5221,19 +5193,21 @@ export interface paths {
      *     | Hook | `usePostAuthGoogle` |
      *     | Helper | `postAuthGoogle` |
      *     | Input | `PostAuthGoogleInput` |
+     *     | Response | `PostAuthGoogleResponse` |
      *     | Options | `postAuthGoogleMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostAuthGoogle } from '@p4/api-sdk/react';
-     *     import type { PostAuthGoogleInput, postAuthGoogle } from '@p4/api-sdk/shared';
+     *     import type { PostAuthGoogleInput, PostAuthGoogleResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postAuthGoogle>>;
-     *
-     *     export function useExample(input: PostAuthGoogleInput) {
+     *     export function useExample() {
      *       const mutation = usePostAuthGoogle();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostAuthGoogleInput): Promise<PostAuthGoogleResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -5266,19 +5240,21 @@ export interface paths {
      *     | Hook | `useAuthPostLinkSocial` |
      *     | Helper | `authPostLinkSocial` |
      *     | Input | `AuthPostLinkSocialInput` |
+     *     | Response | `AuthPostLinkSocialResponse` |
      *     | Options | `authPostLinkSocialMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useAuthPostLinkSocial } from '@p4/api-sdk/react';
-     *     import type { AuthPostLinkSocialInput, authPostLinkSocial } from '@p4/api-sdk/shared';
+     *     import type { AuthPostLinkSocialInput, AuthPostLinkSocialResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof authPostLinkSocial>>;
-     *
-     *     export function useExample(input: AuthPostLinkSocialInput) {
+     *     export function useExample() {
      *       const mutation = useAuthPostLinkSocial();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: AuthPostLinkSocialInput): Promise<AuthPostLinkSocialResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -5309,21 +5285,21 @@ export interface paths {
      *     | Hook | `useAuthGetListAccounts` |
      *     | Helper | `authGetListAccounts` |
      *     | Input | `AuthGetListAccountsInput` |
+     *     | Response | `AuthGetListAccountsResponse` |
      *     | Options | `authGetListAccountsQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useAuthGetListAccounts } from '@p4/api-sdk/react';
-     *     import type { AuthGetListAccountsInput, authGetListAccounts } from '@p4/api-sdk/shared';
-     *
-     *     type Response = Awaited<ReturnType<typeof authGetListAccounts>>;
-     *     const input: AuthGetListAccountsInput = {};
+     *     import type { AuthGetListAccountsResponse } from '@p4/api-sdk/shared';
      *
      *     export function useExample() {
-     *       const result = useAuthGetListAccounts(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useAuthGetListAccounts();
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: AuthGetListAccountsResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -5356,21 +5332,21 @@ export interface paths {
      *     | Hook | `useAuthGetListSessions` |
      *     | Helper | `authGetListSessions` |
      *     | Input | `AuthGetListSessionsInput` |
+     *     | Response | `AuthGetListSessionsResponse` |
      *     | Options | `authGetListSessionsQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useAuthGetListSessions } from '@p4/api-sdk/react';
-     *     import type { AuthGetListSessionsInput, authGetListSessions } from '@p4/api-sdk/shared';
-     *
-     *     type Response = Awaited<ReturnType<typeof authGetListSessions>>;
-     *     const input: AuthGetListSessionsInput = {};
+     *     import type { AuthGetListSessionsResponse } from '@p4/api-sdk/shared';
      *
      *     export function useExample() {
-     *       const result = useAuthGetListSessions(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useAuthGetListSessions();
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: AuthGetListSessionsResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -5405,19 +5381,21 @@ export interface paths {
      *     | Hook | `usePostAuthLogin` |
      *     | Helper | `postAuthLogin` |
      *     | Input | `PostAuthLoginInput` |
+     *     | Response | `PostAuthLoginResponse` |
      *     | Options | `postAuthLoginMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostAuthLogin } from '@p4/api-sdk/react';
-     *     import type { PostAuthLoginInput, postAuthLogin } from '@p4/api-sdk/shared';
+     *     import type { PostAuthLoginInput, PostAuthLoginResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postAuthLogin>>;
-     *
-     *     export function useExample(input: PostAuthLoginInput) {
+     *     export function useExample() {
      *       const mutation = usePostAuthLogin();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostAuthLoginInput): Promise<PostAuthLoginResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -5450,19 +5428,21 @@ export interface paths {
      *     | Hook | `usePostAuthLogout` |
      *     | Helper | `postAuthLogout` |
      *     | Input | `PostAuthLogoutInput` |
+     *     | Response | `PostAuthLogoutResponse` |
      *     | Options | `postAuthLogoutMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostAuthLogout } from '@p4/api-sdk/react';
-     *     import type { PostAuthLogoutInput, postAuthLogout } from '@p4/api-sdk/shared';
+     *     import type { PostAuthLogoutInput, PostAuthLogoutResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postAuthLogout>>;
-     *
-     *     export function useExample(input: PostAuthLogoutInput) {
+     *     export function useExample() {
      *       const mutation = usePostAuthLogout();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostAuthLogoutInput): Promise<PostAuthLogoutResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -5493,21 +5473,21 @@ export interface paths {
      *     | Hook | `useGetAuthMe` |
      *     | Helper | `getAuthMe` |
      *     | Input | `GetAuthMeInput` |
+     *     | Response | `GetAuthMeResponse` |
      *     | Options | `getAuthMeQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetAuthMe } from '@p4/api-sdk/react';
-     *     import type { GetAuthMeInput, getAuthMe } from '@p4/api-sdk/shared';
-     *
-     *     type Response = Awaited<ReturnType<typeof getAuthMe>>;
-     *     const input: GetAuthMeInput = {};
+     *     import type { GetAuthMeResponse } from '@p4/api-sdk/shared';
      *
      *     export function useExample() {
-     *       const result = useGetAuthMe(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetAuthMe();
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetAuthMeResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -5530,19 +5510,21 @@ export interface paths {
      *     | Hook | `usePatchAuthMe` |
      *     | Helper | `patchAuthMe` |
      *     | Input | `PatchAuthMeInput` |
+     *     | Response | `PatchAuthMeResponse` |
      *     | Options | `patchAuthMeMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePatchAuthMe } from '@p4/api-sdk/react';
-     *     import type { PatchAuthMeInput, patchAuthMe } from '@p4/api-sdk/shared';
+     *     import type { PatchAuthMeInput, PatchAuthMeResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof patchAuthMe>>;
-     *
-     *     export function useExample(input: PatchAuthMeInput) {
+     *     export function useExample() {
      *       const mutation = usePatchAuthMe();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PatchAuthMeInput): Promise<PatchAuthMeResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -5569,21 +5551,21 @@ export interface paths {
      *     | Hook | `useAuthGetOk` |
      *     | Helper | `authGetOk` |
      *     | Input | `AuthGetOkInput` |
+     *     | Response | `AuthGetOkResponse` |
      *     | Options | `authGetOkQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useAuthGetOk } from '@p4/api-sdk/react';
-     *     import type { AuthGetOkInput, authGetOk } from '@p4/api-sdk/shared';
-     *
-     *     type Response = Awaited<ReturnType<typeof authGetOk>>;
-     *     const input: AuthGetOkInput = {};
+     *     import type { AuthGetOkResponse } from '@p4/api-sdk/shared';
      *
      *     export function useExample() {
-     *       const result = useAuthGetOk(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useAuthGetOk();
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: AuthGetOkResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -5622,19 +5604,21 @@ export interface paths {
      *     | Hook | `usePatchAuthPassword` |
      *     | Helper | `patchAuthPassword` |
      *     | Input | `PatchAuthPasswordInput` |
+     *     | Response | `PatchAuthPasswordResponse` |
      *     | Options | `patchAuthPasswordMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePatchAuthPassword } from '@p4/api-sdk/react';
-     *     import type { PatchAuthPasswordInput, patchAuthPassword } from '@p4/api-sdk/shared';
+     *     import type { PatchAuthPasswordInput, PatchAuthPasswordResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof patchAuthPassword>>;
-     *
-     *     export function useExample(input: PatchAuthPasswordInput) {
+     *     export function useExample() {
      *       const mutation = usePatchAuthPassword();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PatchAuthPasswordInput): Promise<PatchAuthPasswordResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -5665,19 +5649,21 @@ export interface paths {
      *     | Hook | `usePostAuthPasswordResetRequests` |
      *     | Helper | `postAuthPasswordResetRequests` |
      *     | Input | `PostAuthPasswordResetRequestsInput` |
+     *     | Response | `PostAuthPasswordResetRequestsResponse` |
      *     | Options | `postAuthPasswordResetRequestsMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostAuthPasswordResetRequests } from '@p4/api-sdk/react';
-     *     import type { PostAuthPasswordResetRequestsInput, postAuthPasswordResetRequests } from '@p4/api-sdk/shared';
+     *     import type { PostAuthPasswordResetRequestsInput, PostAuthPasswordResetRequestsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postAuthPasswordResetRequests>>;
-     *
-     *     export function useExample(input: PostAuthPasswordResetRequestsInput) {
+     *     export function useExample() {
      *       const mutation = usePostAuthPasswordResetRequests();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostAuthPasswordResetRequestsInput): Promise<PostAuthPasswordResetRequestsResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -5710,19 +5696,21 @@ export interface paths {
      *     | Hook | `usePostAuthPasswordResets` |
      *     | Helper | `postAuthPasswordResets` |
      *     | Input | `PostAuthPasswordResetsInput` |
+     *     | Response | `PostAuthPasswordResetsResponse` |
      *     | Options | `postAuthPasswordResetsMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostAuthPasswordResets } from '@p4/api-sdk/react';
-     *     import type { PostAuthPasswordResetsInput, postAuthPasswordResets } from '@p4/api-sdk/shared';
+     *     import type { PostAuthPasswordResetsInput, PostAuthPasswordResetsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postAuthPasswordResets>>;
-     *
-     *     export function useExample(input: PostAuthPasswordResetsInput) {
+     *     export function useExample() {
      *       const mutation = usePostAuthPasswordResets();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostAuthPasswordResetsInput): Promise<PostAuthPasswordResetsResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -5755,19 +5743,21 @@ export interface paths {
      *     | Hook | `usePostAuthRefresh` |
      *     | Helper | `postAuthRefresh` |
      *     | Input | `PostAuthRefreshInput` |
+     *     | Response | `PostAuthRefreshResponse` |
      *     | Options | `postAuthRefreshMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostAuthRefresh } from '@p4/api-sdk/react';
-     *     import type { PostAuthRefreshInput, postAuthRefresh } from '@p4/api-sdk/shared';
+     *     import type { PostAuthRefreshInput, PostAuthRefreshResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postAuthRefresh>>;
-     *
-     *     export function useExample(input: PostAuthRefreshInput) {
+     *     export function useExample() {
      *       const mutation = usePostAuthRefresh();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostAuthRefreshInput): Promise<PostAuthRefreshResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -5800,19 +5790,21 @@ export interface paths {
      *     | Hook | `useAuthPostRefreshToken` |
      *     | Helper | `authPostRefreshToken` |
      *     | Input | `AuthPostRefreshTokenInput` |
+     *     | Response | `AuthPostRefreshTokenResponse` |
      *     | Options | `authPostRefreshTokenMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useAuthPostRefreshToken } from '@p4/api-sdk/react';
-     *     import type { AuthPostRefreshTokenInput, authPostRefreshToken } from '@p4/api-sdk/shared';
+     *     import type { AuthPostRefreshTokenInput, AuthPostRefreshTokenResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof authPostRefreshToken>>;
-     *
-     *     export function useExample(input: AuthPostRefreshTokenInput) {
+     *     export function useExample() {
      *       const mutation = useAuthPostRefreshToken();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: AuthPostRefreshTokenInput): Promise<AuthPostRefreshTokenResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -5845,19 +5837,21 @@ export interface paths {
      *     | Hook | `usePostAuthRegister` |
      *     | Helper | `postAuthRegister` |
      *     | Input | `PostAuthRegisterInput` |
+     *     | Response | `PostAuthRegisterResponse` |
      *     | Options | `postAuthRegisterMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostAuthRegister } from '@p4/api-sdk/react';
-     *     import type { PostAuthRegisterInput, postAuthRegister } from '@p4/api-sdk/shared';
+     *     import type { PostAuthRegisterInput, PostAuthRegisterResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postAuthRegister>>;
-     *
-     *     export function useExample(input: PostAuthRegisterInput) {
+     *     export function useExample() {
      *       const mutation = usePostAuthRegister();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostAuthRegisterInput): Promise<PostAuthRegisterResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -5890,19 +5884,21 @@ export interface paths {
      *     | Hook | `useAuthPostRequestPasswordReset` |
      *     | Helper | `authPostRequestPasswordReset` |
      *     | Input | `AuthPostRequestPasswordResetInput` |
+     *     | Response | `AuthPostRequestPasswordResetResponse` |
      *     | Options | `authPostRequestPasswordResetMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useAuthPostRequestPasswordReset } from '@p4/api-sdk/react';
-     *     import type { AuthPostRequestPasswordResetInput, authPostRequestPasswordReset } from '@p4/api-sdk/shared';
+     *     import type { AuthPostRequestPasswordResetInput, AuthPostRequestPasswordResetResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof authPostRequestPasswordReset>>;
-     *
-     *     export function useExample(input: AuthPostRequestPasswordResetInput) {
+     *     export function useExample() {
      *       const mutation = useAuthPostRequestPasswordReset();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: AuthPostRequestPasswordResetInput): Promise<AuthPostRequestPasswordResetResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -5935,19 +5931,21 @@ export interface paths {
      *     | Hook | `useAuthPostResetPassword` |
      *     | Helper | `authPostResetPassword` |
      *     | Input | `AuthPostResetPasswordInput` |
+     *     | Response | `AuthPostResetPasswordResponse` |
      *     | Options | `authPostResetPasswordMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useAuthPostResetPassword } from '@p4/api-sdk/react';
-     *     import type { AuthPostResetPasswordInput, authPostResetPassword } from '@p4/api-sdk/shared';
+     *     import type { AuthPostResetPasswordInput, AuthPostResetPasswordResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof authPostResetPassword>>;
-     *
-     *     export function useExample(input: AuthPostResetPasswordInput) {
+     *     export function useExample() {
      *       const mutation = useAuthPostResetPassword();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: AuthPostResetPasswordInput): Promise<AuthPostResetPasswordResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -5978,30 +5976,26 @@ export interface paths {
      *     | Hook | `useAuthGetResetPasswordToken` |
      *     | Helper | `authGetResetPasswordToken` |
      *     | Input | `AuthGetResetPasswordTokenInput` |
+     *     | Query | `AuthGetResetPasswordTokenQuery` |
+     *     | Response | `AuthGetResetPasswordTokenResponse` |
      *     | Options | `authGetResetPasswordTokenQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useAuthGetResetPasswordToken } from '@p4/api-sdk/react';
-     *     import type { AuthGetResetPasswordTokenInput, authGetResetPasswordToken } from '@p4/api-sdk/shared';
+     *     import type { AuthGetResetPasswordTokenQuery, AuthGetResetPasswordTokenResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof authGetResetPasswordToken>>;
-     *     const input: AuthGetResetPasswordTokenInput = {
-     *       "params": {
-     *         "path": {
-     *           "token": "11111111-1111-4111-8111-111111111111"
-     *         },
-     *         "query": {
-     *           "callbackURL": "11111111-1111-4111-8111-111111111111"
-     *         }
-     *       }
+     *     const query: AuthGetResetPasswordTokenQuery = {
+     *       callbackURL: 'string',
      *     };
      *
-     *     export function useExample() {
-     *       const result = useAuthGetResetPasswordToken(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *     export function useExample(token: string) {
+     *       const result = useAuthGetResetPasswordToken({ params: { path: { token }, query } });
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: AuthGetResetPasswordTokenResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -6036,19 +6030,21 @@ export interface paths {
      *     | Hook | `useAuthPostRevokeOtherSessions` |
      *     | Helper | `authPostRevokeOtherSessions` |
      *     | Input | `AuthPostRevokeOtherSessionsInput` |
+     *     | Response | `AuthPostRevokeOtherSessionsResponse` |
      *     | Options | `authPostRevokeOtherSessionsMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useAuthPostRevokeOtherSessions } from '@p4/api-sdk/react';
-     *     import type { AuthPostRevokeOtherSessionsInput, authPostRevokeOtherSessions } from '@p4/api-sdk/shared';
+     *     import type { AuthPostRevokeOtherSessionsInput, AuthPostRevokeOtherSessionsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof authPostRevokeOtherSessions>>;
-     *
-     *     export function useExample(input: AuthPostRevokeOtherSessionsInput) {
+     *     export function useExample() {
      *       const mutation = useAuthPostRevokeOtherSessions();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: AuthPostRevokeOtherSessionsInput): Promise<AuthPostRevokeOtherSessionsResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -6081,19 +6077,21 @@ export interface paths {
      *     | Hook | `useAuthPostRevokeSession` |
      *     | Helper | `authPostRevokeSession` |
      *     | Input | `AuthPostRevokeSessionInput` |
+     *     | Response | `AuthPostRevokeSessionResponse` |
      *     | Options | `authPostRevokeSessionMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useAuthPostRevokeSession } from '@p4/api-sdk/react';
-     *     import type { AuthPostRevokeSessionInput, authPostRevokeSession } from '@p4/api-sdk/shared';
+     *     import type { AuthPostRevokeSessionInput, AuthPostRevokeSessionResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof authPostRevokeSession>>;
-     *
-     *     export function useExample(input: AuthPostRevokeSessionInput) {
+     *     export function useExample() {
      *       const mutation = useAuthPostRevokeSession();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: AuthPostRevokeSessionInput): Promise<AuthPostRevokeSessionResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -6126,19 +6124,21 @@ export interface paths {
      *     | Hook | `useAuthPostRevokeSessions` |
      *     | Helper | `authPostRevokeSessions` |
      *     | Input | `AuthPostRevokeSessionsInput` |
+     *     | Response | `AuthPostRevokeSessionsResponse` |
      *     | Options | `authPostRevokeSessionsMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useAuthPostRevokeSessions } from '@p4/api-sdk/react';
-     *     import type { AuthPostRevokeSessionsInput, authPostRevokeSessions } from '@p4/api-sdk/shared';
+     *     import type { AuthPostRevokeSessionsInput, AuthPostRevokeSessionsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof authPostRevokeSessions>>;
-     *
-     *     export function useExample(input: AuthPostRevokeSessionsInput) {
+     *     export function useExample() {
      *       const mutation = useAuthPostRevokeSessions();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: AuthPostRevokeSessionsInput): Promise<AuthPostRevokeSessionsResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -6171,19 +6171,21 @@ export interface paths {
      *     | Hook | `useAuthPostSendVerificationEmail` |
      *     | Helper | `authPostSendVerificationEmail` |
      *     | Input | `AuthPostSendVerificationEmailInput` |
+     *     | Response | `AuthPostSendVerificationEmailResponse` |
      *     | Options | `authPostSendVerificationEmailMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useAuthPostSendVerificationEmail } from '@p4/api-sdk/react';
-     *     import type { AuthPostSendVerificationEmailInput, authPostSendVerificationEmail } from '@p4/api-sdk/shared';
+     *     import type { AuthPostSendVerificationEmailInput, AuthPostSendVerificationEmailResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof authPostSendVerificationEmail>>;
-     *
-     *     export function useExample(input: AuthPostSendVerificationEmailInput) {
+     *     export function useExample() {
      *       const mutation = useAuthPostSendVerificationEmail();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: AuthPostSendVerificationEmailInput): Promise<AuthPostSendVerificationEmailResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -6216,19 +6218,21 @@ export interface paths {
      *     | Hook | `useAuthPostSignInEmail` |
      *     | Helper | `authPostSignInEmail` |
      *     | Input | `AuthPostSignInEmailInput` |
+     *     | Response | `AuthPostSignInEmailResponse` |
      *     | Options | `authPostSignInEmailMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useAuthPostSignInEmail } from '@p4/api-sdk/react';
-     *     import type { AuthPostSignInEmailInput, authPostSignInEmail } from '@p4/api-sdk/shared';
+     *     import type { AuthPostSignInEmailInput, AuthPostSignInEmailResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof authPostSignInEmail>>;
-     *
-     *     export function useExample(input: AuthPostSignInEmailInput) {
+     *     export function useExample() {
      *       const mutation = useAuthPostSignInEmail();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: AuthPostSignInEmailInput): Promise<AuthPostSignInEmailResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -6261,19 +6265,21 @@ export interface paths {
      *     | Hook | `useAuthPostSignInSocial` |
      *     | Helper | `authPostSignInSocial` |
      *     | Input | `AuthPostSignInSocialInput` |
+     *     | Response | `AuthPostSignInSocialResponse` |
      *     | Options | `authPostSignInSocialMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useAuthPostSignInSocial } from '@p4/api-sdk/react';
-     *     import type { AuthPostSignInSocialInput, authPostSignInSocial } from '@p4/api-sdk/shared';
+     *     import type { AuthPostSignInSocialInput, AuthPostSignInSocialResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof authPostSignInSocial>>;
-     *
-     *     export function useExample(input: AuthPostSignInSocialInput) {
+     *     export function useExample() {
      *       const mutation = useAuthPostSignInSocial();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: AuthPostSignInSocialInput): Promise<AuthPostSignInSocialResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -6306,19 +6312,21 @@ export interface paths {
      *     | Hook | `useAuthPostSignOut` |
      *     | Helper | `authPostSignOut` |
      *     | Input | `AuthPostSignOutInput` |
+     *     | Response | `AuthPostSignOutResponse` |
      *     | Options | `authPostSignOutMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useAuthPostSignOut } from '@p4/api-sdk/react';
-     *     import type { AuthPostSignOutInput, authPostSignOut } from '@p4/api-sdk/shared';
+     *     import type { AuthPostSignOutInput, AuthPostSignOutResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof authPostSignOut>>;
-     *
-     *     export function useExample(input: AuthPostSignOutInput) {
+     *     export function useExample() {
      *       const mutation = useAuthPostSignOut();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: AuthPostSignOutInput): Promise<AuthPostSignOutResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -6351,19 +6359,21 @@ export interface paths {
      *     | Hook | `useAuthPostSignUpEmail` |
      *     | Helper | `authPostSignUpEmail` |
      *     | Input | `AuthPostSignUpEmailInput` |
+     *     | Response | `AuthPostSignUpEmailResponse` |
      *     | Options | `authPostSignUpEmailMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useAuthPostSignUpEmail } from '@p4/api-sdk/react';
-     *     import type { AuthPostSignUpEmailInput, authPostSignUpEmail } from '@p4/api-sdk/shared';
+     *     import type { AuthPostSignUpEmailInput, AuthPostSignUpEmailResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof authPostSignUpEmail>>;
-     *
-     *     export function useExample(input: AuthPostSignUpEmailInput) {
+     *     export function useExample() {
      *       const mutation = useAuthPostSignUpEmail();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: AuthPostSignUpEmailInput): Promise<AuthPostSignUpEmailResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -6396,19 +6406,21 @@ export interface paths {
      *     | Hook | `useAuthPostUnlinkAccount` |
      *     | Helper | `authPostUnlinkAccount` |
      *     | Input | `AuthPostUnlinkAccountInput` |
+     *     | Response | `AuthPostUnlinkAccountResponse` |
      *     | Options | `authPostUnlinkAccountMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useAuthPostUnlinkAccount } from '@p4/api-sdk/react';
-     *     import type { AuthPostUnlinkAccountInput, authPostUnlinkAccount } from '@p4/api-sdk/shared';
+     *     import type { AuthPostUnlinkAccountInput, AuthPostUnlinkAccountResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof authPostUnlinkAccount>>;
-     *
-     *     export function useExample(input: AuthPostUnlinkAccountInput) {
+     *     export function useExample() {
      *       const mutation = useAuthPostUnlinkAccount();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: AuthPostUnlinkAccountInput): Promise<AuthPostUnlinkAccountResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -6441,19 +6453,21 @@ export interface paths {
      *     | Hook | `useAuthPostUpdateSession` |
      *     | Helper | `authPostUpdateSession` |
      *     | Input | `AuthPostUpdateSessionInput` |
+     *     | Response | `AuthPostUpdateSessionResponse` |
      *     | Options | `authPostUpdateSessionMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useAuthPostUpdateSession } from '@p4/api-sdk/react';
-     *     import type { AuthPostUpdateSessionInput, authPostUpdateSession } from '@p4/api-sdk/shared';
+     *     import type { AuthPostUpdateSessionInput, AuthPostUpdateSessionResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof authPostUpdateSession>>;
-     *
-     *     export function useExample(input: AuthPostUpdateSessionInput) {
+     *     export function useExample() {
      *       const mutation = useAuthPostUpdateSession();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: AuthPostUpdateSessionInput): Promise<AuthPostUpdateSessionResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -6486,19 +6500,21 @@ export interface paths {
      *     | Hook | `useAuthPostUpdateUser` |
      *     | Helper | `authPostUpdateUser` |
      *     | Input | `AuthPostUpdateUserInput` |
+     *     | Response | `AuthPostUpdateUserResponse` |
      *     | Options | `authPostUpdateUserMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useAuthPostUpdateUser } from '@p4/api-sdk/react';
-     *     import type { AuthPostUpdateUserInput, authPostUpdateUser } from '@p4/api-sdk/shared';
+     *     import type { AuthPostUpdateUserInput, AuthPostUpdateUserResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof authPostUpdateUser>>;
-     *
-     *     export function useExample(input: AuthPostUpdateUserInput) {
+     *     export function useExample() {
      *       const mutation = useAuthPostUpdateUser();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: AuthPostUpdateUserInput): Promise<AuthPostUpdateUserResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -6529,28 +6545,27 @@ export interface paths {
      *     | Hook | `useAuthGetVerifyEmail` |
      *     | Helper | `authGetVerifyEmail` |
      *     | Input | `AuthGetVerifyEmailInput` |
+     *     | Query | `AuthGetVerifyEmailQuery` |
+     *     | Response | `AuthGetVerifyEmailResponse` |
      *     | Options | `authGetVerifyEmailQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useAuthGetVerifyEmail } from '@p4/api-sdk/react';
-     *     import type { AuthGetVerifyEmailInput, authGetVerifyEmail } from '@p4/api-sdk/shared';
+     *     import type { AuthGetVerifyEmailQuery, AuthGetVerifyEmailResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof authGetVerifyEmail>>;
-     *     const input: AuthGetVerifyEmailInput = {
-     *       "params": {
-     *         "query": {
-     *           "token": "11111111-1111-4111-8111-111111111111",
-     *           "callbackURL": "11111111-1111-4111-8111-111111111111"
-     *         }
-     *       }
+     *     const query: AuthGetVerifyEmailQuery = {
+     *       token: 'string',
+     *       callbackURL: 'string',
      *     };
      *
      *     export function useExample() {
-     *       const result = useAuthGetVerifyEmail(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useAuthGetVerifyEmail({ params: { query } });
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: AuthGetVerifyEmailResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -6585,19 +6600,21 @@ export interface paths {
      *     | Hook | `useAuthPostVerifyPassword` |
      *     | Helper | `authPostVerifyPassword` |
      *     | Input | `AuthPostVerifyPasswordInput` |
+     *     | Response | `AuthPostVerifyPasswordResponse` |
      *     | Options | `authPostVerifyPasswordMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useAuthPostVerifyPassword } from '@p4/api-sdk/react';
-     *     import type { AuthPostVerifyPasswordInput, authPostVerifyPassword } from '@p4/api-sdk/shared';
+     *     import type { AuthPostVerifyPasswordInput, AuthPostVerifyPasswordResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof authPostVerifyPassword>>;
-     *
-     *     export function useExample(input: AuthPostVerifyPasswordInput) {
+     *     export function useExample() {
      *       const mutation = useAuthPostVerifyPassword();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: AuthPostVerifyPasswordInput): Promise<AuthPostVerifyPasswordResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -6628,27 +6645,21 @@ export interface paths {
      *     | Hook | `useGetCancellationRequestsId` |
      *     | Helper | `getCancellationRequestsId` |
      *     | Input | `GetCancellationRequestsIdInput` |
+     *     | Response | `GetCancellationRequestsIdResponse` |
      *     | Options | `getCancellationRequestsIdQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetCancellationRequestsId } from '@p4/api-sdk/react';
-     *     import type { GetCancellationRequestsIdInput, getCancellationRequestsId } from '@p4/api-sdk/shared';
+     *     import type { GetCancellationRequestsIdResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getCancellationRequestsId>>;
-     *     const input: GetCancellationRequestsIdInput = {
-     *       "params": {
-     *         "path": {
-     *           "id": "11111111-1111-4111-8111-111111111111"
-     *         }
-     *       }
-     *     };
+     *     export function useExample(id: string) {
+     *       const result = useGetCancellationRequestsId({ params: { path: { id } } });
      *
-     *     export function useExample() {
-     *       const result = useGetCancellationRequestsId(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetCancellationRequestsIdResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -6683,19 +6694,21 @@ export interface paths {
      *     | Hook | `usePostCancellationRequestsIdApprove` |
      *     | Helper | `postCancellationRequestsIdApprove` |
      *     | Input | `PostCancellationRequestsIdApproveInput` |
+     *     | Response | `PostCancellationRequestsIdApproveResponse` |
      *     | Options | `postCancellationRequestsIdApproveMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostCancellationRequestsIdApprove } from '@p4/api-sdk/react';
-     *     import type { PostCancellationRequestsIdApproveInput, postCancellationRequestsIdApprove } from '@p4/api-sdk/shared';
+     *     import type { PostCancellationRequestsIdApproveInput, PostCancellationRequestsIdApproveResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postCancellationRequestsIdApprove>>;
-     *
-     *     export function useExample(input: PostCancellationRequestsIdApproveInput) {
+     *     export function useExample() {
      *       const mutation = usePostCancellationRequestsIdApprove();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostCancellationRequestsIdApproveInput): Promise<PostCancellationRequestsIdApproveResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -6728,19 +6741,21 @@ export interface paths {
      *     | Hook | `usePostCancellationRequestsIdReject` |
      *     | Helper | `postCancellationRequestsIdReject` |
      *     | Input | `PostCancellationRequestsIdRejectInput` |
+     *     | Response | `PostCancellationRequestsIdRejectResponse` |
      *     | Options | `postCancellationRequestsIdRejectMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostCancellationRequestsIdReject } from '@p4/api-sdk/react';
-     *     import type { PostCancellationRequestsIdRejectInput, postCancellationRequestsIdReject } from '@p4/api-sdk/shared';
+     *     import type { PostCancellationRequestsIdRejectInput, PostCancellationRequestsIdRejectResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postCancellationRequestsIdReject>>;
-     *
-     *     export function useExample(input: PostCancellationRequestsIdRejectInput) {
+     *     export function useExample() {
      *       const mutation = usePostCancellationRequestsIdReject();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostCancellationRequestsIdRejectInput): Promise<PostCancellationRequestsIdRejectResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -6771,21 +6786,21 @@ export interface paths {
      *     | Hook | `useGetCart` |
      *     | Helper | `getCart` |
      *     | Input | `GetCartInput` |
+     *     | Response | `GetCartResponse` |
      *     | Options | `getCartQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetCart } from '@p4/api-sdk/react';
-     *     import type { GetCartInput, getCart } from '@p4/api-sdk/shared';
-     *
-     *     type Response = Awaited<ReturnType<typeof getCart>>;
-     *     const input: GetCartInput = {};
+     *     import type { GetCartResponse } from '@p4/api-sdk/shared';
      *
      *     export function useExample() {
-     *       const result = useGetCart(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetCart();
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetCartResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -6820,19 +6835,21 @@ export interface paths {
      *     | Hook | `usePostCartItems` |
      *     | Helper | `postCartItems` |
      *     | Input | `PostCartItemsInput` |
+     *     | Response | `PostCartItemsResponse` |
      *     | Options | `postCartItemsMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostCartItems } from '@p4/api-sdk/react';
-     *     import type { PostCartItemsInput, postCartItems } from '@p4/api-sdk/shared';
+     *     import type { PostCartItemsInput, PostCartItemsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postCartItems>>;
-     *
-     *     export function useExample(input: PostCartItemsInput) {
+     *     export function useExample() {
      *       const mutation = usePostCartItems();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostCartItemsInput): Promise<PostCartItemsResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -6850,19 +6867,21 @@ export interface paths {
      *     | Hook | `useDeleteCartItems` |
      *     | Helper | `deleteCartItems` |
      *     | Input | `DeleteCartItemsInput` |
+     *     | Response | `DeleteCartItemsResponse` |
      *     | Options | `deleteCartItemsMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useDeleteCartItems } from '@p4/api-sdk/react';
-     *     import type { DeleteCartItemsInput, deleteCartItems } from '@p4/api-sdk/shared';
+     *     import type { DeleteCartItemsInput, DeleteCartItemsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof deleteCartItems>>;
-     *
-     *     export function useExample(input: DeleteCartItemsInput) {
+     *     export function useExample() {
      *       const mutation = useDeleteCartItems();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: DeleteCartItemsInput): Promise<DeleteCartItemsResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -6895,19 +6914,21 @@ export interface paths {
      *     | Hook | `useDeleteCartItemsId` |
      *     | Helper | `deleteCartItemsId` |
      *     | Input | `DeleteCartItemsIdInput` |
+     *     | Response | `DeleteCartItemsIdResponse` |
      *     | Options | `deleteCartItemsIdMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useDeleteCartItemsId } from '@p4/api-sdk/react';
-     *     import type { DeleteCartItemsIdInput, deleteCartItemsId } from '@p4/api-sdk/shared';
+     *     import type { DeleteCartItemsIdInput, DeleteCartItemsIdResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof deleteCartItemsId>>;
-     *
-     *     export function useExample(input: DeleteCartItemsIdInput) {
+     *     export function useExample() {
      *       const mutation = useDeleteCartItemsId();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: DeleteCartItemsIdInput): Promise<DeleteCartItemsIdResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -6927,19 +6948,21 @@ export interface paths {
      *     | Hook | `usePatchCartItemsId` |
      *     | Helper | `patchCartItemsId` |
      *     | Input | `PatchCartItemsIdInput` |
+     *     | Response | `PatchCartItemsIdResponse` |
      *     | Options | `patchCartItemsIdMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePatchCartItemsId } from '@p4/api-sdk/react';
-     *     import type { PatchCartItemsIdInput, patchCartItemsId } from '@p4/api-sdk/shared';
+     *     import type { PatchCartItemsIdInput, PatchCartItemsIdResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof patchCartItemsId>>;
-     *
-     *     export function useExample(input: PatchCartItemsIdInput) {
+     *     export function useExample() {
      *       const mutation = usePatchCartItemsId();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PatchCartItemsIdInput): Promise<PatchCartItemsIdResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -6968,19 +6991,21 @@ export interface paths {
      *     | Hook | `usePostCartMerge` |
      *     | Helper | `postCartMerge` |
      *     | Input | `PostCartMergeInput` |
+     *     | Response | `PostCartMergeResponse` |
      *     | Options | `postCartMergeMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostCartMerge } from '@p4/api-sdk/react';
-     *     import type { PostCartMergeInput, postCartMerge } from '@p4/api-sdk/shared';
+     *     import type { PostCartMergeInput, PostCartMergeResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postCartMerge>>;
-     *
-     *     export function useExample(input: PostCartMergeInput) {
+     *     export function useExample() {
      *       const mutation = usePostCartMerge();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostCartMergeInput): Promise<PostCartMergeResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -7013,33 +7038,32 @@ export interface paths {
      *     | Hook | `useGetCategories` |
      *     | Helper | `getCategories` |
      *     | Input | `GetCategoriesInput` |
+     *     | Query | `GetCategoriesQuery` |
+     *     | Response | `GetCategoriesResponse` |
      *     | Options | `getCategoriesQueryOptions` |
      *     | Resource hook | `useCategories` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useCategories } from '@p4/api-sdk/react';
-     *     import type { GetCategoriesInput, getCategories } from '@p4/api-sdk/shared';
+     *     import type { GetCategoriesQuery, GetCategoriesResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getCategories>>;
-     *     const input: GetCategoriesInput = {
-     *       "params": {
-     *         "query": {
-     *           "page": 1,
-     *           "pageSize": 10,
-     *           "sortBy": "name",
-     *           "sortOrder": "asc",
-     *           "q": "áo",
-     *           "description": "all"
-     *         }
-     *       }
+     *     const query: GetCategoriesQuery = {
+     *       page: 1,
+     *       pageSize: 10,
+     *       sortBy: 'name',
+     *       sortOrder: 'asc',
+     *       q: 'áo',
+     *       description: 'all',
      *     };
      *
      *     export function useExample() {
-     *       const result = useCategories(input.params?.query);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useCategories(query);
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetCategoriesResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -7060,21 +7084,22 @@ export interface paths {
      *     | Hook | `usePostCategories` |
      *     | Helper | `postCategories` |
      *     | Input | `PostCategoriesInput` |
+     *     | Response | `PostCategoriesResponse` |
      *     | Options | `postCategoriesMutationOptions` |
      *     | Resource hook | `useCreateCategory` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useCreateCategory } from '@p4/api-sdk/react';
-     *     import type { PostCategoriesInput, postCategories } from '@p4/api-sdk/shared';
+     *     import type { PostCategoriesBody, PostCategoriesResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postCategories>>;
-     *     type MutationInput = Parameters<ReturnType<typeof useCreateCategory>['mutateAsync']>[0];
-     *
-     *     export function useExample(body: MutationInput) {
+     *     export function useExample() {
      *       const mutation = useCreateCategory();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(body);
+     *
+     *       const submit = (body: PostCategoriesBody): Promise<PostCategoriesResponse> =>
+     *         mutation.mutateAsync(body);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -7107,28 +7132,22 @@ export interface paths {
      *     | Hook | `useGetCategoriesId` |
      *     | Helper | `getCategoriesId` |
      *     | Input | `GetCategoriesIdInput` |
+     *     | Response | `GetCategoriesIdResponse` |
      *     | Options | `getCategoriesIdQueryOptions` |
      *     | Resource hook | `useCategory` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useCategory } from '@p4/api-sdk/react';
-     *     import type { GetCategoriesIdInput, getCategoriesId } from '@p4/api-sdk/shared';
+     *     import type { GetCategoriesIdResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getCategoriesId>>;
-     *     const input: GetCategoriesIdInput = {
-     *       "params": {
-     *         "path": {
-     *           "id": "11111111-1111-4111-8111-111111111111"
-     *         }
-     *       }
-     *     };
+     *     export function useExample(id: string) {
+     *       const result = useCategory(id);
      *
-     *     export function useExample() {
-     *       const result = useCategory(input.params.path.id);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetCategoriesIdResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -7148,21 +7167,22 @@ export interface paths {
      *     | Hook | `usePutCategoriesId` |
      *     | Helper | `putCategoriesId` |
      *     | Input | `PutCategoriesIdInput` |
+     *     | Response | `PutCategoriesIdResponse` |
      *     | Options | `putCategoriesIdMutationOptions` |
      *     | Resource hook | `useUpdateCategory` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useUpdateCategory } from '@p4/api-sdk/react';
-     *     import type { PutCategoriesIdInput, putCategoriesId } from '@p4/api-sdk/shared';
+     *     import type { CategoryInput, PutCategoriesIdResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof putCategoriesId>>;
-     *     type MutationInput = Parameters<ReturnType<typeof useUpdateCategory>['mutateAsync']>[0];
-     *
-     *     export function useExample(body: MutationInput['body']) {
+     *     export function useExample() {
      *       const mutation = useUpdateCategory();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync({ id: "11111111-1111-4111-8111-111111111111", body });
+     *
+     *       const submit = (id: string, body: CategoryInput): Promise<PutCategoriesIdResponse> =>
+     *         mutation.mutateAsync({ id, body });
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -7183,21 +7203,22 @@ export interface paths {
      *     | Hook | `useDeleteCategoriesId` |
      *     | Helper | `deleteCategoriesId` |
      *     | Input | `DeleteCategoriesIdInput` |
+     *     | Response | `DeleteCategoriesIdResponse` |
      *     | Options | `deleteCategoriesIdMutationOptions` |
      *     | Resource hook | `useDeleteCategory` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useDeleteCategory } from '@p4/api-sdk/react';
-     *     import type { DeleteCategoriesIdInput, deleteCategoriesId } from '@p4/api-sdk/shared';
-     *
-     *     type Response = Awaited<ReturnType<typeof deleteCategoriesId>>;
-     *     type MutationInput = Parameters<ReturnType<typeof useDeleteCategory>['mutateAsync']>[0];
+     *     import type { DeleteCategoriesIdResponse } from '@p4/api-sdk/shared';
      *
      *     export function useExample() {
      *       const mutation = useDeleteCategory();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync("11111111-1111-4111-8111-111111111111");
+     *
+     *       const submit = (id: string): Promise<DeleteCategoriesIdResponse> =>
+     *         mutation.mutateAsync(id);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -7231,19 +7252,21 @@ export interface paths {
      *     | Hook | `usePostCheckoutQuotes` |
      *     | Helper | `postCheckoutQuotes` |
      *     | Input | `PostCheckoutQuotesInput` |
+     *     | Response | `PostCheckoutQuotesResponse` |
      *     | Options | `postCheckoutQuotesMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostCheckoutQuotes } from '@p4/api-sdk/react';
-     *     import type { PostCheckoutQuotesInput, postCheckoutQuotes } from '@p4/api-sdk/shared';
+     *     import type { PostCheckoutQuotesInput, PostCheckoutQuotesResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postCheckoutQuotes>>;
-     *
-     *     export function useExample(input: PostCheckoutQuotesInput) {
+     *     export function useExample() {
      *       const mutation = usePostCheckoutQuotes();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostCheckoutQuotesInput): Promise<PostCheckoutQuotesResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -7274,27 +7297,21 @@ export interface paths {
      *     | Hook | `useGetCheckoutQuotesId` |
      *     | Helper | `getCheckoutQuotesId` |
      *     | Input | `GetCheckoutQuotesIdInput` |
+     *     | Response | `GetCheckoutQuotesIdResponse` |
      *     | Options | `getCheckoutQuotesIdQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetCheckoutQuotesId } from '@p4/api-sdk/react';
-     *     import type { GetCheckoutQuotesIdInput, getCheckoutQuotesId } from '@p4/api-sdk/shared';
+     *     import type { GetCheckoutQuotesIdResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getCheckoutQuotesId>>;
-     *     const input: GetCheckoutQuotesIdInput = {
-     *       "params": {
-     *         "path": {
-     *           "id": "11111111-1111-4111-8111-111111111111"
-     *         }
-     *       }
-     *     };
+     *     export function useExample(id: string) {
+     *       const result = useGetCheckoutQuotesId({ params: { path: { id } } });
      *
-     *     export function useExample() {
-     *       const result = useGetCheckoutQuotesId(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetCheckoutQuotesIdResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -7327,31 +7344,30 @@ export interface paths {
      *     | Hook | `useGetCollections` |
      *     | Helper | `getCollections` |
      *     | Input | `GetCollectionsInput` |
+     *     | Query | `GetCollectionsQuery` |
+     *     | Response | `GetCollectionsResponse` |
      *     | Options | `getCollectionsQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetCollections } from '@p4/api-sdk/react';
-     *     import type { GetCollectionsInput, getCollections } from '@p4/api-sdk/shared';
+     *     import type { GetCollectionsQuery, GetCollectionsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getCollections>>;
-     *     const input: GetCollectionsInput = {
-     *       "params": {
-     *         "query": {
-     *           "page": 1,
-     *           "pageSize": 10,
-     *           "sortBy": "key",
-     *           "sortOrder": "asc",
-     *           "q": "áo"
-     *         }
-     *       }
+     *     const query: GetCollectionsQuery = {
+     *       page: 1,
+     *       pageSize: 10,
+     *       sortBy: 'key',
+     *       sortOrder: 'asc',
+     *       q: 'áo',
      *     };
      *
      *     export function useExample() {
-     *       const result = useGetCollections(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetCollections({ params: { query } });
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetCollectionsResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -7384,27 +7400,21 @@ export interface paths {
      *     | Hook | `useGetCollectionsSlug` |
      *     | Helper | `getCollectionsSlug` |
      *     | Input | `GetCollectionsSlugInput` |
+     *     | Response | `GetCollectionsSlugResponse` |
      *     | Options | `getCollectionsSlugQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetCollectionsSlug } from '@p4/api-sdk/react';
-     *     import type { GetCollectionsSlugInput, getCollectionsSlug } from '@p4/api-sdk/shared';
+     *     import type { GetCollectionsSlugResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getCollectionsSlug>>;
-     *     const input: GetCollectionsSlugInput = {
-     *       "params": {
-     *         "path": {
-     *           "slug": "ao-thun-cotton-p4"
-     *         }
-     *       }
-     *     };
+     *     export function useExample(slug: string) {
+     *       const result = useGetCollectionsSlug({ params: { path: { slug } } });
      *
-     *     export function useExample() {
-     *       const result = useGetCollectionsSlug(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetCollectionsSlugResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -7437,33 +7447,32 @@ export interface paths {
      *     | Hook | `useGetCoupons` |
      *     | Helper | `getCoupons` |
      *     | Input | `GetCouponsInput` |
+     *     | Query | `GetCouponsQuery` |
+     *     | Response | `GetCouponsResponse` |
      *     | Options | `getCouponsQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetCoupons } from '@p4/api-sdk/react';
-     *     import type { GetCouponsInput, getCoupons } from '@p4/api-sdk/shared';
+     *     import type { GetCouponsQuery, GetCouponsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getCoupons>>;
-     *     const input: GetCouponsInput = {
-     *       "params": {
-     *         "query": {
-     *           "page": 1,
-     *           "pageSize": 10,
-     *           "sortBy": "createdAt",
-     *           "sortOrder": "desc",
-     *           "q": "áo",
-     *           "type": "fixed",
-     *           "isActive": "false"
-     *         }
-     *       }
+     *     const query: GetCouponsQuery = {
+     *       page: 1,
+     *       pageSize: 10,
+     *       sortBy: 'code',
+     *       sortOrder: 'asc',
+     *       q: 'áo',
+     *       type: 'fixed',
+     *       isActive: 'false',
      *     };
      *
      *     export function useExample() {
-     *       const result = useGetCoupons(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetCoupons({ params: { query } });
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetCouponsResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -7482,19 +7491,21 @@ export interface paths {
      *     | Hook | `usePostCoupons` |
      *     | Helper | `postCoupons` |
      *     | Input | `PostCouponsInput` |
+     *     | Response | `PostCouponsResponse` |
      *     | Options | `postCouponsMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostCoupons } from '@p4/api-sdk/react';
-     *     import type { PostCouponsInput, postCoupons } from '@p4/api-sdk/shared';
+     *     import type { PostCouponsInput, PostCouponsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postCoupons>>;
-     *
-     *     export function useExample(input: PostCouponsInput) {
+     *     export function useExample() {
      *       const mutation = usePostCoupons();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostCouponsInput): Promise<PostCouponsResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -7526,19 +7537,21 @@ export interface paths {
      *     | Hook | `usePutCouponsId` |
      *     | Helper | `putCouponsId` |
      *     | Input | `PutCouponsIdInput` |
+     *     | Response | `PutCouponsIdResponse` |
      *     | Options | `putCouponsIdMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePutCouponsId } from '@p4/api-sdk/react';
-     *     import type { PutCouponsIdInput, putCouponsId } from '@p4/api-sdk/shared';
+     *     import type { PutCouponsIdInput, PutCouponsIdResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof putCouponsId>>;
-     *
-     *     export function useExample(input: PutCouponsIdInput) {
+     *     export function useExample() {
      *       const mutation = usePutCouponsId();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PutCouponsIdInput): Promise<PutCouponsIdResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -7557,19 +7570,21 @@ export interface paths {
      *     | Hook | `useDeleteCouponsId` |
      *     | Helper | `deleteCouponsId` |
      *     | Input | `DeleteCouponsIdInput` |
+     *     | Response | `DeleteCouponsIdResponse` |
      *     | Options | `deleteCouponsIdMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useDeleteCouponsId } from '@p4/api-sdk/react';
-     *     import type { DeleteCouponsIdInput, deleteCouponsId } from '@p4/api-sdk/shared';
+     *     import type { DeleteCouponsIdInput, DeleteCouponsIdResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof deleteCouponsId>>;
-     *
-     *     export function useExample(input: DeleteCouponsIdInput) {
+     *     export function useExample() {
      *       const mutation = useDeleteCouponsId();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: DeleteCouponsIdInput): Promise<DeleteCouponsIdResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -7601,19 +7616,21 @@ export interface paths {
      *     | Hook | `usePostCouponsPreview` |
      *     | Helper | `postCouponsPreview` |
      *     | Input | `PostCouponsPreviewInput` |
+     *     | Response | `PostCouponsPreviewResponse` |
      *     | Options | `postCouponsPreviewMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostCouponsPreview } from '@p4/api-sdk/react';
-     *     import type { PostCouponsPreviewInput, postCouponsPreview } from '@p4/api-sdk/shared';
+     *     import type { PostCouponsPreviewInput, PostCouponsPreviewResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postCouponsPreview>>;
-     *
-     *     export function useExample(input: PostCouponsPreviewInput) {
+     *     export function useExample() {
      *       const mutation = usePostCouponsPreview();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostCouponsPreviewInput): Promise<PostCouponsPreviewResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -7644,21 +7661,21 @@ export interface paths {
      *     | Hook | `useGetDashboardStats` |
      *     | Helper | `getDashboardStats` |
      *     | Input | `GetDashboardStatsInput` |
+     *     | Response | `GetDashboardStatsResponse` |
      *     | Options | `getDashboardStatsQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetDashboardStats } from '@p4/api-sdk/react';
-     *     import type { GetDashboardStatsInput, getDashboardStats } from '@p4/api-sdk/shared';
-     *
-     *     type Response = Awaited<ReturnType<typeof getDashboardStats>>;
-     *     const input: GetDashboardStatsInput = {};
+     *     import type { GetDashboardStatsResponse } from '@p4/api-sdk/shared';
      *
      *     export function useExample() {
-     *       const result = useGetDashboardStats(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetDashboardStats();
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetDashboardStatsResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -7691,27 +7708,21 @@ export interface paths {
      *     | Hook | `useGetExchangesId` |
      *     | Helper | `getExchangesId` |
      *     | Input | `GetExchangesIdInput` |
+     *     | Response | `GetExchangesIdResponse` |
      *     | Options | `getExchangesIdQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetExchangesId } from '@p4/api-sdk/react';
-     *     import type { GetExchangesIdInput, getExchangesId } from '@p4/api-sdk/shared';
+     *     import type { GetExchangesIdResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getExchangesId>>;
-     *     const input: GetExchangesIdInput = {
-     *       "params": {
-     *         "path": {
-     *           "id": "11111111-1111-4111-8111-111111111111"
-     *         }
-     *       }
-     *     };
+     *     export function useExample(id: string) {
+     *       const result = useGetExchangesId({ params: { path: { id } } });
      *
-     *     export function useExample() {
-     *       const result = useGetExchangesId(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetExchangesIdResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -7746,19 +7757,21 @@ export interface paths {
      *     | Hook | `usePostExchangesIdApprove` |
      *     | Helper | `postExchangesIdApprove` |
      *     | Input | `PostExchangesIdApproveInput` |
+     *     | Response | `PostExchangesIdApproveResponse` |
      *     | Options | `postExchangesIdApproveMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostExchangesIdApprove } from '@p4/api-sdk/react';
-     *     import type { PostExchangesIdApproveInput, postExchangesIdApprove } from '@p4/api-sdk/shared';
+     *     import type { PostExchangesIdApproveInput, PostExchangesIdApproveResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postExchangesIdApprove>>;
-     *
-     *     export function useExample(input: PostExchangesIdApproveInput) {
+     *     export function useExample() {
      *       const mutation = usePostExchangesIdApprove();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostExchangesIdApproveInput): Promise<PostExchangesIdApproveResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -7793,19 +7806,21 @@ export interface paths {
      *     | Hook | `usePostExchangesIdCreateReplacement` |
      *     | Helper | `postExchangesIdCreateReplacement` |
      *     | Input | `PostExchangesIdCreateReplacementInput` |
+     *     | Response | `PostExchangesIdCreateReplacementResponse` |
      *     | Options | `postExchangesIdCreateReplacementMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostExchangesIdCreateReplacement } from '@p4/api-sdk/react';
-     *     import type { PostExchangesIdCreateReplacementInput, postExchangesIdCreateReplacement } from '@p4/api-sdk/shared';
+     *     import type { PostExchangesIdCreateReplacementInput, PostExchangesIdCreateReplacementResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postExchangesIdCreateReplacement>>;
-     *
-     *     export function useExample(input: PostExchangesIdCreateReplacementInput) {
+     *     export function useExample() {
      *       const mutation = usePostExchangesIdCreateReplacement();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostExchangesIdCreateReplacementInput): Promise<PostExchangesIdCreateReplacementResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -7838,19 +7853,21 @@ export interface paths {
      *     | Hook | `usePostExchangesIdReject` |
      *     | Helper | `postExchangesIdReject` |
      *     | Input | `PostExchangesIdRejectInput` |
+     *     | Response | `PostExchangesIdRejectResponse` |
      *     | Options | `postExchangesIdRejectMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostExchangesIdReject } from '@p4/api-sdk/react';
-     *     import type { PostExchangesIdRejectInput, postExchangesIdReject } from '@p4/api-sdk/shared';
+     *     import type { PostExchangesIdRejectInput, PostExchangesIdRejectResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postExchangesIdReject>>;
-     *
-     *     export function useExample(input: PostExchangesIdRejectInput) {
+     *     export function useExample() {
      *       const mutation = usePostExchangesIdReject();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostExchangesIdRejectInput): Promise<PostExchangesIdRejectResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -7881,33 +7898,32 @@ export interface paths {
      *     | Hook | `useGetExchangesMine` |
      *     | Helper | `getExchangesMine` |
      *     | Input | `GetExchangesMineInput` |
+     *     | Query | `GetExchangesMineQuery` |
+     *     | Response | `GetExchangesMineResponse` |
      *     | Options | `getExchangesMineQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetExchangesMine } from '@p4/api-sdk/react';
-     *     import type { GetExchangesMineInput, getExchangesMine } from '@p4/api-sdk/shared';
+     *     import type { GetExchangesMineQuery, GetExchangesMineResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getExchangesMine>>;
-     *     const input: GetExchangesMineInput = {
-     *       "params": {
-     *         "query": {
-     *           "page": 1,
-     *           "pageSize": 10,
-     *           "sortBy": "createdAt",
-     *           "sortOrder": "desc",
-     *           "q": "áo",
-     *           "status": "approved",
-     *           "orderId": "11111111-1111-4111-8111-111111111111"
-     *         }
-     *       }
+     *     const query: GetExchangesMineQuery = {
+     *       page: 1,
+     *       pageSize: 10,
+     *       sortBy: 'createdAt',
+     *       sortOrder: 'asc',
+     *       q: 'áo',
+     *       status: 'approved',
+     *       orderId: '11111111-1111-4111-8111-111111111111',
      *     };
      *
      *     export function useExample() {
-     *       const result = useGetExchangesMine(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetExchangesMine({ params: { query } });
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetExchangesMineResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -7943,19 +7959,21 @@ export interface paths {
      *     | Hook | `useDeleteFilesId` |
      *     | Helper | `deleteFilesId` |
      *     | Input | `DeleteFilesIdInput` |
+     *     | Response | `DeleteFilesIdResponse` |
      *     | Options | `deleteFilesIdMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useDeleteFilesId } from '@p4/api-sdk/react';
-     *     import type { DeleteFilesIdInput, deleteFilesId } from '@p4/api-sdk/shared';
+     *     import type { DeleteFilesIdInput, DeleteFilesIdResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof deleteFilesId>>;
-     *
-     *     export function useExample(input: DeleteFilesIdInput) {
+     *     export function useExample() {
      *       const mutation = useDeleteFilesId();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: DeleteFilesIdInput): Promise<DeleteFilesIdResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -7985,27 +8003,21 @@ export interface paths {
      *     | Hook | `useGetFilesIdDownload` |
      *     | Helper | `getFilesIdDownload` |
      *     | Input | `GetFilesIdDownloadInput` |
+     *     | Response | `GetFilesIdDownloadResponse` |
      *     | Options | `getFilesIdDownloadQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetFilesIdDownload } from '@p4/api-sdk/react';
-     *     import type { GetFilesIdDownloadInput, getFilesIdDownload } from '@p4/api-sdk/shared';
+     *     import type { GetFilesIdDownloadResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getFilesIdDownload>>;
-     *     const input: GetFilesIdDownloadInput = {
-     *       "params": {
-     *         "path": {
-     *           "id": "11111111-1111-4111-8111-111111111111"
-     *         }
-     *       }
-     *     };
+     *     export function useExample(id: string) {
+     *       const result = useGetFilesIdDownload({ params: { path: { id } } });
      *
-     *     export function useExample() {
-     *       const result = useGetFilesIdDownload(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetFilesIdDownloadResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -8038,27 +8050,26 @@ export interface paths {
      *     | Hook | `useGetFilesSignUploadUrl` |
      *     | Helper | `getFilesSignUploadUrl` |
      *     | Input | `GetFilesSignUploadUrlInput` |
+     *     | Query | `GetFilesSignUploadUrlQuery` |
+     *     | Response | `GetFilesSignUploadUrlResponse` |
      *     | Options | `getFilesSignUploadUrlQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetFilesSignUploadUrl } from '@p4/api-sdk/react';
-     *     import type { GetFilesSignUploadUrlInput, getFilesSignUploadUrl } from '@p4/api-sdk/shared';
+     *     import type { GetFilesSignUploadUrlQuery, GetFilesSignUploadUrlResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getFilesSignUploadUrl>>;
-     *     const input: GetFilesSignUploadUrlInput = {
-     *       "params": {
-     *         "query": {
-     *           "name": "11111111-1111-4111-8111-111111111111"
-     *         }
-     *       }
+     *     const query: GetFilesSignUploadUrlQuery = {
+     *       name: 'string',
      *     };
      *
      *     export function useExample() {
-     *       const result = useGetFilesSignUploadUrl(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetFilesSignUploadUrl({ params: { query } });
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetFilesSignUploadUrlResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -8091,27 +8102,26 @@ export interface paths {
      *     | Hook | `useGetFilesSignUploadUrls` |
      *     | Helper | `getFilesSignUploadUrls` |
      *     | Input | `GetFilesSignUploadUrlsInput` |
+     *     | Query | `GetFilesSignUploadUrlsQuery` |
+     *     | Response | `GetFilesSignUploadUrlsResponse` |
      *     | Options | `getFilesSignUploadUrlsQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetFilesSignUploadUrls } from '@p4/api-sdk/react';
-     *     import type { GetFilesSignUploadUrlsInput, getFilesSignUploadUrls } from '@p4/api-sdk/shared';
+     *     import type { GetFilesSignUploadUrlsQuery, GetFilesSignUploadUrlsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getFilesSignUploadUrls>>;
-     *     const input: GetFilesSignUploadUrlsInput = {
-     *       "params": {
-     *         "query": {
-     *           "names": "11111111-1111-4111-8111-111111111111"
-     *         }
-     *       }
+     *     const query: GetFilesSignUploadUrlsQuery = {
+     *       names: 'string',
      *     };
      *
      *     export function useExample() {
-     *       const result = useGetFilesSignUploadUrls(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetFilesSignUploadUrls({ params: { query } });
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetFilesSignUploadUrlsResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -8146,19 +8156,21 @@ export interface paths {
      *     | Hook | `usePostFilesUploads` |
      *     | Helper | `postFilesUploads` |
      *     | Input | `PostFilesUploadsInput` |
+     *     | Response | `PostFilesUploadsResponse` |
      *     | Options | `postFilesUploadsMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostFilesUploads } from '@p4/api-sdk/react';
-     *     import type { PostFilesUploadsInput, postFilesUploads } from '@p4/api-sdk/shared';
+     *     import type { PostFilesUploadsInput, PostFilesUploadsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postFilesUploads>>;
-     *
-     *     export function useExample(input: PostFilesUploadsInput) {
+     *     export function useExample() {
      *       const mutation = usePostFilesUploads();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostFilesUploadsInput): Promise<PostFilesUploadsResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -8189,27 +8201,21 @@ export interface paths {
      *     | Hook | `useGetFilesUploadsId` |
      *     | Helper | `getFilesUploadsId` |
      *     | Input | `GetFilesUploadsIdInput` |
+     *     | Response | `GetFilesUploadsIdResponse` |
      *     | Options | `getFilesUploadsIdQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetFilesUploadsId } from '@p4/api-sdk/react';
-     *     import type { GetFilesUploadsIdInput, getFilesUploadsId } from '@p4/api-sdk/shared';
+     *     import type { GetFilesUploadsIdResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getFilesUploadsId>>;
-     *     const input: GetFilesUploadsIdInput = {
-     *       "params": {
-     *         "path": {
-     *           "id": "11111111-1111-4111-8111-111111111111"
-     *         }
-     *       }
-     *     };
+     *     export function useExample(id: string) {
+     *       const result = useGetFilesUploadsId({ params: { path: { id } } });
      *
-     *     export function useExample() {
-     *       const result = useGetFilesUploadsId(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetFilesUploadsIdResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -8246,19 +8252,21 @@ export interface paths {
      *     | Hook | `usePostFilesUploadsIdComplete` |
      *     | Helper | `postFilesUploadsIdComplete` |
      *     | Input | `PostFilesUploadsIdCompleteInput` |
+     *     | Response | `PostFilesUploadsIdCompleteResponse` |
      *     | Options | `postFilesUploadsIdCompleteMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostFilesUploadsIdComplete } from '@p4/api-sdk/react';
-     *     import type { PostFilesUploadsIdCompleteInput, postFilesUploadsIdComplete } from '@p4/api-sdk/shared';
+     *     import type { PostFilesUploadsIdCompleteInput, PostFilesUploadsIdCompleteResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postFilesUploadsIdComplete>>;
-     *
-     *     export function useExample(input: PostFilesUploadsIdCompleteInput) {
+     *     export function useExample() {
      *       const mutation = usePostFilesUploadsIdComplete();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostFilesUploadsIdCompleteInput): Promise<PostFilesUploadsIdCompleteResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -8291,19 +8299,21 @@ export interface paths {
      *     | Hook | `usePostFilesUploadsBatch` |
      *     | Helper | `postFilesUploadsBatch` |
      *     | Input | `PostFilesUploadsBatchInput` |
+     *     | Response | `PostFilesUploadsBatchResponse` |
      *     | Options | `postFilesUploadsBatchMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostFilesUploadsBatch } from '@p4/api-sdk/react';
-     *     import type { PostFilesUploadsBatchInput, postFilesUploadsBatch } from '@p4/api-sdk/shared';
+     *     import type { PostFilesUploadsBatchInput, PostFilesUploadsBatchResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postFilesUploadsBatch>>;
-     *
-     *     export function useExample(input: PostFilesUploadsBatchInput) {
+     *     export function useExample() {
      *       const mutation = usePostFilesUploadsBatch();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostFilesUploadsBatchInput): Promise<PostFilesUploadsBatchResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -8338,19 +8348,21 @@ export interface paths {
      *     | Hook | `usePostFilesUploadsBatchComplete` |
      *     | Helper | `postFilesUploadsBatchComplete` |
      *     | Input | `PostFilesUploadsBatchCompleteInput` |
+     *     | Response | `PostFilesUploadsBatchCompleteResponse` |
      *     | Options | `postFilesUploadsBatchCompleteMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostFilesUploadsBatchComplete } from '@p4/api-sdk/react';
-     *     import type { PostFilesUploadsBatchCompleteInput, postFilesUploadsBatchComplete } from '@p4/api-sdk/shared';
+     *     import type { PostFilesUploadsBatchCompleteInput, PostFilesUploadsBatchCompleteResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postFilesUploadsBatchComplete>>;
-     *
-     *     export function useExample(input: PostFilesUploadsBatchCompleteInput) {
+     *     export function useExample() {
      *       const mutation = usePostFilesUploadsBatchComplete();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostFilesUploadsBatchCompleteInput): Promise<PostFilesUploadsBatchCompleteResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -8381,21 +8393,21 @@ export interface paths {
      *     | Hook | `useGetInternalMetrics` |
      *     | Helper | `getInternalMetrics` |
      *     | Input | `GetInternalMetricsInput` |
+     *     | Response | `GetInternalMetricsResponse` |
      *     | Options | `getInternalMetricsQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetInternalMetrics } from '@p4/api-sdk/react';
-     *     import type { GetInternalMetricsInput, getInternalMetrics } from '@p4/api-sdk/shared';
-     *
-     *     type Response = Awaited<ReturnType<typeof getInternalMetrics>>;
-     *     const input: GetInternalMetricsInput = {};
+     *     import type { GetInternalMetricsResponse } from '@p4/api-sdk/shared';
      *
      *     export function useExample() {
-     *       const result = useGetInternalMetrics(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetInternalMetrics();
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetInternalMetricsResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -8430,22 +8442,22 @@ export interface paths {
      *     | Hook | `useGetMeCapabilities` |
      *     | Helper | `getMeCapabilities` |
      *     | Input | `GetMeCapabilitiesInput` |
+     *     | Response | `GetMeCapabilitiesResponse` |
      *     | Options | `getMeCapabilitiesQueryOptions` |
      *     | Resource hook | `useCapabilities` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useCapabilities } from '@p4/api-sdk/react';
-     *     import type { GetMeCapabilitiesInput, getMeCapabilities } from '@p4/api-sdk/shared';
+     *     import type { GetMeCapabilitiesResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getMeCapabilities>>;
-     *     const input: GetMeCapabilitiesInput = {};
+     *     export function useExample(accountId: string) {
+     *       const result = useCapabilities(accountId);
      *
-     *     export function useExample() {
-     *       const result = useCapabilities('88888888-8888-4888-8888-888888888888');
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetMeCapabilitiesResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -8480,19 +8492,21 @@ export interface paths {
      *     | Hook | `usePostMeEmailChangeRequests` |
      *     | Helper | `postMeEmailChangeRequests` |
      *     | Input | `PostMeEmailChangeRequestsInput` |
+     *     | Response | `PostMeEmailChangeRequestsResponse` |
      *     | Options | `postMeEmailChangeRequestsMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostMeEmailChangeRequests } from '@p4/api-sdk/react';
-     *     import type { PostMeEmailChangeRequestsInput, postMeEmailChangeRequests } from '@p4/api-sdk/shared';
+     *     import type { PostMeEmailChangeRequestsInput, PostMeEmailChangeRequestsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postMeEmailChangeRequests>>;
-     *
-     *     export function useExample(input: PostMeEmailChangeRequestsInput) {
+     *     export function useExample() {
      *       const mutation = usePostMeEmailChangeRequests();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostMeEmailChangeRequestsInput): Promise<PostMeEmailChangeRequestsResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -8525,19 +8539,21 @@ export interface paths {
      *     | Hook | `usePostMeEmailChangesConfirm` |
      *     | Helper | `postMeEmailChangesConfirm` |
      *     | Input | `PostMeEmailChangesConfirmInput` |
+     *     | Response | `PostMeEmailChangesConfirmResponse` |
      *     | Options | `postMeEmailChangesConfirmMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostMeEmailChangesConfirm } from '@p4/api-sdk/react';
-     *     import type { PostMeEmailChangesConfirmInput, postMeEmailChangesConfirm } from '@p4/api-sdk/shared';
+     *     import type { PostMeEmailChangesConfirmInput, PostMeEmailChangesConfirmResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postMeEmailChangesConfirm>>;
-     *
-     *     export function useExample(input: PostMeEmailChangesConfirmInput) {
+     *     export function useExample() {
      *       const mutation = usePostMeEmailChangesConfirm();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostMeEmailChangesConfirmInput): Promise<PostMeEmailChangesConfirmResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -8568,21 +8584,21 @@ export interface paths {
      *     | Hook | `useGetMeNotificationPreferences` |
      *     | Helper | `getMeNotificationPreferences` |
      *     | Input | `GetMeNotificationPreferencesInput` |
+     *     | Response | `GetMeNotificationPreferencesResponse` |
      *     | Options | `getMeNotificationPreferencesQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetMeNotificationPreferences } from '@p4/api-sdk/react';
-     *     import type { GetMeNotificationPreferencesInput, getMeNotificationPreferences } from '@p4/api-sdk/shared';
-     *
-     *     type Response = Awaited<ReturnType<typeof getMeNotificationPreferences>>;
-     *     const input: GetMeNotificationPreferencesInput = {};
+     *     import type { GetMeNotificationPreferencesResponse } from '@p4/api-sdk/shared';
      *
      *     export function useExample() {
-     *       const result = useGetMeNotificationPreferences(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetMeNotificationPreferences();
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetMeNotificationPreferencesResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -8605,19 +8621,21 @@ export interface paths {
      *     | Hook | `usePatchMeNotificationPreferences` |
      *     | Helper | `patchMeNotificationPreferences` |
      *     | Input | `PatchMeNotificationPreferencesInput` |
+     *     | Response | `PatchMeNotificationPreferencesResponse` |
      *     | Options | `patchMeNotificationPreferencesMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePatchMeNotificationPreferences } from '@p4/api-sdk/react';
-     *     import type { PatchMeNotificationPreferencesInput, patchMeNotificationPreferences } from '@p4/api-sdk/shared';
+     *     import type { PatchMeNotificationPreferencesInput, PatchMeNotificationPreferencesResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof patchMeNotificationPreferences>>;
-     *
-     *     export function useExample(input: PatchMeNotificationPreferencesInput) {
+     *     export function useExample() {
      *       const mutation = usePatchMeNotificationPreferences();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PatchMeNotificationPreferencesInput): Promise<PatchMeNotificationPreferencesResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -8644,21 +8662,21 @@ export interface paths {
      *     | Hook | `useGetMePreferences` |
      *     | Helper | `getMePreferences` |
      *     | Input | `GetMePreferencesInput` |
+     *     | Response | `GetMePreferencesResponse` |
      *     | Options | `getMePreferencesQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetMePreferences } from '@p4/api-sdk/react';
-     *     import type { GetMePreferencesInput, getMePreferences } from '@p4/api-sdk/shared';
-     *
-     *     type Response = Awaited<ReturnType<typeof getMePreferences>>;
-     *     const input: GetMePreferencesInput = {};
+     *     import type { GetMePreferencesResponse } from '@p4/api-sdk/shared';
      *
      *     export function useExample() {
-     *       const result = useGetMePreferences(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetMePreferences();
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetMePreferencesResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -8681,19 +8699,21 @@ export interface paths {
      *     | Hook | `usePatchMePreferences` |
      *     | Helper | `patchMePreferences` |
      *     | Input | `PatchMePreferencesInput` |
+     *     | Response | `PatchMePreferencesResponse` |
      *     | Options | `patchMePreferencesMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePatchMePreferences } from '@p4/api-sdk/react';
-     *     import type { PatchMePreferencesInput, patchMePreferences } from '@p4/api-sdk/shared';
+     *     import type { PatchMePreferencesInput, PatchMePreferencesResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof patchMePreferences>>;
-     *
-     *     export function useExample(input: PatchMePreferencesInput) {
+     *     export function useExample() {
      *       const mutation = usePatchMePreferences();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PatchMePreferencesInput): Promise<PatchMePreferencesResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -8720,21 +8740,21 @@ export interface paths {
      *     | Hook | `useGetMeProfile` |
      *     | Helper | `getMeProfile` |
      *     | Input | `GetMeProfileInput` |
+     *     | Response | `GetMeProfileResponse` |
      *     | Options | `getMeProfileQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetMeProfile } from '@p4/api-sdk/react';
-     *     import type { GetMeProfileInput, getMeProfile } from '@p4/api-sdk/shared';
-     *
-     *     type Response = Awaited<ReturnType<typeof getMeProfile>>;
-     *     const input: GetMeProfileInput = {};
+     *     import type { GetMeProfileResponse } from '@p4/api-sdk/shared';
      *
      *     export function useExample() {
-     *       const result = useGetMeProfile(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetMeProfile();
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetMeProfileResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -8757,19 +8777,21 @@ export interface paths {
      *     | Hook | `usePatchMeProfile` |
      *     | Helper | `patchMeProfile` |
      *     | Input | `PatchMeProfileInput` |
+     *     | Response | `PatchMeProfileResponse` |
      *     | Options | `patchMeProfileMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePatchMeProfile } from '@p4/api-sdk/react';
-     *     import type { PatchMeProfileInput, patchMeProfile } from '@p4/api-sdk/shared';
+     *     import type { PatchMeProfileInput, PatchMeProfileResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof patchMeProfile>>;
-     *
-     *     export function useExample(input: PatchMeProfileInput) {
+     *     export function useExample() {
      *       const mutation = usePatchMeProfile();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PatchMeProfileInput): Promise<PatchMeProfileResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -8796,21 +8818,21 @@ export interface paths {
      *     | Hook | `useGetMeSessions` |
      *     | Helper | `getMeSessions` |
      *     | Input | `GetMeSessionsInput` |
+     *     | Response | `GetMeSessionsResponse` |
      *     | Options | `getMeSessionsQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetMeSessions } from '@p4/api-sdk/react';
-     *     import type { GetMeSessionsInput, getMeSessions } from '@p4/api-sdk/shared';
-     *
-     *     type Response = Awaited<ReturnType<typeof getMeSessions>>;
-     *     const input: GetMeSessionsInput = {};
+     *     import type { GetMeSessionsResponse } from '@p4/api-sdk/shared';
      *
      *     export function useExample() {
-     *       const result = useGetMeSessions(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetMeSessions();
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetMeSessionsResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -8846,19 +8868,21 @@ export interface paths {
      *     | Hook | `useDeleteMeSessionsId` |
      *     | Helper | `deleteMeSessionsId` |
      *     | Input | `DeleteMeSessionsIdInput` |
+     *     | Response | `DeleteMeSessionsIdResponse` |
      *     | Options | `deleteMeSessionsIdMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useDeleteMeSessionsId } from '@p4/api-sdk/react';
-     *     import type { DeleteMeSessionsIdInput, deleteMeSessionsId } from '@p4/api-sdk/shared';
+     *     import type { DeleteMeSessionsIdInput, DeleteMeSessionsIdResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof deleteMeSessionsId>>;
-     *
-     *     export function useExample(input: DeleteMeSessionsIdInput) {
+     *     export function useExample() {
      *       const mutation = useDeleteMeSessionsId();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: DeleteMeSessionsIdInput): Promise<DeleteMeSessionsIdResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -8890,19 +8914,21 @@ export interface paths {
      *     | Hook | `usePostMeSessionsRevokeOthers` |
      *     | Helper | `postMeSessionsRevokeOthers` |
      *     | Input | `PostMeSessionsRevokeOthersInput` |
+     *     | Response | `PostMeSessionsRevokeOthersResponse` |
      *     | Options | `postMeSessionsRevokeOthersMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostMeSessionsRevokeOthers } from '@p4/api-sdk/react';
-     *     import type { PostMeSessionsRevokeOthersInput, postMeSessionsRevokeOthers } from '@p4/api-sdk/shared';
+     *     import type { PostMeSessionsRevokeOthersInput, PostMeSessionsRevokeOthersResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postMeSessionsRevokeOthers>>;
-     *
-     *     export function useExample(input: PostMeSessionsRevokeOthersInput) {
+     *     export function useExample() {
      *       const mutation = usePostMeSessionsRevokeOthers();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostMeSessionsRevokeOthersInput): Promise<PostMeSessionsRevokeOthersResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -8933,27 +8959,21 @@ export interface paths {
      *     | Hook | `useGetNavigationPlacement` |
      *     | Helper | `getNavigationPlacement` |
      *     | Input | `GetNavigationPlacementInput` |
+     *     | Response | `GetNavigationPlacementResponse` |
      *     | Options | `getNavigationPlacementQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetNavigationPlacement } from '@p4/api-sdk/react';
-     *     import type { GetNavigationPlacementInput, getNavigationPlacement } from '@p4/api-sdk/shared';
+     *     import type { GetNavigationPlacementResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getNavigationPlacement>>;
-     *     const input: GetNavigationPlacementInput = {
-     *       "params": {
-     *         "path": {
-     *           "placement": "11111111-1111-4111-8111-111111111111"
-     *         }
-     *       }
-     *     };
+     *     export function useExample(placement: string) {
+     *       const result = useGetNavigationPlacement({ params: { path: { placement } } });
      *
-     *     export function useExample() {
-     *       const result = useGetNavigationPlacement(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetNavigationPlacementResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -8986,35 +9006,34 @@ export interface paths {
      *     | Hook | `useGetNotifications` |
      *     | Helper | `getNotifications` |
      *     | Input | `GetNotificationsInput` |
+     *     | Query | `GetNotificationsQuery` |
+     *     | Response | `GetNotificationsResponse` |
      *     | Options | `getNotificationsQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetNotifications } from '@p4/api-sdk/react';
-     *     import type { GetNotificationsInput, getNotifications } from '@p4/api-sdk/shared';
+     *     import type { GetNotificationsQuery, GetNotificationsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getNotifications>>;
-     *     const input: GetNotificationsInput = {
-     *       "params": {
-     *         "query": {
-     *           "page": 1,
-     *           "pageSize": 10,
-     *           "sortBy": "createdAt",
-     *           "sortOrder": "desc",
-     *           "q": "áo",
-     *           "readStatus": "all",
-     *           "type": "11111111-1111-4111-8111-111111111111",
-     *           "createdFrom": "11111111-1111-4111-8111-111111111111",
-     *           "createdTo": "11111111-1111-4111-8111-111111111111"
-     *         }
-     *       }
+     *     const query: GetNotificationsQuery = {
+     *       page: 1,
+     *       pageSize: 10,
+     *       sortBy: 'createdAt',
+     *       sortOrder: 'asc',
+     *       q: 'áo',
+     *       readStatus: 'all',
+     *       type: 'string',
+     *       createdFrom: '2026-01-31',
+     *       createdTo: '2026-01-31',
      *     };
      *
      *     export function useExample() {
-     *       const result = useGetNotifications(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetNotifications({ params: { query } });
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetNotificationsResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -9049,19 +9068,21 @@ export interface paths {
      *     | Hook | `usePostNotificationsIdRead` |
      *     | Helper | `postNotificationsIdRead` |
      *     | Input | `PostNotificationsIdReadInput` |
+     *     | Response | `PostNotificationsIdReadResponse` |
      *     | Options | `postNotificationsIdReadMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostNotificationsIdRead } from '@p4/api-sdk/react';
-     *     import type { PostNotificationsIdReadInput, postNotificationsIdRead } from '@p4/api-sdk/shared';
+     *     import type { PostNotificationsIdReadInput, PostNotificationsIdReadResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postNotificationsIdRead>>;
-     *
-     *     export function useExample(input: PostNotificationsIdReadInput) {
+     *     export function useExample() {
      *       const mutation = usePostNotificationsIdRead();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostNotificationsIdReadInput): Promise<PostNotificationsIdReadResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -9094,19 +9115,21 @@ export interface paths {
      *     | Hook | `usePostNotificationsReadAll` |
      *     | Helper | `postNotificationsReadAll` |
      *     | Input | `PostNotificationsReadAllInput` |
+     *     | Response | `PostNotificationsReadAllResponse` |
      *     | Options | `postNotificationsReadAllMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostNotificationsReadAll } from '@p4/api-sdk/react';
-     *     import type { PostNotificationsReadAllInput, postNotificationsReadAll } from '@p4/api-sdk/shared';
+     *     import type { PostNotificationsReadAllInput, PostNotificationsReadAllResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postNotificationsReadAll>>;
-     *
-     *     export function useExample(input: PostNotificationsReadAllInput) {
+     *     export function useExample() {
      *       const mutation = usePostNotificationsReadAll();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostNotificationsReadAllInput): Promise<PostNotificationsReadAllResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -9137,21 +9160,21 @@ export interface paths {
      *     | Hook | `useGetNotificationsUnreadCount` |
      *     | Helper | `getNotificationsUnreadCount` |
      *     | Input | `GetNotificationsUnreadCountInput` |
+     *     | Response | `GetNotificationsUnreadCountResponse` |
      *     | Options | `getNotificationsUnreadCountQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetNotificationsUnreadCount } from '@p4/api-sdk/react';
-     *     import type { GetNotificationsUnreadCountInput, getNotificationsUnreadCount } from '@p4/api-sdk/shared';
-     *
-     *     type Response = Awaited<ReturnType<typeof getNotificationsUnreadCount>>;
-     *     const input: GetNotificationsUnreadCountInput = {};
+     *     import type { GetNotificationsUnreadCountResponse } from '@p4/api-sdk/shared';
      *
      *     export function useExample() {
-     *       const result = useGetNotificationsUnreadCount(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetNotificationsUnreadCount();
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetNotificationsUnreadCountResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -9188,19 +9211,21 @@ export interface paths {
      *     | Hook | `usePostOrderItemsIdReviews` |
      *     | Helper | `postOrderItemsIdReviews` |
      *     | Input | `PostOrderItemsIdReviewsInput` |
+     *     | Response | `PostOrderItemsIdReviewsResponse` |
      *     | Options | `postOrderItemsIdReviewsMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostOrderItemsIdReviews } from '@p4/api-sdk/react';
-     *     import type { PostOrderItemsIdReviewsInput, postOrderItemsIdReviews } from '@p4/api-sdk/shared';
+     *     import type { PostOrderItemsIdReviewsInput, PostOrderItemsIdReviewsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postOrderItemsIdReviews>>;
-     *
-     *     export function useExample(input: PostOrderItemsIdReviewsInput) {
+     *     export function useExample() {
      *       const mutation = usePostOrderItemsIdReviews();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostOrderItemsIdReviewsInput): Promise<PostOrderItemsIdReviewsResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -9231,38 +9256,37 @@ export interface paths {
      *     | Hook | `useGetOrders` |
      *     | Helper | `getOrders` |
      *     | Input | `GetOrdersInput` |
+     *     | Query | `GetOrdersQuery` |
+     *     | Response | `GetOrdersResponse` |
      *     | Options | `getOrdersQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetOrders } from '@p4/api-sdk/react';
-     *     import type { GetOrdersInput, getOrders } from '@p4/api-sdk/shared';
+     *     import type { GetOrdersQuery, GetOrdersResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getOrders>>;
-     *     const input: GetOrdersInput = {
-     *       "params": {
-     *         "query": {
-     *           "page": 1,
-     *           "pageSize": 10,
-     *           "sortBy": "createdAt",
-     *           "sortOrder": "desc",
-     *           "q": "áo",
-     *           "status": "cancelled",
-     *           "paymentStatus": "failed",
-     *           "shipmentStatus": "cancelled",
-     *           "createdFrom": "11111111-1111-4111-8111-111111111111",
-     *           "createdTo": "11111111-1111-4111-8111-111111111111",
-     *           "minTotal": 0,
-     *           "maxTotal": 0
-     *         }
-     *       }
+     *     const query: GetOrdersQuery = {
+     *       page: 1,
+     *       pageSize: 10,
+     *       sortBy: 'id',
+     *       sortOrder: 'asc',
+     *       q: 'áo',
+     *       status: 'cancelled',
+     *       paymentStatus: 'failed',
+     *       shipmentStatus: 'cancelled',
+     *       createdFrom: '2026-01-31',
+     *       createdTo: '2026-01-31',
+     *       minTotal: 0,
+     *       maxTotal: 0,
      *     };
      *
      *     export function useExample() {
-     *       const result = useGetOrders(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetOrders({ params: { query } });
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetOrdersResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -9283,19 +9307,21 @@ export interface paths {
      *     | Hook | `usePostOrders` |
      *     | Helper | `postOrders` |
      *     | Input | `PostOrdersInput` |
+     *     | Response | `PostOrdersResponse` |
      *     | Options | `postOrdersMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostOrders } from '@p4/api-sdk/react';
-     *     import type { PostOrdersInput, postOrders } from '@p4/api-sdk/shared';
+     *     import type { PostOrdersInput, PostOrdersResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postOrders>>;
-     *
-     *     export function useExample(input: PostOrdersInput) {
+     *     export function useExample() {
      *       const mutation = usePostOrders();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostOrdersInput): Promise<PostOrdersResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -9326,27 +9352,21 @@ export interface paths {
      *     | Hook | `useGetOrdersId` |
      *     | Helper | `getOrdersId` |
      *     | Input | `GetOrdersIdInput` |
+     *     | Response | `GetOrdersIdResponse` |
      *     | Options | `getOrdersIdQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetOrdersId } from '@p4/api-sdk/react';
-     *     import type { GetOrdersIdInput, getOrdersId } from '@p4/api-sdk/shared';
+     *     import type { GetOrdersIdResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getOrdersId>>;
-     *     const input: GetOrdersIdInput = {
-     *       "params": {
-     *         "path": {
-     *           "id": "11111111-1111-4111-8111-111111111111"
-     *         }
-     *       }
-     *     };
+     *     export function useExample(id: string) {
+     *       const result = useGetOrdersId({ params: { path: { id } } });
      *
-     *     export function useExample() {
-     *       const result = useGetOrdersId(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetOrdersIdResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -9381,19 +9401,21 @@ export interface paths {
      *     | Hook | `usePostOrdersIdCancel` |
      *     | Helper | `postOrdersIdCancel` |
      *     | Input | `PostOrdersIdCancelInput` |
+     *     | Response | `PostOrdersIdCancelResponse` |
      *     | Options | `postOrdersIdCancelMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostOrdersIdCancel } from '@p4/api-sdk/react';
-     *     import type { PostOrdersIdCancelInput, postOrdersIdCancel } from '@p4/api-sdk/shared';
+     *     import type { PostOrdersIdCancelInput, PostOrdersIdCancelResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postOrdersIdCancel>>;
-     *
-     *     export function useExample(input: PostOrdersIdCancelInput) {
+     *     export function useExample() {
      *       const mutation = usePostOrdersIdCancel();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostOrdersIdCancelInput): Promise<PostOrdersIdCancelResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -9426,19 +9448,21 @@ export interface paths {
      *     | Hook | `usePostOrdersIdCancellationRequests` |
      *     | Helper | `postOrdersIdCancellationRequests` |
      *     | Input | `PostOrdersIdCancellationRequestsInput` |
+     *     | Response | `PostOrdersIdCancellationRequestsResponse` |
      *     | Options | `postOrdersIdCancellationRequestsMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostOrdersIdCancellationRequests } from '@p4/api-sdk/react';
-     *     import type { PostOrdersIdCancellationRequestsInput, postOrdersIdCancellationRequests } from '@p4/api-sdk/shared';
+     *     import type { PostOrdersIdCancellationRequestsInput, PostOrdersIdCancellationRequestsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postOrdersIdCancellationRequests>>;
-     *
-     *     export function useExample(input: PostOrdersIdCancellationRequestsInput) {
+     *     export function useExample() {
      *       const mutation = usePostOrdersIdCancellationRequests();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostOrdersIdCancellationRequestsInput): Promise<PostOrdersIdCancellationRequestsResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -9471,19 +9495,21 @@ export interface paths {
      *     | Hook | `usePostOrdersIdConfirm` |
      *     | Helper | `postOrdersIdConfirm` |
      *     | Input | `PostOrdersIdConfirmInput` |
+     *     | Response | `PostOrdersIdConfirmResponse` |
      *     | Options | `postOrdersIdConfirmMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostOrdersIdConfirm } from '@p4/api-sdk/react';
-     *     import type { PostOrdersIdConfirmInput, postOrdersIdConfirm } from '@p4/api-sdk/shared';
+     *     import type { PostOrdersIdConfirmInput, PostOrdersIdConfirmResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postOrdersIdConfirm>>;
-     *
-     *     export function useExample(input: PostOrdersIdConfirmInput) {
+     *     export function useExample() {
      *       const mutation = usePostOrdersIdConfirm();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostOrdersIdConfirmInput): Promise<PostOrdersIdConfirmResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -9514,34 +9540,30 @@ export interface paths {
      *     | Hook | `useGetOrdersIdEvents` |
      *     | Helper | `getOrdersIdEvents` |
      *     | Input | `GetOrdersIdEventsInput` |
+     *     | Query | `GetOrdersIdEventsQuery` |
+     *     | Response | `GetOrdersIdEventsResponse` |
      *     | Options | `getOrdersIdEventsQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetOrdersIdEvents } from '@p4/api-sdk/react';
-     *     import type { GetOrdersIdEventsInput, getOrdersIdEvents } from '@p4/api-sdk/shared';
+     *     import type { GetOrdersIdEventsQuery, GetOrdersIdEventsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getOrdersIdEvents>>;
-     *     const input: GetOrdersIdEventsInput = {
-     *       "params": {
-     *         "path": {
-     *           "id": "11111111-1111-4111-8111-111111111111"
-     *         },
-     *         "query": {
-     *           "page": 1,
-     *           "pageSize": 10,
-     *           "sortBy": "createdAt",
-     *           "sortOrder": "asc",
-     *           "q": "áo"
-     *         }
-     *       }
+     *     const query: GetOrdersIdEventsQuery = {
+     *       page: 1,
+     *       pageSize: 10,
+     *       sortBy: 'createdAt',
+     *       sortOrder: 'asc',
+     *       q: 'áo',
      *     };
      *
-     *     export function useExample() {
-     *       const result = useGetOrdersIdEvents(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *     export function useExample(id: string) {
+     *       const result = useGetOrdersIdEvents({ params: { path: { id }, query } });
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetOrdersIdEventsResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -9576,19 +9598,21 @@ export interface paths {
      *     | Hook | `usePostOrdersIdExchanges` |
      *     | Helper | `postOrdersIdExchanges` |
      *     | Input | `PostOrdersIdExchangesInput` |
+     *     | Response | `PostOrdersIdExchangesResponse` |
      *     | Options | `postOrdersIdExchangesMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostOrdersIdExchanges } from '@p4/api-sdk/react';
-     *     import type { PostOrdersIdExchangesInput, postOrdersIdExchanges } from '@p4/api-sdk/shared';
+     *     import type { PostOrdersIdExchangesInput, PostOrdersIdExchangesResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postOrdersIdExchanges>>;
-     *
-     *     export function useExample(input: PostOrdersIdExchangesInput) {
+     *     export function useExample() {
      *       const mutation = usePostOrdersIdExchanges();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostOrdersIdExchangesInput): Promise<PostOrdersIdExchangesResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -9621,19 +9645,21 @@ export interface paths {
      *     | Hook | `usePostOrdersIdPaymentAttempts` |
      *     | Helper | `postOrdersIdPaymentAttempts` |
      *     | Input | `PostOrdersIdPaymentAttemptsInput` |
+     *     | Response | `PostOrdersIdPaymentAttemptsResponse` |
      *     | Options | `postOrdersIdPaymentAttemptsMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostOrdersIdPaymentAttempts } from '@p4/api-sdk/react';
-     *     import type { PostOrdersIdPaymentAttemptsInput, postOrdersIdPaymentAttempts } from '@p4/api-sdk/shared';
+     *     import type { PostOrdersIdPaymentAttemptsInput, PostOrdersIdPaymentAttemptsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postOrdersIdPaymentAttempts>>;
-     *
-     *     export function useExample(input: PostOrdersIdPaymentAttemptsInput) {
+     *     export function useExample() {
      *       const mutation = usePostOrdersIdPaymentAttempts();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostOrdersIdPaymentAttemptsInput): Promise<PostOrdersIdPaymentAttemptsResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -9664,27 +9690,21 @@ export interface paths {
      *     | Hook | `useGetOrdersIdPayments` |
      *     | Helper | `getOrdersIdPayments` |
      *     | Input | `GetOrdersIdPaymentsInput` |
+     *     | Response | `GetOrdersIdPaymentsResponse` |
      *     | Options | `getOrdersIdPaymentsQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetOrdersIdPayments } from '@p4/api-sdk/react';
-     *     import type { GetOrdersIdPaymentsInput, getOrdersIdPayments } from '@p4/api-sdk/shared';
+     *     import type { GetOrdersIdPaymentsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getOrdersIdPayments>>;
-     *     const input: GetOrdersIdPaymentsInput = {
-     *       "params": {
-     *         "path": {
-     *           "id": "11111111-1111-4111-8111-111111111111"
-     *         }
-     *       }
-     *     };
+     *     export function useExample(id: string) {
+     *       const result = useGetOrdersIdPayments({ params: { path: { id } } });
      *
-     *     export function useExample() {
-     *       const result = useGetOrdersIdPayments(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetOrdersIdPaymentsResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -9721,19 +9741,21 @@ export interface paths {
      *     | Hook | `usePostOrdersIdRefunds` |
      *     | Helper | `postOrdersIdRefunds` |
      *     | Input | `PostOrdersIdRefundsInput` |
+     *     | Response | `PostOrdersIdRefundsResponse` |
      *     | Options | `postOrdersIdRefundsMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostOrdersIdRefunds } from '@p4/api-sdk/react';
-     *     import type { PostOrdersIdRefundsInput, postOrdersIdRefunds } from '@p4/api-sdk/shared';
+     *     import type { PostOrdersIdRefundsInput, PostOrdersIdRefundsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postOrdersIdRefunds>>;
-     *
-     *     export function useExample(input: PostOrdersIdRefundsInput) {
+     *     export function useExample() {
      *       const mutation = usePostOrdersIdRefunds();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostOrdersIdRefundsInput): Promise<PostOrdersIdRefundsResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -9766,19 +9788,21 @@ export interface paths {
      *     | Hook | `usePostOrdersIdReturns` |
      *     | Helper | `postOrdersIdReturns` |
      *     | Input | `PostOrdersIdReturnsInput` |
+     *     | Response | `PostOrdersIdReturnsResponse` |
      *     | Options | `postOrdersIdReturnsMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostOrdersIdReturns } from '@p4/api-sdk/react';
-     *     import type { PostOrdersIdReturnsInput, postOrdersIdReturns } from '@p4/api-sdk/shared';
+     *     import type { PostOrdersIdReturnsInput, PostOrdersIdReturnsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postOrdersIdReturns>>;
-     *
-     *     export function useExample(input: PostOrdersIdReturnsInput) {
+     *     export function useExample() {
      *       const mutation = usePostOrdersIdReturns();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostOrdersIdReturnsInput): Promise<PostOrdersIdReturnsResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -9809,27 +9833,21 @@ export interface paths {
      *     | Hook | `useGetOrdersIdShipments` |
      *     | Helper | `getOrdersIdShipments` |
      *     | Input | `GetOrdersIdShipmentsInput` |
+     *     | Response | `GetOrdersIdShipmentsResponse` |
      *     | Options | `getOrdersIdShipmentsQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetOrdersIdShipments } from '@p4/api-sdk/react';
-     *     import type { GetOrdersIdShipmentsInput, getOrdersIdShipments } from '@p4/api-sdk/shared';
+     *     import type { GetOrdersIdShipmentsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getOrdersIdShipments>>;
-     *     const input: GetOrdersIdShipmentsInput = {
-     *       "params": {
-     *         "path": {
-     *           "id": "11111111-1111-4111-8111-111111111111"
-     *         }
-     *       }
-     *     };
+     *     export function useExample(id: string) {
+     *       const result = useGetOrdersIdShipments({ params: { path: { id } } });
      *
-     *     export function useExample() {
-     *       const result = useGetOrdersIdShipments(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetOrdersIdShipmentsResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -9850,19 +9868,21 @@ export interface paths {
      *     | Hook | `usePostOrdersIdShipments` |
      *     | Helper | `postOrdersIdShipments` |
      *     | Input | `PostOrdersIdShipmentsInput` |
+     *     | Response | `PostOrdersIdShipmentsResponse` |
      *     | Options | `postOrdersIdShipmentsMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostOrdersIdShipments } from '@p4/api-sdk/react';
-     *     import type { PostOrdersIdShipmentsInput, postOrdersIdShipments } from '@p4/api-sdk/shared';
+     *     import type { PostOrdersIdShipmentsInput, PostOrdersIdShipmentsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postOrdersIdShipments>>;
-     *
-     *     export function useExample(input: PostOrdersIdShipmentsInput) {
+     *     export function useExample() {
      *       const mutation = usePostOrdersIdShipments();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostOrdersIdShipmentsInput): Promise<PostOrdersIdShipmentsResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -9895,19 +9915,21 @@ export interface paths {
      *     | Hook | `usePostOrdersIdStartProcessing` |
      *     | Helper | `postOrdersIdStartProcessing` |
      *     | Input | `PostOrdersIdStartProcessingInput` |
+     *     | Response | `PostOrdersIdStartProcessingResponse` |
      *     | Options | `postOrdersIdStartProcessingMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostOrdersIdStartProcessing } from '@p4/api-sdk/react';
-     *     import type { PostOrdersIdStartProcessingInput, postOrdersIdStartProcessing } from '@p4/api-sdk/shared';
+     *     import type { PostOrdersIdStartProcessingInput, PostOrdersIdStartProcessingResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postOrdersIdStartProcessing>>;
-     *
-     *     export function useExample(input: PostOrdersIdStartProcessingInput) {
+     *     export function useExample() {
      *       const mutation = usePostOrdersIdStartProcessing();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostOrdersIdStartProcessingInput): Promise<PostOrdersIdStartProcessingResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -9938,38 +9960,37 @@ export interface paths {
      *     | Hook | `useGetOrdersMine` |
      *     | Helper | `getOrdersMine` |
      *     | Input | `GetOrdersMineInput` |
+     *     | Query | `GetOrdersMineQuery` |
+     *     | Response | `GetOrdersMineResponse` |
      *     | Options | `getOrdersMineQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetOrdersMine } from '@p4/api-sdk/react';
-     *     import type { GetOrdersMineInput, getOrdersMine } from '@p4/api-sdk/shared';
+     *     import type { GetOrdersMineQuery, GetOrdersMineResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getOrdersMine>>;
-     *     const input: GetOrdersMineInput = {
-     *       "params": {
-     *         "query": {
-     *           "page": 1,
-     *           "pageSize": 10,
-     *           "sortBy": "createdAt",
-     *           "sortOrder": "desc",
-     *           "q": "áo",
-     *           "status": "cancelled",
-     *           "paymentStatus": "failed",
-     *           "shipmentStatus": "cancelled",
-     *           "createdFrom": "11111111-1111-4111-8111-111111111111",
-     *           "createdTo": "11111111-1111-4111-8111-111111111111",
-     *           "minTotal": 0,
-     *           "maxTotal": 0
-     *         }
-     *       }
+     *     const query: GetOrdersMineQuery = {
+     *       page: 1,
+     *       pageSize: 10,
+     *       sortBy: 'id',
+     *       sortOrder: 'asc',
+     *       q: 'áo',
+     *       status: 'cancelled',
+     *       paymentStatus: 'failed',
+     *       shipmentStatus: 'cancelled',
+     *       createdFrom: '2026-01-31',
+     *       createdTo: '2026-01-31',
+     *       minTotal: 0,
+     *       maxTotal: 0,
      *     };
      *
      *     export function useExample() {
-     *       const result = useGetOrdersMine(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetOrdersMine({ params: { query } });
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetOrdersMineResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -10002,27 +10023,21 @@ export interface paths {
      *     | Hook | `useGetPagesSlug` |
      *     | Helper | `getPagesSlug` |
      *     | Input | `GetPagesSlugInput` |
+     *     | Response | `GetPagesSlugResponse` |
      *     | Options | `getPagesSlugQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetPagesSlug } from '@p4/api-sdk/react';
-     *     import type { GetPagesSlugInput, getPagesSlug } from '@p4/api-sdk/shared';
+     *     import type { GetPagesSlugResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getPagesSlug>>;
-     *     const input: GetPagesSlugInput = {
-     *       "params": {
-     *         "path": {
-     *           "slug": "ao-thun-cotton-p4"
-     *         }
-     *       }
-     *     };
+     *     export function useExample(slug: string) {
+     *       const result = useGetPagesSlug({ params: { path: { slug } } });
      *
-     *     export function useExample() {
-     *       const result = useGetPagesSlug(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetPagesSlugResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -10059,19 +10074,21 @@ export interface paths {
      *     | Hook | `usePostPaymentsIdMockPay` |
      *     | Helper | `postPaymentsIdMockPay` |
      *     | Input | `PostPaymentsIdMockPayInput` |
+     *     | Response | `PostPaymentsIdMockPayResponse` |
      *     | Options | `postPaymentsIdMockPayMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostPaymentsIdMockPay } from '@p4/api-sdk/react';
-     *     import type { PostPaymentsIdMockPayInput, postPaymentsIdMockPay } from '@p4/api-sdk/shared';
+     *     import type { PostPaymentsIdMockPayInput, PostPaymentsIdMockPayResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postPaymentsIdMockPay>>;
-     *
-     *     export function useExample(input: PostPaymentsIdMockPayInput) {
+     *     export function useExample() {
      *       const mutation = usePostPaymentsIdMockPay();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostPaymentsIdMockPayInput): Promise<PostPaymentsIdMockPayResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -10106,19 +10123,21 @@ export interface paths {
      *     | Hook | `usePostPaymentsWebhookStripe` |
      *     | Helper | `postPaymentsWebhookStripe` |
      *     | Input | `PostPaymentsWebhookStripeInput` |
+     *     | Response | `PostPaymentsWebhookStripeResponse` |
      *     | Options | `postPaymentsWebhookStripeMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostPaymentsWebhookStripe } from '@p4/api-sdk/react';
-     *     import type { PostPaymentsWebhookStripeInput, postPaymentsWebhookStripe } from '@p4/api-sdk/shared';
+     *     import type { PostPaymentsWebhookStripeInput, PostPaymentsWebhookStripeResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postPaymentsWebhookStripe>>;
-     *
-     *     export function useExample(input: PostPaymentsWebhookStripeInput) {
+     *     export function useExample() {
      *       const mutation = usePostPaymentsWebhookStripe();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostPaymentsWebhookStripeInput): Promise<PostPaymentsWebhookStripeResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -10149,21 +10168,21 @@ export interface paths {
      *     | Hook | `useGetPoliciesCurrent` |
      *     | Helper | `getPoliciesCurrent` |
      *     | Input | `GetPoliciesCurrentInput` |
+     *     | Response | `GetPoliciesCurrentResponse` |
      *     | Options | `getPoliciesCurrentQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetPoliciesCurrent } from '@p4/api-sdk/react';
-     *     import type { GetPoliciesCurrentInput, getPoliciesCurrent } from '@p4/api-sdk/shared';
-     *
-     *     type Response = Awaited<ReturnType<typeof getPoliciesCurrent>>;
-     *     const input: GetPoliciesCurrentInput = {};
+     *     import type { GetPoliciesCurrentResponse } from '@p4/api-sdk/shared';
      *
      *     export function useExample() {
-     *       const result = useGetPoliciesCurrent(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetPoliciesCurrent();
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetPoliciesCurrentResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -10196,31 +10215,30 @@ export interface paths {
      *     | Hook | `useGetPostCategories` |
      *     | Helper | `getPostCategories` |
      *     | Input | `GetPostCategoriesInput` |
+     *     | Query | `GetPostCategoriesQuery` |
+     *     | Response | `GetPostCategoriesResponse` |
      *     | Options | `getPostCategoriesQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetPostCategories } from '@p4/api-sdk/react';
-     *     import type { GetPostCategoriesInput, getPostCategories } from '@p4/api-sdk/shared';
+     *     import type { GetPostCategoriesQuery, GetPostCategoriesResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getPostCategories>>;
-     *     const input: GetPostCategoriesInput = {
-     *       "params": {
-     *         "query": {
-     *           "page": 1,
-     *           "pageSize": 10,
-     *           "sortBy": "name",
-     *           "sortOrder": "asc",
-     *           "q": "áo"
-     *         }
-     *       }
+     *     const query: GetPostCategoriesQuery = {
+     *       page: 1,
+     *       pageSize: 10,
+     *       sortBy: 'name',
+     *       sortOrder: 'asc',
+     *       q: 'áo',
      *     };
      *
      *     export function useExample() {
-     *       const result = useGetPostCategories(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetPostCategories({ params: { query } });
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetPostCategoriesResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -10253,31 +10271,30 @@ export interface paths {
      *     | Hook | `useGetPostTags` |
      *     | Helper | `getPostTags` |
      *     | Input | `GetPostTagsInput` |
+     *     | Query | `GetPostTagsQuery` |
+     *     | Response | `GetPostTagsResponse` |
      *     | Options | `getPostTagsQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetPostTags } from '@p4/api-sdk/react';
-     *     import type { GetPostTagsInput, getPostTags } from '@p4/api-sdk/shared';
+     *     import type { GetPostTagsQuery, GetPostTagsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getPostTags>>;
-     *     const input: GetPostTagsInput = {
-     *       "params": {
-     *         "query": {
-     *           "page": 1,
-     *           "pageSize": 10,
-     *           "sortBy": "name",
-     *           "sortOrder": "asc",
-     *           "q": "áo"
-     *         }
-     *       }
+     *     const query: GetPostTagsQuery = {
+     *       page: 1,
+     *       pageSize: 10,
+     *       sortBy: 'name',
+     *       sortOrder: 'asc',
+     *       q: 'áo',
      *     };
      *
      *     export function useExample() {
-     *       const result = useGetPostTags(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetPostTags({ params: { query } });
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetPostTagsResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -10310,32 +10327,31 @@ export interface paths {
      *     | Hook | `useGetPosts` |
      *     | Helper | `getPosts` |
      *     | Input | `GetPostsInput` |
+     *     | Query | `GetPostsQuery` |
+     *     | Response | `GetPostsResponse` |
      *     | Options | `getPostsQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetPosts } from '@p4/api-sdk/react';
-     *     import type { GetPostsInput, getPosts } from '@p4/api-sdk/shared';
+     *     import type { GetPostsQuery, GetPostsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getPosts>>;
-     *     const input: GetPostsInput = {
-     *       "params": {
-     *         "query": {
-     *           "page": 1,
-     *           "pageSize": 10,
-     *           "sortBy": "createdAt",
-     *           "sortOrder": "desc",
-     *           "q": "áo",
-     *           "taxonomyId": "11111111-1111-4111-8111-111111111111"
-     *         }
-     *       }
+     *     const query: GetPostsQuery = {
+     *       page: 1,
+     *       pageSize: 10,
+     *       sortBy: 'title',
+     *       sortOrder: 'asc',
+     *       q: 'áo',
+     *       taxonomyId: '11111111-1111-4111-8111-111111111111',
      *     };
      *
      *     export function useExample() {
-     *       const result = useGetPosts(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetPosts({ params: { query } });
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetPostsResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -10368,27 +10384,21 @@ export interface paths {
      *     | Hook | `useGetPostsSlug` |
      *     | Helper | `getPostsSlug` |
      *     | Input | `GetPostsSlugInput` |
+     *     | Response | `GetPostsSlugResponse` |
      *     | Options | `getPostsSlugQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetPostsSlug } from '@p4/api-sdk/react';
-     *     import type { GetPostsSlugInput, getPostsSlug } from '@p4/api-sdk/shared';
+     *     import type { GetPostsSlugResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getPostsSlug>>;
-     *     const input: GetPostsSlugInput = {
-     *       "params": {
-     *         "path": {
-     *           "slug": "ao-thun-cotton-p4"
-     *         }
-     *       }
-     *     };
+     *     export function useExample(slug: string) {
+     *       const result = useGetPostsSlug({ params: { path: { slug } } });
      *
-     *     export function useExample() {
-     *       const result = useGetPostsSlug(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetPostsSlugResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -10421,31 +10431,30 @@ export interface paths {
      *     | Hook | `useGetProcesses` |
      *     | Helper | `getProcesses` |
      *     | Input | `GetProcessesInput` |
+     *     | Query | `GetProcessesQuery` |
+     *     | Response | `GetProcessesResponse` |
      *     | Options | `getProcessesQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetProcesses } from '@p4/api-sdk/react';
-     *     import type { GetProcessesInput, getProcesses } from '@p4/api-sdk/shared';
+     *     import type { GetProcessesQuery, GetProcessesResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getProcesses>>;
-     *     const input: GetProcessesInput = {
-     *       "params": {
-     *         "query": {
-     *           "page": 1,
-     *           "pageSize": 10,
-     *           "sortBy": "createdAt",
-     *           "sortOrder": "desc",
-     *           "q": "áo"
-     *         }
-     *       }
+     *     const query: GetProcessesQuery = {
+     *       page: 1,
+     *       pageSize: 10,
+     *       sortBy: 'createdAt',
+     *       sortOrder: 'asc',
+     *       q: 'áo',
      *     };
      *
      *     export function useExample() {
-     *       const result = useGetProcesses(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetProcesses({ params: { query } });
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetProcessesResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -10478,27 +10487,21 @@ export interface paths {
      *     | Hook | `useGetProcessesId` |
      *     | Helper | `getProcessesId` |
      *     | Input | `GetProcessesIdInput` |
+     *     | Response | `GetProcessesIdResponse` |
      *     | Options | `getProcessesIdQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetProcessesId } from '@p4/api-sdk/react';
-     *     import type { GetProcessesIdInput, getProcessesId } from '@p4/api-sdk/shared';
+     *     import type { GetProcessesIdResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getProcessesId>>;
-     *     const input: GetProcessesIdInput = {
-     *       "params": {
-     *         "path": {
-     *           "id": "11111111-1111-4111-8111-111111111111"
-     *         }
-     *       }
-     *     };
+     *     export function useExample(id: string) {
+     *       const result = useGetProcessesId({ params: { path: { id } } });
      *
-     *     export function useExample() {
-     *       const result = useGetProcessesId(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetProcessesIdResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -10533,19 +10536,21 @@ export interface paths {
      *     | Hook | `usePostProcessesIdCancel` |
      *     | Helper | `postProcessesIdCancel` |
      *     | Input | `PostProcessesIdCancelInput` |
+     *     | Response | `PostProcessesIdCancelResponse` |
      *     | Options | `postProcessesIdCancelMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostProcessesIdCancel } from '@p4/api-sdk/react';
-     *     import type { PostProcessesIdCancelInput, postProcessesIdCancel } from '@p4/api-sdk/shared';
+     *     import type { PostProcessesIdCancelInput, PostProcessesIdCancelResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postProcessesIdCancel>>;
-     *
-     *     export function useExample(input: PostProcessesIdCancelInput) {
+     *     export function useExample() {
      *       const mutation = usePostProcessesIdCancel();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostProcessesIdCancelInput): Promise<PostProcessesIdCancelResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -10578,19 +10583,21 @@ export interface paths {
      *     | Hook | `usePostProcessesIdConfirm` |
      *     | Helper | `postProcessesIdConfirm` |
      *     | Input | `PostProcessesIdConfirmInput` |
+     *     | Response | `PostProcessesIdConfirmResponse` |
      *     | Options | `postProcessesIdConfirmMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostProcessesIdConfirm } from '@p4/api-sdk/react';
-     *     import type { PostProcessesIdConfirmInput, postProcessesIdConfirm } from '@p4/api-sdk/shared';
+     *     import type { PostProcessesIdConfirmInput, PostProcessesIdConfirmResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postProcessesIdConfirm>>;
-     *
-     *     export function useExample(input: PostProcessesIdConfirmInput) {
+     *     export function useExample() {
      *       const mutation = usePostProcessesIdConfirm();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostProcessesIdConfirmInput): Promise<PostProcessesIdConfirmResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -10621,27 +10628,21 @@ export interface paths {
      *     | Hook | `useGetProcessesIdDownload` |
      *     | Helper | `getProcessesIdDownload` |
      *     | Input | `GetProcessesIdDownloadInput` |
+     *     | Response | `GetProcessesIdDownloadResponse` |
      *     | Options | `getProcessesIdDownloadQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetProcessesIdDownload } from '@p4/api-sdk/react';
-     *     import type { GetProcessesIdDownloadInput, getProcessesIdDownload } from '@p4/api-sdk/shared';
+     *     import type { GetProcessesIdDownloadResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getProcessesIdDownload>>;
-     *     const input: GetProcessesIdDownloadInput = {
-     *       "params": {
-     *         "path": {
-     *           "id": "11111111-1111-4111-8111-111111111111"
-     *         }
-     *       }
-     *     };
+     *     export function useExample(id: string) {
+     *       const result = useGetProcessesIdDownload({ params: { path: { id } } });
      *
-     *     export function useExample() {
-     *       const result = useGetProcessesIdDownload(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetProcessesIdDownloadResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -10674,34 +10675,30 @@ export interface paths {
      *     | Hook | `useGetProcessesIdItems` |
      *     | Helper | `getProcessesIdItems` |
      *     | Input | `GetProcessesIdItemsInput` |
+     *     | Query | `GetProcessesIdItemsQuery` |
+     *     | Response | `GetProcessesIdItemsResponse` |
      *     | Options | `getProcessesIdItemsQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetProcessesIdItems } from '@p4/api-sdk/react';
-     *     import type { GetProcessesIdItemsInput, getProcessesIdItems } from '@p4/api-sdk/shared';
+     *     import type { GetProcessesIdItemsQuery, GetProcessesIdItemsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getProcessesIdItems>>;
-     *     const input: GetProcessesIdItemsInput = {
-     *       "params": {
-     *         "path": {
-     *           "id": "11111111-1111-4111-8111-111111111111"
-     *         },
-     *         "query": {
-     *           "page": 1,
-     *           "pageSize": 10,
-     *           "sortBy": "index",
-     *           "sortOrder": "asc",
-     *           "q": "áo"
-     *         }
-     *       }
+     *     const query: GetProcessesIdItemsQuery = {
+     *       page: 1,
+     *       pageSize: 10,
+     *       sortBy: 'index',
+     *       sortOrder: 'asc',
+     *       q: 'áo',
      *     };
      *
-     *     export function useExample() {
-     *       const result = useGetProcessesIdItems(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *     export function useExample(id: string) {
+     *       const result = useGetProcessesIdItems({ params: { path: { id }, query } });
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetProcessesIdItemsResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -10738,37 +10735,40 @@ export interface paths {
      *     | Hook | `useGetProducts` |
      *     | Helper | `getProducts` |
      *     | Input | `GetProductsInput` |
+     *     | Query | `GetProductsQuery` |
+     *     | Response | `GetProductsResponse` |
      *     | Options | `getProductsQueryOptions` |
      *     | Resource hook | `useStorefrontProducts` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useStorefrontProducts } from '@p4/api-sdk/react';
-     *     import type { StorefrontProductListQuery, getProducts } from '@p4/api-sdk/shared';
+     *     import type { GetProductsQuery, GetProductsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getProducts>>;
-     *     const query: StorefrontProductListQuery = {
-     *       "page": 1,
-     *       "pageSize": 10,
-     *       "sortBy": "createdAt",
-     *       "sortOrder": "asc",
-     *       "q": "áo",
-     *       "categoryId": "11111111-1111-4111-8111-111111111111",
-     *       "size": "M",
-     *       "color": "black",
-     *       "availability": "in_stock",
-     *       "minRating": 4,
-     *       "minPrice": 100000,
-     *       "maxPrice": 500000,
-     *       "minStock": 0,
-     *       "maxStock": 100
+     *     const query: GetProductsQuery = {
+     *       page: 1,
+     *       pageSize: 10,
+     *       sortBy: 'name',
+     *       sortOrder: 'asc',
+     *       q: 'áo',
+     *       categoryId: ['11111111-1111-4111-8111-111111111111'],
+     *       size: ['M'],
+     *       color: ['black'],
+     *       availability: 'in_stock',
+     *       minRating: 4,
+     *       minPrice: 100000,
+     *       maxPrice: 500000,
+     *       minStock: 0,
+     *       maxStock: 100,
      *     };
      *
      *     export function useExample() {
      *       const result = useStorefrontProducts(query);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetProductsResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -10789,21 +10789,22 @@ export interface paths {
      *     | Hook | `usePostProducts` |
      *     | Helper | `postProducts` |
      *     | Input | `PostProductsInput` |
+     *     | Response | `PostProductsResponse` |
      *     | Options | `postProductsMutationOptions` |
      *     | Resource hook | `useCreateProduct` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useCreateProduct } from '@p4/api-sdk/react';
-     *     import type { PostProductsInput, postProducts } from '@p4/api-sdk/shared';
+     *     import type { PostProductsBody, PostProductsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postProducts>>;
-     *     type MutationInput = Parameters<ReturnType<typeof useCreateProduct>['mutateAsync']>[0];
-     *
-     *     export function useExample(body: MutationInput) {
+     *     export function useExample() {
      *       const mutation = useCreateProduct();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(body);
+     *
+     *       const submit = (body: PostProductsBody): Promise<PostProductsResponse> =>
+     *         mutation.mutateAsync(body);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -10836,28 +10837,22 @@ export interface paths {
      *     | Hook | `useGetProductsId` |
      *     | Helper | `getProductsId` |
      *     | Input | `GetProductsIdInput` |
+     *     | Response | `GetProductsIdResponse` |
      *     | Options | `getProductsIdQueryOptions` |
      *     | Resource hook | `useStorefrontProduct` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useStorefrontProduct } from '@p4/api-sdk/react';
-     *     import type { GetProductsIdInput, getProductsId } from '@p4/api-sdk/shared';
+     *     import type { GetProductsIdResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getProductsId>>;
-     *     const input: GetProductsIdInput = {
-     *       "params": {
-     *         "path": {
-     *           "id": "11111111-1111-4111-8111-111111111111"
-     *         }
-     *       }
-     *     };
+     *     export function useExample(id: string) {
+     *       const result = useStorefrontProduct(id);
      *
-     *     export function useExample() {
-     *       const result = useStorefrontProduct(input.params.path.id);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetProductsIdResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -10875,19 +10870,21 @@ export interface paths {
      *     | Hook | `usePutProductsId` |
      *     | Helper | `putProductsId` |
      *     | Input | `PutProductsIdInput` |
+     *     | Response | `PutProductsIdResponse` |
      *     | Options | `putProductsIdMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePutProductsId } from '@p4/api-sdk/react';
-     *     import type { PutProductsIdInput, putProductsId } from '@p4/api-sdk/shared';
+     *     import type { PutProductsIdInput, PutProductsIdResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof putProductsId>>;
-     *
-     *     export function useExample(input: PutProductsIdInput) {
+     *     export function useExample() {
      *       const mutation = usePutProductsId();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PutProductsIdInput): Promise<PutProductsIdResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -10908,21 +10905,22 @@ export interface paths {
      *     | Hook | `useDeleteProductsId` |
      *     | Helper | `deleteProductsId` |
      *     | Input | `DeleteProductsIdInput` |
+     *     | Response | `DeleteProductsIdResponse` |
      *     | Options | `deleteProductsIdMutationOptions` |
      *     | Resource hook | `useDeleteProduct` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useDeleteProduct } from '@p4/api-sdk/react';
-     *     import type { DeleteProductsIdInput, deleteProductsId } from '@p4/api-sdk/shared';
-     *
-     *     type Response = Awaited<ReturnType<typeof deleteProductsId>>;
-     *     type MutationInput = Parameters<ReturnType<typeof useDeleteProduct>['mutateAsync']>[0];
+     *     import type { DeleteProductsIdResponse } from '@p4/api-sdk/shared';
      *
      *     export function useExample() {
      *       const mutation = useDeleteProduct();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync("11111111-1111-4111-8111-111111111111");
+     *
+     *       const submit = (id: string): Promise<DeleteProductsIdResponse> =>
+     *         mutation.mutateAsync(id);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -10944,21 +10942,22 @@ export interface paths {
      *     | Hook | `usePatchProductsId` |
      *     | Helper | `patchProductsId` |
      *     | Input | `PatchProductsIdInput` |
+     *     | Response | `PatchProductsIdResponse` |
      *     | Options | `patchProductsIdMutationOptions` |
      *     | Resource hook | `useUpdateProduct` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useUpdateProduct } from '@p4/api-sdk/react';
-     *     import type { PatchProductsIdInput, patchProductsId } from '@p4/api-sdk/shared';
+     *     import type { ProductUpdateInput, PatchProductsIdResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof patchProductsId>>;
-     *     type MutationInput = Parameters<ReturnType<typeof useUpdateProduct>['mutateAsync']>[0];
-     *
-     *     export function useExample(body: MutationInput['body']) {
+     *     export function useExample() {
      *       const mutation = useUpdateProduct();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync({ id: "11111111-1111-4111-8111-111111111111", body });
+     *
+     *       const submit = (id: string, body: ProductUpdateInput): Promise<PatchProductsIdResponse> =>
+     *         mutation.mutateAsync({ id, body });
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -10989,21 +10988,22 @@ export interface paths {
      *     | Hook | `usePostProductsIdImages` |
      *     | Helper | `postProductsIdImages` |
      *     | Input | `PostProductsIdImagesInput` |
+     *     | Response | `PostProductsIdImagesResponse` |
      *     | Options | `postProductsIdImagesMutationOptions` |
      *     | Resource hook | `useAddProductImage` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useAddProductImage } from '@p4/api-sdk/react';
-     *     import type { PostProductsIdImagesInput, postProductsIdImages } from '@p4/api-sdk/shared';
+     *     import type { PostProductsIdImagesBody, PostProductsIdImagesResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postProductsIdImages>>;
-     *     type MutationInput = Parameters<ReturnType<typeof useAddProductImage>['mutateAsync']>[0];
-     *
-     *     export function useExample(body: MutationInput['body']) {
+     *     export function useExample() {
      *       const mutation = useAddProductImage();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync({ id: "11111111-1111-4111-8111-111111111111", body });
+     *
+     *       const submit = (id: string, body: PostProductsIdImagesBody): Promise<PostProductsIdImagesResponse> =>
+     *         mutation.mutateAsync({ id, body });
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -11039,21 +11039,22 @@ export interface paths {
      *     | Hook | `useDeleteProductsIdImagesImageId` |
      *     | Helper | `deleteProductsIdImagesImageId` |
      *     | Input | `DeleteProductsIdImagesImageIdInput` |
+     *     | Response | `DeleteProductsIdImagesImageIdResponse` |
      *     | Options | `deleteProductsIdImagesImageIdMutationOptions` |
      *     | Resource hook | `useRemoveProductImage` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useRemoveProductImage } from '@p4/api-sdk/react';
-     *     import type { DeleteProductsIdImagesImageIdInput, deleteProductsIdImagesImageId } from '@p4/api-sdk/shared';
-     *
-     *     type Response = Awaited<ReturnType<typeof deleteProductsIdImagesImageId>>;
-     *     type MutationInput = Parameters<ReturnType<typeof useRemoveProductImage>['mutateAsync']>[0];
+     *     import type { DeleteProductsIdImagesImageIdResponse } from '@p4/api-sdk/shared';
      *
      *     export function useExample() {
      *       const mutation = useRemoveProductImage();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync({ id: "11111111-1111-4111-8111-111111111111", imageId: "11111111-1111-4111-8111-111111111111" });
+     *
+     *       const submit = (id: string, imageId: string): Promise<DeleteProductsIdImagesImageIdResponse> =>
+     *         mutation.mutateAsync({ id, imageId });
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -11091,21 +11092,22 @@ export interface paths {
      *     | Hook | `usePatchProductsIdPublication` |
      *     | Helper | `patchProductsIdPublication` |
      *     | Input | `PatchProductsIdPublicationInput` |
+     *     | Response | `PatchProductsIdPublicationResponse` |
      *     | Options | `patchProductsIdPublicationMutationOptions` |
      *     | Resource hook | `useUpdateProductPublication` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useUpdateProductPublication } from '@p4/api-sdk/react';
-     *     import type { PatchProductsIdPublicationInput, patchProductsIdPublication } from '@p4/api-sdk/shared';
+     *     import type { PatchProductsIdPublicationBody, PatchProductsIdPublicationResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof patchProductsIdPublication>>;
-     *     type MutationInput = Parameters<ReturnType<typeof useUpdateProductPublication>['mutateAsync']>[0];
-     *
-     *     export function useExample(body: MutationInput['body']) {
+     *     export function useExample() {
      *       const mutation = useUpdateProductPublication();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync({ id: "11111111-1111-4111-8111-111111111111", body });
+     *
+     *       const submit = (id: string, body: PatchProductsIdPublicationBody): Promise<PatchProductsIdPublicationResponse> =>
+     *         mutation.mutateAsync({ id, body });
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -11132,27 +11134,21 @@ export interface paths {
      *     | Hook | `useGetProductsIdReviewSummary` |
      *     | Helper | `getProductsIdReviewSummary` |
      *     | Input | `GetProductsIdReviewSummaryInput` |
+     *     | Response | `GetProductsIdReviewSummaryResponse` |
      *     | Options | `getProductsIdReviewSummaryQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetProductsIdReviewSummary } from '@p4/api-sdk/react';
-     *     import type { GetProductsIdReviewSummaryInput, getProductsIdReviewSummary } from '@p4/api-sdk/shared';
+     *     import type { GetProductsIdReviewSummaryResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getProductsIdReviewSummary>>;
-     *     const input: GetProductsIdReviewSummaryInput = {
-     *       "params": {
-     *         "path": {
-     *           "id": "11111111-1111-4111-8111-111111111111"
-     *         }
-     *       }
-     *     };
+     *     export function useExample(id: string) {
+     *       const result = useGetProductsIdReviewSummary({ params: { path: { id } } });
      *
-     *     export function useExample() {
-     *       const result = useGetProductsIdReviewSummary(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetProductsIdReviewSummaryResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -11185,35 +11181,31 @@ export interface paths {
      *     | Hook | `useGetProductsIdReviews` |
      *     | Helper | `getProductsIdReviews` |
      *     | Input | `GetProductsIdReviewsInput` |
+     *     | Query | `GetProductsIdReviewsQuery` |
+     *     | Response | `GetProductsIdReviewsResponse` |
      *     | Options | `getProductsIdReviewsQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetProductsIdReviews } from '@p4/api-sdk/react';
-     *     import type { GetProductsIdReviewsInput, getProductsIdReviews } from '@p4/api-sdk/shared';
+     *     import type { GetProductsIdReviewsQuery, GetProductsIdReviewsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getProductsIdReviews>>;
-     *     const input: GetProductsIdReviewsInput = {
-     *       "params": {
-     *         "path": {
-     *           "id": "11111111-1111-4111-8111-111111111111"
-     *         },
-     *         "query": {
-     *           "page": 1,
-     *           "pageSize": 10,
-     *           "sortBy": "createdAt",
-     *           "sortOrder": "desc",
-     *           "q": "áo",
-     *           "rating": 5
-     *         }
-     *       }
+     *     const query: GetProductsIdReviewsQuery = {
+     *       page: 1,
+     *       pageSize: 10,
+     *       sortBy: 'rating',
+     *       sortOrder: 'asc',
+     *       q: 'áo',
+     *       rating: 5,
      *     };
      *
-     *     export function useExample() {
-     *       const result = useGetProductsIdReviews(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *     export function useExample(id: string) {
+     *       const result = useGetProductsIdReviews({ params: { path: { id }, query } });
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetProductsIdReviewsResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -11232,19 +11224,21 @@ export interface paths {
      *     | Hook | `usePostProductsIdReviews` |
      *     | Helper | `postProductsIdReviews` |
      *     | Input | `PostProductsIdReviewsInput` |
+     *     | Response | `PostProductsIdReviewsResponse` |
      *     | Options | `postProductsIdReviewsMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostProductsIdReviews } from '@p4/api-sdk/react';
-     *     import type { PostProductsIdReviewsInput, postProductsIdReviews } from '@p4/api-sdk/shared';
+     *     import type { PostProductsIdReviewsInput, PostProductsIdReviewsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postProductsIdReviews>>;
-     *
-     *     export function useExample(input: PostProductsIdReviewsInput) {
+     *     export function useExample() {
      *       const mutation = usePostProductsIdReviews();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostProductsIdReviewsInput): Promise<PostProductsIdReviewsResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -11278,19 +11272,21 @@ export interface paths {
      *     | Hook | `useDeleteProductsIdReviewsReviewId` |
      *     | Helper | `deleteProductsIdReviewsReviewId` |
      *     | Input | `DeleteProductsIdReviewsReviewIdInput` |
+     *     | Response | `DeleteProductsIdReviewsReviewIdResponse` |
      *     | Options | `deleteProductsIdReviewsReviewIdMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useDeleteProductsIdReviewsReviewId } from '@p4/api-sdk/react';
-     *     import type { DeleteProductsIdReviewsReviewIdInput, deleteProductsIdReviewsReviewId } from '@p4/api-sdk/shared';
+     *     import type { DeleteProductsIdReviewsReviewIdInput, DeleteProductsIdReviewsReviewIdResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof deleteProductsIdReviewsReviewId>>;
-     *
-     *     export function useExample(input: DeleteProductsIdReviewsReviewIdInput) {
+     *     export function useExample() {
      *       const mutation = useDeleteProductsIdReviewsReviewId();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: DeleteProductsIdReviewsReviewIdInput): Promise<DeleteProductsIdReviewsReviewIdResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -11320,27 +11316,21 @@ export interface paths {
      *     | Hook | `useGetProductsIdVariants` |
      *     | Helper | `getProductsIdVariants` |
      *     | Input | `GetProductsIdVariantsInput` |
+     *     | Response | `GetProductsIdVariantsResponse` |
      *     | Options | `getProductsIdVariantsQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetProductsIdVariants } from '@p4/api-sdk/react';
-     *     import type { GetProductsIdVariantsInput, getProductsIdVariants } from '@p4/api-sdk/shared';
+     *     import type { GetProductsIdVariantsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getProductsIdVariants>>;
-     *     const input: GetProductsIdVariantsInput = {
-     *       "params": {
-     *         "path": {
-     *           "id": "11111111-1111-4111-8111-111111111111"
-     *         }
-     *       }
-     *     };
+     *     export function useExample(id: string) {
+     *       const result = useGetProductsIdVariants({ params: { path: { id } } });
      *
-     *     export function useExample() {
-     *       const result = useGetProductsIdVariants(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetProductsIdVariantsResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -11361,21 +11351,22 @@ export interface paths {
      *     | Hook | `usePostProductsIdVariants` |
      *     | Helper | `postProductsIdVariants` |
      *     | Input | `PostProductsIdVariantsInput` |
+     *     | Response | `PostProductsIdVariantsResponse` |
      *     | Options | `postProductsIdVariantsMutationOptions` |
      *     | Resource hook | `useCreateProductVariant` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useCreateProductVariant } from '@p4/api-sdk/react';
-     *     import type { PostProductsIdVariantsInput, postProductsIdVariants } from '@p4/api-sdk/shared';
+     *     import type { PostProductsIdVariantsBody, PostProductsIdVariantsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postProductsIdVariants>>;
-     *     type MutationInput = Parameters<ReturnType<typeof useCreateProductVariant>['mutateAsync']>[0];
-     *
-     *     export function useExample(body: MutationInput['body']) {
+     *     export function useExample() {
      *       const mutation = useCreateProductVariant();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync({ id: "11111111-1111-4111-8111-111111111111", body });
+     *
+     *       const submit = (id: string, body: PostProductsIdVariantsBody): Promise<PostProductsIdVariantsResponse> =>
+     *         mutation.mutateAsync({ id, body });
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -11416,21 +11407,22 @@ export interface paths {
      *     | Hook | `usePatchProductsIdVariantsVariantId` |
      *     | Helper | `patchProductsIdVariantsVariantId` |
      *     | Input | `PatchProductsIdVariantsVariantIdInput` |
+     *     | Response | `PatchProductsIdVariantsVariantIdResponse` |
      *     | Options | `patchProductsIdVariantsVariantIdMutationOptions` |
      *     | Resource hook | `useUpdateProductVariant` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useUpdateProductVariant } from '@p4/api-sdk/react';
-     *     import type { PatchProductsIdVariantsVariantIdInput, patchProductsIdVariantsVariantId } from '@p4/api-sdk/shared';
+     *     import type { PatchProductsIdVariantsVariantIdBody, PatchProductsIdVariantsVariantIdResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof patchProductsIdVariantsVariantId>>;
-     *     type MutationInput = Parameters<ReturnType<typeof useUpdateProductVariant>['mutateAsync']>[0];
-     *
-     *     export function useExample(body: MutationInput['body']) {
+     *     export function useExample() {
      *       const mutation = useUpdateProductVariant();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync({ id: "11111111-1111-4111-8111-111111111111", variantId: "11111111-1111-4111-8111-111111111111", body });
+     *
+     *       const submit = (id: string, variantId: string, body: PatchProductsIdVariantsVariantIdBody): Promise<PatchProductsIdVariantsVariantIdResponse> =>
+     *         mutation.mutateAsync({ id, variantId, body });
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -11465,21 +11457,22 @@ export interface paths {
      *     | Hook | `usePatchProductsIdVariantsVariantIdImages` |
      *     | Helper | `patchProductsIdVariantsVariantIdImages` |
      *     | Input | `PatchProductsIdVariantsVariantIdImagesInput` |
+     *     | Response | `PatchProductsIdVariantsVariantIdImagesResponse` |
      *     | Options | `patchProductsIdVariantsVariantIdImagesMutationOptions` |
      *     | Resource hook | `useUpdateProductVariantImages` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useUpdateProductVariantImages } from '@p4/api-sdk/react';
-     *     import type { PatchProductsIdVariantsVariantIdImagesInput, patchProductsIdVariantsVariantIdImages } from '@p4/api-sdk/shared';
+     *     import type { PatchProductsIdVariantsVariantIdImagesBody, PatchProductsIdVariantsVariantIdImagesResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof patchProductsIdVariantsVariantIdImages>>;
-     *     type MutationInput = Parameters<ReturnType<typeof useUpdateProductVariantImages>['mutateAsync']>[0];
-     *
-     *     export function useExample(body: MutationInput['body']) {
+     *     export function useExample() {
      *       const mutation = useUpdateProductVariantImages();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync({ id: "11111111-1111-4111-8111-111111111111", variantId: "11111111-1111-4111-8111-111111111111", body });
+     *
+     *       const submit = (id: string, variantId: string, body: PatchProductsIdVariantsVariantIdImagesBody): Promise<PatchProductsIdVariantsVariantIdImagesResponse> =>
+     *         mutation.mutateAsync({ id, variantId, body });
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -11510,28 +11503,22 @@ export interface paths {
      *     | Hook | `useGetProductsBySlugSlug` |
      *     | Helper | `getProductsBySlugSlug` |
      *     | Input | `GetProductsBySlugSlugInput` |
+     *     | Response | `GetProductsBySlugSlugResponse` |
      *     | Options | `getProductsBySlugSlugQueryOptions` |
      *     | Resource hook | `useProductBySlug` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useProductBySlug } from '@p4/api-sdk/react';
-     *     import type { GetProductsBySlugSlugInput, getProductsBySlugSlug } from '@p4/api-sdk/shared';
+     *     import type { GetProductsBySlugSlugResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getProductsBySlugSlug>>;
-     *     const input: GetProductsBySlugSlugInput = {
-     *       "params": {
-     *         "path": {
-     *           "slug": "ao-thun-cotton-p4"
-     *         }
-     *       }
-     *     };
+     *     export function useExample(slug: string) {
+     *       const result = useProductBySlug(slug);
      *
-     *     export function useExample() {
-     *       const result = useProductBySlug(input.params.path.slug);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetProductsBySlugSlugResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -11568,37 +11555,40 @@ export interface paths {
      *     | Hook | `useGetProductsFacets` |
      *     | Helper | `getProductsFacets` |
      *     | Input | `GetProductsFacetsInput` |
+     *     | Query | `GetProductsFacetsQuery` |
+     *     | Response | `GetProductsFacetsResponse` |
      *     | Options | `getProductsFacetsQueryOptions` |
      *     | Resource hook | `useStorefrontProductFacets` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useStorefrontProductFacets } from '@p4/api-sdk/react';
-     *     import type { StorefrontProductFacetsQuery, getProductsFacets } from '@p4/api-sdk/shared';
+     *     import type { GetProductsFacetsQuery, GetProductsFacetsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getProductsFacets>>;
-     *     const query: StorefrontProductFacetsQuery = {
-     *       "page": 1,
-     *       "pageSize": 10,
-     *       "sortBy": "createdAt",
-     *       "sortOrder": "asc",
-     *       "q": "áo",
-     *       "categoryId": "11111111-1111-4111-8111-111111111111",
-     *       "size": "M",
-     *       "color": "black",
-     *       "availability": "in_stock",
-     *       "minRating": 4,
-     *       "minPrice": 100000,
-     *       "maxPrice": 500000,
-     *       "minStock": 0,
-     *       "maxStock": 100
+     *     const query: GetProductsFacetsQuery = {
+     *       page: 1,
+     *       pageSize: 10,
+     *       sortBy: 'name',
+     *       sortOrder: 'asc',
+     *       q: 'áo',
+     *       categoryId: ['11111111-1111-4111-8111-111111111111'],
+     *       size: ['M'],
+     *       color: ['black'],
+     *       availability: 'in_stock',
+     *       minRating: 4,
+     *       minPrice: 100000,
+     *       maxPrice: 500000,
+     *       minStock: 0,
+     *       maxStock: 100,
      *     };
      *
      *     export function useExample() {
      *       const result = useStorefrontProductFacets(query);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetProductsFacetsResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -11631,37 +11621,36 @@ export interface paths {
      *     | Hook | `useGetRefunds` |
      *     | Helper | `getRefunds` |
      *     | Input | `GetRefundsInput` |
+     *     | Query | `GetRefundsQuery` |
+     *     | Response | `GetRefundsResponse` |
      *     | Options | `getRefundsQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetRefunds } from '@p4/api-sdk/react';
-     *     import type { GetRefundsInput, getRefunds } from '@p4/api-sdk/shared';
+     *     import type { GetRefundsQuery, GetRefundsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getRefunds>>;
-     *     const input: GetRefundsInput = {
-     *       "params": {
-     *         "query": {
-     *           "page": 1,
-     *           "pageSize": 10,
-     *           "sortBy": "createdAt",
-     *           "sortOrder": "desc",
-     *           "q": "áo",
-     *           "orderId": "11111111-1111-4111-8111-111111111111",
-     *           "status": "completed",
-     *           "minAmount": 0,
-     *           "maxAmount": 0,
-     *           "createdFrom": "11111111-1111-4111-8111-111111111111",
-     *           "createdTo": "11111111-1111-4111-8111-111111111111"
-     *         }
-     *       }
+     *     const query: GetRefundsQuery = {
+     *       page: 1,
+     *       pageSize: 10,
+     *       sortBy: 'amount',
+     *       sortOrder: 'asc',
+     *       q: 'áo',
+     *       orderId: '11111111-1111-4111-8111-111111111111',
+     *       status: 'completed',
+     *       minAmount: 0,
+     *       maxAmount: 0,
+     *       createdFrom: '2026-01-31',
+     *       createdTo: '2026-01-31',
      *     };
      *
      *     export function useExample() {
-     *       const result = useGetRefunds(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetRefunds({ params: { query } });
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetRefundsResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -11694,27 +11683,21 @@ export interface paths {
      *     | Hook | `useGetRefundsId` |
      *     | Helper | `getRefundsId` |
      *     | Input | `GetRefundsIdInput` |
+     *     | Response | `GetRefundsIdResponse` |
      *     | Options | `getRefundsIdQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetRefundsId } from '@p4/api-sdk/react';
-     *     import type { GetRefundsIdInput, getRefundsId } from '@p4/api-sdk/shared';
+     *     import type { GetRefundsIdResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getRefundsId>>;
-     *     const input: GetRefundsIdInput = {
-     *       "params": {
-     *         "path": {
-     *           "id": "11111111-1111-4111-8111-111111111111"
-     *         }
-     *       }
-     *     };
+     *     export function useExample(id: string) {
+     *       const result = useGetRefundsId({ params: { path: { id } } });
      *
-     *     export function useExample() {
-     *       const result = useGetRefundsId(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetRefundsIdResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -11747,27 +11730,21 @@ export interface paths {
      *     | Hook | `useGetReturnsId` |
      *     | Helper | `getReturnsId` |
      *     | Input | `GetReturnsIdInput` |
+     *     | Response | `GetReturnsIdResponse` |
      *     | Options | `getReturnsIdQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetReturnsId } from '@p4/api-sdk/react';
-     *     import type { GetReturnsIdInput, getReturnsId } from '@p4/api-sdk/shared';
+     *     import type { GetReturnsIdResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getReturnsId>>;
-     *     const input: GetReturnsIdInput = {
-     *       "params": {
-     *         "path": {
-     *           "id": "11111111-1111-4111-8111-111111111111"
-     *         }
-     *       }
-     *     };
+     *     export function useExample(id: string) {
+     *       const result = useGetReturnsId({ params: { path: { id } } });
      *
-     *     export function useExample() {
-     *       const result = useGetReturnsId(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetReturnsIdResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -11802,19 +11779,21 @@ export interface paths {
      *     | Hook | `usePostReturnsIdApprove` |
      *     | Helper | `postReturnsIdApprove` |
      *     | Input | `PostReturnsIdApproveInput` |
+     *     | Response | `PostReturnsIdApproveResponse` |
      *     | Options | `postReturnsIdApproveMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostReturnsIdApprove } from '@p4/api-sdk/react';
-     *     import type { PostReturnsIdApproveInput, postReturnsIdApprove } from '@p4/api-sdk/shared';
+     *     import type { PostReturnsIdApproveInput, PostReturnsIdApproveResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postReturnsIdApprove>>;
-     *
-     *     export function useExample(input: PostReturnsIdApproveInput) {
+     *     export function useExample() {
      *       const mutation = usePostReturnsIdApprove();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostReturnsIdApproveInput): Promise<PostReturnsIdApproveResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -11847,19 +11826,21 @@ export interface paths {
      *     | Hook | `usePostReturnsIdComplete` |
      *     | Helper | `postReturnsIdComplete` |
      *     | Input | `PostReturnsIdCompleteInput` |
+     *     | Response | `PostReturnsIdCompleteResponse` |
      *     | Options | `postReturnsIdCompleteMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostReturnsIdComplete } from '@p4/api-sdk/react';
-     *     import type { PostReturnsIdCompleteInput, postReturnsIdComplete } from '@p4/api-sdk/shared';
+     *     import type { PostReturnsIdCompleteInput, PostReturnsIdCompleteResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postReturnsIdComplete>>;
-     *
-     *     export function useExample(input: PostReturnsIdCompleteInput) {
+     *     export function useExample() {
      *       const mutation = usePostReturnsIdComplete();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostReturnsIdCompleteInput): Promise<PostReturnsIdCompleteResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -11892,19 +11873,21 @@ export interface paths {
      *     | Hook | `usePostReturnsIdInTransit` |
      *     | Helper | `postReturnsIdInTransit` |
      *     | Input | `PostReturnsIdInTransitInput` |
+     *     | Response | `PostReturnsIdInTransitResponse` |
      *     | Options | `postReturnsIdInTransitMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostReturnsIdInTransit } from '@p4/api-sdk/react';
-     *     import type { PostReturnsIdInTransitInput, postReturnsIdInTransit } from '@p4/api-sdk/shared';
+     *     import type { PostReturnsIdInTransitInput, PostReturnsIdInTransitResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postReturnsIdInTransit>>;
-     *
-     *     export function useExample(input: PostReturnsIdInTransitInput) {
+     *     export function useExample() {
      *       const mutation = usePostReturnsIdInTransit();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostReturnsIdInTransitInput): Promise<PostReturnsIdInTransitResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -11939,19 +11922,21 @@ export interface paths {
      *     | Hook | `usePostReturnsIdInspect` |
      *     | Helper | `postReturnsIdInspect` |
      *     | Input | `PostReturnsIdInspectInput` |
+     *     | Response | `PostReturnsIdInspectResponse` |
      *     | Options | `postReturnsIdInspectMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostReturnsIdInspect } from '@p4/api-sdk/react';
-     *     import type { PostReturnsIdInspectInput, postReturnsIdInspect } from '@p4/api-sdk/shared';
+     *     import type { PostReturnsIdInspectInput, PostReturnsIdInspectResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postReturnsIdInspect>>;
-     *
-     *     export function useExample(input: PostReturnsIdInspectInput) {
+     *     export function useExample() {
      *       const mutation = usePostReturnsIdInspect();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostReturnsIdInspectInput): Promise<PostReturnsIdInspectResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -11984,19 +11969,21 @@ export interface paths {
      *     | Hook | `usePostReturnsIdReceive` |
      *     | Helper | `postReturnsIdReceive` |
      *     | Input | `PostReturnsIdReceiveInput` |
+     *     | Response | `PostReturnsIdReceiveResponse` |
      *     | Options | `postReturnsIdReceiveMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostReturnsIdReceive } from '@p4/api-sdk/react';
-     *     import type { PostReturnsIdReceiveInput, postReturnsIdReceive } from '@p4/api-sdk/shared';
+     *     import type { PostReturnsIdReceiveInput, PostReturnsIdReceiveResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postReturnsIdReceive>>;
-     *
-     *     export function useExample(input: PostReturnsIdReceiveInput) {
+     *     export function useExample() {
      *       const mutation = usePostReturnsIdReceive();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostReturnsIdReceiveInput): Promise<PostReturnsIdReceiveResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -12029,19 +12016,21 @@ export interface paths {
      *     | Hook | `usePostReturnsIdReject` |
      *     | Helper | `postReturnsIdReject` |
      *     | Input | `PostReturnsIdRejectInput` |
+     *     | Response | `PostReturnsIdRejectResponse` |
      *     | Options | `postReturnsIdRejectMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostReturnsIdReject } from '@p4/api-sdk/react';
-     *     import type { PostReturnsIdRejectInput, postReturnsIdReject } from '@p4/api-sdk/shared';
+     *     import type { PostReturnsIdRejectInput, PostReturnsIdRejectResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postReturnsIdReject>>;
-     *
-     *     export function useExample(input: PostReturnsIdRejectInput) {
+     *     export function useExample() {
      *       const mutation = usePostReturnsIdReject();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostReturnsIdRejectInput): Promise<PostReturnsIdRejectResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -12072,33 +12061,32 @@ export interface paths {
      *     | Hook | `useGetReturnsMine` |
      *     | Helper | `getReturnsMine` |
      *     | Input | `GetReturnsMineInput` |
+     *     | Query | `GetReturnsMineQuery` |
+     *     | Response | `GetReturnsMineResponse` |
      *     | Options | `getReturnsMineQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetReturnsMine } from '@p4/api-sdk/react';
-     *     import type { GetReturnsMineInput, getReturnsMine } from '@p4/api-sdk/shared';
+     *     import type { GetReturnsMineQuery, GetReturnsMineResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getReturnsMine>>;
-     *     const input: GetReturnsMineInput = {
-     *       "params": {
-     *         "query": {
-     *           "page": 1,
-     *           "pageSize": 10,
-     *           "sortBy": "createdAt",
-     *           "sortOrder": "desc",
-     *           "q": "áo",
-     *           "status": "approved",
-     *           "orderId": "11111111-1111-4111-8111-111111111111"
-     *         }
-     *       }
+     *     const query: GetReturnsMineQuery = {
+     *       page: 1,
+     *       pageSize: 10,
+     *       sortBy: 'createdAt',
+     *       sortOrder: 'asc',
+     *       q: 'áo',
+     *       status: 'approved',
+     *       orderId: '11111111-1111-4111-8111-111111111111',
      *     };
      *
      *     export function useExample() {
-     *       const result = useGetReturnsMine(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetReturnsMine({ params: { query } });
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetReturnsMineResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -12137,19 +12125,21 @@ export interface paths {
      *     | Hook | `usePatchReviewsId` |
      *     | Helper | `patchReviewsId` |
      *     | Input | `PatchReviewsIdInput` |
+     *     | Response | `PatchReviewsIdResponse` |
      *     | Options | `patchReviewsIdMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePatchReviewsId } from '@p4/api-sdk/react';
-     *     import type { PatchReviewsIdInput, patchReviewsId } from '@p4/api-sdk/shared';
+     *     import type { PatchReviewsIdInput, PatchReviewsIdResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof patchReviewsId>>;
-     *
-     *     export function useExample(input: PatchReviewsIdInput) {
+     *     export function useExample() {
      *       const mutation = usePatchReviewsId();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PatchReviewsIdInput): Promise<PatchReviewsIdResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -12178,19 +12168,21 @@ export interface paths {
      *     | Hook | `usePostReviewsIdModeration` |
      *     | Helper | `postReviewsIdModeration` |
      *     | Input | `PostReviewsIdModerationInput` |
+     *     | Response | `PostReviewsIdModerationResponse` |
      *     | Options | `postReviewsIdModerationMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostReviewsIdModeration } from '@p4/api-sdk/react';
-     *     import type { PostReviewsIdModerationInput, postReviewsIdModeration } from '@p4/api-sdk/shared';
+     *     import type { PostReviewsIdModerationInput, PostReviewsIdModerationResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postReviewsIdModeration>>;
-     *
-     *     export function useExample(input: PostReviewsIdModerationInput) {
+     *     export function useExample() {
      *       const mutation = usePostReviewsIdModeration();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostReviewsIdModerationInput): Promise<PostReviewsIdModerationResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -12222,19 +12214,21 @@ export interface paths {
      *     | Hook | `usePutReviewsIdReply` |
      *     | Helper | `putReviewsIdReply` |
      *     | Input | `PutReviewsIdReplyInput` |
+     *     | Response | `PutReviewsIdReplyResponse` |
      *     | Options | `putReviewsIdReplyMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePutReviewsIdReply } from '@p4/api-sdk/react';
-     *     import type { PutReviewsIdReplyInput, putReviewsIdReply } from '@p4/api-sdk/shared';
+     *     import type { PutReviewsIdReplyInput, PutReviewsIdReplyResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof putReviewsIdReply>>;
-     *
-     *     export function useExample(input: PutReviewsIdReplyInput) {
+     *     export function useExample() {
      *       const mutation = usePutReviewsIdReply();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PutReviewsIdReplyInput): Promise<PutReviewsIdReplyResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -12268,19 +12262,21 @@ export interface paths {
      *     | Hook | `usePostReviewsIdReports` |
      *     | Helper | `postReviewsIdReports` |
      *     | Input | `PostReviewsIdReportsInput` |
+     *     | Response | `PostReviewsIdReportsResponse` |
      *     | Options | `postReviewsIdReportsMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostReviewsIdReports } from '@p4/api-sdk/react';
-     *     import type { PostReviewsIdReportsInput, postReviewsIdReports } from '@p4/api-sdk/shared';
+     *     import type { PostReviewsIdReportsInput, PostReviewsIdReportsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postReviewsIdReports>>;
-     *
-     *     export function useExample(input: PostReviewsIdReportsInput) {
+     *     export function useExample() {
      *       const mutation = usePostReviewsIdReports();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostReviewsIdReportsInput): Promise<PostReviewsIdReportsResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -12311,27 +12307,26 @@ export interface paths {
      *     | Hook | `useGetSearchSuggestions` |
      *     | Helper | `getSearchSuggestions` |
      *     | Input | `GetSearchSuggestionsInput` |
+     *     | Query | `GetSearchSuggestionsQuery` |
+     *     | Response | `GetSearchSuggestionsResponse` |
      *     | Options | `getSearchSuggestionsQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetSearchSuggestions } from '@p4/api-sdk/react';
-     *     import type { GetSearchSuggestionsInput, getSearchSuggestions } from '@p4/api-sdk/shared';
+     *     import type { GetSearchSuggestionsQuery, GetSearchSuggestionsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getSearchSuggestions>>;
-     *     const input: GetSearchSuggestionsInput = {
-     *       "params": {
-     *         "query": {
-     *           "q": "áo"
-     *         }
-     *       }
+     *     const query: GetSearchSuggestionsQuery = {
+     *       q: 'áo',
      *     };
      *
      *     export function useExample() {
-     *       const result = useGetSearchSuggestions(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetSearchSuggestions({ params: { query } });
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetSearchSuggestionsResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -12366,19 +12361,21 @@ export interface paths {
      *     | Hook | `usePostShipmentsIdCancel` |
      *     | Helper | `postShipmentsIdCancel` |
      *     | Input | `PostShipmentsIdCancelInput` |
+     *     | Response | `PostShipmentsIdCancelResponse` |
      *     | Options | `postShipmentsIdCancelMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostShipmentsIdCancel } from '@p4/api-sdk/react';
-     *     import type { PostShipmentsIdCancelInput, postShipmentsIdCancel } from '@p4/api-sdk/shared';
+     *     import type { PostShipmentsIdCancelInput, PostShipmentsIdCancelResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postShipmentsIdCancel>>;
-     *
-     *     export function useExample(input: PostShipmentsIdCancelInput) {
+     *     export function useExample() {
      *       const mutation = usePostShipmentsIdCancel();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostShipmentsIdCancelInput): Promise<PostShipmentsIdCancelResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -12413,19 +12410,21 @@ export interface paths {
      *     | Hook | `usePostShipmentsIdDeliver` |
      *     | Helper | `postShipmentsIdDeliver` |
      *     | Input | `PostShipmentsIdDeliverInput` |
+     *     | Response | `PostShipmentsIdDeliverResponse` |
      *     | Options | `postShipmentsIdDeliverMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostShipmentsIdDeliver } from '@p4/api-sdk/react';
-     *     import type { PostShipmentsIdDeliverInput, postShipmentsIdDeliver } from '@p4/api-sdk/shared';
+     *     import type { PostShipmentsIdDeliverInput, PostShipmentsIdDeliverResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postShipmentsIdDeliver>>;
-     *
-     *     export function useExample(input: PostShipmentsIdDeliverInput) {
+     *     export function useExample() {
      *       const mutation = usePostShipmentsIdDeliver();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostShipmentsIdDeliverInput): Promise<PostShipmentsIdDeliverResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -12456,27 +12455,21 @@ export interface paths {
      *     | Hook | `useGetShipmentsIdEvents` |
      *     | Helper | `getShipmentsIdEvents` |
      *     | Input | `GetShipmentsIdEventsInput` |
+     *     | Response | `GetShipmentsIdEventsResponse` |
      *     | Options | `getShipmentsIdEventsQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetShipmentsIdEvents } from '@p4/api-sdk/react';
-     *     import type { GetShipmentsIdEventsInput, getShipmentsIdEvents } from '@p4/api-sdk/shared';
+     *     import type { GetShipmentsIdEventsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getShipmentsIdEvents>>;
-     *     const input: GetShipmentsIdEventsInput = {
-     *       "params": {
-     *         "path": {
-     *           "id": "11111111-1111-4111-8111-111111111111"
-     *         }
-     *       }
-     *     };
+     *     export function useExample(id: string) {
+     *       const result = useGetShipmentsIdEvents({ params: { path: { id } } });
      *
-     *     export function useExample() {
-     *       const result = useGetShipmentsIdEvents(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetShipmentsIdEventsResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -12511,19 +12504,21 @@ export interface paths {
      *     | Hook | `usePostShipmentsIdFail` |
      *     | Helper | `postShipmentsIdFail` |
      *     | Input | `PostShipmentsIdFailInput` |
+     *     | Response | `PostShipmentsIdFailResponse` |
      *     | Options | `postShipmentsIdFailMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostShipmentsIdFail } from '@p4/api-sdk/react';
-     *     import type { PostShipmentsIdFailInput, postShipmentsIdFail } from '@p4/api-sdk/shared';
+     *     import type { PostShipmentsIdFailInput, PostShipmentsIdFailResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postShipmentsIdFail>>;
-     *
-     *     export function useExample(input: PostShipmentsIdFailInput) {
+     *     export function useExample() {
      *       const mutation = usePostShipmentsIdFail();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostShipmentsIdFailInput): Promise<PostShipmentsIdFailResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -12556,19 +12551,21 @@ export interface paths {
      *     | Hook | `usePostShipmentsIdHandover` |
      *     | Helper | `postShipmentsIdHandover` |
      *     | Input | `PostShipmentsIdHandoverInput` |
+     *     | Response | `PostShipmentsIdHandoverResponse` |
      *     | Options | `postShipmentsIdHandoverMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostShipmentsIdHandover } from '@p4/api-sdk/react';
-     *     import type { PostShipmentsIdHandoverInput, postShipmentsIdHandover } from '@p4/api-sdk/shared';
+     *     import type { PostShipmentsIdHandoverInput, PostShipmentsIdHandoverResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postShipmentsIdHandover>>;
-     *
-     *     export function useExample(input: PostShipmentsIdHandoverInput) {
+     *     export function useExample() {
      *       const mutation = usePostShipmentsIdHandover();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostShipmentsIdHandoverInput): Promise<PostShipmentsIdHandoverResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -12601,19 +12598,21 @@ export interface paths {
      *     | Hook | `usePostShipmentsIdLose` |
      *     | Helper | `postShipmentsIdLose` |
      *     | Input | `PostShipmentsIdLoseInput` |
+     *     | Response | `PostShipmentsIdLoseResponse` |
      *     | Options | `postShipmentsIdLoseMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostShipmentsIdLose } from '@p4/api-sdk/react';
-     *     import type { PostShipmentsIdLoseInput, postShipmentsIdLose } from '@p4/api-sdk/shared';
+     *     import type { PostShipmentsIdLoseInput, PostShipmentsIdLoseResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postShipmentsIdLose>>;
-     *
-     *     export function useExample(input: PostShipmentsIdLoseInput) {
+     *     export function useExample() {
      *       const mutation = usePostShipmentsIdLose();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostShipmentsIdLoseInput): Promise<PostShipmentsIdLoseResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -12646,19 +12645,21 @@ export interface paths {
      *     | Hook | `usePostShipmentsIdOutForDelivery` |
      *     | Helper | `postShipmentsIdOutForDelivery` |
      *     | Input | `PostShipmentsIdOutForDeliveryInput` |
+     *     | Response | `PostShipmentsIdOutForDeliveryResponse` |
      *     | Options | `postShipmentsIdOutForDeliveryMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostShipmentsIdOutForDelivery } from '@p4/api-sdk/react';
-     *     import type { PostShipmentsIdOutForDeliveryInput, postShipmentsIdOutForDelivery } from '@p4/api-sdk/shared';
+     *     import type { PostShipmentsIdOutForDeliveryInput, PostShipmentsIdOutForDeliveryResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postShipmentsIdOutForDelivery>>;
-     *
-     *     export function useExample(input: PostShipmentsIdOutForDeliveryInput) {
+     *     export function useExample() {
      *       const mutation = usePostShipmentsIdOutForDelivery();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostShipmentsIdOutForDeliveryInput): Promise<PostShipmentsIdOutForDeliveryResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -12691,19 +12692,21 @@ export interface paths {
      *     | Hook | `usePostShipmentsIdPack` |
      *     | Helper | `postShipmentsIdPack` |
      *     | Input | `PostShipmentsIdPackInput` |
+     *     | Response | `PostShipmentsIdPackResponse` |
      *     | Options | `postShipmentsIdPackMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostShipmentsIdPack } from '@p4/api-sdk/react';
-     *     import type { PostShipmentsIdPackInput, postShipmentsIdPack } from '@p4/api-sdk/shared';
+     *     import type { PostShipmentsIdPackInput, PostShipmentsIdPackResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postShipmentsIdPack>>;
-     *
-     *     export function useExample(input: PostShipmentsIdPackInput) {
+     *     export function useExample() {
      *       const mutation = usePostShipmentsIdPack();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostShipmentsIdPackInput): Promise<PostShipmentsIdPackResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -12736,19 +12739,21 @@ export interface paths {
      *     | Hook | `usePostShipmentsIdReady` |
      *     | Helper | `postShipmentsIdReady` |
      *     | Input | `PostShipmentsIdReadyInput` |
+     *     | Response | `PostShipmentsIdReadyResponse` |
      *     | Options | `postShipmentsIdReadyMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostShipmentsIdReady } from '@p4/api-sdk/react';
-     *     import type { PostShipmentsIdReadyInput, postShipmentsIdReady } from '@p4/api-sdk/shared';
+     *     import type { PostShipmentsIdReadyInput, PostShipmentsIdReadyResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postShipmentsIdReady>>;
-     *
-     *     export function useExample(input: PostShipmentsIdReadyInput) {
+     *     export function useExample() {
      *       const mutation = usePostShipmentsIdReady();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostShipmentsIdReadyInput): Promise<PostShipmentsIdReadyResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -12781,19 +12786,21 @@ export interface paths {
      *     | Hook | `usePostShipmentsIdReturn` |
      *     | Helper | `postShipmentsIdReturn` |
      *     | Input | `PostShipmentsIdReturnInput` |
+     *     | Response | `PostShipmentsIdReturnResponse` |
      *     | Options | `postShipmentsIdReturnMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostShipmentsIdReturn } from '@p4/api-sdk/react';
-     *     import type { PostShipmentsIdReturnInput, postShipmentsIdReturn } from '@p4/api-sdk/shared';
+     *     import type { PostShipmentsIdReturnInput, PostShipmentsIdReturnResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postShipmentsIdReturn>>;
-     *
-     *     export function useExample(input: PostShipmentsIdReturnInput) {
+     *     export function useExample() {
      *       const mutation = usePostShipmentsIdReturn();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostShipmentsIdReturnInput): Promise<PostShipmentsIdReturnResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -12826,19 +12833,21 @@ export interface paths {
      *     | Hook | `usePostShippingQuotes` |
      *     | Helper | `postShippingQuotes` |
      *     | Input | `PostShippingQuotesInput` |
+     *     | Response | `PostShippingQuotesResponse` |
      *     | Options | `postShippingQuotesMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostShippingQuotes } from '@p4/api-sdk/react';
-     *     import type { PostShippingQuotesInput, postShippingQuotes } from '@p4/api-sdk/shared';
+     *     import type { PostShippingQuotesInput, PostShippingQuotesResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postShippingQuotes>>;
-     *
-     *     export function useExample(input: PostShippingQuotesInput) {
+     *     export function useExample() {
      *       const mutation = usePostShippingQuotes();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostShippingQuotesInput): Promise<PostShippingQuotesResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -12869,21 +12878,21 @@ export interface paths {
      *     | Hook | `useGetShopConfig` |
      *     | Helper | `getShopConfig` |
      *     | Input | `GetShopConfigInput` |
+     *     | Response | `GetShopConfigResponse` |
      *     | Options | `getShopConfigQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetShopConfig } from '@p4/api-sdk/react';
-     *     import type { GetShopConfigInput, getShopConfig } from '@p4/api-sdk/shared';
-     *
-     *     type Response = Awaited<ReturnType<typeof getShopConfig>>;
-     *     const input: GetShopConfigInput = {};
+     *     import type { GetShopConfigResponse } from '@p4/api-sdk/shared';
      *
      *     export function useExample() {
-     *       const result = useGetShopConfig(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetShopConfig();
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetShopConfigResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -12918,19 +12927,21 @@ export interface paths {
      *     | Hook | `usePostStaffInvitationsAccept` |
      *     | Helper | `postStaffInvitationsAccept` |
      *     | Input | `PostStaffInvitationsAcceptInput` |
+     *     | Response | `PostStaffInvitationsAcceptResponse` |
      *     | Options | `postStaffInvitationsAcceptMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostStaffInvitationsAccept } from '@p4/api-sdk/react';
-     *     import type { PostStaffInvitationsAcceptInput, postStaffInvitationsAccept } from '@p4/api-sdk/shared';
+     *     import type { PostStaffInvitationsAcceptInput, PostStaffInvitationsAcceptResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postStaffInvitationsAccept>>;
-     *
-     *     export function useExample(input: PostStaffInvitationsAcceptInput) {
+     *     export function useExample() {
      *       const mutation = usePostStaffInvitationsAccept();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostStaffInvitationsAcceptInput): Promise<PostStaffInvitationsAcceptResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -12963,19 +12974,21 @@ export interface paths {
      *     | Hook | `usePostStockAlertSubscriptions` |
      *     | Helper | `postStockAlertSubscriptions` |
      *     | Input | `PostStockAlertSubscriptionsInput` |
+     *     | Response | `PostStockAlertSubscriptionsResponse` |
      *     | Options | `postStockAlertSubscriptionsMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostStockAlertSubscriptions } from '@p4/api-sdk/react';
-     *     import type { PostStockAlertSubscriptionsInput, postStockAlertSubscriptions } from '@p4/api-sdk/shared';
+     *     import type { PostStockAlertSubscriptionsInput, PostStockAlertSubscriptionsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postStockAlertSubscriptions>>;
-     *
-     *     export function useExample(input: PostStockAlertSubscriptionsInput) {
+     *     export function useExample() {
      *       const mutation = usePostStockAlertSubscriptions();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostStockAlertSubscriptionsInput): Promise<PostStockAlertSubscriptionsResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -13009,19 +13022,21 @@ export interface paths {
      *     | Hook | `useDeleteStockAlertSubscriptionsId` |
      *     | Helper | `deleteStockAlertSubscriptionsId` |
      *     | Input | `DeleteStockAlertSubscriptionsIdInput` |
+     *     | Response | `DeleteStockAlertSubscriptionsIdResponse` |
      *     | Options | `deleteStockAlertSubscriptionsIdMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useDeleteStockAlertSubscriptionsId } from '@p4/api-sdk/react';
-     *     import type { DeleteStockAlertSubscriptionsIdInput, deleteStockAlertSubscriptionsId } from '@p4/api-sdk/shared';
+     *     import type { DeleteStockAlertSubscriptionsIdInput, DeleteStockAlertSubscriptionsIdResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof deleteStockAlertSubscriptionsId>>;
-     *
-     *     export function useExample(input: DeleteStockAlertSubscriptionsIdInput) {
+     *     export function useExample() {
      *       const mutation = useDeleteStockAlertSubscriptionsId();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: DeleteStockAlertSubscriptionsIdInput): Promise<DeleteStockAlertSubscriptionsIdResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -13051,31 +13066,30 @@ export interface paths {
      *     | Hook | `useGetStockAlertSubscriptionsMine` |
      *     | Helper | `getStockAlertSubscriptionsMine` |
      *     | Input | `GetStockAlertSubscriptionsMineInput` |
+     *     | Query | `GetStockAlertSubscriptionsMineQuery` |
+     *     | Response | `GetStockAlertSubscriptionsMineResponse` |
      *     | Options | `getStockAlertSubscriptionsMineQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetStockAlertSubscriptionsMine } from '@p4/api-sdk/react';
-     *     import type { GetStockAlertSubscriptionsMineInput, getStockAlertSubscriptionsMine } from '@p4/api-sdk/shared';
+     *     import type { GetStockAlertSubscriptionsMineQuery, GetStockAlertSubscriptionsMineResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getStockAlertSubscriptionsMine>>;
-     *     const input: GetStockAlertSubscriptionsMineInput = {
-     *       "params": {
-     *         "query": {
-     *           "page": 1,
-     *           "pageSize": 10,
-     *           "sortBy": "createdAt",
-     *           "sortOrder": "desc",
-     *           "q": "áo"
-     *         }
-     *       }
+     *     const query: GetStockAlertSubscriptionsMineQuery = {
+     *       page: 1,
+     *       pageSize: 10,
+     *       sortBy: 'createdAt',
+     *       sortOrder: 'asc',
+     *       q: 'áo',
      *     };
      *
      *     export function useExample() {
-     *       const result = useGetStockAlertSubscriptionsMine(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetStockAlertSubscriptionsMine({ params: { query } });
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetStockAlertSubscriptionsMineResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -13108,21 +13122,21 @@ export interface paths {
      *     | Hook | `useGetStorefrontHome` |
      *     | Helper | `getStorefrontHome` |
      *     | Input | `GetStorefrontHomeInput` |
+     *     | Response | `GetStorefrontHomeResponse` |
      *     | Options | `getStorefrontHomeQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetStorefrontHome } from '@p4/api-sdk/react';
-     *     import type { GetStorefrontHomeInput, getStorefrontHome } from '@p4/api-sdk/shared';
-     *
-     *     type Response = Awaited<ReturnType<typeof getStorefrontHome>>;
-     *     const input: GetStorefrontHomeInput = {};
+     *     import type { GetStorefrontHomeResponse } from '@p4/api-sdk/shared';
      *
      *     export function useExample() {
-     *       const result = useGetStorefrontHome(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetStorefrontHome();
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetStorefrontHomeResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -13157,19 +13171,21 @@ export interface paths {
      *     | Hook | `usePostSupportTickets` |
      *     | Helper | `postSupportTickets` |
      *     | Input | `PostSupportTicketsInput` |
+     *     | Response | `PostSupportTicketsResponse` |
      *     | Options | `postSupportTicketsMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostSupportTickets } from '@p4/api-sdk/react';
-     *     import type { PostSupportTicketsInput, postSupportTickets } from '@p4/api-sdk/shared';
+     *     import type { PostSupportTicketsInput, PostSupportTicketsResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postSupportTickets>>;
-     *
-     *     export function useExample(input: PostSupportTicketsInput) {
+     *     export function useExample() {
      *       const mutation = usePostSupportTickets();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostSupportTicketsInput): Promise<PostSupportTicketsResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -13200,27 +13216,21 @@ export interface paths {
      *     | Hook | `useGetSupportTicketsId` |
      *     | Helper | `getSupportTicketsId` |
      *     | Input | `GetSupportTicketsIdInput` |
+     *     | Response | `GetSupportTicketsIdResponse` |
      *     | Options | `getSupportTicketsIdQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetSupportTicketsId } from '@p4/api-sdk/react';
-     *     import type { GetSupportTicketsIdInput, getSupportTicketsId } from '@p4/api-sdk/shared';
+     *     import type { GetSupportTicketsIdResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getSupportTicketsId>>;
-     *     const input: GetSupportTicketsIdInput = {
-     *       "params": {
-     *         "path": {
-     *           "id": "11111111-1111-4111-8111-111111111111"
-     *         }
-     *       }
-     *     };
+     *     export function useExample(id: string) {
+     *       const result = useGetSupportTicketsId({ params: { path: { id } } });
      *
-     *     export function useExample() {
-     *       const result = useGetSupportTicketsId(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetSupportTicketsIdResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -13255,19 +13265,21 @@ export interface paths {
      *     | Hook | `usePostSupportTicketsIdClose` |
      *     | Helper | `postSupportTicketsIdClose` |
      *     | Input | `PostSupportTicketsIdCloseInput` |
+     *     | Response | `PostSupportTicketsIdCloseResponse` |
      *     | Options | `postSupportTicketsIdCloseMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostSupportTicketsIdClose } from '@p4/api-sdk/react';
-     *     import type { PostSupportTicketsIdCloseInput, postSupportTicketsIdClose } from '@p4/api-sdk/shared';
+     *     import type { PostSupportTicketsIdCloseInput, PostSupportTicketsIdCloseResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postSupportTicketsIdClose>>;
-     *
-     *     export function useExample(input: PostSupportTicketsIdCloseInput) {
+     *     export function useExample() {
      *       const mutation = usePostSupportTicketsIdClose();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostSupportTicketsIdCloseInput): Promise<PostSupportTicketsIdCloseResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -13300,34 +13312,30 @@ export interface paths {
      *     | Hook | `useGetSupportTicketsIdMessages` |
      *     | Helper | `getSupportTicketsIdMessages` |
      *     | Input | `GetSupportTicketsIdMessagesInput` |
+     *     | Query | `GetSupportTicketsIdMessagesQuery` |
+     *     | Response | `GetSupportTicketsIdMessagesResponse` |
      *     | Options | `getSupportTicketsIdMessagesQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetSupportTicketsIdMessages } from '@p4/api-sdk/react';
-     *     import type { GetSupportTicketsIdMessagesInput, getSupportTicketsIdMessages } from '@p4/api-sdk/shared';
+     *     import type { GetSupportTicketsIdMessagesQuery, GetSupportTicketsIdMessagesResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getSupportTicketsIdMessages>>;
-     *     const input: GetSupportTicketsIdMessagesInput = {
-     *       "params": {
-     *         "path": {
-     *           "id": "11111111-1111-4111-8111-111111111111"
-     *         },
-     *         "query": {
-     *           "page": 1,
-     *           "pageSize": 10,
-     *           "sortBy": "createdAt",
-     *           "sortOrder": "asc",
-     *           "q": "áo"
-     *         }
-     *       }
+     *     const query: GetSupportTicketsIdMessagesQuery = {
+     *       page: 1,
+     *       pageSize: 10,
+     *       sortBy: 'createdAt',
+     *       sortOrder: 'asc',
+     *       q: 'áo',
      *     };
      *
-     *     export function useExample() {
-     *       const result = useGetSupportTicketsIdMessages(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *     export function useExample(id: string) {
+     *       const result = useGetSupportTicketsIdMessages({ params: { path: { id }, query } });
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetSupportTicketsIdMessagesResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -13346,19 +13354,21 @@ export interface paths {
      *     | Hook | `usePostSupportTicketsIdMessages` |
      *     | Helper | `postSupportTicketsIdMessages` |
      *     | Input | `PostSupportTicketsIdMessagesInput` |
+     *     | Response | `PostSupportTicketsIdMessagesResponse` |
      *     | Options | `postSupportTicketsIdMessagesMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePostSupportTicketsIdMessages } from '@p4/api-sdk/react';
-     *     import type { PostSupportTicketsIdMessagesInput, postSupportTicketsIdMessages } from '@p4/api-sdk/shared';
+     *     import type { PostSupportTicketsIdMessagesInput, PostSupportTicketsIdMessagesResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof postSupportTicketsIdMessages>>;
-     *
-     *     export function useExample(input: PostSupportTicketsIdMessagesInput) {
+     *     export function useExample() {
      *       const mutation = usePostSupportTicketsIdMessages();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PostSupportTicketsIdMessagesInput): Promise<PostSupportTicketsIdMessagesResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -13389,35 +13399,34 @@ export interface paths {
      *     | Hook | `useGetSupportTicketsMine` |
      *     | Helper | `getSupportTicketsMine` |
      *     | Input | `GetSupportTicketsMineInput` |
+     *     | Query | `GetSupportTicketsMineQuery` |
+     *     | Response | `GetSupportTicketsMineResponse` |
      *     | Options | `getSupportTicketsMineQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetSupportTicketsMine } from '@p4/api-sdk/react';
-     *     import type { GetSupportTicketsMineInput, getSupportTicketsMine } from '@p4/api-sdk/shared';
+     *     import type { GetSupportTicketsMineQuery, GetSupportTicketsMineResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getSupportTicketsMine>>;
-     *     const input: GetSupportTicketsMineInput = {
-     *       "params": {
-     *         "query": {
-     *           "page": 1,
-     *           "pageSize": 10,
-     *           "sortBy": "createdAt",
-     *           "sortOrder": "desc",
-     *           "q": "áo",
-     *           "status": "closed",
-     *           "category": "order",
-     *           "assigneeId": "11111111-1111-4111-8111-111111111111",
-     *           "orderId": "11111111-1111-4111-8111-111111111111"
-     *         }
-     *       }
+     *     const query: GetSupportTicketsMineQuery = {
+     *       page: 1,
+     *       pageSize: 10,
+     *       sortBy: 'createdAt',
+     *       sortOrder: 'asc',
+     *       q: 'áo',
+     *       status: 'closed',
+     *       category: 'order',
+     *       assigneeId: '11111111-1111-4111-8111-111111111111',
+     *       orderId: '11111111-1111-4111-8111-111111111111',
      *     };
      *
      *     export function useExample() {
-     *       const result = useGetSupportTicketsMine(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetSupportTicketsMine({ params: { query } });
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetSupportTicketsMineResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -13450,31 +13459,30 @@ export interface paths {
      *     | Hook | `useGetWishlist` |
      *     | Helper | `getWishlist` |
      *     | Input | `GetWishlistInput` |
+     *     | Query | `GetWishlistQuery` |
+     *     | Response | `GetWishlistResponse` |
      *     | Options | `getWishlistQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetWishlist } from '@p4/api-sdk/react';
-     *     import type { GetWishlistInput, getWishlist } from '@p4/api-sdk/shared';
+     *     import type { GetWishlistQuery, GetWishlistResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof getWishlist>>;
-     *     const input: GetWishlistInput = {
-     *       "params": {
-     *         "query": {
-     *           "page": 1,
-     *           "pageSize": 10,
-     *           "sortBy": "createdAt",
-     *           "sortOrder": "desc",
-     *           "q": "áo"
-     *         }
-     *       }
+     *     const query: GetWishlistQuery = {
+     *       page: 1,
+     *       pageSize: 10,
+     *       sortBy: 'createdAt',
+     *       sortOrder: 'asc',
+     *       q: 'áo',
      *     };
      *
      *     export function useExample() {
-     *       const result = useGetWishlist(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetWishlist({ params: { query } });
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetWishlistResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -13508,19 +13516,21 @@ export interface paths {
      *     | Hook | `usePutWishlistItemsProductId` |
      *     | Helper | `putWishlistItemsProductId` |
      *     | Input | `PutWishlistItemsProductIdInput` |
+     *     | Response | `PutWishlistItemsProductIdResponse` |
      *     | Options | `putWishlistItemsProductIdMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { usePutWishlistItemsProductId } from '@p4/api-sdk/react';
-     *     import type { PutWishlistItemsProductIdInput, putWishlistItemsProductId } from '@p4/api-sdk/shared';
+     *     import type { PutWishlistItemsProductIdInput, PutWishlistItemsProductIdResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof putWishlistItemsProductId>>;
-     *
-     *     export function useExample(input: PutWishlistItemsProductIdInput) {
+     *     export function useExample() {
      *       const mutation = usePutWishlistItemsProductId();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: PutWishlistItemsProductIdInput): Promise<PutWishlistItemsProductIdResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -13539,19 +13549,21 @@ export interface paths {
      *     | Hook | `useDeleteWishlistItemsProductId` |
      *     | Helper | `deleteWishlistItemsProductId` |
      *     | Input | `DeleteWishlistItemsProductIdInput` |
+     *     | Response | `DeleteWishlistItemsProductIdResponse` |
      *     | Options | `deleteWishlistItemsProductIdMutationOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useDeleteWishlistItemsProductId } from '@p4/api-sdk/react';
-     *     import type { DeleteWishlistItemsProductIdInput, deleteWishlistItemsProductId } from '@p4/api-sdk/shared';
+     *     import type { DeleteWishlistItemsProductIdInput, DeleteWishlistItemsProductIdResponse } from '@p4/api-sdk/shared';
      *
-     *     type Response = Awaited<ReturnType<typeof deleteWishlistItemsProductId>>;
-     *
-     *     export function useExample(input: DeleteWishlistItemsProductIdInput) {
+     *     export function useExample() {
      *       const mutation = useDeleteWishlistItemsProductId();
-     *       const submit = (): Promise<Response> => mutation.mutateAsync(input);
+     *
+     *       const submit = (input: DeleteWishlistItemsProductIdInput): Promise<DeleteWishlistItemsProductIdResponse> =>
+     *         mutation.mutateAsync(input);
+     *
      *       return { ...mutation, submit };
      *     }
      *     ```
@@ -13581,21 +13593,21 @@ export interface paths {
      *     | Hook | `useGetHealth` |
      *     | Helper | `getHealth` |
      *     | Input | `GetHealthInput` |
+     *     | Response | `GetHealthResponse` |
      *     | Options | `getHealthQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetHealth } from '@p4/api-sdk/react';
-     *     import type { GetHealthInput, getHealth } from '@p4/api-sdk/shared';
-     *
-     *     type Response = Awaited<ReturnType<typeof getHealth>>;
-     *     const input: GetHealthInput = {};
+     *     import type { GetHealthResponse } from '@p4/api-sdk/shared';
      *
      *     export function useExample() {
-     *       const result = useGetHealth(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetHealth();
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetHealthResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -13628,21 +13640,21 @@ export interface paths {
      *     | Hook | `useGetHealthLive` |
      *     | Helper | `getHealthLive` |
      *     | Input | `GetHealthLiveInput` |
+     *     | Response | `GetHealthLiveResponse` |
      *     | Options | `getHealthLiveQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetHealthLive } from '@p4/api-sdk/react';
-     *     import type { GetHealthLiveInput, getHealthLive } from '@p4/api-sdk/shared';
-     *
-     *     type Response = Awaited<ReturnType<typeof getHealthLive>>;
-     *     const input: GetHealthLiveInput = {};
+     *     import type { GetHealthLiveResponse } from '@p4/api-sdk/shared';
      *
      *     export function useExample() {
-     *       const result = useGetHealthLive(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetHealthLive();
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetHealthLiveResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```
@@ -13675,21 +13687,21 @@ export interface paths {
      *     | Hook | `useGetHealthReady` |
      *     | Helper | `getHealthReady` |
      *     | Input | `GetHealthReadyInput` |
+     *     | Response | `GetHealthReadyResponse` |
      *     | Options | `getHealthReadyQueryOptions` |
      *
-     *     Hooks import từ `@p4/api-sdk/react`; helper/input từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
+     *     Hooks import từ `@p4/api-sdk/react`; helper và các type Input/Query/Response từ `@p4/api-sdk/shared`. Hooks không tự gate permission; dùng capabilities và `enabled` khi cần.
      *
      *     ```tsx
      *     import { useGetHealthReady } from '@p4/api-sdk/react';
-     *     import type { GetHealthReadyInput, getHealthReady } from '@p4/api-sdk/shared';
-     *
-     *     type Response = Awaited<ReturnType<typeof getHealthReady>>;
-     *     const input: GetHealthReadyInput = {};
+     *     import type { GetHealthReadyResponse } from '@p4/api-sdk/shared';
      *
      *     export function useExample() {
-     *       const result = useGetHealthReady(input);
-     *       const response: Response | undefined = result.data;
-     *       // response?.data: dữ liệu; response?.meta: phân trang nếu operation có meta.
+     *       const result = useGetHealthReady();
+     *
+     *       // data: dữ liệu; meta: phân trang (chỉ API danh sách).
+     *       const response: GetHealthReadyResponse | undefined = result.data;
+     *
      *       return { ...result, response };
      *     }
      *     ```

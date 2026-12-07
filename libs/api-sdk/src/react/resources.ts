@@ -213,7 +213,7 @@ const invalidate = (client: QueryClient, resource: string, settings?: ApiMutatio
 export function authGetAccountInfoQueryOptions(
   sdk: ApiSdk,
   input: api.AuthGetAccountInfoInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.authGetAccountInfo>>>,
+  settings?: QuerySettings<api.AuthGetAccountInfoResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -224,7 +224,7 @@ export function authGetAccountInfoQueryOptions(
 
 export function useAuthGetAccountInfo(
   input: api.AuthGetAccountInfoInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.authGetAccountInfo>>>,
+  settings?: QuerySettings<api.AuthGetAccountInfoResponse>,
 ) {
   return useQuery(authGetAccountInfoQueryOptions(useApiSdk(), input, settings));
 }
@@ -232,7 +232,7 @@ export function useAuthGetAccountInfo(
 export function authGetCallbackIdQueryOptions(
   sdk: ApiSdk,
   input: api.AuthGetCallbackIdInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.authGetCallbackId>>>,
+  settings?: QuerySettings<api.AuthGetCallbackIdResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -243,7 +243,7 @@ export function authGetCallbackIdQueryOptions(
 
 export function useAuthGetCallbackId(
   input: api.AuthGetCallbackIdInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.authGetCallbackId>>>,
+  settings?: QuerySettings<api.AuthGetCallbackIdResponse>,
 ) {
   return useQuery(authGetCallbackIdQueryOptions(useApiSdk(), input, settings));
 }
@@ -251,7 +251,7 @@ export function useAuthGetCallbackId(
 export function authGetDeleteUserCallbackQueryOptions(
   sdk: ApiSdk,
   input: api.AuthGetDeleteUserCallbackInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.authGetDeleteUserCallback>>>,
+  settings?: QuerySettings<api.AuthGetDeleteUserCallbackResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -263,7 +263,7 @@ export function authGetDeleteUserCallbackQueryOptions(
 
 export function useAuthGetDeleteUserCallback(
   input: api.AuthGetDeleteUserCallbackInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.authGetDeleteUserCallback>>>,
+  settings?: QuerySettings<api.AuthGetDeleteUserCallbackResponse>,
 ) {
   return useQuery(authGetDeleteUserCallbackQueryOptions(useApiSdk(), input, settings));
 }
@@ -271,7 +271,7 @@ export function useAuthGetDeleteUserCallback(
 export function authGetErrorQueryOptions(
   sdk: ApiSdk,
   input: api.AuthGetErrorInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.authGetError>>>,
+  settings?: QuerySettings<api.AuthGetErrorResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -282,7 +282,7 @@ export function authGetErrorQueryOptions(
 
 export function useAuthGetError(
   input: api.AuthGetErrorInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.authGetError>>>,
+  settings?: QuerySettings<api.AuthGetErrorResponse>,
 ) {
   return useQuery(authGetErrorQueryOptions(useApiSdk(), input, settings));
 }
@@ -290,7 +290,7 @@ export function useAuthGetError(
 export function authGetGetSessionQueryOptions(
   sdk: ApiSdk,
   input: api.AuthGetGetSessionInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.authGetGetSession>>>,
+  settings?: QuerySettings<api.AuthGetGetSessionResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -301,7 +301,7 @@ export function authGetGetSessionQueryOptions(
 
 export function useAuthGetGetSession(
   input: api.AuthGetGetSessionInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.authGetGetSession>>>,
+  settings?: QuerySettings<api.AuthGetGetSessionResponse>,
 ) {
   return useQuery(authGetGetSessionQueryOptions(useApiSdk(), input, settings));
 }
@@ -309,7 +309,7 @@ export function useAuthGetGetSession(
 export function authGetListAccountsQueryOptions(
   sdk: ApiSdk,
   input: api.AuthGetListAccountsInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.authGetListAccounts>>>,
+  settings?: QuerySettings<api.AuthGetListAccountsResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -320,7 +320,7 @@ export function authGetListAccountsQueryOptions(
 
 export function useAuthGetListAccounts(
   input: api.AuthGetListAccountsInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.authGetListAccounts>>>,
+  settings?: QuerySettings<api.AuthGetListAccountsResponse>,
 ) {
   return useQuery(authGetListAccountsQueryOptions(useApiSdk(), input, settings));
 }
@@ -328,7 +328,7 @@ export function useAuthGetListAccounts(
 export function authGetListSessionsQueryOptions(
   sdk: ApiSdk,
   input: api.AuthGetListSessionsInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.authGetListSessions>>>,
+  settings?: QuerySettings<api.AuthGetListSessionsResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -339,7 +339,7 @@ export function authGetListSessionsQueryOptions(
 
 export function useAuthGetListSessions(
   input: api.AuthGetListSessionsInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.authGetListSessions>>>,
+  settings?: QuerySettings<api.AuthGetListSessionsResponse>,
 ) {
   return useQuery(authGetListSessionsQueryOptions(useApiSdk(), input, settings));
 }
@@ -347,7 +347,7 @@ export function useAuthGetListSessions(
 export function authGetOkQueryOptions(
   sdk: ApiSdk,
   input: api.AuthGetOkInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.authGetOk>>>,
+  settings?: QuerySettings<api.AuthGetOkResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -358,7 +358,7 @@ export function authGetOkQueryOptions(
 
 export function useAuthGetOk(
   input: api.AuthGetOkInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.authGetOk>>>,
+  settings?: QuerySettings<api.AuthGetOkResponse>,
 ) {
   return useQuery(authGetOkQueryOptions(useApiSdk(), input, settings));
 }
@@ -366,7 +366,7 @@ export function useAuthGetOk(
 export function authGetResetPasswordTokenQueryOptions(
   sdk: ApiSdk,
   input: api.AuthGetResetPasswordTokenInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.authGetResetPasswordToken>>>,
+  settings?: QuerySettings<api.AuthGetResetPasswordTokenResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -378,7 +378,7 @@ export function authGetResetPasswordTokenQueryOptions(
 
 export function useAuthGetResetPasswordToken(
   input: api.AuthGetResetPasswordTokenInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.authGetResetPasswordToken>>>,
+  settings?: QuerySettings<api.AuthGetResetPasswordTokenResponse>,
 ) {
   return useQuery(authGetResetPasswordTokenQueryOptions(useApiSdk(), input, settings));
 }
@@ -386,7 +386,7 @@ export function useAuthGetResetPasswordToken(
 export function authGetVerifyEmailQueryOptions(
   sdk: ApiSdk,
   input: api.AuthGetVerifyEmailInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.authGetVerifyEmail>>>,
+  settings?: QuerySettings<api.AuthGetVerifyEmailResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -397,7 +397,7 @@ export function authGetVerifyEmailQueryOptions(
 
 export function useAuthGetVerifyEmail(
   input: api.AuthGetVerifyEmailInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.authGetVerifyEmail>>>,
+  settings?: QuerySettings<api.AuthGetVerifyEmailResponse>,
 ) {
   return useQuery(authGetVerifyEmailQueryOptions(useApiSdk(), input, settings));
 }
@@ -978,7 +978,7 @@ export function useDeleteWishlistItemsProductId(settings?: ApiMutationSettings) 
 export function getAddressesQueryOptions(
   sdk: ApiSdk,
   input: api.GetAddressesInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAddresses>>>,
+  settings?: QuerySettings<api.GetAddressesResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -989,7 +989,7 @@ export function getAddressesQueryOptions(
 
 export function useGetAddresses(
   input: api.GetAddressesInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAddresses>>>,
+  settings?: QuerySettings<api.GetAddressesResponse>,
 ) {
   return useQuery(getAddressesQueryOptions(useApiSdk(), input, settings));
 }
@@ -997,7 +997,7 @@ export function useGetAddresses(
 export function getAdminAuditLogsQueryOptions(
   sdk: ApiSdk,
   input: api.GetAdminAuditLogsInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminAuditLogs>>>,
+  settings?: QuerySettings<api.GetAdminAuditLogsResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -1008,7 +1008,7 @@ export function getAdminAuditLogsQueryOptions(
 
 export function useGetAdminAuditLogs(
   input: api.GetAdminAuditLogsInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminAuditLogs>>>,
+  settings?: QuerySettings<api.GetAdminAuditLogsResponse>,
 ) {
   return useQuery(getAdminAuditLogsQueryOptions(useApiSdk(), input, settings));
 }
@@ -1016,7 +1016,7 @@ export function useGetAdminAuditLogs(
 export function getAdminAuditLogsIdQueryOptions(
   sdk: ApiSdk,
   input: api.GetAdminAuditLogsIdInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminAuditLogsId>>>,
+  settings?: QuerySettings<api.GetAdminAuditLogsIdResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -1027,7 +1027,7 @@ export function getAdminAuditLogsIdQueryOptions(
 
 export function useGetAdminAuditLogsId(
   input: api.GetAdminAuditLogsIdInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminAuditLogsId>>>,
+  settings?: QuerySettings<api.GetAdminAuditLogsIdResponse>,
 ) {
   return useQuery(getAdminAuditLogsIdQueryOptions(useApiSdk(), input, settings));
 }
@@ -1035,7 +1035,7 @@ export function useGetAdminAuditLogsId(
 export function getAdminBannersQueryOptions(
   sdk: ApiSdk,
   input: api.GetAdminBannersInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminBanners>>>,
+  settings?: QuerySettings<api.GetAdminBannersResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -1046,7 +1046,7 @@ export function getAdminBannersQueryOptions(
 
 export function useGetAdminBanners(
   input: api.GetAdminBannersInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminBanners>>>,
+  settings?: QuerySettings<api.GetAdminBannersResponse>,
 ) {
   return useQuery(getAdminBannersQueryOptions(useApiSdk(), input, settings));
 }
@@ -1054,7 +1054,7 @@ export function useGetAdminBanners(
 export function getAdminBannersIdQueryOptions(
   sdk: ApiSdk,
   input: api.GetAdminBannersIdInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminBannersId>>>,
+  settings?: QuerySettings<api.GetAdminBannersIdResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -1065,7 +1065,7 @@ export function getAdminBannersIdQueryOptions(
 
 export function useGetAdminBannersId(
   input: api.GetAdminBannersIdInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminBannersId>>>,
+  settings?: QuerySettings<api.GetAdminBannersIdResponse>,
 ) {
   return useQuery(getAdminBannersIdQueryOptions(useApiSdk(), input, settings));
 }
@@ -1073,7 +1073,7 @@ export function useGetAdminBannersId(
 export function getAdminCollectionsQueryOptions(
   sdk: ApiSdk,
   input: api.GetAdminCollectionsInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminCollections>>>,
+  settings?: QuerySettings<api.GetAdminCollectionsResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -1084,7 +1084,7 @@ export function getAdminCollectionsQueryOptions(
 
 export function useGetAdminCollections(
   input: api.GetAdminCollectionsInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminCollections>>>,
+  settings?: QuerySettings<api.GetAdminCollectionsResponse>,
 ) {
   return useQuery(getAdminCollectionsQueryOptions(useApiSdk(), input, settings));
 }
@@ -1092,7 +1092,7 @@ export function useGetAdminCollections(
 export function getAdminCollectionsIdQueryOptions(
   sdk: ApiSdk,
   input: api.GetAdminCollectionsIdInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminCollectionsId>>>,
+  settings?: QuerySettings<api.GetAdminCollectionsIdResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -1103,7 +1103,7 @@ export function getAdminCollectionsIdQueryOptions(
 
 export function useGetAdminCollectionsId(
   input: api.GetAdminCollectionsIdInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminCollectionsId>>>,
+  settings?: QuerySettings<api.GetAdminCollectionsIdResponse>,
 ) {
   return useQuery(getAdminCollectionsIdQueryOptions(useApiSdk(), input, settings));
 }
@@ -1111,7 +1111,7 @@ export function useGetAdminCollectionsId(
 export function getAdminCouponsIdQueryOptions(
   sdk: ApiSdk,
   input: api.GetAdminCouponsIdInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminCouponsId>>>,
+  settings?: QuerySettings<api.GetAdminCouponsIdResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -1122,7 +1122,7 @@ export function getAdminCouponsIdQueryOptions(
 
 export function useGetAdminCouponsId(
   input: api.GetAdminCouponsIdInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminCouponsId>>>,
+  settings?: QuerySettings<api.GetAdminCouponsIdResponse>,
 ) {
   return useQuery(getAdminCouponsIdQueryOptions(useApiSdk(), input, settings));
 }
@@ -1130,7 +1130,7 @@ export function useGetAdminCouponsId(
 export function getAdminCouponsIdRedemptionsQueryOptions(
   sdk: ApiSdk,
   input: api.GetAdminCouponsIdRedemptionsInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminCouponsIdRedemptions>>>,
+  settings?: QuerySettings<api.GetAdminCouponsIdRedemptionsResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -1142,7 +1142,7 @@ export function getAdminCouponsIdRedemptionsQueryOptions(
 
 export function useGetAdminCouponsIdRedemptions(
   input: api.GetAdminCouponsIdRedemptionsInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminCouponsIdRedemptions>>>,
+  settings?: QuerySettings<api.GetAdminCouponsIdRedemptionsResponse>,
 ) {
   return useQuery(getAdminCouponsIdRedemptionsQueryOptions(useApiSdk(), input, settings));
 }
@@ -1150,7 +1150,7 @@ export function useGetAdminCouponsIdRedemptions(
 export function getAdminCustomersQueryOptions(
   sdk: ApiSdk,
   input: api.GetAdminCustomersInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminCustomers>>>,
+  settings?: QuerySettings<api.GetAdminCustomersResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -1161,7 +1161,7 @@ export function getAdminCustomersQueryOptions(
 
 export function useGetAdminCustomers(
   input: api.GetAdminCustomersInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminCustomers>>>,
+  settings?: QuerySettings<api.GetAdminCustomersResponse>,
 ) {
   return useQuery(getAdminCustomersQueryOptions(useApiSdk(), input, settings));
 }
@@ -1169,7 +1169,7 @@ export function useGetAdminCustomers(
 export function getAdminExchangesQueryOptions(
   sdk: ApiSdk,
   input: api.GetAdminExchangesInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminExchanges>>>,
+  settings?: QuerySettings<api.GetAdminExchangesResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -1180,7 +1180,7 @@ export function getAdminExchangesQueryOptions(
 
 export function useGetAdminExchanges(
   input: api.GetAdminExchangesInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminExchanges>>>,
+  settings?: QuerySettings<api.GetAdminExchangesResponse>,
 ) {
   return useQuery(getAdminExchangesQueryOptions(useApiSdk(), input, settings));
 }
@@ -1188,7 +1188,7 @@ export function useGetAdminExchanges(
 export function getAdminHomeLayoutQueryOptions(
   sdk: ApiSdk,
   input: api.GetAdminHomeLayoutInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminHomeLayout>>>,
+  settings?: QuerySettings<api.GetAdminHomeLayoutResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -1199,7 +1199,7 @@ export function getAdminHomeLayoutQueryOptions(
 
 export function useGetAdminHomeLayout(
   input: api.GetAdminHomeLayoutInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminHomeLayout>>>,
+  settings?: QuerySettings<api.GetAdminHomeLayoutResponse>,
 ) {
   return useQuery(getAdminHomeLayoutQueryOptions(useApiSdk(), input, settings));
 }
@@ -1207,7 +1207,7 @@ export function useGetAdminHomeLayout(
 export function getAdminImportTemplatesResourceQueryOptions(
   sdk: ApiSdk,
   input: api.GetAdminImportTemplatesResourceInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminImportTemplatesResource>>>,
+  settings?: QuerySettings<api.GetAdminImportTemplatesResourceResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -1220,7 +1220,7 @@ export function getAdminImportTemplatesResourceQueryOptions(
 
 export function useGetAdminImportTemplatesResource(
   input: api.GetAdminImportTemplatesResourceInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminImportTemplatesResource>>>,
+  settings?: QuerySettings<api.GetAdminImportTemplatesResourceResponse>,
 ) {
   return useQuery(getAdminImportTemplatesResourceQueryOptions(useApiSdk(), input, settings));
 }
@@ -1228,7 +1228,7 @@ export function useGetAdminImportTemplatesResource(
 export function getAdminInventoryQueryOptions(
   sdk: ApiSdk,
   input: api.GetAdminInventoryInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminInventory>>>,
+  settings?: QuerySettings<api.GetAdminInventoryResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -1239,7 +1239,7 @@ export function getAdminInventoryQueryOptions(
 
 export function useGetAdminInventory(
   input: api.GetAdminInventoryInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminInventory>>>,
+  settings?: QuerySettings<api.GetAdminInventoryResponse>,
 ) {
   return useQuery(getAdminInventoryQueryOptions(useApiSdk(), input, settings));
 }
@@ -1247,7 +1247,7 @@ export function useGetAdminInventory(
 export function getAdminInventoryMovementsQueryOptions(
   sdk: ApiSdk,
   input: api.GetAdminInventoryMovementsInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminInventoryMovements>>>,
+  settings?: QuerySettings<api.GetAdminInventoryMovementsResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -1259,7 +1259,7 @@ export function getAdminInventoryMovementsQueryOptions(
 
 export function useGetAdminInventoryMovements(
   input: api.GetAdminInventoryMovementsInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminInventoryMovements>>>,
+  settings?: QuerySettings<api.GetAdminInventoryMovementsResponse>,
 ) {
   return useQuery(getAdminInventoryMovementsQueryOptions(useApiSdk(), input, settings));
 }
@@ -1267,7 +1267,7 @@ export function useGetAdminInventoryMovements(
 export function getAdminInventoryReconciliationQueryOptions(
   sdk: ApiSdk,
   input: api.GetAdminInventoryReconciliationInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminInventoryReconciliation>>>,
+  settings?: QuerySettings<api.GetAdminInventoryReconciliationResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -1280,7 +1280,7 @@ export function getAdminInventoryReconciliationQueryOptions(
 
 export function useGetAdminInventoryReconciliation(
   input: api.GetAdminInventoryReconciliationInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminInventoryReconciliation>>>,
+  settings?: QuerySettings<api.GetAdminInventoryReconciliationResponse>,
 ) {
   return useQuery(getAdminInventoryReconciliationQueryOptions(useApiSdk(), input, settings));
 }
@@ -1288,7 +1288,7 @@ export function useGetAdminInventoryReconciliation(
 export function getAdminJobsQueryOptions(
   sdk: ApiSdk,
   input: api.GetAdminJobsInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminJobs>>>,
+  settings?: QuerySettings<api.GetAdminJobsResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -1299,7 +1299,7 @@ export function getAdminJobsQueryOptions(
 
 export function useGetAdminJobs(
   input: api.GetAdminJobsInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminJobs>>>,
+  settings?: QuerySettings<api.GetAdminJobsResponse>,
 ) {
   return useQuery(getAdminJobsQueryOptions(useApiSdk(), input, settings));
 }
@@ -1307,7 +1307,7 @@ export function useGetAdminJobs(
 export function getAdminJobsIdQueryOptions(
   sdk: ApiSdk,
   input: api.GetAdminJobsIdInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminJobsId>>>,
+  settings?: QuerySettings<api.GetAdminJobsIdResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -1318,7 +1318,7 @@ export function getAdminJobsIdQueryOptions(
 
 export function useGetAdminJobsId(
   input: api.GetAdminJobsIdInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminJobsId>>>,
+  settings?: QuerySettings<api.GetAdminJobsIdResponse>,
 ) {
   return useQuery(getAdminJobsIdQueryOptions(useApiSdk(), input, settings));
 }
@@ -1326,7 +1326,7 @@ export function useGetAdminJobsId(
 export function getAdminNavigationPlacementQueryOptions(
   sdk: ApiSdk,
   input: api.GetAdminNavigationPlacementInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminNavigationPlacement>>>,
+  settings?: QuerySettings<api.GetAdminNavigationPlacementResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -1338,7 +1338,7 @@ export function getAdminNavigationPlacementQueryOptions(
 
 export function useGetAdminNavigationPlacement(
   input: api.GetAdminNavigationPlacementInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminNavigationPlacement>>>,
+  settings?: QuerySettings<api.GetAdminNavigationPlacementResponse>,
 ) {
   return useQuery(getAdminNavigationPlacementQueryOptions(useApiSdk(), input, settings));
 }
@@ -1346,7 +1346,7 @@ export function useGetAdminNavigationPlacement(
 export function getAdminNotificationTemplatesQueryOptions(
   sdk: ApiSdk,
   input: api.GetAdminNotificationTemplatesInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminNotificationTemplates>>>,
+  settings?: QuerySettings<api.GetAdminNotificationTemplatesResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -1358,7 +1358,7 @@ export function getAdminNotificationTemplatesQueryOptions(
 
 export function useGetAdminNotificationTemplates(
   input: api.GetAdminNotificationTemplatesInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminNotificationTemplates>>>,
+  settings?: QuerySettings<api.GetAdminNotificationTemplatesResponse>,
 ) {
   return useQuery(getAdminNotificationTemplatesQueryOptions(useApiSdk(), input, settings));
 }
@@ -1366,7 +1366,7 @@ export function useGetAdminNotificationTemplates(
 export function getAdminPagesQueryOptions(
   sdk: ApiSdk,
   input: api.GetAdminPagesInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminPages>>>,
+  settings?: QuerySettings<api.GetAdminPagesResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -1377,7 +1377,7 @@ export function getAdminPagesQueryOptions(
 
 export function useGetAdminPages(
   input: api.GetAdminPagesInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminPages>>>,
+  settings?: QuerySettings<api.GetAdminPagesResponse>,
 ) {
   return useQuery(getAdminPagesQueryOptions(useApiSdk(), input, settings));
 }
@@ -1385,7 +1385,7 @@ export function useGetAdminPages(
 export function getAdminPagesIdQueryOptions(
   sdk: ApiSdk,
   input: api.GetAdminPagesIdInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminPagesId>>>,
+  settings?: QuerySettings<api.GetAdminPagesIdResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -1396,7 +1396,7 @@ export function getAdminPagesIdQueryOptions(
 
 export function useGetAdminPagesId(
   input: api.GetAdminPagesIdInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminPagesId>>>,
+  settings?: QuerySettings<api.GetAdminPagesIdResponse>,
 ) {
   return useQuery(getAdminPagesIdQueryOptions(useApiSdk(), input, settings));
 }
@@ -1404,7 +1404,7 @@ export function useGetAdminPagesId(
 export function getAdminPagesIdRevisionsQueryOptions(
   sdk: ApiSdk,
   input: api.GetAdminPagesIdRevisionsInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminPagesIdRevisions>>>,
+  settings?: QuerySettings<api.GetAdminPagesIdRevisionsResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -1416,7 +1416,7 @@ export function getAdminPagesIdRevisionsQueryOptions(
 
 export function useGetAdminPagesIdRevisions(
   input: api.GetAdminPagesIdRevisionsInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminPagesIdRevisions>>>,
+  settings?: QuerySettings<api.GetAdminPagesIdRevisionsResponse>,
 ) {
   return useQuery(getAdminPagesIdRevisionsQueryOptions(useApiSdk(), input, settings));
 }
@@ -1424,7 +1424,7 @@ export function useGetAdminPagesIdRevisions(
 export function getAdminPostsQueryOptions(
   sdk: ApiSdk,
   input: api.GetAdminPostsInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminPosts>>>,
+  settings?: QuerySettings<api.GetAdminPostsResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -1435,7 +1435,7 @@ export function getAdminPostsQueryOptions(
 
 export function useGetAdminPosts(
   input: api.GetAdminPostsInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminPosts>>>,
+  settings?: QuerySettings<api.GetAdminPostsResponse>,
 ) {
   return useQuery(getAdminPostsQueryOptions(useApiSdk(), input, settings));
 }
@@ -1443,7 +1443,7 @@ export function useGetAdminPosts(
 export function getAdminPostsIdQueryOptions(
   sdk: ApiSdk,
   input: api.GetAdminPostsIdInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminPostsId>>>,
+  settings?: QuerySettings<api.GetAdminPostsIdResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -1454,7 +1454,7 @@ export function getAdminPostsIdQueryOptions(
 
 export function useGetAdminPostsId(
   input: api.GetAdminPostsIdInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminPostsId>>>,
+  settings?: QuerySettings<api.GetAdminPostsIdResponse>,
 ) {
   return useQuery(getAdminPostsIdQueryOptions(useApiSdk(), input, settings));
 }
@@ -1462,7 +1462,7 @@ export function useGetAdminPostsId(
 export function getAdminPostsIdRevisionsQueryOptions(
   sdk: ApiSdk,
   input: api.GetAdminPostsIdRevisionsInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminPostsIdRevisions>>>,
+  settings?: QuerySettings<api.GetAdminPostsIdRevisionsResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -1474,7 +1474,7 @@ export function getAdminPostsIdRevisionsQueryOptions(
 
 export function useGetAdminPostsIdRevisions(
   input: api.GetAdminPostsIdRevisionsInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminPostsIdRevisions>>>,
+  settings?: QuerySettings<api.GetAdminPostsIdRevisionsResponse>,
 ) {
   return useQuery(getAdminPostsIdRevisionsQueryOptions(useApiSdk(), input, settings));
 }
@@ -1482,7 +1482,7 @@ export function useGetAdminPostsIdRevisions(
 export function getAdminProductsQueryOptions(
   sdk: ApiSdk,
   input: api.GetAdminProductsInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminProducts>>>,
+  settings?: QuerySettings<api.GetAdminProductsResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -1493,7 +1493,7 @@ export function getAdminProductsQueryOptions(
 
 export function useGetAdminProducts(
   input: api.GetAdminProductsInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminProducts>>>,
+  settings?: QuerySettings<api.GetAdminProductsResponse>,
 ) {
   return useQuery(getAdminProductsQueryOptions(useApiSdk(), input, settings));
 }
@@ -1501,7 +1501,7 @@ export function useGetAdminProducts(
 export function getAdminProductsIdQueryOptions(
   sdk: ApiSdk,
   input: api.GetAdminProductsIdInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminProductsId>>>,
+  settings?: QuerySettings<api.GetAdminProductsIdResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -1512,7 +1512,7 @@ export function getAdminProductsIdQueryOptions(
 
 export function useGetAdminProductsId(
   input: api.GetAdminProductsIdInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminProductsId>>>,
+  settings?: QuerySettings<api.GetAdminProductsIdResponse>,
 ) {
   return useQuery(getAdminProductsIdQueryOptions(useApiSdk(), input, settings));
 }
@@ -1520,7 +1520,7 @@ export function useGetAdminProductsId(
 export function getAdminProductsIdVariantsQueryOptions(
   sdk: ApiSdk,
   input: api.GetAdminProductsIdVariantsInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminProductsIdVariants>>>,
+  settings?: QuerySettings<api.GetAdminProductsIdVariantsResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -1532,7 +1532,7 @@ export function getAdminProductsIdVariantsQueryOptions(
 
 export function useGetAdminProductsIdVariants(
   input: api.GetAdminProductsIdVariantsInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminProductsIdVariants>>>,
+  settings?: QuerySettings<api.GetAdminProductsIdVariantsResponse>,
 ) {
   return useQuery(getAdminProductsIdVariantsQueryOptions(useApiSdk(), input, settings));
 }
@@ -1540,7 +1540,7 @@ export function useGetAdminProductsIdVariants(
 export function getAdminPromotionsQueryOptions(
   sdk: ApiSdk,
   input: api.GetAdminPromotionsInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminPromotions>>>,
+  settings?: QuerySettings<api.GetAdminPromotionsResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -1551,7 +1551,7 @@ export function getAdminPromotionsQueryOptions(
 
 export function useGetAdminPromotions(
   input: api.GetAdminPromotionsInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminPromotions>>>,
+  settings?: QuerySettings<api.GetAdminPromotionsResponse>,
 ) {
   return useQuery(getAdminPromotionsQueryOptions(useApiSdk(), input, settings));
 }
@@ -1559,7 +1559,7 @@ export function useGetAdminPromotions(
 export function getAdminPromotionsIdQueryOptions(
   sdk: ApiSdk,
   input: api.GetAdminPromotionsIdInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminPromotionsId>>>,
+  settings?: QuerySettings<api.GetAdminPromotionsIdResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -1570,7 +1570,7 @@ export function getAdminPromotionsIdQueryOptions(
 
 export function useGetAdminPromotionsId(
   input: api.GetAdminPromotionsIdInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminPromotionsId>>>,
+  settings?: QuerySettings<api.GetAdminPromotionsIdResponse>,
 ) {
   return useQuery(getAdminPromotionsIdQueryOptions(useApiSdk(), input, settings));
 }
@@ -1578,7 +1578,7 @@ export function useGetAdminPromotionsId(
 export function getAdminReportExportsIdQueryOptions(
   sdk: ApiSdk,
   input: api.GetAdminReportExportsIdInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminReportExportsId>>>,
+  settings?: QuerySettings<api.GetAdminReportExportsIdResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -1590,7 +1590,7 @@ export function getAdminReportExportsIdQueryOptions(
 
 export function useGetAdminReportExportsId(
   input: api.GetAdminReportExportsIdInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminReportExportsId>>>,
+  settings?: QuerySettings<api.GetAdminReportExportsIdResponse>,
 ) {
   return useQuery(getAdminReportExportsIdQueryOptions(useApiSdk(), input, settings));
 }
@@ -1598,7 +1598,7 @@ export function useGetAdminReportExportsId(
 export function getAdminReportExportsIdDownloadQueryOptions(
   sdk: ApiSdk,
   input: api.GetAdminReportExportsIdDownloadInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminReportExportsIdDownload>>>,
+  settings?: QuerySettings<api.GetAdminReportExportsIdDownloadResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -1611,7 +1611,7 @@ export function getAdminReportExportsIdDownloadQueryOptions(
 
 export function useGetAdminReportExportsIdDownload(
   input: api.GetAdminReportExportsIdDownloadInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminReportExportsIdDownload>>>,
+  settings?: QuerySettings<api.GetAdminReportExportsIdDownloadResponse>,
 ) {
   return useQuery(getAdminReportExportsIdDownloadQueryOptions(useApiSdk(), input, settings));
 }
@@ -1619,7 +1619,7 @@ export function useGetAdminReportExportsIdDownload(
 export function getAdminReportsInventoryQueryOptions(
   sdk: ApiSdk,
   input: api.GetAdminReportsInventoryInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminReportsInventory>>>,
+  settings?: QuerySettings<api.GetAdminReportsInventoryResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -1631,7 +1631,7 @@ export function getAdminReportsInventoryQueryOptions(
 
 export function useGetAdminReportsInventory(
   input: api.GetAdminReportsInventoryInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminReportsInventory>>>,
+  settings?: QuerySettings<api.GetAdminReportsInventoryResponse>,
 ) {
   return useQuery(getAdminReportsInventoryQueryOptions(useApiSdk(), input, settings));
 }
@@ -1639,7 +1639,7 @@ export function useGetAdminReportsInventory(
 export function getAdminReportsOrdersQueryOptions(
   sdk: ApiSdk,
   input: api.GetAdminReportsOrdersInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminReportsOrders>>>,
+  settings?: QuerySettings<api.GetAdminReportsOrdersResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -1650,7 +1650,7 @@ export function getAdminReportsOrdersQueryOptions(
 
 export function useGetAdminReportsOrders(
   input: api.GetAdminReportsOrdersInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminReportsOrders>>>,
+  settings?: QuerySettings<api.GetAdminReportsOrdersResponse>,
 ) {
   return useQuery(getAdminReportsOrdersQueryOptions(useApiSdk(), input, settings));
 }
@@ -1658,7 +1658,7 @@ export function useGetAdminReportsOrders(
 export function getAdminReportsProductsQueryOptions(
   sdk: ApiSdk,
   input: api.GetAdminReportsProductsInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminReportsProducts>>>,
+  settings?: QuerySettings<api.GetAdminReportsProductsResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -1670,7 +1670,7 @@ export function getAdminReportsProductsQueryOptions(
 
 export function useGetAdminReportsProducts(
   input: api.GetAdminReportsProductsInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminReportsProducts>>>,
+  settings?: QuerySettings<api.GetAdminReportsProductsResponse>,
 ) {
   return useQuery(getAdminReportsProductsQueryOptions(useApiSdk(), input, settings));
 }
@@ -1678,7 +1678,7 @@ export function useGetAdminReportsProducts(
 export function getAdminReportsSalesQueryOptions(
   sdk: ApiSdk,
   input: api.GetAdminReportsSalesInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminReportsSales>>>,
+  settings?: QuerySettings<api.GetAdminReportsSalesResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -1689,7 +1689,7 @@ export function getAdminReportsSalesQueryOptions(
 
 export function useGetAdminReportsSales(
   input: api.GetAdminReportsSalesInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminReportsSales>>>,
+  settings?: QuerySettings<api.GetAdminReportsSalesResponse>,
 ) {
   return useQuery(getAdminReportsSalesQueryOptions(useApiSdk(), input, settings));
 }
@@ -1697,7 +1697,7 @@ export function useGetAdminReportsSales(
 export function getAdminReturnsQueryOptions(
   sdk: ApiSdk,
   input: api.GetAdminReturnsInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminReturns>>>,
+  settings?: QuerySettings<api.GetAdminReturnsResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -1708,7 +1708,7 @@ export function getAdminReturnsQueryOptions(
 
 export function useGetAdminReturns(
   input: api.GetAdminReturnsInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminReturns>>>,
+  settings?: QuerySettings<api.GetAdminReturnsResponse>,
 ) {
   return useQuery(getAdminReturnsQueryOptions(useApiSdk(), input, settings));
 }
@@ -1716,7 +1716,7 @@ export function useGetAdminReturns(
 export function getAdminReviewsQueryOptions(
   sdk: ApiSdk,
   input: api.GetAdminReviewsInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminReviews>>>,
+  settings?: QuerySettings<api.GetAdminReviewsResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -1727,7 +1727,7 @@ export function getAdminReviewsQueryOptions(
 
 export function useGetAdminReviews(
   input: api.GetAdminReviewsInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminReviews>>>,
+  settings?: QuerySettings<api.GetAdminReviewsResponse>,
 ) {
   return useQuery(getAdminReviewsQueryOptions(useApiSdk(), input, settings));
 }
@@ -1735,7 +1735,7 @@ export function useGetAdminReviews(
 export function getAdminRolesQueryOptions(
   sdk: ApiSdk,
   input: api.GetAdminRolesInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminRoles>>>,
+  settings?: QuerySettings<api.GetAdminRolesResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -1746,7 +1746,7 @@ export function getAdminRolesQueryOptions(
 
 export function useGetAdminRoles(
   input: api.GetAdminRolesInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminRoles>>>,
+  settings?: QuerySettings<api.GetAdminRolesResponse>,
 ) {
   return useQuery(getAdminRolesQueryOptions(useApiSdk(), input, settings));
 }
@@ -1754,7 +1754,7 @@ export function useGetAdminRoles(
 export function getAdminSettingsCommerceQueryOptions(
   sdk: ApiSdk,
   input: api.GetAdminSettingsCommerceInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminSettingsCommerce>>>,
+  settings?: QuerySettings<api.GetAdminSettingsCommerceResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -1766,7 +1766,7 @@ export function getAdminSettingsCommerceQueryOptions(
 
 export function useGetAdminSettingsCommerce(
   input: api.GetAdminSettingsCommerceInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminSettingsCommerce>>>,
+  settings?: QuerySettings<api.GetAdminSettingsCommerceResponse>,
 ) {
   return useQuery(getAdminSettingsCommerceQueryOptions(useApiSdk(), input, settings));
 }
@@ -1774,7 +1774,7 @@ export function useGetAdminSettingsCommerce(
 export function getAdminSettingsShopQueryOptions(
   sdk: ApiSdk,
   input: api.GetAdminSettingsShopInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminSettingsShop>>>,
+  settings?: QuerySettings<api.GetAdminSettingsShopResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -1785,7 +1785,7 @@ export function getAdminSettingsShopQueryOptions(
 
 export function useGetAdminSettingsShop(
   input: api.GetAdminSettingsShopInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminSettingsShop>>>,
+  settings?: QuerySettings<api.GetAdminSettingsShopResponse>,
 ) {
   return useQuery(getAdminSettingsShopQueryOptions(useApiSdk(), input, settings));
 }
@@ -1793,7 +1793,7 @@ export function useGetAdminSettingsShop(
 export function getAdminShippingMethodsQueryOptions(
   sdk: ApiSdk,
   input: api.GetAdminShippingMethodsInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminShippingMethods>>>,
+  settings?: QuerySettings<api.GetAdminShippingMethodsResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -1805,7 +1805,7 @@ export function getAdminShippingMethodsQueryOptions(
 
 export function useGetAdminShippingMethods(
   input: api.GetAdminShippingMethodsInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminShippingMethods>>>,
+  settings?: QuerySettings<api.GetAdminShippingMethodsResponse>,
 ) {
   return useQuery(getAdminShippingMethodsQueryOptions(useApiSdk(), input, settings));
 }
@@ -1813,7 +1813,7 @@ export function useGetAdminShippingMethods(
 export function getAdminShippingMethodsIdQueryOptions(
   sdk: ApiSdk,
   input: api.GetAdminShippingMethodsIdInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminShippingMethodsId>>>,
+  settings?: QuerySettings<api.GetAdminShippingMethodsIdResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -1825,7 +1825,7 @@ export function getAdminShippingMethodsIdQueryOptions(
 
 export function useGetAdminShippingMethodsId(
   input: api.GetAdminShippingMethodsIdInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminShippingMethodsId>>>,
+  settings?: QuerySettings<api.GetAdminShippingMethodsIdResponse>,
 ) {
   return useQuery(getAdminShippingMethodsIdQueryOptions(useApiSdk(), input, settings));
 }
@@ -1833,7 +1833,7 @@ export function useGetAdminShippingMethodsId(
 export function getAdminSizeGuidesQueryOptions(
   sdk: ApiSdk,
   input: api.GetAdminSizeGuidesInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminSizeGuides>>>,
+  settings?: QuerySettings<api.GetAdminSizeGuidesResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -1844,7 +1844,7 @@ export function getAdminSizeGuidesQueryOptions(
 
 export function useGetAdminSizeGuides(
   input: api.GetAdminSizeGuidesInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminSizeGuides>>>,
+  settings?: QuerySettings<api.GetAdminSizeGuidesResponse>,
 ) {
   return useQuery(getAdminSizeGuidesQueryOptions(useApiSdk(), input, settings));
 }
@@ -1852,7 +1852,7 @@ export function useGetAdminSizeGuides(
 export function getAdminSizeGuidesIdQueryOptions(
   sdk: ApiSdk,
   input: api.GetAdminSizeGuidesIdInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminSizeGuidesId>>>,
+  settings?: QuerySettings<api.GetAdminSizeGuidesIdResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -1863,7 +1863,7 @@ export function getAdminSizeGuidesIdQueryOptions(
 
 export function useGetAdminSizeGuidesId(
   input: api.GetAdminSizeGuidesIdInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminSizeGuidesId>>>,
+  settings?: QuerySettings<api.GetAdminSizeGuidesIdResponse>,
 ) {
   return useQuery(getAdminSizeGuidesIdQueryOptions(useApiSdk(), input, settings));
 }
@@ -1871,7 +1871,7 @@ export function useGetAdminSizeGuidesId(
 export function getAdminStaffQueryOptions(
   sdk: ApiSdk,
   input: api.GetAdminStaffInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminStaff>>>,
+  settings?: QuerySettings<api.GetAdminStaffResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -1882,7 +1882,7 @@ export function getAdminStaffQueryOptions(
 
 export function useGetAdminStaff(
   input: api.GetAdminStaffInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminStaff>>>,
+  settings?: QuerySettings<api.GetAdminStaffResponse>,
 ) {
   return useQuery(getAdminStaffQueryOptions(useApiSdk(), input, settings));
 }
@@ -1890,7 +1890,7 @@ export function useGetAdminStaff(
 export function getAdminSupportTicketsQueryOptions(
   sdk: ApiSdk,
   input: api.GetAdminSupportTicketsInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminSupportTickets>>>,
+  settings?: QuerySettings<api.GetAdminSupportTicketsResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -1902,7 +1902,7 @@ export function getAdminSupportTicketsQueryOptions(
 
 export function useGetAdminSupportTickets(
   input: api.GetAdminSupportTicketsInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminSupportTickets>>>,
+  settings?: QuerySettings<api.GetAdminSupportTicketsResponse>,
 ) {
   return useQuery(getAdminSupportTicketsQueryOptions(useApiSdk(), input, settings));
 }
@@ -1910,7 +1910,7 @@ export function useGetAdminSupportTickets(
 export function getAdminSystemContractsQueryOptions(
   sdk: ApiSdk,
   input: api.GetAdminSystemContractsInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminSystemContracts>>>,
+  settings?: QuerySettings<api.GetAdminSystemContractsResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -1922,7 +1922,7 @@ export function getAdminSystemContractsQueryOptions(
 
 export function useGetAdminSystemContracts(
   input: api.GetAdminSystemContractsInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminSystemContracts>>>,
+  settings?: QuerySettings<api.GetAdminSystemContractsResponse>,
 ) {
   return useQuery(getAdminSystemContractsQueryOptions(useApiSdk(), input, settings));
 }
@@ -1930,7 +1930,7 @@ export function useGetAdminSystemContracts(
 export function getAdminVariantsQueryOptions(
   sdk: ApiSdk,
   input: api.GetAdminVariantsInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminVariants>>>,
+  settings?: QuerySettings<api.GetAdminVariantsResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -1941,7 +1941,7 @@ export function getAdminVariantsQueryOptions(
 
 export function useGetAdminVariants(
   input: api.GetAdminVariantsInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAdminVariants>>>,
+  settings?: QuerySettings<api.GetAdminVariantsResponse>,
 ) {
   return useQuery(getAdminVariantsQueryOptions(useApiSdk(), input, settings));
 }
@@ -1949,7 +1949,7 @@ export function useGetAdminVariants(
 export function getAuthMeQueryOptions(
   sdk: ApiSdk,
   input: api.GetAuthMeInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAuthMe>>>,
+  settings?: QuerySettings<api.GetAuthMeResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -1960,7 +1960,7 @@ export function getAuthMeQueryOptions(
 
 export function useGetAuthMe(
   input: api.GetAuthMeInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getAuthMe>>>,
+  settings?: QuerySettings<api.GetAuthMeResponse>,
 ) {
   return useQuery(getAuthMeQueryOptions(useApiSdk(), input, settings));
 }
@@ -1968,7 +1968,7 @@ export function useGetAuthMe(
 export function getCancellationRequestsIdQueryOptions(
   sdk: ApiSdk,
   input: api.GetCancellationRequestsIdInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getCancellationRequestsId>>>,
+  settings?: QuerySettings<api.GetCancellationRequestsIdResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -1980,7 +1980,7 @@ export function getCancellationRequestsIdQueryOptions(
 
 export function useGetCancellationRequestsId(
   input: api.GetCancellationRequestsIdInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getCancellationRequestsId>>>,
+  settings?: QuerySettings<api.GetCancellationRequestsIdResponse>,
 ) {
   return useQuery(getCancellationRequestsIdQueryOptions(useApiSdk(), input, settings));
 }
@@ -1988,7 +1988,7 @@ export function useGetCancellationRequestsId(
 export function getCartQueryOptions(
   sdk: ApiSdk,
   input: api.GetCartInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getCart>>>,
+  settings?: QuerySettings<api.GetCartResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -1999,7 +1999,7 @@ export function getCartQueryOptions(
 
 export function useGetCart(
   input: api.GetCartInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getCart>>>,
+  settings?: QuerySettings<api.GetCartResponse>,
 ) {
   return useQuery(getCartQueryOptions(useApiSdk(), input, settings));
 }
@@ -2007,7 +2007,7 @@ export function useGetCart(
 export function getCategoriesQueryOptions(
   sdk: ApiSdk,
   input: api.GetCategoriesInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getCategories>>>,
+  settings?: QuerySettings<api.GetCategoriesResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -2018,7 +2018,7 @@ export function getCategoriesQueryOptions(
 
 export function useGetCategories(
   input: api.GetCategoriesInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getCategories>>>,
+  settings?: QuerySettings<api.GetCategoriesResponse>,
 ) {
   return useQuery(getCategoriesQueryOptions(useApiSdk(), input, settings));
 }
@@ -2026,7 +2026,7 @@ export function useGetCategories(
 export function getCategoriesIdQueryOptions(
   sdk: ApiSdk,
   input: api.GetCategoriesIdInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getCategoriesId>>>,
+  settings?: QuerySettings<api.GetCategoriesIdResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -2037,7 +2037,7 @@ export function getCategoriesIdQueryOptions(
 
 export function useGetCategoriesId(
   input: api.GetCategoriesIdInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getCategoriesId>>>,
+  settings?: QuerySettings<api.GetCategoriesIdResponse>,
 ) {
   return useQuery(getCategoriesIdQueryOptions(useApiSdk(), input, settings));
 }
@@ -2045,7 +2045,7 @@ export function useGetCategoriesId(
 export function getCheckoutQuotesIdQueryOptions(
   sdk: ApiSdk,
   input: api.GetCheckoutQuotesIdInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getCheckoutQuotesId>>>,
+  settings?: QuerySettings<api.GetCheckoutQuotesIdResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -2056,7 +2056,7 @@ export function getCheckoutQuotesIdQueryOptions(
 
 export function useGetCheckoutQuotesId(
   input: api.GetCheckoutQuotesIdInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getCheckoutQuotesId>>>,
+  settings?: QuerySettings<api.GetCheckoutQuotesIdResponse>,
 ) {
   return useQuery(getCheckoutQuotesIdQueryOptions(useApiSdk(), input, settings));
 }
@@ -2064,7 +2064,7 @@ export function useGetCheckoutQuotesId(
 export function getCollectionsQueryOptions(
   sdk: ApiSdk,
   input: api.GetCollectionsInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getCollections>>>,
+  settings?: QuerySettings<api.GetCollectionsResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -2075,7 +2075,7 @@ export function getCollectionsQueryOptions(
 
 export function useGetCollections(
   input: api.GetCollectionsInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getCollections>>>,
+  settings?: QuerySettings<api.GetCollectionsResponse>,
 ) {
   return useQuery(getCollectionsQueryOptions(useApiSdk(), input, settings));
 }
@@ -2083,7 +2083,7 @@ export function useGetCollections(
 export function getCollectionsSlugQueryOptions(
   sdk: ApiSdk,
   input: api.GetCollectionsSlugInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getCollectionsSlug>>>,
+  settings?: QuerySettings<api.GetCollectionsSlugResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -2094,7 +2094,7 @@ export function getCollectionsSlugQueryOptions(
 
 export function useGetCollectionsSlug(
   input: api.GetCollectionsSlugInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getCollectionsSlug>>>,
+  settings?: QuerySettings<api.GetCollectionsSlugResponse>,
 ) {
   return useQuery(getCollectionsSlugQueryOptions(useApiSdk(), input, settings));
 }
@@ -2102,7 +2102,7 @@ export function useGetCollectionsSlug(
 export function getCouponsQueryOptions(
   sdk: ApiSdk,
   input: api.GetCouponsInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getCoupons>>>,
+  settings?: QuerySettings<api.GetCouponsResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -2113,7 +2113,7 @@ export function getCouponsQueryOptions(
 
 export function useGetCoupons(
   input: api.GetCouponsInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getCoupons>>>,
+  settings?: QuerySettings<api.GetCouponsResponse>,
 ) {
   return useQuery(getCouponsQueryOptions(useApiSdk(), input, settings));
 }
@@ -2121,7 +2121,7 @@ export function useGetCoupons(
 export function getDashboardStatsQueryOptions(
   sdk: ApiSdk,
   input: api.GetDashboardStatsInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getDashboardStats>>>,
+  settings?: QuerySettings<api.GetDashboardStatsResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -2132,7 +2132,7 @@ export function getDashboardStatsQueryOptions(
 
 export function useGetDashboardStats(
   input: api.GetDashboardStatsInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getDashboardStats>>>,
+  settings?: QuerySettings<api.GetDashboardStatsResponse>,
 ) {
   return useQuery(getDashboardStatsQueryOptions(useApiSdk(), input, settings));
 }
@@ -2140,7 +2140,7 @@ export function useGetDashboardStats(
 export function getExchangesIdQueryOptions(
   sdk: ApiSdk,
   input: api.GetExchangesIdInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getExchangesId>>>,
+  settings?: QuerySettings<api.GetExchangesIdResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -2151,7 +2151,7 @@ export function getExchangesIdQueryOptions(
 
 export function useGetExchangesId(
   input: api.GetExchangesIdInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getExchangesId>>>,
+  settings?: QuerySettings<api.GetExchangesIdResponse>,
 ) {
   return useQuery(getExchangesIdQueryOptions(useApiSdk(), input, settings));
 }
@@ -2159,7 +2159,7 @@ export function useGetExchangesId(
 export function getExchangesMineQueryOptions(
   sdk: ApiSdk,
   input: api.GetExchangesMineInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getExchangesMine>>>,
+  settings?: QuerySettings<api.GetExchangesMineResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -2170,7 +2170,7 @@ export function getExchangesMineQueryOptions(
 
 export function useGetExchangesMine(
   input: api.GetExchangesMineInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getExchangesMine>>>,
+  settings?: QuerySettings<api.GetExchangesMineResponse>,
 ) {
   return useQuery(getExchangesMineQueryOptions(useApiSdk(), input, settings));
 }
@@ -2178,7 +2178,7 @@ export function useGetExchangesMine(
 export function getFilesIdDownloadQueryOptions(
   sdk: ApiSdk,
   input: api.GetFilesIdDownloadInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getFilesIdDownload>>>,
+  settings?: QuerySettings<api.GetFilesIdDownloadResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -2189,7 +2189,7 @@ export function getFilesIdDownloadQueryOptions(
 
 export function useGetFilesIdDownload(
   input: api.GetFilesIdDownloadInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getFilesIdDownload>>>,
+  settings?: QuerySettings<api.GetFilesIdDownloadResponse>,
 ) {
   return useQuery(getFilesIdDownloadQueryOptions(useApiSdk(), input, settings));
 }
@@ -2197,7 +2197,7 @@ export function useGetFilesIdDownload(
 export function getFilesSignUploadUrlQueryOptions(
   sdk: ApiSdk,
   input: api.GetFilesSignUploadUrlInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getFilesSignUploadUrl>>>,
+  settings?: QuerySettings<api.GetFilesSignUploadUrlResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -2209,7 +2209,7 @@ export function getFilesSignUploadUrlQueryOptions(
 
 export function useGetFilesSignUploadUrl(
   input: api.GetFilesSignUploadUrlInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getFilesSignUploadUrl>>>,
+  settings?: QuerySettings<api.GetFilesSignUploadUrlResponse>,
 ) {
   return useQuery(getFilesSignUploadUrlQueryOptions(useApiSdk(), input, settings));
 }
@@ -2217,7 +2217,7 @@ export function useGetFilesSignUploadUrl(
 export function getFilesSignUploadUrlsQueryOptions(
   sdk: ApiSdk,
   input: api.GetFilesSignUploadUrlsInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getFilesSignUploadUrls>>>,
+  settings?: QuerySettings<api.GetFilesSignUploadUrlsResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -2229,7 +2229,7 @@ export function getFilesSignUploadUrlsQueryOptions(
 
 export function useGetFilesSignUploadUrls(
   input: api.GetFilesSignUploadUrlsInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getFilesSignUploadUrls>>>,
+  settings?: QuerySettings<api.GetFilesSignUploadUrlsResponse>,
 ) {
   return useQuery(getFilesSignUploadUrlsQueryOptions(useApiSdk(), input, settings));
 }
@@ -2237,7 +2237,7 @@ export function useGetFilesSignUploadUrls(
 export function getFilesUploadsIdQueryOptions(
   sdk: ApiSdk,
   input: api.GetFilesUploadsIdInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getFilesUploadsId>>>,
+  settings?: QuerySettings<api.GetFilesUploadsIdResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -2248,7 +2248,7 @@ export function getFilesUploadsIdQueryOptions(
 
 export function useGetFilesUploadsId(
   input: api.GetFilesUploadsIdInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getFilesUploadsId>>>,
+  settings?: QuerySettings<api.GetFilesUploadsIdResponse>,
 ) {
   return useQuery(getFilesUploadsIdQueryOptions(useApiSdk(), input, settings));
 }
@@ -2256,7 +2256,7 @@ export function useGetFilesUploadsId(
 export function getHealthQueryOptions(
   sdk: ApiSdk,
   input: api.GetHealthInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getHealth>>>,
+  settings?: QuerySettings<api.GetHealthResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -2267,7 +2267,7 @@ export function getHealthQueryOptions(
 
 export function useGetHealth(
   input: api.GetHealthInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getHealth>>>,
+  settings?: QuerySettings<api.GetHealthResponse>,
 ) {
   return useQuery(getHealthQueryOptions(useApiSdk(), input, settings));
 }
@@ -2275,7 +2275,7 @@ export function useGetHealth(
 export function getHealthLiveQueryOptions(
   sdk: ApiSdk,
   input: api.GetHealthLiveInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getHealthLive>>>,
+  settings?: QuerySettings<api.GetHealthLiveResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -2286,7 +2286,7 @@ export function getHealthLiveQueryOptions(
 
 export function useGetHealthLive(
   input: api.GetHealthLiveInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getHealthLive>>>,
+  settings?: QuerySettings<api.GetHealthLiveResponse>,
 ) {
   return useQuery(getHealthLiveQueryOptions(useApiSdk(), input, settings));
 }
@@ -2294,7 +2294,7 @@ export function useGetHealthLive(
 export function getHealthReadyQueryOptions(
   sdk: ApiSdk,
   input: api.GetHealthReadyInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getHealthReady>>>,
+  settings?: QuerySettings<api.GetHealthReadyResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -2305,7 +2305,7 @@ export function getHealthReadyQueryOptions(
 
 export function useGetHealthReady(
   input: api.GetHealthReadyInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getHealthReady>>>,
+  settings?: QuerySettings<api.GetHealthReadyResponse>,
 ) {
   return useQuery(getHealthReadyQueryOptions(useApiSdk(), input, settings));
 }
@@ -2313,7 +2313,7 @@ export function useGetHealthReady(
 export function getInternalMetricsQueryOptions(
   sdk: ApiSdk,
   input: api.GetInternalMetricsInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getInternalMetrics>>>,
+  settings?: QuerySettings<api.GetInternalMetricsResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -2324,7 +2324,7 @@ export function getInternalMetricsQueryOptions(
 
 export function useGetInternalMetrics(
   input: api.GetInternalMetricsInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getInternalMetrics>>>,
+  settings?: QuerySettings<api.GetInternalMetricsResponse>,
 ) {
   return useQuery(getInternalMetricsQueryOptions(useApiSdk(), input, settings));
 }
@@ -2332,7 +2332,7 @@ export function useGetInternalMetrics(
 export function getMeCapabilitiesQueryOptions(
   sdk: ApiSdk,
   input: api.GetMeCapabilitiesInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getMeCapabilities>>>,
+  settings?: QuerySettings<api.GetMeCapabilitiesResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -2343,7 +2343,7 @@ export function getMeCapabilitiesQueryOptions(
 
 export function useGetMeCapabilities(
   input: api.GetMeCapabilitiesInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getMeCapabilities>>>,
+  settings?: QuerySettings<api.GetMeCapabilitiesResponse>,
 ) {
   return useQuery(getMeCapabilitiesQueryOptions(useApiSdk(), input, settings));
 }
@@ -2351,7 +2351,7 @@ export function useGetMeCapabilities(
 export function getMeNotificationPreferencesQueryOptions(
   sdk: ApiSdk,
   input: api.GetMeNotificationPreferencesInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getMeNotificationPreferences>>>,
+  settings?: QuerySettings<api.GetMeNotificationPreferencesResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -2363,7 +2363,7 @@ export function getMeNotificationPreferencesQueryOptions(
 
 export function useGetMeNotificationPreferences(
   input: api.GetMeNotificationPreferencesInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getMeNotificationPreferences>>>,
+  settings?: QuerySettings<api.GetMeNotificationPreferencesResponse>,
 ) {
   return useQuery(getMeNotificationPreferencesQueryOptions(useApiSdk(), input, settings));
 }
@@ -2371,7 +2371,7 @@ export function useGetMeNotificationPreferences(
 export function getMePreferencesQueryOptions(
   sdk: ApiSdk,
   input: api.GetMePreferencesInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getMePreferences>>>,
+  settings?: QuerySettings<api.GetMePreferencesResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -2382,7 +2382,7 @@ export function getMePreferencesQueryOptions(
 
 export function useGetMePreferences(
   input: api.GetMePreferencesInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getMePreferences>>>,
+  settings?: QuerySettings<api.GetMePreferencesResponse>,
 ) {
   return useQuery(getMePreferencesQueryOptions(useApiSdk(), input, settings));
 }
@@ -2390,7 +2390,7 @@ export function useGetMePreferences(
 export function getMeProfileQueryOptions(
   sdk: ApiSdk,
   input: api.GetMeProfileInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getMeProfile>>>,
+  settings?: QuerySettings<api.GetMeProfileResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -2401,7 +2401,7 @@ export function getMeProfileQueryOptions(
 
 export function useGetMeProfile(
   input: api.GetMeProfileInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getMeProfile>>>,
+  settings?: QuerySettings<api.GetMeProfileResponse>,
 ) {
   return useQuery(getMeProfileQueryOptions(useApiSdk(), input, settings));
 }
@@ -2409,7 +2409,7 @@ export function useGetMeProfile(
 export function getMeSessionsQueryOptions(
   sdk: ApiSdk,
   input: api.GetMeSessionsInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getMeSessions>>>,
+  settings?: QuerySettings<api.GetMeSessionsResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -2420,7 +2420,7 @@ export function getMeSessionsQueryOptions(
 
 export function useGetMeSessions(
   input: api.GetMeSessionsInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getMeSessions>>>,
+  settings?: QuerySettings<api.GetMeSessionsResponse>,
 ) {
   return useQuery(getMeSessionsQueryOptions(useApiSdk(), input, settings));
 }
@@ -2428,7 +2428,7 @@ export function useGetMeSessions(
 export function getNavigationPlacementQueryOptions(
   sdk: ApiSdk,
   input: api.GetNavigationPlacementInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getNavigationPlacement>>>,
+  settings?: QuerySettings<api.GetNavigationPlacementResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -2439,7 +2439,7 @@ export function getNavigationPlacementQueryOptions(
 
 export function useGetNavigationPlacement(
   input: api.GetNavigationPlacementInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getNavigationPlacement>>>,
+  settings?: QuerySettings<api.GetNavigationPlacementResponse>,
 ) {
   return useQuery(getNavigationPlacementQueryOptions(useApiSdk(), input, settings));
 }
@@ -2447,7 +2447,7 @@ export function useGetNavigationPlacement(
 export function getNotificationsQueryOptions(
   sdk: ApiSdk,
   input: api.GetNotificationsInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getNotifications>>>,
+  settings?: QuerySettings<api.GetNotificationsResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -2458,7 +2458,7 @@ export function getNotificationsQueryOptions(
 
 export function useGetNotifications(
   input: api.GetNotificationsInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getNotifications>>>,
+  settings?: QuerySettings<api.GetNotificationsResponse>,
 ) {
   return useQuery(getNotificationsQueryOptions(useApiSdk(), input, settings));
 }
@@ -2466,7 +2466,7 @@ export function useGetNotifications(
 export function getNotificationsUnreadCountQueryOptions(
   sdk: ApiSdk,
   input: api.GetNotificationsUnreadCountInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getNotificationsUnreadCount>>>,
+  settings?: QuerySettings<api.GetNotificationsUnreadCountResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -2478,7 +2478,7 @@ export function getNotificationsUnreadCountQueryOptions(
 
 export function useGetNotificationsUnreadCount(
   input: api.GetNotificationsUnreadCountInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getNotificationsUnreadCount>>>,
+  settings?: QuerySettings<api.GetNotificationsUnreadCountResponse>,
 ) {
   return useQuery(getNotificationsUnreadCountQueryOptions(useApiSdk(), input, settings));
 }
@@ -2486,7 +2486,7 @@ export function useGetNotificationsUnreadCount(
 export function getOrdersQueryOptions(
   sdk: ApiSdk,
   input: api.GetOrdersInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getOrders>>>,
+  settings?: QuerySettings<api.GetOrdersResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -2497,7 +2497,7 @@ export function getOrdersQueryOptions(
 
 export function useGetOrders(
   input: api.GetOrdersInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getOrders>>>,
+  settings?: QuerySettings<api.GetOrdersResponse>,
 ) {
   return useQuery(getOrdersQueryOptions(useApiSdk(), input, settings));
 }
@@ -2505,7 +2505,7 @@ export function useGetOrders(
 export function getOrdersIdQueryOptions(
   sdk: ApiSdk,
   input: api.GetOrdersIdInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getOrdersId>>>,
+  settings?: QuerySettings<api.GetOrdersIdResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -2516,7 +2516,7 @@ export function getOrdersIdQueryOptions(
 
 export function useGetOrdersId(
   input: api.GetOrdersIdInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getOrdersId>>>,
+  settings?: QuerySettings<api.GetOrdersIdResponse>,
 ) {
   return useQuery(getOrdersIdQueryOptions(useApiSdk(), input, settings));
 }
@@ -2524,7 +2524,7 @@ export function useGetOrdersId(
 export function getOrdersIdEventsQueryOptions(
   sdk: ApiSdk,
   input: api.GetOrdersIdEventsInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getOrdersIdEvents>>>,
+  settings?: QuerySettings<api.GetOrdersIdEventsResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -2535,7 +2535,7 @@ export function getOrdersIdEventsQueryOptions(
 
 export function useGetOrdersIdEvents(
   input: api.GetOrdersIdEventsInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getOrdersIdEvents>>>,
+  settings?: QuerySettings<api.GetOrdersIdEventsResponse>,
 ) {
   return useQuery(getOrdersIdEventsQueryOptions(useApiSdk(), input, settings));
 }
@@ -2543,7 +2543,7 @@ export function useGetOrdersIdEvents(
 export function getOrdersIdPaymentsQueryOptions(
   sdk: ApiSdk,
   input: api.GetOrdersIdPaymentsInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getOrdersIdPayments>>>,
+  settings?: QuerySettings<api.GetOrdersIdPaymentsResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -2554,7 +2554,7 @@ export function getOrdersIdPaymentsQueryOptions(
 
 export function useGetOrdersIdPayments(
   input: api.GetOrdersIdPaymentsInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getOrdersIdPayments>>>,
+  settings?: QuerySettings<api.GetOrdersIdPaymentsResponse>,
 ) {
   return useQuery(getOrdersIdPaymentsQueryOptions(useApiSdk(), input, settings));
 }
@@ -2562,7 +2562,7 @@ export function useGetOrdersIdPayments(
 export function getOrdersIdShipmentsQueryOptions(
   sdk: ApiSdk,
   input: api.GetOrdersIdShipmentsInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getOrdersIdShipments>>>,
+  settings?: QuerySettings<api.GetOrdersIdShipmentsResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -2573,7 +2573,7 @@ export function getOrdersIdShipmentsQueryOptions(
 
 export function useGetOrdersIdShipments(
   input: api.GetOrdersIdShipmentsInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getOrdersIdShipments>>>,
+  settings?: QuerySettings<api.GetOrdersIdShipmentsResponse>,
 ) {
   return useQuery(getOrdersIdShipmentsQueryOptions(useApiSdk(), input, settings));
 }
@@ -2581,7 +2581,7 @@ export function useGetOrdersIdShipments(
 export function getOrdersMineQueryOptions(
   sdk: ApiSdk,
   input: api.GetOrdersMineInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getOrdersMine>>>,
+  settings?: QuerySettings<api.GetOrdersMineResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -2592,7 +2592,7 @@ export function getOrdersMineQueryOptions(
 
 export function useGetOrdersMine(
   input: api.GetOrdersMineInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getOrdersMine>>>,
+  settings?: QuerySettings<api.GetOrdersMineResponse>,
 ) {
   return useQuery(getOrdersMineQueryOptions(useApiSdk(), input, settings));
 }
@@ -2600,7 +2600,7 @@ export function useGetOrdersMine(
 export function getPagesSlugQueryOptions(
   sdk: ApiSdk,
   input: api.GetPagesSlugInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getPagesSlug>>>,
+  settings?: QuerySettings<api.GetPagesSlugResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -2611,7 +2611,7 @@ export function getPagesSlugQueryOptions(
 
 export function useGetPagesSlug(
   input: api.GetPagesSlugInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getPagesSlug>>>,
+  settings?: QuerySettings<api.GetPagesSlugResponse>,
 ) {
   return useQuery(getPagesSlugQueryOptions(useApiSdk(), input, settings));
 }
@@ -2619,7 +2619,7 @@ export function useGetPagesSlug(
 export function getPoliciesCurrentQueryOptions(
   sdk: ApiSdk,
   input: api.GetPoliciesCurrentInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getPoliciesCurrent>>>,
+  settings?: QuerySettings<api.GetPoliciesCurrentResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -2630,7 +2630,7 @@ export function getPoliciesCurrentQueryOptions(
 
 export function useGetPoliciesCurrent(
   input: api.GetPoliciesCurrentInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getPoliciesCurrent>>>,
+  settings?: QuerySettings<api.GetPoliciesCurrentResponse>,
 ) {
   return useQuery(getPoliciesCurrentQueryOptions(useApiSdk(), input, settings));
 }
@@ -2638,7 +2638,7 @@ export function useGetPoliciesCurrent(
 export function getPostCategoriesQueryOptions(
   sdk: ApiSdk,
   input: api.GetPostCategoriesInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getPostCategories>>>,
+  settings?: QuerySettings<api.GetPostCategoriesResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -2649,7 +2649,7 @@ export function getPostCategoriesQueryOptions(
 
 export function useGetPostCategories(
   input: api.GetPostCategoriesInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getPostCategories>>>,
+  settings?: QuerySettings<api.GetPostCategoriesResponse>,
 ) {
   return useQuery(getPostCategoriesQueryOptions(useApiSdk(), input, settings));
 }
@@ -2657,7 +2657,7 @@ export function useGetPostCategories(
 export function getPostsQueryOptions(
   sdk: ApiSdk,
   input: api.GetPostsInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getPosts>>>,
+  settings?: QuerySettings<api.GetPostsResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -2668,7 +2668,7 @@ export function getPostsQueryOptions(
 
 export function useGetPosts(
   input: api.GetPostsInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getPosts>>>,
+  settings?: QuerySettings<api.GetPostsResponse>,
 ) {
   return useQuery(getPostsQueryOptions(useApiSdk(), input, settings));
 }
@@ -2676,7 +2676,7 @@ export function useGetPosts(
 export function getPostsSlugQueryOptions(
   sdk: ApiSdk,
   input: api.GetPostsSlugInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getPostsSlug>>>,
+  settings?: QuerySettings<api.GetPostsSlugResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -2687,7 +2687,7 @@ export function getPostsSlugQueryOptions(
 
 export function useGetPostsSlug(
   input: api.GetPostsSlugInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getPostsSlug>>>,
+  settings?: QuerySettings<api.GetPostsSlugResponse>,
 ) {
   return useQuery(getPostsSlugQueryOptions(useApiSdk(), input, settings));
 }
@@ -2695,7 +2695,7 @@ export function useGetPostsSlug(
 export function getPostTagsQueryOptions(
   sdk: ApiSdk,
   input: api.GetPostTagsInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getPostTags>>>,
+  settings?: QuerySettings<api.GetPostTagsResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -2706,7 +2706,7 @@ export function getPostTagsQueryOptions(
 
 export function useGetPostTags(
   input: api.GetPostTagsInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getPostTags>>>,
+  settings?: QuerySettings<api.GetPostTagsResponse>,
 ) {
   return useQuery(getPostTagsQueryOptions(useApiSdk(), input, settings));
 }
@@ -2714,7 +2714,7 @@ export function useGetPostTags(
 export function getProcessesQueryOptions(
   sdk: ApiSdk,
   input: api.GetProcessesInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getProcesses>>>,
+  settings?: QuerySettings<api.GetProcessesResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -2725,7 +2725,7 @@ export function getProcessesQueryOptions(
 
 export function useGetProcesses(
   input: api.GetProcessesInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getProcesses>>>,
+  settings?: QuerySettings<api.GetProcessesResponse>,
 ) {
   return useQuery(getProcessesQueryOptions(useApiSdk(), input, settings));
 }
@@ -2733,7 +2733,7 @@ export function useGetProcesses(
 export function getProcessesIdQueryOptions(
   sdk: ApiSdk,
   input: api.GetProcessesIdInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getProcessesId>>>,
+  settings?: QuerySettings<api.GetProcessesIdResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -2744,7 +2744,7 @@ export function getProcessesIdQueryOptions(
 
 export function useGetProcessesId(
   input: api.GetProcessesIdInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getProcessesId>>>,
+  settings?: QuerySettings<api.GetProcessesIdResponse>,
 ) {
   return useQuery(getProcessesIdQueryOptions(useApiSdk(), input, settings));
 }
@@ -2752,7 +2752,7 @@ export function useGetProcessesId(
 export function getProcessesIdDownloadQueryOptions(
   sdk: ApiSdk,
   input: api.GetProcessesIdDownloadInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getProcessesIdDownload>>>,
+  settings?: QuerySettings<api.GetProcessesIdDownloadResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -2764,7 +2764,7 @@ export function getProcessesIdDownloadQueryOptions(
 
 export function useGetProcessesIdDownload(
   input: api.GetProcessesIdDownloadInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getProcessesIdDownload>>>,
+  settings?: QuerySettings<api.GetProcessesIdDownloadResponse>,
 ) {
   return useQuery(getProcessesIdDownloadQueryOptions(useApiSdk(), input, settings));
 }
@@ -2772,7 +2772,7 @@ export function useGetProcessesIdDownload(
 export function getProcessesIdItemsQueryOptions(
   sdk: ApiSdk,
   input: api.GetProcessesIdItemsInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getProcessesIdItems>>>,
+  settings?: QuerySettings<api.GetProcessesIdItemsResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -2783,7 +2783,7 @@ export function getProcessesIdItemsQueryOptions(
 
 export function useGetProcessesIdItems(
   input: api.GetProcessesIdItemsInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getProcessesIdItems>>>,
+  settings?: QuerySettings<api.GetProcessesIdItemsResponse>,
 ) {
   return useQuery(getProcessesIdItemsQueryOptions(useApiSdk(), input, settings));
 }
@@ -2791,7 +2791,7 @@ export function useGetProcessesIdItems(
 export function getProductsQueryOptions(
   sdk: ApiSdk,
   input: api.GetProductsInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getProducts>>>,
+  settings?: QuerySettings<api.GetProductsResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -2802,7 +2802,7 @@ export function getProductsQueryOptions(
 
 export function useGetProducts(
   input: api.GetProductsInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getProducts>>>,
+  settings?: QuerySettings<api.GetProductsResponse>,
 ) {
   return useQuery(getProductsQueryOptions(useApiSdk(), input, settings));
 }
@@ -2810,7 +2810,7 @@ export function useGetProducts(
 export function getProductsBySlugSlugQueryOptions(
   sdk: ApiSdk,
   input: api.GetProductsBySlugSlugInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getProductsBySlugSlug>>>,
+  settings?: QuerySettings<api.GetProductsBySlugSlugResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -2822,7 +2822,7 @@ export function getProductsBySlugSlugQueryOptions(
 
 export function useGetProductsBySlugSlug(
   input: api.GetProductsBySlugSlugInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getProductsBySlugSlug>>>,
+  settings?: QuerySettings<api.GetProductsBySlugSlugResponse>,
 ) {
   return useQuery(getProductsBySlugSlugQueryOptions(useApiSdk(), input, settings));
 }
@@ -2830,7 +2830,7 @@ export function useGetProductsBySlugSlug(
 export function getProductsFacetsQueryOptions(
   sdk: ApiSdk,
   input: api.GetProductsFacetsInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getProductsFacets>>>,
+  settings?: QuerySettings<api.GetProductsFacetsResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -2841,7 +2841,7 @@ export function getProductsFacetsQueryOptions(
 
 export function useGetProductsFacets(
   input: api.GetProductsFacetsInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getProductsFacets>>>,
+  settings?: QuerySettings<api.GetProductsFacetsResponse>,
 ) {
   return useQuery(getProductsFacetsQueryOptions(useApiSdk(), input, settings));
 }
@@ -2849,7 +2849,7 @@ export function useGetProductsFacets(
 export function getProductsIdQueryOptions(
   sdk: ApiSdk,
   input: api.GetProductsIdInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getProductsId>>>,
+  settings?: QuerySettings<api.GetProductsIdResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -2860,7 +2860,7 @@ export function getProductsIdQueryOptions(
 
 export function useGetProductsId(
   input: api.GetProductsIdInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getProductsId>>>,
+  settings?: QuerySettings<api.GetProductsIdResponse>,
 ) {
   return useQuery(getProductsIdQueryOptions(useApiSdk(), input, settings));
 }
@@ -2868,7 +2868,7 @@ export function useGetProductsId(
 export function getProductsIdReviewsQueryOptions(
   sdk: ApiSdk,
   input: api.GetProductsIdReviewsInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getProductsIdReviews>>>,
+  settings?: QuerySettings<api.GetProductsIdReviewsResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -2879,7 +2879,7 @@ export function getProductsIdReviewsQueryOptions(
 
 export function useGetProductsIdReviews(
   input: api.GetProductsIdReviewsInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getProductsIdReviews>>>,
+  settings?: QuerySettings<api.GetProductsIdReviewsResponse>,
 ) {
   return useQuery(getProductsIdReviewsQueryOptions(useApiSdk(), input, settings));
 }
@@ -2887,7 +2887,7 @@ export function useGetProductsIdReviews(
 export function getProductsIdReviewSummaryQueryOptions(
   sdk: ApiSdk,
   input: api.GetProductsIdReviewSummaryInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getProductsIdReviewSummary>>>,
+  settings?: QuerySettings<api.GetProductsIdReviewSummaryResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -2899,7 +2899,7 @@ export function getProductsIdReviewSummaryQueryOptions(
 
 export function useGetProductsIdReviewSummary(
   input: api.GetProductsIdReviewSummaryInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getProductsIdReviewSummary>>>,
+  settings?: QuerySettings<api.GetProductsIdReviewSummaryResponse>,
 ) {
   return useQuery(getProductsIdReviewSummaryQueryOptions(useApiSdk(), input, settings));
 }
@@ -2907,7 +2907,7 @@ export function useGetProductsIdReviewSummary(
 export function getProductsIdVariantsQueryOptions(
   sdk: ApiSdk,
   input: api.GetProductsIdVariantsInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getProductsIdVariants>>>,
+  settings?: QuerySettings<api.GetProductsIdVariantsResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -2918,7 +2918,7 @@ export function getProductsIdVariantsQueryOptions(
 
 export function useGetProductsIdVariants(
   input: api.GetProductsIdVariantsInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getProductsIdVariants>>>,
+  settings?: QuerySettings<api.GetProductsIdVariantsResponse>,
 ) {
   return useQuery(getProductsIdVariantsQueryOptions(useApiSdk(), input, settings));
 }
@@ -2926,7 +2926,7 @@ export function useGetProductsIdVariants(
 export function getRefundsQueryOptions(
   sdk: ApiSdk,
   input: api.GetRefundsInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getRefunds>>>,
+  settings?: QuerySettings<api.GetRefundsResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -2937,7 +2937,7 @@ export function getRefundsQueryOptions(
 
 export function useGetRefunds(
   input: api.GetRefundsInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getRefunds>>>,
+  settings?: QuerySettings<api.GetRefundsResponse>,
 ) {
   return useQuery(getRefundsQueryOptions(useApiSdk(), input, settings));
 }
@@ -2945,7 +2945,7 @@ export function useGetRefunds(
 export function getRefundsIdQueryOptions(
   sdk: ApiSdk,
   input: api.GetRefundsIdInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getRefundsId>>>,
+  settings?: QuerySettings<api.GetRefundsIdResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -2956,7 +2956,7 @@ export function getRefundsIdQueryOptions(
 
 export function useGetRefundsId(
   input: api.GetRefundsIdInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getRefundsId>>>,
+  settings?: QuerySettings<api.GetRefundsIdResponse>,
 ) {
   return useQuery(getRefundsIdQueryOptions(useApiSdk(), input, settings));
 }
@@ -2964,7 +2964,7 @@ export function useGetRefundsId(
 export function getReturnsIdQueryOptions(
   sdk: ApiSdk,
   input: api.GetReturnsIdInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getReturnsId>>>,
+  settings?: QuerySettings<api.GetReturnsIdResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -2975,7 +2975,7 @@ export function getReturnsIdQueryOptions(
 
 export function useGetReturnsId(
   input: api.GetReturnsIdInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getReturnsId>>>,
+  settings?: QuerySettings<api.GetReturnsIdResponse>,
 ) {
   return useQuery(getReturnsIdQueryOptions(useApiSdk(), input, settings));
 }
@@ -2983,7 +2983,7 @@ export function useGetReturnsId(
 export function getReturnsMineQueryOptions(
   sdk: ApiSdk,
   input: api.GetReturnsMineInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getReturnsMine>>>,
+  settings?: QuerySettings<api.GetReturnsMineResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -2994,7 +2994,7 @@ export function getReturnsMineQueryOptions(
 
 export function useGetReturnsMine(
   input: api.GetReturnsMineInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getReturnsMine>>>,
+  settings?: QuerySettings<api.GetReturnsMineResponse>,
 ) {
   return useQuery(getReturnsMineQueryOptions(useApiSdk(), input, settings));
 }
@@ -3002,7 +3002,7 @@ export function useGetReturnsMine(
 export function getSearchSuggestionsQueryOptions(
   sdk: ApiSdk,
   input: api.GetSearchSuggestionsInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getSearchSuggestions>>>,
+  settings?: QuerySettings<api.GetSearchSuggestionsResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -3013,7 +3013,7 @@ export function getSearchSuggestionsQueryOptions(
 
 export function useGetSearchSuggestions(
   input: api.GetSearchSuggestionsInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getSearchSuggestions>>>,
+  settings?: QuerySettings<api.GetSearchSuggestionsResponse>,
 ) {
   return useQuery(getSearchSuggestionsQueryOptions(useApiSdk(), input, settings));
 }
@@ -3021,7 +3021,7 @@ export function useGetSearchSuggestions(
 export function getShipmentsIdEventsQueryOptions(
   sdk: ApiSdk,
   input: api.GetShipmentsIdEventsInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getShipmentsIdEvents>>>,
+  settings?: QuerySettings<api.GetShipmentsIdEventsResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -3032,7 +3032,7 @@ export function getShipmentsIdEventsQueryOptions(
 
 export function useGetShipmentsIdEvents(
   input: api.GetShipmentsIdEventsInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getShipmentsIdEvents>>>,
+  settings?: QuerySettings<api.GetShipmentsIdEventsResponse>,
 ) {
   return useQuery(getShipmentsIdEventsQueryOptions(useApiSdk(), input, settings));
 }
@@ -3040,7 +3040,7 @@ export function useGetShipmentsIdEvents(
 export function getShopConfigQueryOptions(
   sdk: ApiSdk,
   input: api.GetShopConfigInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getShopConfig>>>,
+  settings?: QuerySettings<api.GetShopConfigResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -3051,7 +3051,7 @@ export function getShopConfigQueryOptions(
 
 export function useGetShopConfig(
   input: api.GetShopConfigInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getShopConfig>>>,
+  settings?: QuerySettings<api.GetShopConfigResponse>,
 ) {
   return useQuery(getShopConfigQueryOptions(useApiSdk(), input, settings));
 }
@@ -3059,7 +3059,7 @@ export function useGetShopConfig(
 export function getStockAlertSubscriptionsMineQueryOptions(
   sdk: ApiSdk,
   input: api.GetStockAlertSubscriptionsMineInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getStockAlertSubscriptionsMine>>>,
+  settings?: QuerySettings<api.GetStockAlertSubscriptionsMineResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -3072,7 +3072,7 @@ export function getStockAlertSubscriptionsMineQueryOptions(
 
 export function useGetStockAlertSubscriptionsMine(
   input: api.GetStockAlertSubscriptionsMineInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getStockAlertSubscriptionsMine>>>,
+  settings?: QuerySettings<api.GetStockAlertSubscriptionsMineResponse>,
 ) {
   return useQuery(getStockAlertSubscriptionsMineQueryOptions(useApiSdk(), input, settings));
 }
@@ -3080,7 +3080,7 @@ export function useGetStockAlertSubscriptionsMine(
 export function getStorefrontHomeQueryOptions(
   sdk: ApiSdk,
   input: api.GetStorefrontHomeInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getStorefrontHome>>>,
+  settings?: QuerySettings<api.GetStorefrontHomeResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -3091,7 +3091,7 @@ export function getStorefrontHomeQueryOptions(
 
 export function useGetStorefrontHome(
   input: api.GetStorefrontHomeInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getStorefrontHome>>>,
+  settings?: QuerySettings<api.GetStorefrontHomeResponse>,
 ) {
   return useQuery(getStorefrontHomeQueryOptions(useApiSdk(), input, settings));
 }
@@ -3099,7 +3099,7 @@ export function useGetStorefrontHome(
 export function getSupportTicketsIdQueryOptions(
   sdk: ApiSdk,
   input: api.GetSupportTicketsIdInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getSupportTicketsId>>>,
+  settings?: QuerySettings<api.GetSupportTicketsIdResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -3110,7 +3110,7 @@ export function getSupportTicketsIdQueryOptions(
 
 export function useGetSupportTicketsId(
   input: api.GetSupportTicketsIdInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getSupportTicketsId>>>,
+  settings?: QuerySettings<api.GetSupportTicketsIdResponse>,
 ) {
   return useQuery(getSupportTicketsIdQueryOptions(useApiSdk(), input, settings));
 }
@@ -3118,7 +3118,7 @@ export function useGetSupportTicketsId(
 export function getSupportTicketsIdMessagesQueryOptions(
   sdk: ApiSdk,
   input: api.GetSupportTicketsIdMessagesInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getSupportTicketsIdMessages>>>,
+  settings?: QuerySettings<api.GetSupportTicketsIdMessagesResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -3130,7 +3130,7 @@ export function getSupportTicketsIdMessagesQueryOptions(
 
 export function useGetSupportTicketsIdMessages(
   input: api.GetSupportTicketsIdMessagesInput,
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getSupportTicketsIdMessages>>>,
+  settings?: QuerySettings<api.GetSupportTicketsIdMessagesResponse>,
 ) {
   return useQuery(getSupportTicketsIdMessagesQueryOptions(useApiSdk(), input, settings));
 }
@@ -3138,7 +3138,7 @@ export function useGetSupportTicketsIdMessages(
 export function getSupportTicketsMineQueryOptions(
   sdk: ApiSdk,
   input: api.GetSupportTicketsMineInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getSupportTicketsMine>>>,
+  settings?: QuerySettings<api.GetSupportTicketsMineResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -3149,7 +3149,7 @@ export function getSupportTicketsMineQueryOptions(
 
 export function useGetSupportTicketsMine(
   input: api.GetSupportTicketsMineInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getSupportTicketsMine>>>,
+  settings?: QuerySettings<api.GetSupportTicketsMineResponse>,
 ) {
   return useQuery(getSupportTicketsMineQueryOptions(useApiSdk(), input, settings));
 }
@@ -3157,7 +3157,7 @@ export function useGetSupportTicketsMine(
 export function getWishlistQueryOptions(
   sdk: ApiSdk,
   input: api.GetWishlistInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getWishlist>>>,
+  settings?: QuerySettings<api.GetWishlistResponse>,
 ) {
   return queryOptions({
     ...settings,
@@ -3168,7 +3168,7 @@ export function getWishlistQueryOptions(
 
 export function useGetWishlist(
   input: api.GetWishlistInput = {},
-  settings?: QuerySettings<Awaited<ReturnType<typeof api.getWishlist>>>,
+  settings?: QuerySettings<api.GetWishlistResponse>,
 ) {
   return useQuery(getWishlistQueryOptions(useApiSdk(), input, settings));
 }
