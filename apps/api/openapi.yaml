@@ -331,86 +331,31 @@ tags:
       Auth, hồ sơ, file, process và tài nguyên theo owner/quyền dùng chung.
 
       Better Auth native endpoints. Browser clients use @p4/api-sdk/auth and HttpOnly session cookies.
-  - name: Shared / coupons
-    description: |-
-      Auth, hồ sơ, file, process và tài nguyên theo owner/quyền dùng chung.
-
-      Mã giảm giá.
-  - name: Shared / exchanges
-    description: |-
-      Auth, hồ sơ, file, process và tài nguyên theo owner/quyền dùng chung.
-
-      Đổi hàng, gắn với yêu cầu trả hàng và đơn thay thế.
   - name: Shared / files
     description: |-
       Auth, hồ sơ, file, process và tài nguyên theo owner/quyền dùng chung.
 
       Upload ticket theo owner/purpose, tải file và xoá file.
-  - name: Shared / fulfillment
-    description: |-
-      Auth, hồ sơ, file, process và tài nguyên theo owner/quyền dùng chung.
-
-      Nhiều kiện hàng cho một đơn, trạng thái vận chuyển và tracking.
   - name: Shared / notifications
     description: |-
       Auth, hồ sơ, file, process và tài nguyên theo owner/quyền dùng chung.
 
       Hộp thư thông báo, tuỳ chọn nhận và mẫu thông báo.
-  - name: Shared / orders
-    description: |-
-      Auth, hồ sơ, file, process và tài nguyên theo owner/quyền dùng chung.
-
-      Đặt đơn, vòng đời đơn hàng và yêu cầu huỷ.
-  - name: Shared / payments
-    description: |-
-      Auth, hồ sơ, file, process và tài nguyên theo owner/quyền dùng chung.
-
-      Lần thanh toán, COD, thanh toán mock và webhook Stripe có chữ ký.
   - name: Shared / processes
     description: |-
       Auth, hồ sơ, file, process và tài nguyên theo owner/quyền dùng chung.
 
       Import/export và upload nhiều file bằng worker: preview, tiến độ, lỗi từng dòng, tải file riêng tư.
-  - name: Shared / products
-    description: |-
-      Auth, hồ sơ, file, process và tài nguyên theo owner/quyền dùng chung.
-
-      Sản phẩm, ảnh và đánh giá theo sản phẩm.
-  - name: Shared / refunds
-    description: |-
-      Auth, hồ sơ, file, process và tài nguyên theo owner/quyền dùng chung.
-
-      Hoàn tiền, retry, đối soát và xác nhận chuyển khoản thủ công.
-  - name: Shared / returns
-    description: |-
-      Auth, hồ sơ, file, process và tài nguyên theo owner/quyền dùng chung.
-
-      Trả hàng: duyệt, nhận hàng, kiểm tra và hoàn tất.
-  - name: Shared / reviews
-    description: |-
-      Auth, hồ sơ, file, process và tài nguyên theo owner/quyền dùng chung.
-
-      Đánh giá đã mua, kiểm duyệt, phản hồi và báo cáo vi phạm.
   - name: Shared / staff
     description: |-
       Auth, hồ sơ, file, process và tài nguyên theo owner/quyền dùng chung.
 
       Nhân viên, vai trò, lời mời và quản lý trạng thái khách hàng.
-  - name: Shared / support
-    description: |-
-      Auth, hồ sơ, file, process và tài nguyên theo owner/quyền dùng chung.
-
-      Ticket hỗ trợ, tin nhắn và ghi chú nội bộ.
   - name: Shared / system
     description: |-
       Auth, hồ sơ, file, process và tài nguyên theo owner/quyền dùng chung.
 
       Quyền của người dùng hiện tại và contract trạng thái.
-  - name: Shared / wishlist
-    description: |-
-      Auth, hồ sơ, file, process và tài nguyên theo owner/quyền dùng chung.
-
-      Danh sách yêu thích và đăng ký báo còn hàng.
   - name: Storefront / addresses
     description: |-
       Catalog công khai và các luồng mua hàng của khách.
@@ -436,6 +381,11 @@ tags:
       Catalog công khai và các luồng mua hàng của khách.
 
       Blog, trang CMS, chính sách, revision và lịch xuất bản.
+  - name: Storefront / coupons
+    description: |-
+      Catalog công khai và các luồng mua hàng của khách.
+
+      Mã giảm giá.
   - name: Storefront / discovery
     description: |-
       Catalog công khai và các luồng mua hàng của khách.
@@ -446,6 +396,11 @@ tags:
       Catalog công khai và các luồng mua hàng của khách.
 
       Đổi hàng, gắn với yêu cầu trả hàng và đơn thay thế.
+  - name: Storefront / fulfillment
+    description: |-
+      Catalog công khai và các luồng mua hàng của khách.
+
+      Nhiều kiện hàng cho một đơn, trạng thái vận chuyển và tracking.
   - name: Storefront / merchandising
     description: |-
       Catalog công khai và các luồng mua hàng của khách.
@@ -456,16 +411,31 @@ tags:
       Catalog công khai và các luồng mua hàng của khách.
 
       Đặt đơn, vòng đời đơn hàng và yêu cầu huỷ.
+  - name: Storefront / payments
+    description: |-
+      Catalog công khai và các luồng mua hàng của khách.
+
+      Lần thanh toán, COD, thanh toán mock và webhook Stripe có chữ ký.
   - name: Storefront / products
     description: |-
       Catalog công khai và các luồng mua hàng của khách.
 
       Sản phẩm, ảnh và đánh giá theo sản phẩm.
+  - name: Storefront / refunds
+    description: |-
+      Catalog công khai và các luồng mua hàng của khách.
+
+      Hoàn tiền, retry, đối soát và xác nhận chuyển khoản thủ công.
   - name: Storefront / returns
     description: |-
       Catalog công khai và các luồng mua hàng của khách.
 
       Trả hàng: duyệt, nhận hàng, kiểm tra và hoàn tất.
+  - name: Storefront / reviews
+    description: |-
+      Catalog công khai và các luồng mua hàng của khách.
+
+      Đánh giá đã mua, kiểm duyệt, phản hồi và báo cáo vi phạm.
   - name: Storefront / settings
     description: |-
       Catalog công khai và các luồng mua hàng của khách.
@@ -810,6 +780,7 @@ paths:
           required: true
           schema:
             type: string
+          description: "Loại dữ liệu import: categories, products, variants hoặc inventory."
         - name: Idempotency-Key
           in: header
           required: true
@@ -1039,6 +1010,7 @@ paths:
           required: true
           schema:
             type: string
+          description: "Loại dữ liệu import: categories, products, variants hoặc inventory."
       responses:
         "200":
           description: Thành công
@@ -2109,6 +2081,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `processes`.
       responses:
         "200":
           description: Thành công
@@ -2325,6 +2298,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `processes`.
         - name: page
           in: query
           schema:
@@ -2529,6 +2503,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `processes`.
       requestBody:
         required: true
         content:
@@ -2750,6 +2725,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `processes`.
       requestBody:
         required: true
         content:
@@ -2971,6 +2947,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `processes`.
       responses:
         "200":
           description: File riêng tư, chỉ chủ sở hữu tải được.
@@ -3017,7 +2994,7 @@ paths:
   /api/orders/{id}/exchanges:
     post:
       tags:
-        - Shared / exchanges
+        - Storefront / exchanges
       operationId: post_api_orders_id_exchanges
       summary: Tạo yêu cầu đổi hàng
       description: >-
@@ -3026,7 +3003,7 @@ paths:
 
         ### Platform và SDK
 
-        Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+        Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
 
 
         | Export | Tên |
@@ -3075,6 +3052,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `orders`.
       requestBody:
         required: true
         content:
@@ -3141,7 +3119,7 @@ paths:
           $ref: "#/components/responses/Conflict"
         "429":
           $ref: "#/components/responses/RateLimited"
-      x-platform: shared
+      x-platform: storefront
       x-resource: exchanges
       x-sdk:
         helper: postOrdersIdExchanges
@@ -3289,11 +3267,13 @@ paths:
               - replacement_processing
               - requested
               - return_received
+          description: Lọc theo trạng thái (giá trị trong enum).
         - name: orderId
           in: query
           schema:
             type: string
             format: uuid
+          description: Lọc theo ID đơn hàng.
       responses:
         "200":
           description: Thành công
@@ -3479,11 +3459,13 @@ paths:
               - replacement_processing
               - requested
               - return_received
+          description: Lọc theo trạng thái (giá trị trong enum).
         - name: orderId
           in: query
           schema:
             type: string
             format: uuid
+          description: Lọc theo ID đơn hàng.
       responses:
         "200":
           description: Thành công
@@ -3551,7 +3533,7 @@ paths:
   /api/exchanges/{id}:
     get:
       tags:
-        - Shared / exchanges
+        - Storefront / exchanges
       operationId: get_api_exchanges_id
       summary: Chi tiết yêu cầu đổi hàng
       description: >-
@@ -3560,7 +3542,7 @@ paths:
 
         ### Platform và SDK
 
-        Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+        Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
 
 
         | Export | Tên |
@@ -3609,6 +3591,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `exchanges`.
       responses:
         "200":
           description: Thành công
@@ -3631,7 +3614,7 @@ paths:
           $ref: "#/components/responses/NotFound"
         "429":
           $ref: "#/components/responses/RateLimited"
-      x-platform: shared
+      x-platform: storefront
       x-resource: exchanges
       x-sdk:
         helper: getExchangesId
@@ -3719,6 +3702,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `exchanges`.
       requestBody:
         required: true
         content:
@@ -3845,6 +3829,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `exchanges`.
       requestBody:
         required: true
         content:
@@ -3980,6 +3965,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `exchanges`.
       requestBody:
         required: true
         content:
@@ -4868,6 +4854,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `report-exports`.
       responses:
         "200":
           description: Thành công
@@ -4978,6 +4965,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `report-exports`.
       responses:
         "200":
           description: File riêng tư, chỉ chủ sở hữu tải được.
@@ -5384,6 +5372,7 @@ paths:
             enum:
               - "false"
               - "true"
+          description: Lọc theo trạng thái bật/tắt (true/false).
       responses:
         "200":
           description: Thành công
@@ -5641,6 +5630,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `collections`.
       responses:
         "200":
           description: Thành công
@@ -5750,6 +5740,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `collections`.
       requestBody:
         required: true
         content:
@@ -5950,6 +5941,7 @@ paths:
             enum:
               - "false"
               - "true"
+          description: Lọc theo trạng thái bật/tắt (true/false).
       responses:
         "200":
           description: Thành công
@@ -6216,6 +6208,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `banners`.
       responses:
         "200":
           description: Thành công
@@ -6325,6 +6318,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `banners`.
       requestBody:
         required: true
         content:
@@ -6760,6 +6754,7 @@ paths:
           required: true
           schema:
             type: string
+          description: Slug trong URL.
       responses:
         "200":
           description: Thành công
@@ -6987,6 +6982,7 @@ paths:
           required: true
           schema:
             type: string
+          description: Vị trí menu, ví dụ header hoặc footer.
       responses:
         "200":
           description: Thành công
@@ -7097,6 +7093,7 @@ paths:
           required: true
           schema:
             type: string
+          description: Vị trí menu, ví dụ header hoặc footer.
       requestBody:
         required: true
         content:
@@ -7467,6 +7464,7 @@ paths:
           required: true
           schema:
             type: string
+          description: Vị trí menu, ví dụ header hoặc footer.
       responses:
         "200":
           description: Thành công
@@ -8297,7 +8295,7 @@ paths:
   /api/support/tickets:
     post:
       tags:
-        - Shared / support
+        - Storefront / support
       operationId: post_api_support_tickets
       summary: Tạo ticket hỗ trợ
       description: >-
@@ -8306,7 +8304,7 @@ paths:
 
         ### Platform và SDK
 
-        Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+        Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
 
 
         | Export | Tên |
@@ -8410,7 +8408,7 @@ paths:
           $ref: "#/components/responses/Conflict"
         "429":
           $ref: "#/components/responses/RateLimited"
-      x-platform: shared
+      x-platform: storefront
       x-resource: support
       x-sdk:
         helper: postSupportTickets
@@ -8557,6 +8555,7 @@ paths:
               - in_progress
               - open
               - resolved
+          description: Lọc theo trạng thái (giá trị trong enum).
         - name: category
           in: query
           schema:
@@ -8567,16 +8566,19 @@ paths:
               - payment
               - product
               - return
+          description: Lọc theo nhóm yêu cầu hỗ trợ.
         - name: assigneeId
           in: query
           schema:
             type: string
             format: uuid
+          description: Lọc theo ID nhân viên được giao.
         - name: orderId
           in: query
           schema:
             type: string
             format: uuid
+          description: Lọc theo ID đơn hàng.
       responses:
         "200":
           description: Thành công
@@ -8763,6 +8765,7 @@ paths:
               - in_progress
               - open
               - resolved
+          description: Lọc theo trạng thái (giá trị trong enum).
         - name: category
           in: query
           schema:
@@ -8773,16 +8776,19 @@ paths:
               - payment
               - product
               - return
+          description: Lọc theo nhóm yêu cầu hỗ trợ.
         - name: assigneeId
           in: query
           schema:
             type: string
             format: uuid
+          description: Lọc theo ID nhân viên được giao.
         - name: orderId
           in: query
           schema:
             type: string
             format: uuid
+          description: Lọc theo ID đơn hàng.
       responses:
         "200":
           description: Thành công
@@ -8852,7 +8858,7 @@ paths:
   /api/support/tickets/{id}:
     get:
       tags:
-        - Shared / support
+        - Storefront / support
       operationId: get_api_support_tickets_id
       summary: Chi tiết ticket
       description: >-
@@ -8861,7 +8867,7 @@ paths:
 
         ### Platform và SDK
 
-        Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+        Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
 
 
         | Export | Tên |
@@ -8910,6 +8916,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `tickets`.
       responses:
         "200":
           description: Thành công
@@ -8932,7 +8939,7 @@ paths:
           $ref: "#/components/responses/NotFound"
         "429":
           $ref: "#/components/responses/RateLimited"
-      x-platform: shared
+      x-platform: storefront
       x-resource: support
       x-sdk:
         helper: getSupportTicketsId
@@ -8962,7 +8969,7 @@ paths:
   /api/support/tickets/{id}/messages:
     get:
       tags:
-        - Shared / support
+        - Storefront / support
       operationId: get_api_support_tickets_id_messages
       summary: Tin nhắn của ticket
       description: >-
@@ -8974,7 +8981,7 @@ paths:
 
         ### Platform và SDK
 
-        Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+        Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
 
 
         | Export | Tên |
@@ -9034,6 +9041,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `tickets`.
         - name: page
           in: query
           schema:
@@ -9101,7 +9109,7 @@ paths:
           $ref: "#/components/responses/NotFound"
         "429":
           $ref: "#/components/responses/RateLimited"
-      x-platform: shared
+      x-platform: storefront
       x-resource: support
       x-sdk:
         helper: getSupportTicketsIdMessages
@@ -9142,7 +9150,7 @@ paths:
             }
     post:
       tags:
-        - Shared / support
+        - Storefront / support
       operationId: post_api_support_tickets_id_messages
       summary: Gửi tin nhắn vào ticket
       description: >-
@@ -9151,7 +9159,7 @@ paths:
 
         ### Platform và SDK
 
-        Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+        Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
 
 
         | Export | Tên |
@@ -9201,6 +9209,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `tickets`.
       requestBody:
         required: true
         content:
@@ -9253,7 +9262,7 @@ paths:
           $ref: "#/components/responses/Conflict"
         "429":
           $ref: "#/components/responses/RateLimited"
-      x-platform: shared
+      x-platform: storefront
       x-resource: support
       x-sdk:
         helper: postSupportTicketsIdMessages
@@ -9345,6 +9354,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `tickets`.
       requestBody:
         required: true
         content:
@@ -9421,7 +9431,7 @@ paths:
   /api/support/tickets/{id}/close:
     post:
       tags:
-        - Shared / support
+        - Storefront / support
       operationId: post_api_support_tickets_id_close
       summary: Đóng ticket
       description: >-
@@ -9430,7 +9440,7 @@ paths:
 
         ### Platform và SDK
 
-        Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+        Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
 
 
         | Export | Tên |
@@ -9479,6 +9489,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `tickets`.
       requestBody:
         required: true
         content:
@@ -9522,7 +9533,7 @@ paths:
           $ref: "#/components/responses/Conflict"
         "429":
           $ref: "#/components/responses/RateLimited"
-      x-platform: shared
+      x-platform: storefront
       x-resource: support
       x-sdk:
         helper: postSupportTicketsIdClose
@@ -9665,6 +9676,7 @@ paths:
               - delivered
               - pending
               - processing
+          description: Lọc theo trạng thái (giá trị trong enum).
       responses:
         "200":
           description: Thành công
@@ -9841,6 +9853,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `jobs`.
       responses:
         "200":
           description: Thành công
@@ -10026,6 +10039,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `jobs`.
       responses:
         "200":
           description: Thành công
@@ -10179,7 +10193,7 @@ paths:
           sortOrder: 'asc',
           q: 'áo',
           readStatus: 'all',
-          type: 'string',
+          type: 'order.placed',
           createdFrom: '2026-01-31',
           createdTo: '2026-01-31',
         };
@@ -10248,23 +10262,27 @@ paths:
               - all
               - read
               - unread
+          description: all, read hoặc unread.
         - name: type
           in: query
           schema:
             type: string
             maxLength: 120
+          description: Lọc theo loại (mã sự kiện như order.placed, hoặc giá trị trong enum).
         - name: createdFrom
           in: query
           schema:
             type: string
             format: date
             example: 2026-01-31
+          description: Tạo từ ngày (YYYY-MM-DD hoặc ISO UTC), tính cả ngày này.
         - name: createdTo
           in: query
           schema:
             type: string
             format: date
             example: 2026-01-31
+          description: Tạo đến ngày (YYYY-MM-DD hoặc ISO UTC), tính cả ngày này.
       responses:
         "200":
           description: Thành công
@@ -10318,7 +10336,7 @@ paths:
               sortOrder: 'asc',
               q: 'áo',
               readStatus: 'all',
-              type: 'string',
+              type: 'order.placed',
               createdFrom: '2026-01-31',
               createdTo: '2026-01-31',
             };
@@ -10608,6 +10626,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `notifications`.
       responses:
         "200":
           description: Thành công
@@ -10947,7 +10966,7 @@ paths:
           sortOrder: 'asc',
           q: 'áo',
           locale: 'en',
-          type: 'string',
+          type: 'order.placed',
         };
 
 
@@ -11013,11 +11032,13 @@ paths:
             enum:
               - en
               - vi
+          description: Ngôn ngữ của template.
         - name: type
           in: query
           schema:
             type: string
             maxLength: 120
+          description: Lọc theo loại (mã sự kiện như order.placed, hoặc giá trị trong enum).
       responses:
         "200":
           description: Thành công
@@ -11093,7 +11114,7 @@ paths:
               sortOrder: 'asc',
               q: 'áo',
               locale: 'en',
-              type: 'string',
+              type: 'order.placed',
             };
 
 
@@ -11330,6 +11351,7 @@ paths:
           required: true
           schema:
             type: string
+          description: Slug trong URL.
       responses:
         "200":
           description: Thành công
@@ -11557,6 +11579,7 @@ paths:
           schema:
             type: string
             format: uuid
+          description: Lọc theo ID taxonomy (danh mục bài viết/tag).
         - name: status
           in: query
           schema:
@@ -11566,6 +11589,7 @@ paths:
               - draft
               - published
               - scheduled
+          description: Lọc theo trạng thái (giá trị trong enum).
       responses:
         "200":
           description: Thành công
@@ -11839,6 +11863,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `posts`.
       responses:
         "200":
           description: Thành công
@@ -11951,6 +11976,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `posts`.
       requestBody:
         required: true
         content:
@@ -12115,6 +12141,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `posts`.
       requestBody:
         required: true
         content:
@@ -12244,6 +12271,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `posts`.
       requestBody:
         required: true
         content:
@@ -12381,6 +12409,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `posts`.
         - name: page
           in: query
           schema:
@@ -12559,6 +12588,7 @@ paths:
           required: true
           schema:
             type: string
+          description: Slug trong URL.
       responses:
         "200":
           description: Thành công
@@ -12786,6 +12816,7 @@ paths:
           schema:
             type: string
             format: uuid
+          description: Lọc theo ID taxonomy (danh mục bài viết/tag).
         - name: status
           in: query
           schema:
@@ -12795,6 +12826,7 @@ paths:
               - draft
               - published
               - scheduled
+          description: Lọc theo trạng thái (giá trị trong enum).
       responses:
         "200":
           description: Thành công
@@ -13068,6 +13100,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `pages`.
       responses:
         "200":
           description: Thành công
@@ -13180,6 +13213,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `pages`.
       requestBody:
         required: true
         content:
@@ -13344,6 +13378,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `pages`.
       requestBody:
         required: true
         content:
@@ -13473,6 +13508,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `pages`.
       requestBody:
         required: true
         content:
@@ -13610,6 +13646,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `pages`.
         - name: page
           in: query
           schema:
@@ -13839,6 +13876,7 @@ paths:
           schema:
             type: string
             format: uuid
+          description: Lọc theo ID taxonomy (danh mục bài viết/tag).
       responses:
         "200":
           description: Thành công
@@ -14331,6 +14369,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `post-categories`.
       requestBody:
         required: true
         content:
@@ -14785,6 +14824,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `post-tags`.
       requestBody:
         required: true
         content:
@@ -15270,6 +15310,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID sản phẩm.
       responses:
         "200":
           description: Thành công
@@ -15390,6 +15431,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID sản phẩm.
       responses:
         "200":
           description: Thành công
@@ -15452,7 +15494,7 @@ paths:
   /api/stock-alert-subscriptions:
     post:
       tags:
-        - Shared / wishlist
+        - Storefront / wishlist
       operationId: post_api_stock_alert_subscriptions
       summary: Đăng ký báo còn hàng
       description: >-
@@ -15461,7 +15503,7 @@ paths:
 
         ### Platform và SDK
 
-        Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+        Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
 
 
         | Export | Tên |
@@ -15558,7 +15600,7 @@ paths:
           $ref: "#/components/responses/Conflict"
         "429":
           $ref: "#/components/responses/RateLimited"
-      x-platform: shared
+      x-platform: storefront
       x-resource: wishlist
       x-sdk:
         helper: postStockAlertSubscriptions
@@ -15780,7 +15822,7 @@ paths:
   /api/stock-alert-subscriptions/{id}:
     delete:
       tags:
-        - Shared / wishlist
+        - Storefront / wishlist
       operationId: delete_api_stock_alert_subscriptions_id
       summary: Huỷ đăng ký báo còn hàng
       description: >-
@@ -15789,7 +15831,7 @@ paths:
 
         ### Platform và SDK
 
-        Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+        Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
 
 
         | Export | Tên |
@@ -15839,6 +15881,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `stock-alert-subscriptions`.
       responses:
         "200":
           description: Thành công
@@ -15868,7 +15911,7 @@ paths:
           $ref: "#/components/responses/Conflict"
         "429":
           $ref: "#/components/responses/RateLimited"
-      x-platform: shared
+      x-platform: storefront
       x-resource: wishlist
       x-sdk:
         helper: deleteStockAlertSubscriptionsId
@@ -15901,7 +15944,7 @@ paths:
   /api/order-items/{id}/reviews:
     post:
       tags:
-        - Shared / reviews
+        - Storefront / reviews
       operationId: post_api_order_items_id_reviews
       summary: Đánh giá sản phẩm đã mua
       description: >-
@@ -15913,7 +15956,7 @@ paths:
 
         ### Platform và SDK
 
-        Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+        Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
 
 
         | Export | Tên |
@@ -15962,6 +16005,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `order-items`.
       requestBody:
         required: true
         content:
@@ -16013,7 +16057,7 @@ paths:
           $ref: "#/components/responses/Conflict"
         "429":
           $ref: "#/components/responses/RateLimited"
-      x-platform: shared
+      x-platform: storefront
       x-resource: reviews
       x-sdk:
         helper: postOrderItemsIdReviews
@@ -16043,7 +16087,7 @@ paths:
   /api/reviews/{id}:
     patch:
       tags:
-        - Shared / reviews
+        - Storefront / reviews
       operationId: patch_api_reviews_id
       summary: Sửa đánh giá của tôi
       description: >-
@@ -16052,7 +16096,7 @@ paths:
 
         ### Platform và SDK
 
-        Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+        Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
 
 
         | Export | Tên |
@@ -16101,6 +16145,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `reviews`.
       requestBody:
         required: true
         content:
@@ -16149,7 +16194,7 @@ paths:
           $ref: "#/components/responses/Conflict"
         "429":
           $ref: "#/components/responses/RateLimited"
-      x-platform: shared
+      x-platform: storefront
       x-resource: reviews
       x-sdk:
         helper: patchReviewsId
@@ -16237,6 +16282,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `reviews`.
       requestBody:
         required: true
         content:
@@ -16374,6 +16420,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `reviews`.
       requestBody:
         required: true
         content:
@@ -16447,7 +16494,7 @@ paths:
   /api/reviews/{id}/reports:
     post:
       tags:
-        - Shared / reviews
+        - Storefront / reviews
       operationId: post_api_reviews_id_reports
       summary: Báo cáo đánh giá vi phạm
       description: >-
@@ -16456,7 +16503,7 @@ paths:
 
         ### Platform và SDK
 
-        Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+        Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
 
 
         | Export | Tên |
@@ -16505,6 +16552,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `reviews`.
       requestBody:
         required: true
         content:
@@ -16549,7 +16597,7 @@ paths:
           $ref: "#/components/responses/Conflict"
         "429":
           $ref: "#/components/responses/RateLimited"
-      x-platform: shared
+      x-platform: storefront
       x-resource: reviews
       x-sdk:
         helper: postReviewsIdReports
@@ -16691,6 +16739,7 @@ paths:
             type: integer
             minimum: 1
             maximum: 5
+          description: Lọc theo số sao (1–5).
         - name: status
           in: query
           schema:
@@ -16699,11 +16748,13 @@ paths:
               - hidden
               - pending
               - published
+          description: Lọc theo trạng thái (giá trị trong enum).
         - name: productId
           in: query
           schema:
             type: string
             maxLength: 128
+          description: ID sản phẩm.
       responses:
         "200":
           description: Thành công
@@ -16971,6 +17022,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `refunds`.
       responses:
         "200":
           description: Thành công
@@ -17089,6 +17141,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `refunds`.
       requestBody:
         required: true
         content:
@@ -17216,6 +17269,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `refunds`.
       requestBody:
         required: true
         content:
@@ -17296,7 +17350,7 @@ paths:
   /api/orders/{id}/returns:
     post:
       tags:
-        - Shared / returns
+        - Storefront / returns
       operationId: post_api_orders_id_returns
       summary: Tạo yêu cầu trả hàng
       description: >-
@@ -17305,7 +17359,7 @@ paths:
 
         ### Platform và SDK
 
-        Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+        Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
 
 
         | Export | Tên |
@@ -17354,6 +17408,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `orders`.
       requestBody:
         required: true
         content:
@@ -17408,7 +17463,7 @@ paths:
           $ref: "#/components/responses/Conflict"
         "429":
           $ref: "#/components/responses/RateLimited"
-      x-platform: shared
+      x-platform: storefront
       x-resource: returns
       x-sdk:
         helper: postOrdersIdReturns
@@ -17556,11 +17611,13 @@ paths:
               - received
               - rejected
               - requested
+          description: Lọc theo trạng thái (giá trị trong enum).
         - name: orderId
           in: query
           schema:
             type: string
             format: uuid
+          description: Lọc theo ID đơn hàng.
       responses:
         "200":
           description: Thành công
@@ -17746,11 +17803,13 @@ paths:
               - received
               - rejected
               - requested
+          description: Lọc theo trạng thái (giá trị trong enum).
         - name: orderId
           in: query
           schema:
             type: string
             format: uuid
+          description: Lọc theo ID đơn hàng.
       responses:
         "200":
           description: Thành công
@@ -17818,7 +17877,7 @@ paths:
   /api/returns/{id}:
     get:
       tags:
-        - Shared / returns
+        - Storefront / returns
       operationId: get_api_returns_id
       summary: Chi tiết yêu cầu trả hàng
       description: >-
@@ -17827,7 +17886,7 @@ paths:
 
         ### Platform và SDK
 
-        Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+        Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
 
 
         | Export | Tên |
@@ -17876,6 +17935,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `returns`.
       responses:
         "200":
           description: Thành công
@@ -17898,7 +17958,7 @@ paths:
           $ref: "#/components/responses/NotFound"
         "429":
           $ref: "#/components/responses/RateLimited"
-      x-platform: shared
+      x-platform: storefront
       x-resource: returns
       x-sdk:
         helper: getReturnsId
@@ -17986,6 +18046,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `returns`.
       requestBody:
         required: true
         content:
@@ -18116,6 +18177,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `returns`.
       requestBody:
         required: true
         content:
@@ -18246,6 +18308,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `returns`.
       requestBody:
         required: true
         content:
@@ -18376,6 +18439,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `returns`.
       requestBody:
         required: true
         content:
@@ -18509,6 +18573,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `returns`.
       requestBody:
         required: true
         content:
@@ -18645,6 +18710,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `returns`.
       requestBody:
         required: true
         content:
@@ -18778,6 +18844,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `orders`.
       requestBody:
         required: true
         content:
@@ -18854,7 +18921,8 @@ paths:
             }
     get:
       tags:
-        - Shared / fulfillment
+        - Storefront / fulfillment
+        - Admin / fulfillment
       operationId: get_api_orders_id_shipments
       summary: Danh sách kiện hàng của đơn
       description: >-
@@ -18863,7 +18931,7 @@ paths:
 
         ### Platform và SDK
 
-        Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+        Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
 
 
         | Export | Tên |
@@ -18902,6 +18970,10 @@ paths:
         }
 
         ```
+
+
+        Admin dùng chung endpoint này (không có bản `/api/admin` riêng); cũng được liệt kê trong **Admin /
+        fulfillment**.
       security:
         - sessionCookie: []
         - bearerAuth: []
@@ -18912,6 +18984,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `orders`.
       responses:
         "200":
           description: Thành công
@@ -18936,7 +19009,7 @@ paths:
           $ref: "#/components/responses/NotFound"
         "429":
           $ref: "#/components/responses/RateLimited"
-      x-platform: shared
+      x-platform: storefront
       x-resource: fulfillment
       x-sdk:
         helper: getOrdersIdShipments
@@ -19024,6 +19097,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `shipments`.
       requestBody:
         required: true
         content:
@@ -19158,6 +19232,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `shipments`.
       requestBody:
         required: true
         content:
@@ -19292,6 +19367,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `shipments`.
       requestBody:
         required: true
         content:
@@ -19427,6 +19503,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `shipments`.
       requestBody:
         required: true
         content:
@@ -19567,6 +19644,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `shipments`.
       requestBody:
         required: true
         content:
@@ -19701,6 +19779,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `shipments`.
       requestBody:
         required: true
         content:
@@ -19835,6 +19914,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `shipments`.
       requestBody:
         required: true
         content:
@@ -19969,6 +20049,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `shipments`.
       requestBody:
         required: true
         content:
@@ -20103,6 +20184,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `shipments`.
       requestBody:
         required: true
         content:
@@ -20179,7 +20261,8 @@ paths:
   /api/shipments/{id}/events:
     get:
       tags:
-        - Shared / fulfillment
+        - Storefront / fulfillment
+        - Admin / fulfillment
       operationId: get_api_shipments_id_events
       summary: Lịch sử trạng thái kiện hàng
       description: >-
@@ -20188,7 +20271,7 @@ paths:
 
         ### Platform và SDK
 
-        Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+        Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
 
 
         | Export | Tên |
@@ -20227,6 +20310,10 @@ paths:
         }
 
         ```
+
+
+        Admin dùng chung endpoint này (không có bản `/api/admin` riêng); cũng được liệt kê trong **Admin /
+        fulfillment**.
       security:
         - sessionCookie: []
         - bearerAuth: []
@@ -20237,6 +20324,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `shipments`.
       responses:
         "200":
           description: Thành công
@@ -20274,7 +20362,7 @@ paths:
           $ref: "#/components/responses/NotFound"
         "429":
           $ref: "#/components/responses/RateLimited"
-      x-platform: shared
+      x-platform: storefront
       x-resource: fulfillment
       x-sdk:
         helper: getShipmentsIdEvents
@@ -20304,7 +20392,7 @@ paths:
   /api/orders/{id}/payment-attempts:
     post:
       tags:
-        - Shared / payments
+        - Storefront / payments
       operationId: post_api_orders_id_payment_attempts
       summary: Tạo lần thanh toán
       description: >-
@@ -20313,7 +20401,7 @@ paths:
 
         ### Platform và SDK
 
-        Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+        Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
 
 
         | Export | Tên |
@@ -20362,6 +20450,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `orders`.
         - name: Idempotency-Key
           in: header
           required: true
@@ -20465,7 +20554,7 @@ paths:
           $ref: "#/components/responses/Conflict"
         "429":
           $ref: "#/components/responses/RateLimited"
-      x-platform: shared
+      x-platform: storefront
       x-resource: payments
       x-sdk:
         helper: postOrdersIdPaymentAttempts
@@ -20498,7 +20587,8 @@ paths:
   /api/orders/{id}/payments:
     get:
       tags:
-        - Shared / payments
+        - Storefront / payments
+        - Admin / payments
       operationId: get_api_orders_id_payments
       summary: Danh sách lần thanh toán của đơn
       description: >-
@@ -20507,7 +20597,7 @@ paths:
 
         ### Platform và SDK
 
-        Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+        Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
 
 
         | Export | Tên |
@@ -20546,6 +20636,9 @@ paths:
         }
 
         ```
+
+
+        Admin dùng chung endpoint này (không có bản `/api/admin` riêng); cũng được liệt kê trong **Admin / payments**.
       security:
         - sessionCookie: []
         - bearerAuth: []
@@ -20556,6 +20649,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `orders`.
       responses:
         "200":
           description: Thành công
@@ -20580,7 +20674,7 @@ paths:
           $ref: "#/components/responses/NotFound"
         "429":
           $ref: "#/components/responses/RateLimited"
-      x-platform: shared
+      x-platform: storefront
       x-resource: payments
       x-sdk:
         helper: getOrdersIdPayments
@@ -20669,6 +20763,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `payments`.
       responses:
         "200":
           description: Thành công
@@ -20831,6 +20926,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `payments`.
       requestBody:
         required: true
         content:
@@ -21011,6 +21107,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `orders`.
       requestBody:
         required: true
         content:
@@ -21148,6 +21245,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `orders`.
       requestBody:
         required: true
         content:
@@ -21230,7 +21328,7 @@ paths:
   /api/orders/{id}/events:
     get:
       tags:
-        - Shared / orders
+        - Storefront / orders
       operationId: get_api_orders_id_events
       summary: Lịch sử trạng thái đơn
       description: >-
@@ -21239,7 +21337,7 @@ paths:
 
         ### Platform và SDK
 
-        Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+        Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
 
 
         | Export | Tên |
@@ -21299,6 +21397,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `orders`.
         - name: page
           in: query
           schema:
@@ -21382,7 +21481,7 @@ paths:
           $ref: "#/components/responses/NotFound"
         "429":
           $ref: "#/components/responses/RateLimited"
-      x-platform: shared
+      x-platform: storefront
       x-resource: orders
       x-sdk:
         helper: getOrdersIdEvents
@@ -21420,7 +21519,7 @@ paths:
   /api/orders/{id}/cancellation-requests:
     post:
       tags:
-        - Shared / orders
+        - Storefront / orders
       operationId: post_api_orders_id_cancellation_requests
       summary: Yêu cầu huỷ một phần hoặc toàn bộ đơn
       description: >-
@@ -21429,7 +21528,7 @@ paths:
 
         ### Platform và SDK
 
-        Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+        Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
 
 
         | Export | Tên |
@@ -21479,6 +21578,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `orders`.
       requestBody:
         required: true
         content:
@@ -21526,7 +21626,7 @@ paths:
           $ref: "#/components/responses/Conflict"
         "429":
           $ref: "#/components/responses/RateLimited"
-      x-platform: shared
+      x-platform: storefront
       x-resource: orders
       x-sdk:
         helper: postOrdersIdCancellationRequests
@@ -21559,7 +21659,7 @@ paths:
   /api/cancellation-requests/{id}:
     get:
       tags:
-        - Shared / orders
+        - Storefront / orders
       operationId: get_api_cancellation_requests_id
       summary: Xem yêu cầu huỷ
       description: >-
@@ -21568,7 +21668,7 @@ paths:
 
         ### Platform và SDK
 
-        Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+        Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
 
 
         | Export | Tên |
@@ -21617,6 +21717,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `cancellation-requests`.
       responses:
         "200":
           description: Thành công
@@ -21639,7 +21740,7 @@ paths:
           $ref: "#/components/responses/NotFound"
         "429":
           $ref: "#/components/responses/RateLimited"
-      x-platform: shared
+      x-platform: storefront
       x-resource: orders
       x-sdk:
         helper: getCancellationRequestsId
@@ -21728,6 +21829,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `cancellation-requests`.
       requestBody:
         required: true
         content:
@@ -21862,6 +21964,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `cancellation-requests`.
       requestBody:
         required: true
         content:
@@ -22049,6 +22152,7 @@ paths:
             enum:
               - "false"
               - "true"
+          description: Lọc theo trạng thái bật/tắt (true/false).
       responses:
         "200":
           description: Thành công
@@ -22313,6 +22417,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `promotions`.
       responses:
         "200":
           description: Thành công
@@ -22422,6 +22527,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `promotions`.
       requestBody:
         required: true
         content:
@@ -22575,6 +22681,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `coupons`.
       responses:
         "200":
           description: Thành công
@@ -22697,6 +22804,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `coupons`.
         - name: page
           in: query
           schema:
@@ -23032,6 +23140,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `quotes`.
       responses:
         "200":
           description: Thành công
@@ -23488,6 +23597,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `items`.
       requestBody:
         required: true
         content:
@@ -23618,6 +23728,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `items`.
       requestBody:
         required: true
         content:
@@ -24772,6 +24883,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `shipping-methods`.
       responses:
         "200":
           description: Thành công
@@ -24881,6 +24993,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `shipping-methods`.
       requestBody:
         required: true
         content:
@@ -25224,7 +25337,7 @@ paths:
           schema:
             type: string
             maxLength: 255
-          description: Chuỗi tìm kiếm; phạm vi tìm theo từng resource.
+          description: Tìm chuỗi con literal, không phân biệt hoa thường, trong tên hoặc mô tả; %, _ không phải wildcard.
         - name: categoryId
           in: query
           style: form
@@ -25235,6 +25348,8 @@ paths:
               type: string
               format: uuid
             maxItems: 20
+          description: UUID danh mục, lặp tham số để chọn nhiều (`?categoryId=a&categoryId=b`, tối đa 20); sản phẩm thuộc một
+            trong các danh mục.
         - name: size
           in: query
           style: form
@@ -25245,6 +25360,8 @@ paths:
               type: string
               maxLength: 80
             maxItems: 20
+          description: Lặp tham số để chọn nhiều size (`?size=M&size=L`, OR trong nhóm, tối đa 20); API chuyển thành chữ HOA.
+            Size, màu, giá và availability phải khớp trên cùng một SKU active.
         - name: color
           in: query
           style: form
@@ -25255,6 +25372,8 @@ paths:
               type: string
               maxLength: 80
             maxItems: 20
+          description: Lặp tham số để chọn nhiều màu (`?color=black&color=white`, OR trong nhóm, tối đa 20); API chuyển thành chữ
+            thường. Size, màu, giá và availability phải khớp trên cùng một SKU active.
         - name: availability
           in: query
           schema:
@@ -25262,36 +25381,43 @@ paths:
             enum:
               - in_stock
               - out_of_stock
+          description: "Tồn khả dụng của cùng SKU active: in_stock khi on_hand - reserved > 0; out_of_stock khi <= 0."
         - name: minRating
           in: query
           schema:
             type: number
             minimum: 1
             maximum: 5
+          description: Điểm trung bình tối thiểu (1–5) của các đánh giá published; sản phẩm chưa có đánh giá không khớp.
         - name: minPrice
           in: query
           schema:
             type: number
             minimum: 0
             maximum: 2147483647
+          description: Giá SKU active tối thiểu (VND), bao gồm biên; cùng SKU phải khớp mọi filter variant. Validator numeric cho
+            phép số thập phân.
         - name: maxPrice
           in: query
           schema:
             type: number
             minimum: 0
             maximum: 2147483647
+          description: Giá SKU active tối đa (VND), bao gồm biên; phải >= minPrice. Validator numeric cho phép số thập phân.
         - name: minStock
           in: query
           schema:
             type: integer
             minimum: 0
             maximum: 2147483647
+          description: Tồn khả dụng tổng hợp Product.stock tối thiểu, bao gồm biên; khác tồn của SKU dùng cho availability.
         - name: maxStock
           in: query
           schema:
             type: integer
             minimum: 0
             maximum: 2147483647
+          description: Tồn khả dụng tổng hợp Product.stock tối đa, bao gồm biên; phải >= minStock.
         - name: status
           in: query
           schema:
@@ -25301,6 +25427,7 @@ paths:
               - archived
               - draft
               - inactive
+          description: Lọc theo trạng thái (giá trị trong enum).
       responses:
         "200":
           description: Thành công
@@ -25440,6 +25567,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `products`.
       responses:
         "200":
           description: Thành công
@@ -25727,6 +25855,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `products`.
       requestBody:
         required: true
         content:
@@ -25991,6 +26120,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `products`.
       requestBody:
         required: true
         content:
@@ -26148,6 +26278,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `products`.
       responses:
         "200":
           description: Thành công
@@ -26316,6 +26447,7 @@ paths:
           schema:
             type: string
             maxLength: 128
+          description: ID sản phẩm.
         - name: status
           in: query
           schema:
@@ -26323,6 +26455,7 @@ paths:
             enum:
               - active
               - inactive
+          description: Lọc theo trạng thái (giá trị trong enum).
       responses:
         "200":
           description: Thành công
@@ -26457,11 +26590,14 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `products`.
         - name: variantId
           in: path
           required: true
           schema:
             type: string
+            format: uuid
+          description: ID biến thể (SKU).
       requestBody:
         required: true
         content:
@@ -26620,11 +26756,14 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `products`.
         - name: variantId
           in: path
           required: true
           schema:
             type: string
+            format: uuid
+          description: ID biến thể (SKU).
       requestBody:
         required: true
         content:
@@ -27066,6 +27205,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `size-guides`.
       responses:
         "200":
           description: Thành công
@@ -27175,6 +27315,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `size-guides`.
       requestBody:
         required: true
         content:
@@ -27378,6 +27519,7 @@ paths:
           schema:
             type: string
             maxLength: 128
+          description: ID sản phẩm.
         - name: status
           in: query
           schema:
@@ -27385,6 +27527,7 @@ paths:
             enum:
               - active
               - inactive
+          description: Lọc theo trạng thái (giá trị trong enum).
       responses:
         "200":
           description: Thành công
@@ -27564,6 +27707,7 @@ paths:
           schema:
             type: string
             format: uuid
+          description: ID biến thể (SKU).
         - name: kind
           in: query
           schema:
@@ -27576,18 +27720,21 @@ paths:
               - release
               - reserve
               - return
+          description: Loại biến động tồn kho.
         - name: createdFrom
           in: query
           schema:
             type: string
             format: date
             example: 2026-01-31
+          description: Tạo từ ngày (YYYY-MM-DD hoặc ISO UTC), tính cả ngày này.
         - name: createdTo
           in: query
           schema:
             type: string
             format: date
             example: 2026-01-31
+          description: Tạo đến ngày (YYYY-MM-DD hoặc ISO UTC), tính cả ngày này.
       responses:
         "200":
           description: Thành công
@@ -29646,6 +29793,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `sessions`.
       responses:
         "200":
           description: Thành công
@@ -29864,8 +30012,8 @@ paths:
           sortOrder: 'asc',
           q: 'áo',
           actorId: '11111111-1111-4111-8111-111111111111',
-          action: 'string',
-          resourceType: 'string',
+          action: 'update',
+          resourceType: 'product',
           resourceId: '11111111-1111-4111-8111-111111111111',
           outcome: 'failure',
           requestId: '11111111-1111-4111-8111-111111111111',
@@ -29934,21 +30082,25 @@ paths:
           schema:
             type: string
             format: uuid
+          description: Lọc theo ID người thực hiện.
         - name: action
           in: query
           schema:
             type: string
             maxLength: 128
+          description: Lọc theo hành động audit (create, update, delete, login…).
         - name: resourceType
           in: query
           schema:
             type: string
             maxLength: 80
+          description: Lọc theo loại tài nguyên (product, order, user…).
         - name: resourceId
           in: query
           schema:
             type: string
             maxLength: 128
+          description: Lọc theo ID tài nguyên.
         - name: outcome
           in: query
           schema:
@@ -29956,23 +30108,27 @@ paths:
             enum:
               - failure
               - success
+          description: success hoặc failure.
         - name: requestId
           in: query
           schema:
             type: string
             maxLength: 80
+          description: ID request (header x-request-id) để truy vết.
         - name: createdFrom
           in: query
           schema:
             type: string
             format: date
             example: 2026-01-31
+          description: Tạo từ ngày (YYYY-MM-DD hoặc ISO UTC), tính cả ngày này.
         - name: createdTo
           in: query
           schema:
             type: string
             format: date
             example: 2026-01-31
+          description: Tạo đến ngày (YYYY-MM-DD hoặc ISO UTC), tính cả ngày này.
       responses:
         "200":
           description: Thành công
@@ -30071,8 +30227,8 @@ paths:
               sortOrder: 'asc',
               q: 'áo',
               actorId: '11111111-1111-4111-8111-111111111111',
-              action: 'string',
-              resourceType: 'string',
+              action: 'update',
+              resourceType: 'product',
               resourceId: '11111111-1111-4111-8111-111111111111',
               outcome: 'failure',
               requestId: '11111111-1111-4111-8111-111111111111',
@@ -30149,6 +30305,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `audit-logs`.
       responses:
         "200":
           description: Thành công
@@ -31082,6 +31239,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `staff`.
       requestBody:
         required: true
         content:
@@ -31247,6 +31405,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `staff`.
       requestBody:
         required: true
         content:
@@ -31408,6 +31567,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `customers`.
       requestBody:
         required: true
         content:
@@ -31518,6 +31678,10 @@ paths:
       operationId: post_api_auth_login
       summary: Đăng nhập bằng email và mật khẩu
       description: >-
+        **Không dùng cho client mới.** Session do Better Auth quản lý: dùng `createP4AuthClient` từ `@p4/api-sdk/auth`
+        (các route trong **Shared / auth-native**).
+
+
         **Công khai.**
 
 
@@ -31625,6 +31789,7 @@ paths:
 
               return { ...mutation, submit };
             }
+      deprecated: true
   /api/auth/google:
     post:
       tags:
@@ -31632,6 +31797,10 @@ paths:
       operationId: post_api_auth_google
       summary: Đăng nhập bằng Google ID token
       description: >-
+        **Không dùng cho client mới.** Session do Better Auth quản lý: dùng `createP4AuthClient` từ `@p4/api-sdk/auth`
+        (các route trong **Shared / auth-native**).
+
+
         **Công khai.**
 
 
@@ -31736,6 +31905,7 @@ paths:
 
               return { ...mutation, submit };
             }
+      deprecated: true
   /api/auth/refresh:
     post:
       tags:
@@ -31743,6 +31913,10 @@ paths:
       operationId: post_api_auth_refresh
       summary: Lấy access token mới từ refresh token
       description: >-
+        **Không dùng cho client mới.** Session do Better Auth quản lý: dùng `createP4AuthClient` từ `@p4/api-sdk/auth`
+        (các route trong **Shared / auth-native**).
+
+
         **Công khai.**
 
 
@@ -31847,6 +32021,7 @@ paths:
 
               return { ...mutation, submit };
             }
+      deprecated: true
   /api/auth/me:
     get:
       tags:
@@ -31854,6 +32029,10 @@ paths:
       operationId: get_api_auth_me
       summary: Thông tin người dùng hiện tại
       description: >-
+        **Không dùng cho client mới.** Session do Better Auth quản lý: dùng `createP4AuthClient` từ `@p4/api-sdk/auth`
+        (các route trong **Shared / auth-native**).
+
+
         **Yêu cầu đăng nhập.**
 
 
@@ -31954,12 +32133,17 @@ paths:
 
               return { ...result, response };
             }
+      deprecated: true
     patch:
       tags:
         - Shared / auth
       operationId: patch_api_auth_me
       summary: Cập nhật thông tin người dùng hiện tại
       description: >-
+        **Không dùng cho client mới.** Session do Better Auth quản lý: dùng `createP4AuthClient` từ `@p4/api-sdk/auth`
+        (các route trong **Shared / auth-native**).
+
+
         **Yêu cầu đăng nhập.**
 
 
@@ -32070,6 +32254,7 @@ paths:
 
               return { ...mutation, submit };
             }
+      deprecated: true
   /api/auth/password:
     patch:
       tags:
@@ -32077,6 +32262,10 @@ paths:
       operationId: patch_api_auth_password
       summary: Đặt hoặc đổi mật khẩu
       description: >-
+        **Không dùng cho client mới.** Session do Better Auth quản lý: dùng `createP4AuthClient` từ `@p4/api-sdk/auth`
+        (các route trong **Shared / auth-native**).
+
+
         **Yêu cầu đăng nhập.**
 
 
@@ -32187,6 +32376,7 @@ paths:
 
               return { ...mutation, submit };
             }
+      deprecated: true
   /api/auth/logout:
     post:
       tags:
@@ -32194,6 +32384,10 @@ paths:
       operationId: post_api_auth_logout
       summary: Đăng xuất và thu hồi refresh token
       description: >-
+        **Không dùng cho client mới.** Session do Better Auth quản lý: dùng `createP4AuthClient` từ `@p4/api-sdk/auth`
+        (các route trong **Shared / auth-native**).
+
+
         **Công khai.**
 
 
@@ -32301,6 +32495,7 @@ paths:
 
               return { ...mutation, submit };
             }
+      deprecated: true
   /api/products:
     get:
       tags:
@@ -33127,6 +33322,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `products`.
       requestBody:
         required: false
         content:
@@ -33438,6 +33634,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `products`.
       requestBody:
         required: false
         content:
@@ -33750,6 +33947,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `products`.
       responses:
         "200":
           description: Thành công
@@ -34000,7 +34198,8 @@ paths:
             }
     post:
       tags:
-        - Shared / products
+        - Storefront / products
+        - Admin / products
       operationId: post_api_products_id_reviews
       summary: Đánh giá sản phẩm (luồng cũ)
       description: >-
@@ -34009,7 +34208,7 @@ paths:
 
         ### Platform và SDK
 
-        Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+        Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
 
 
         | Export | Tên |
@@ -34048,6 +34247,9 @@ paths:
         }
 
         ```
+
+
+        Admin dùng chung endpoint này (không có bản `/api/admin` riêng); cũng được liệt kê trong **Admin / products**.
       security:
         - sessionCookie: []
         - bearerAuth: []
@@ -34058,6 +34260,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `products`.
       requestBody:
         required: true
         content:
@@ -34110,7 +34313,7 @@ paths:
           $ref: "#/components/responses/Conflict"
         "429":
           $ref: "#/components/responses/RateLimited"
-      x-platform: shared
+      x-platform: storefront
       x-resource: products
       x-sdk:
         helper: postProductsIdReviews
@@ -34140,7 +34343,8 @@ paths:
   /api/products/{id}/reviews/{reviewId}:
     delete:
       tags:
-        - Shared / products
+        - Storefront / products
+        - Admin / products
       operationId: delete_api_products_id_reviews_reviewId
       summary: Xoá đánh giá
       description: >-
@@ -34149,7 +34353,7 @@ paths:
 
         ### Platform và SDK
 
-        Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+        Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
 
 
         | Export | Tên |
@@ -34189,6 +34393,9 @@ paths:
         }
 
         ```
+
+
+        Admin dùng chung endpoint này (không có bản `/api/admin` riêng); cũng được liệt kê trong **Admin / products**.
       security:
         - sessionCookie: []
         - bearerAuth: []
@@ -34199,11 +34406,14 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `products`.
         - name: reviewId
           in: path
           required: true
           schema:
             type: string
+            format: uuid
+          description: ID đánh giá.
       responses:
         "200":
           description: Thành công
@@ -34233,7 +34443,7 @@ paths:
           $ref: "#/components/responses/Conflict"
         "429":
           $ref: "#/components/responses/RateLimited"
-      x-platform: shared
+      x-platform: storefront
       x-resource: products
       x-sdk:
         helper: deleteProductsIdReviewsReviewId
@@ -34329,6 +34539,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `products`.
       requestBody:
         required: true
         content:
@@ -34472,11 +34683,14 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `products`.
         - name: imageId
           in: path
           required: true
           schema:
             type: string
+            format: uuid
+          description: ID ảnh sản phẩm.
       responses:
         "200":
           description: Thành công
@@ -34925,6 +35139,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `categories`.
       responses:
         "200":
           description: Thành công
@@ -35036,6 +35251,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `categories`.
       requestBody:
         required: false
         content:
@@ -35168,6 +35384,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `categories`.
       responses:
         "200":
           description: Thành công
@@ -35223,7 +35440,7 @@ paths:
   /api/coupons/preview:
     post:
       tags:
-        - Shared / coupons
+        - Storefront / coupons
       operationId: post_api_coupons_preview
       summary: Xem trước số tiền giảm của coupon
       description: >-
@@ -35232,7 +35449,7 @@ paths:
 
         ### Platform và SDK
 
-        Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+        Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
 
 
         | Export | Tên |
@@ -35337,7 +35554,7 @@ paths:
           $ref: "#/components/responses/Conflict"
         "429":
           $ref: "#/components/responses/RateLimited"
-      x-platform: shared
+      x-platform: storefront
       x-resource: coupons
       x-sdk:
         helper: postCouponsPreview
@@ -35484,6 +35701,7 @@ paths:
             enum:
               - fixed
               - percent
+          description: Lọc theo loại (mã sự kiện như order.placed, hoặc giá trị trong enum).
         - name: isActive
           in: query
           schema:
@@ -35491,6 +35709,7 @@ paths:
             enum:
               - "false"
               - "true"
+          description: Lọc theo trạng thái bật/tắt (true/false).
       responses:
         "200":
           description: Thành công
@@ -35755,6 +35974,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `coupons`.
       requestBody:
         required: true
         content:
@@ -35908,6 +36128,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `coupons`.
       responses:
         "200":
           description: Thành công
@@ -36085,6 +36306,7 @@ paths:
               - paid
               - pending
               - shipping
+          description: Lọc theo trạng thái (giá trị trong enum).
         - name: paymentStatus
           in: query
           schema:
@@ -36093,6 +36315,7 @@ paths:
               - failed
               - paid
               - pending
+          description: Lọc theo trạng thái thanh toán.
         - name: shipmentStatus
           in: query
           schema:
@@ -36102,30 +36325,35 @@ paths:
               - delivered
               - pending
               - shipped
+          description: Lọc theo trạng thái giao hàng.
         - name: createdFrom
           in: query
           schema:
             type: string
             format: date
             example: 2026-01-31
+          description: Tạo từ ngày (YYYY-MM-DD hoặc ISO UTC), tính cả ngày này.
         - name: createdTo
           in: query
           schema:
             type: string
             format: date
             example: 2026-01-31
+          description: Tạo đến ngày (YYYY-MM-DD hoặc ISO UTC), tính cả ngày này.
         - name: minTotal
           in: query
           schema:
             type: number
             minimum: 0
             maximum: 2147483647
+          description: Tổng tiền tối thiểu (VND).
         - name: maxTotal
           in: query
           schema:
             type: number
             minimum: 0
             maximum: 2147483647
+          description: Tổng tiền tối đa (VND).
       responses:
         "200":
           description: Thành công
@@ -36350,6 +36578,7 @@ paths:
     get:
       tags:
         - Storefront / orders
+        - Admin / orders
       operationId: get_api_orders_mine
       summary: Đơn hàng của tôi
       description: >-
@@ -36415,6 +36644,9 @@ paths:
         }
 
         ```
+
+
+        Admin dùng chung endpoint này (không có bản `/api/admin` riêng); cũng được liệt kê trong **Admin / orders**.
       security:
         - sessionCookie: []
         - bearerAuth: []
@@ -36472,6 +36704,7 @@ paths:
               - paid
               - pending
               - shipping
+          description: Lọc theo trạng thái (giá trị trong enum).
         - name: paymentStatus
           in: query
           schema:
@@ -36480,6 +36713,7 @@ paths:
               - failed
               - paid
               - pending
+          description: Lọc theo trạng thái thanh toán.
         - name: shipmentStatus
           in: query
           schema:
@@ -36489,30 +36723,35 @@ paths:
               - delivered
               - pending
               - shipped
+          description: Lọc theo trạng thái giao hàng.
         - name: createdFrom
           in: query
           schema:
             type: string
             format: date
             example: 2026-01-31
+          description: Tạo từ ngày (YYYY-MM-DD hoặc ISO UTC), tính cả ngày này.
         - name: createdTo
           in: query
           schema:
             type: string
             format: date
             example: 2026-01-31
+          description: Tạo đến ngày (YYYY-MM-DD hoặc ISO UTC), tính cả ngày này.
         - name: minTotal
           in: query
           schema:
             type: number
             minimum: 0
             maximum: 2147483647
+          description: Tổng tiền tối thiểu (VND).
         - name: maxTotal
           in: query
           schema:
             type: number
             minimum: 0
             maximum: 2147483647
+          description: Tổng tiền tối đa (VND).
       responses:
         "200":
           description: Thành công
@@ -36585,7 +36824,8 @@ paths:
   /api/orders/{id}:
     get:
       tags:
-        - Shared / orders
+        - Storefront / orders
+        - Admin / orders
       operationId: get_api_orders_id
       summary: Chi tiết đơn hàng
       description: >-
@@ -36594,7 +36834,7 @@ paths:
 
         ### Platform và SDK
 
-        Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+        Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
 
 
         | Export | Tên |
@@ -36633,6 +36873,9 @@ paths:
         }
 
         ```
+
+
+        Admin dùng chung endpoint này (không có bản `/api/admin` riêng); cũng được liệt kê trong **Admin / orders**.
       security:
         - sessionCookie: []
         - bearerAuth: []
@@ -36643,6 +36886,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `orders`.
       responses:
         "200":
           description: Thành công
@@ -36665,7 +36909,7 @@ paths:
           $ref: "#/components/responses/NotFound"
         "429":
           $ref: "#/components/responses/RateLimited"
-      x-platform: shared
+      x-platform: storefront
       x-resource: orders
       x-sdk:
         helper: getOrdersId
@@ -36695,7 +36939,8 @@ paths:
   /api/orders/{id}/cancel:
     post:
       tags:
-        - Shared / orders
+        - Storefront / orders
+        - Admin / orders
       operationId: post_api_orders_id_cancel
       summary: Huỷ đơn
       description: >-
@@ -36704,7 +36949,7 @@ paths:
 
         ### Platform và SDK
 
-        Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+        Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
 
 
         | Export | Tên |
@@ -36743,6 +36988,9 @@ paths:
         }
 
         ```
+
+
+        Admin dùng chung endpoint này (không có bản `/api/admin` riêng); cũng được liệt kê trong **Admin / orders**.
       security:
         - sessionCookie: []
         - bearerAuth: []
@@ -36753,6 +37001,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `orders`.
       responses:
         "200":
           description: Thành công
@@ -36777,7 +37026,7 @@ paths:
           $ref: "#/components/responses/Conflict"
         "429":
           $ref: "#/components/responses/RateLimited"
-      x-platform: shared
+      x-platform: storefront
       x-resource: orders
       x-sdk:
         helper: postOrdersIdCancel
@@ -36868,6 +37117,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `orders`.
         - name: Idempotency-Key
           in: header
           required: true
@@ -37017,7 +37267,7 @@ paths:
   /api/payments/{id}/mock-pay:
     post:
       tags:
-        - Shared / payments
+        - Storefront / payments
       operationId: post_api_payments_id_mock_pay
       summary: Giả lập thanh toán (mock)
       description: >-
@@ -37029,7 +37279,7 @@ paths:
 
         ### Platform và SDK
 
-        Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+        Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
 
 
         | Export | Tên |
@@ -37078,6 +37328,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `payments`.
       responses:
         "200":
           description: Thành công
@@ -37148,7 +37399,7 @@ paths:
           $ref: "#/components/responses/Conflict"
         "429":
           $ref: "#/components/responses/RateLimited"
-      x-platform: shared
+      x-platform: storefront
       x-resource: payments
       x-sdk:
         helper: postPaymentsIdMockPay
@@ -37293,6 +37544,7 @@ paths:
           schema:
             type: string
             format: uuid
+          description: Lọc theo ID đơn hàng.
         - name: status
           in: query
           schema:
@@ -37301,30 +37553,35 @@ paths:
               - completed
               - failed
               - pending
+          description: Lọc theo trạng thái (giá trị trong enum).
         - name: minAmount
           in: query
           schema:
             type: number
             minimum: 0
             maximum: 2147483647
+          description: Số tiền tối thiểu (VND).
         - name: maxAmount
           in: query
           schema:
             type: number
             minimum: 0
             maximum: 2147483647
+          description: Số tiền tối đa (VND).
         - name: createdFrom
           in: query
           schema:
             type: string
             format: date
             example: 2026-01-31
+          description: Tạo từ ngày (YYYY-MM-DD hoặc ISO UTC), tính cả ngày này.
         - name: createdTo
           in: query
           schema:
             type: string
             format: date
             example: 2026-01-31
+          description: Tạo đến ngày (YYYY-MM-DD hoặc ISO UTC), tính cả ngày này.
       responses:
         "200":
           description: Thành công
@@ -37395,7 +37652,7 @@ paths:
   /api/refunds/{id}:
     get:
       tags:
-        - Shared / refunds
+        - Storefront / refunds
       operationId: get_api_refunds_id
       summary: Chi tiết hoàn tiền
       description: >-
@@ -37404,7 +37661,7 @@ paths:
 
         ### Platform và SDK
 
-        Nhóm sử dụng: **Shared**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
+        Nhóm sử dụng: **Storefront**. Đây là nhãn tài liệu; quyền và owner vẫn do API kiểm tra.
 
 
         | Export | Tên |
@@ -37453,6 +37710,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `refunds`.
       responses:
         "200":
           description: Thành công
@@ -37475,7 +37733,7 @@ paths:
           $ref: "#/components/responses/NotFound"
         "429":
           $ref: "#/components/responses/RateLimited"
-      x-platform: shared
+      x-platform: storefront
       x-resource: refunds
       x-sdk:
         helper: getRefundsId
@@ -37563,6 +37821,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `addresses`.
       responses:
         "200":
           description: Thành công
@@ -37663,7 +37922,7 @@ paths:
           sortBy: 'fullName',
           sortOrder: 'asc',
           q: 'áo',
-          city: 'string',
+          city: 'Hà Nội',
           isDefault: 'false',
         };
 
@@ -37729,6 +37988,7 @@ paths:
           schema:
             type: string
             maxLength: 255
+          description: Lọc theo tỉnh/thành phố.
         - name: isDefault
           in: query
           schema:
@@ -37736,6 +37996,7 @@ paths:
             enum:
               - "false"
               - "true"
+          description: Chỉ lấy địa chỉ mặc định (true) hoặc không mặc định (false).
       responses:
         "200":
           description: Thành công
@@ -37787,7 +38048,7 @@ paths:
               sortBy: 'fullName',
               sortOrder: 'asc',
               q: 'áo',
-              city: 'string',
+              city: 'Hà Nội',
               isDefault: 'false',
             };
 
@@ -37987,6 +38248,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `addresses`.
       requestBody:
         required: false
         content:
@@ -38117,6 +38379,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `addresses`.
       responses:
         "200":
           description: Thành công
@@ -38314,7 +38577,7 @@ paths:
 
 
         const query: GetFilesSignUploadUrlQuery = {
-          name: 'string',
+          name: 'ao-thun.jpg',
         };
 
 
@@ -38337,6 +38600,7 @@ paths:
           in: query
           schema:
             type: string
+          description: Tên file sẽ upload.
       responses:
         "200":
           description: Thành công
@@ -38435,7 +38699,7 @@ paths:
             import type { GetFilesSignUploadUrlQuery, GetFilesSignUploadUrlResponse } from '@p4/api-sdk/shared';
 
             const query: GetFilesSignUploadUrlQuery = {
-              name: 'string',
+              name: 'ao-thun.jpg',
             };
 
             export function useExample() {
@@ -38490,7 +38754,7 @@ paths:
 
 
         const query: GetFilesSignUploadUrlsQuery = {
-          names: 'string',
+          names: 'ao-thun-1.jpg,ao-thun-2.jpg',
         };
 
 
@@ -38513,6 +38777,7 @@ paths:
           in: query
           schema:
             type: string
+          description: Danh sách tên file, phân tách bằng dấu phẩy.
       responses:
         "200":
           description: Thành công
@@ -38613,7 +38878,7 @@ paths:
             import type { GetFilesSignUploadUrlsQuery, GetFilesSignUploadUrlsResponse } from '@p4/api-sdk/shared';
 
             const query: GetFilesSignUploadUrlsQuery = {
-              names: 'string',
+              names: 'ao-thun-1.jpg,ao-thun-2.jpg',
             };
 
             export function useExample() {
@@ -38871,6 +39136,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `uploads`.
       responses:
         "200":
           description: Thành công
@@ -38986,6 +39252,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `uploads`.
       responses:
         "200":
           description: Thành công
@@ -39096,6 +39363,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `files`.
       responses:
         "200":
           description: Thành công
@@ -39214,6 +39482,7 @@ paths:
           required: true
           schema:
             type: string
+          description: ID của bản ghi `files`.
       responses:
         "200":
           description: Thành công
@@ -39334,6 +39603,7 @@ paths:
           required: true
           schema:
             type: string
+          description: Chữ ký webhook do Stripe gửi; API dùng để xác thực payload.
       requestBody:
         required: true
         content:
@@ -39978,6 +40248,7 @@ paths:
           required: true
           schema:
             type: string
+          description: Tên provider OAuth, ví dụ google.
       responses:
         "400":
           content:
@@ -40120,6 +40391,7 @@ paths:
           required: true
           schema:
             type: string
+          description: Tên provider OAuth, ví dụ google.
       requestBody:
         required: false
         content:
@@ -41505,8 +41777,8 @@ paths:
 
 
         const query: AuthGetVerifyEmailQuery = {
-          token: 'string',
-          callbackURL: 'string',
+          token: 'token-trong-email',
+          callbackURL: '/',
         };
 
 
@@ -41633,8 +41905,8 @@ paths:
             import type { AuthGetVerifyEmailQuery, AuthGetVerifyEmailResponse } from '@p4/api-sdk/shared';
 
             const query: AuthGetVerifyEmailQuery = {
-              token: 'string',
-              callbackURL: 'string',
+              token: 'token-trong-email',
+              callbackURL: '/',
             };
 
             export function useExample() {
@@ -42918,7 +43190,7 @@ paths:
 
 
         const query: AuthGetResetPasswordTokenQuery = {
-          callbackURL: 'string',
+          callbackURL: '/',
         };
 
 
@@ -43038,7 +43310,7 @@ paths:
             import type { AuthGetResetPasswordTokenQuery, AuthGetResetPasswordTokenResponse } from '@p4/api-sdk/shared';
 
             const query: AuthGetResetPasswordTokenQuery = {
-              callbackURL: 'string',
+              callbackURL: '/',
             };
 
             export function useExample(token: string) {
@@ -44158,8 +44430,8 @@ paths:
 
 
         const query: AuthGetDeleteUserCallbackQuery = {
-          token: 'string',
-          callbackURL: 'string',
+          token: 'token-trong-email',
+          callbackURL: '/',
         };
 
 
@@ -44286,8 +44558,8 @@ paths:
             import type { AuthGetDeleteUserCallbackQuery, AuthGetDeleteUserCallbackResponse } from '@p4/api-sdk/shared';
 
             const query: AuthGetDeleteUserCallbackQuery = {
-              token: 'string',
-              callbackURL: 'string',
+              token: 'token-trong-email',
+              callbackURL: '/',
             };
 
             export function useExample() {
@@ -48093,12 +48365,17 @@ x-tagGroups:
       - Storefront / categories
       - Storefront / checkout
       - Storefront / content
+      - Storefront / coupons
       - Storefront / discovery
       - Storefront / exchanges
+      - Storefront / fulfillment
       - Storefront / merchandising
       - Storefront / orders
+      - Storefront / payments
       - Storefront / products
+      - Storefront / refunds
       - Storefront / returns
+      - Storefront / reviews
       - Storefront / settings
       - Storefront / support
       - Storefront / wishlist
@@ -48135,22 +48412,11 @@ x-tagGroups:
       - Shared / accounts
       - Shared / auth
       - Shared / auth-native
-      - Shared / coupons
-      - Shared / exchanges
       - Shared / files
-      - Shared / fulfillment
       - Shared / notifications
-      - Shared / orders
-      - Shared / payments
       - Shared / processes
-      - Shared / products
-      - Shared / refunds
-      - Shared / returns
-      - Shared / reviews
       - Shared / staff
-      - Shared / support
       - Shared / system
-      - Shared / wishlist
   - name: Integration
     tags:
       - Integration / auth-native
