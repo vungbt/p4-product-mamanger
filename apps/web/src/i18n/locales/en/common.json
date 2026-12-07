@@ -466,22 +466,7 @@
       "barcodeHint": "Optional: 8–14 digits (EAN-8, UPC-A, EAN-13 or GTIN-14).",
       "barcodeInvalid": "Enter 8–14 digits or leave empty.",
       "existingColor": "Existing colour",
-      "otherColor": "Other colour",
-      "colors": {
-        "black": "Black",
-        "white": "White",
-        "gray": "Gray",
-        "beige": "Beige",
-        "brown": "Brown",
-        "red": "Red",
-        "pink": "Pink",
-        "orange": "Orange",
-        "yellow": "Yellow",
-        "green": "Green",
-        "blue": "Blue",
-        "navy": "Navy",
-        "purple": "Purple"
-      }
+      "otherColor": "Other colour"
     },
     "priceVnd": "Price (VND)",
     "intro": "Manage the catalog: search, filter, publish and archive products.",
@@ -577,5 +562,20 @@
     "rowNew": "New",
     "rowEdited": "Edited",
     "rowDeleted": "Deleted"
+  },
+  "colors": {
+    "black": "Black",
+    "white": "White",
+    "gray": "Gray",
+    "beige": "Beige",
+    "brown": "Brown",
+    "red": "Red",
+    "pink": "Pink",
+    "orange": "Orange",
+    "yellow": "Yellow",
+    "green": "Green",
+    "blue": "Blue",
+    "navy": "Navy",
+    "purple": "Purple"
   }
 }

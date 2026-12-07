@@ -45681,6 +45681,7 @@ components:
                   - read
                   - reply
                   - write
+          description: Hành động.
         subject:
           anyOf:
             - type: string
@@ -45763,12 +45764,15 @@ components:
                   - Support
                   - System
                   - all
+          description: Tiêu đề.
         conditions:
           type: object
           additionalProperties:
             $ref: "#/components/schemas/JsonValue"
+          description: Điều kiện CASL giới hạn bản ghi được áp dụng.
         inverted:
           type: boolean
+          description: true là luật cấm (cannot).
       required:
         - action
         - subject
@@ -45791,14 +45795,19 @@ components:
           description: Định danh UUID.
         isDefault:
           type: boolean
+          description: Bản ghi mặc định.
         fullName:
           type: string
+          description: Họ tên người nhận.
         phone:
           type: string
+          description: Số điện thoại.
         line1:
           type: string
+          description: Địa chỉ (số nhà, đường).
         city:
           type: string
+          description: Tỉnh/thành phố.
       required:
         - id
         - userId
@@ -45845,18 +45854,23 @@ components:
             - approved
             - rejected
             - requested
+          description: Trạng thái (giá trị trong enum).
         reason:
           type: string
+          description: Lý do do người dùng nhập.
         resolution:
           type:
             - string
             - "null"
+          description: Ghi chú xử lý của nhân viên; null khi chưa xử lý.
         items:
           type: array
           items:
             $ref: "#/components/schemas/OrderQuantityInput"
+          description: Các dòng chi tiết.
         version:
           type: number
+          description: Số phiên bản bản ghi, tăng mỗi lần ghi; gửi lại qua expectedVersion để tránh ghi đè.
         createdAt:
           type: string
           format: date-time
@@ -45880,14 +45894,18 @@ components:
           description: Định danh UUID.
         version:
           type: number
+          description: Số phiên bản bản ghi, tăng mỗi lần ghi; gửi lại qua expectedVersion để tránh ghi đè.
         items:
           type: array
           items:
             $ref: "#/components/schemas/CartItem"
+          description: Các dòng chi tiết.
         subtotal:
           type: number
+          description: Tổng tiền hàng trước phí vận chuyển và giảm giá, số nguyên VND.
         currency:
           type: string
+          description: Mã tiền tệ ISO 4217; hiện luôn là VND.
       required:
         - id
         - version
@@ -45901,8 +45919,10 @@ components:
           type:
             - string
             - "null"
+          description: Slug sản phẩm để dựng link.
         thumbnailUrl:
           type: string
+          description: URL ảnh đại diện; chuỗi rỗng nếu không có.
         id:
           type: string
           format: uuid
@@ -45915,24 +45935,33 @@ components:
           type:
             - string
             - "null"
+          description: ID sản phẩm (cột STRING, không bắt buộc UUID).
         productName:
           type: string
+          description: Tên sản phẩm tại thời điểm tạo dòng (snapshot).
         sku:
           type: string
+          description: Mã SKU duy nhất của biến thể.
         size:
           type: string
+          description: Kích cỡ của biến thể (S, M, L…); "default" khi sản phẩm không chia size.
         color:
           type: string
+          description: Màu của biến thể; "default" khi sản phẩm không chia màu.
         quantity:
           type: number
+          description: Số lượng.
         unitPrice:
           type: number
+          description: Đơn giá tại thời điểm tạo dòng, số nguyên VND.
         available:
           type: number
+          description: Số lượng còn bán được = onHand − reserved.
         warnings:
           type: array
           items:
             $ref: "#/components/schemas/CartWarning"
+          description: Cảnh báo của dòng (hết hàng, đổi giá…); rỗng nếu không có.
       required:
         - productSlug
         - thumbnailUrl
@@ -45956,6 +45985,7 @@ components:
           description: Định danh UUID.
         quantity:
           type: number
+          description: Số lượng.
       required:
         - variantId
         - quantity
@@ -45974,10 +46004,13 @@ components:
           description: Định danh UUID.
         name:
           type: string
+          description: Tên hiển thị.
         slug:
           type: string
+          description: Slug duy nhất dùng trong URL.
         description:
           type: string
+          description: Mô tả.
       required:
         - id
         - name
@@ -45988,10 +46021,13 @@ components:
       properties:
         name:
           type: string
+          description: Tên hiển thị.
         slug:
           type: string
+          description: Slug duy nhất dùng trong URL.
         description:
           type: string
+          description: Mô tả.
       required:
         - name
         - slug
@@ -46008,6 +46044,7 @@ components:
             - active
             - consumed
             - expired
+          description: Trạng thái (giá trị trong enum).
         expiresAt:
           type: string
           format: date-time
@@ -46016,6 +46053,7 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/QuoteItemSnapshot"
+          description: Các dòng chi tiết.
         addressId:
           type:
             - string
@@ -46024,26 +46062,35 @@ components:
           description: Định danh UUID.
         shippingAddress:
           $ref: "#/components/schemas/ShippingAddressInput"
+          description: Địa chỉ giao hàng tại thời điểm đặt (snapshot).
         shipping:
           $ref: "#/components/schemas/ShippingQuote"
         discount:
           $ref: "#/components/schemas/DiscountResult"
         subtotal:
           type: number
+          description: Tổng tiền hàng trước phí vận chuyển và giảm giá, số nguyên VND.
         discountAmount:
           type: number
+          description: Số tiền được giảm, số nguyên VND.
         shippingFee:
           type: number
+          description: Phí vận chuyển, số nguyên VND.
         total:
           type: number
+          description: Tổng phải trả = subtotal − discountAmount + shippingFee, số nguyên VND.
         currency:
           type: string
+          description: Mã tiền tệ ISO 4217; hiện luôn là VND.
         policyVersion:
           type: number
+          description: Phiên bản chính sách đã áp dụng.
         reservationTtlSeconds:
           type: number
+          description: Thời gian giữ hàng cho đơn chưa thanh toán (giây).
         returnWindowDays:
           type: number
+          description: Số ngày được yêu cầu trả/đổi sau khi giao.
       required:
         - id
         - status
@@ -46068,6 +46115,7 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/QuoteItemSnapshot"
+          description: Các dòng chi tiết.
         addressId:
           type:
             - string
@@ -46076,26 +46124,35 @@ components:
           description: Định danh UUID.
         shippingAddress:
           $ref: "#/components/schemas/ShippingAddressInput"
+          description: Địa chỉ giao hàng tại thời điểm đặt (snapshot).
         shipping:
           $ref: "#/components/schemas/ShippingQuote"
         discount:
           $ref: "#/components/schemas/DiscountResult"
         subtotal:
           type: number
+          description: Tổng tiền hàng trước phí vận chuyển và giảm giá, số nguyên VND.
         discountAmount:
           type: number
+          description: Số tiền được giảm, số nguyên VND.
         shippingFee:
           type: number
+          description: Phí vận chuyển, số nguyên VND.
         total:
           type: number
+          description: Tổng phải trả = subtotal − discountAmount + shippingFee, số nguyên VND.
         currency:
           type: string
+          description: Mã tiền tệ ISO 4217; hiện luôn là VND.
         policyVersion:
           type: number
+          description: Phiên bản chính sách đã áp dụng.
         reservationTtlSeconds:
           type: number
+          description: Thời gian giữ hàng cho đơn chưa thanh toán (giây).
         returnWindowDays:
           type: number
+          description: Số ngày được yêu cầu trả/đổi sau khi giao.
       required:
         - items
         - addressId
@@ -46115,12 +46172,16 @@ components:
       properties:
         quoteTtlSeconds:
           type: number
+          description: Thời hạn hiệu lực của báo giá checkout (giây).
         reservationTtlSeconds:
           type: number
+          description: Thời gian giữ hàng cho đơn chưa thanh toán (giây).
         returnWindowDays:
           type: number
+          description: Số ngày được yêu cầu trả/đổi sau khi giao.
         version:
           type: number
+          description: Số phiên bản bản ghi, tăng mỗi lần ghi; gửi lại qua expectedVersion để tránh ghi đè.
       required:
         - quoteTtlSeconds
         - reservationTtlSeconds
@@ -46181,8 +46242,10 @@ components:
           $ref: "#/components/schemas/ContentKind"
         status:
           $ref: "#/components/schemas/ContentStatus"
+          description: Trạng thái (giá trị trong enum).
         version:
           type: number
+          description: Số phiên bản bản ghi, tăng mỗi lần ghi; gửi lại qua expectedVersion để tránh ghi đè.
         publishedAt:
           type:
             - string
@@ -46197,14 +46260,18 @@ components:
           description: Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
         slug:
           type: string
+          description: Slug duy nhất dùng trong URL.
         title:
           type: string
+          description: Tiêu đề.
         excerpt:
           type: string
+          description: Đoạn tóm tắt.
         body:
           type: array
           items:
             $ref: "#/components/schemas/ContentBlock"
+          description: Nội dung dạng danh sách block.
         thumbnailFileId:
           type:
             - string
@@ -46215,10 +46282,13 @@ components:
           type: array
           items:
             type: string
+          description: ID danh mục/tag bài viết.
         seoTitle:
           type: string
+          description: Tiêu đề SEO; trống thì dùng tên.
         seoDescription:
           type: string
+          description: Mô tả SEO.
       required:
         - id
         - kind
@@ -46253,38 +46323,48 @@ components:
           type:
             - number
             - "null"
+          description: Số lượt dùng tối đa mỗi khách; null nếu không giới hạn.
         variantIds:
           type: array
           items:
             type: string
+          description: Danh sách ID biến thể áp dụng; rỗng là mọi biến thể.
         categoryIds:
           type: array
           items:
             type: string
+          description: Danh sách ID danh mục áp dụng; rỗng là mọi danh mục.
         version:
           type: number
+          description: Số phiên bản bản ghi, tăng mỗi lần ghi; gửi lại qua expectedVersion để tránh ghi đè.
         id:
           type: string
           format: uuid
           description: Định danh UUID.
         code:
           type: string
+          description: Mã giảm giá khách nhập, viết hoa.
         type:
           $ref: "#/components/schemas/CouponType"
         value:
           type: number
+          description: "Giá trị giảm: phần trăm khi type=percent, số tiền VND khi type=fixed."
         minOrderAmount:
           type: number
+          description: Giá trị đơn tối thiểu để áp dụng (VND).
         maxDiscount:
           type:
             - number
             - "null"
+          description: Mức giảm tối đa (VND); null nếu không giới hạn.
         usageLimit:
           type:
             - number
             - "null"
+          description: Tổng số lượt dùng tối đa; null nếu không giới hạn.
         usedCount:
           type: number
+          description: Số lượt đã dùng.
         startsAt:
           type:
             - string
@@ -46299,6 +46379,7 @@ components:
           description: Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
         isActive:
           type: boolean
+          description: Đang bật.
       required:
         - id
         - code
@@ -46317,12 +46398,15 @@ components:
       properties:
         totalRevenue:
           type: number
+          description: Doanh thu trong kỳ (VND).
         orderCount:
           type: number
+          description: Số đơn hàng trong kỳ.
         lowStockProducts:
           type: array
           items:
             $ref: "#/components/schemas/Product"
+          description: Số sản phẩm dưới ngưỡng tồn thấp.
       required:
         - totalRevenue
         - orderCount
@@ -46332,10 +46416,12 @@ components:
       properties:
         amount:
           type: number
+          description: Số tiền, số nguyên VND.
         allocations:
           type: array
           items:
             type: number
+          description: Phần giảm giá phân bổ cho từng dòng, cùng thứ tự với items (VND).
         couponId:
           type:
             - string
@@ -46352,10 +46438,12 @@ components:
           type:
             - string
             - "null"
+          description: Mã giảm giá đã áp dụng; null nếu giảm giá từ khuyến mãi.
         ruleVersion:
           type:
             - number
             - "null"
+          description: Phiên bản quy tắc đã áp dụng.
       required:
         - amount
         - allocations
@@ -46376,6 +46464,7 @@ components:
           description: Định danh UUID.
         quantity:
           type: number
+          description: Số lượng.
       required:
         - orderItemId
         - variantId
@@ -46401,20 +46490,25 @@ components:
           description: Định danh UUID.
         status:
           $ref: "#/components/schemas/ExchangeStatus"
+          description: Trạng thái (giá trị trong enum).
         items:
           type: array
           items:
             $ref: "#/components/schemas/ExchangeLine"
+          description: Các dòng chi tiết.
         reason:
           type: string
+          description: Lý do do người dùng nhập.
         priceDifference:
           type:
             - number
             - "null"
+          description: Chênh lệch giá giữa hàng đổi và hàng gốc (VND); dương là khách trả thêm.
         originalRefundAmount:
           type:
             - number
             - "null"
+          description: Số tiền hoàn ban đầu trước khi điều chỉnh (VND).
         quoteId:
           type:
             - string
@@ -46435,10 +46529,12 @@ components:
           description: Định danh UUID.
         version:
           type: number
+          description: Số phiên bản bản ghi, tăng mỗi lần ghi; gửi lại qua expectedVersion để tránh ghi đè.
         settlementPolicy:
           type: string
           enum:
             - refund_and_repurchase
+          description: Cách xử lý chênh lệch giá khi đổi hàng.
       required:
         - userId
         - id
@@ -46482,10 +46578,12 @@ components:
           type:
             - string
             - "null"
+          description: Đơn vị vận chuyển.
         trackingCode:
           type:
             - string
             - "null"
+          description: Mã vận đơn của đơn vị vận chuyển.
         shippedAt:
           type:
             - string
@@ -46500,6 +46598,7 @@ components:
           description: Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
         version:
           type: number
+          description: Số phiên bản bản ghi, tăng mỗi lần ghi; gửi lại qua expectedVersion để tránh ghi đè.
         items:
           type: array
           items:
@@ -46519,6 +46618,7 @@ components:
               - orderItemId
               - quantity
               - id
+          description: Các dòng chi tiết.
       required:
         - id
         - orderId
@@ -46547,33 +46647,43 @@ components:
       properties:
         onHand:
           type: number
+          description: Tồn thực tế trong kho.
         reserved:
           type: number
+          description: Số lượng đang giữ cho đơn chưa hoàn tất.
         id:
           type: string
           format: uuid
           description: Định danh UUID.
         productId:
           type: string
+          description: ID sản phẩm (cột STRING, không bắt buộc UUID).
         sku:
           type: string
+          description: Mã SKU duy nhất của biến thể.
         barcode:
           type:
             - string
             - "null"
+          description: Mã vạch của biến thể; null nếu chưa có.
         size:
           type: string
+          description: Kích cỡ của biến thể (S, M, L…); "default" khi sản phẩm không chia size.
         color:
           type: string
+          description: Màu của biến thể; "default" khi sản phẩm không chia màu.
         price:
           type: number
+          description: Giá bán, số nguyên VND.
         status:
           type: string
           enum:
             - active
             - inactive
+          description: Trạng thái (giá trị trong enum).
         isDefault:
           type: boolean
+          description: Bản ghi mặc định.
         images:
           type: array
           items:
@@ -46591,14 +46701,18 @@ components:
               - fileId
               - url
               - storageId
+          description: Danh sách ảnh theo thứ tự hiển thị.
         imageIds:
           type: array
           items:
             type: string
+          description: Danh sách ID ảnh, theo thứ tự hiển thị.
         available:
           type: number
+          description: Số lượng còn bán được = onHand − reserved.
         version:
           type: number
+          description: Số phiên bản bản ghi, tăng mỗi lần ghi; gửi lại qua expectedVersion để tránh ghi đè.
       required:
         - onHand
         - reserved
@@ -46643,8 +46757,10 @@ components:
       properties:
         token:
           type: string
+          description: Access token JWT (route cũ).
         refreshToken:
           type: string
+          description: Refresh token (chỉ route JWT cũ).
         user:
           $ref: "#/components/schemas/User"
       required:
@@ -46660,10 +46776,12 @@ components:
           description: Định danh UUID.
         key:
           type: string
+          description: Khoá định danh.
         payload:
           $ref: "#/components/schemas/MerchandisingPayload"
         active:
           type: boolean
+          description: Đang bật.
         startsAt:
           type:
             - string
@@ -46678,6 +46796,7 @@ components:
           description: Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
         version:
           type: number
+          description: Số phiên bản bản ghi, tăng mỗi lần ghi; gửi lại qua expectedVersion để tránh ghi đè.
       required:
         - id
         - key
@@ -46776,14 +46895,18 @@ components:
       properties:
         id:
           type: string
+          description: Định danh bản ghi.
         label:
           type: string
+          description: Nhãn hiển thị.
         href:
           type: string
+          description: Đường dẫn khi bấm.
         children:
           type: array
           items:
             $ref: "#/components/schemas/NavigationItem"
+          description: Menu con.
       required:
         - id
         - label
@@ -46798,12 +46921,16 @@ components:
           description: Định danh UUID.
         type:
           type: string
+          description: Mã sự kiện, ví dụ order.placed.
         title:
           type: string
+          description: Tiêu đề.
         body:
           type: string
+          description: Nội dung thông báo.
         href:
           type: string
+          description: Đường dẫn khi bấm.
         readAt:
           type:
             - string
@@ -46827,12 +46954,16 @@ components:
       properties:
         transactionalEmail:
           type: boolean
+          description: Nhận email giao dịch (đơn hàng, thanh toán).
         marketingEmail:
           type: boolean
+          description: Nhận email khuyến mãi.
         stockEmail:
           type: boolean
+          description: Nhận email báo còn hàng.
         version:
           type: number
+          description: Số phiên bản bản ghi, tăng mỗi lần ghi; gửi lại qua expectedVersion để tránh ghi đè.
       required:
         - transactionalEmail
         - marketingEmail
@@ -46849,14 +46980,18 @@ components:
             - confirmed
             - pending_confirmation
             - processing
+          description: Trạng thái vòng đời tài khoản.
         version:
           type: number
+          description: Số phiên bản bản ghi, tăng mỗi lần ghi; gửi lại qua expectedVersion để tránh ghi đè.
         currency:
           type: string
+          description: Mã tiền tệ ISO 4217; hiện luôn là VND.
         snapshot:
           anyOf:
             - $ref: "#/components/schemas/CheckoutQuoteSnapshot"
             - type: "null"
+          description: Báo giá đã chốt lúc đặt hàng; null với đơn cũ.
         id:
           type: string
           format: uuid
@@ -46867,36 +47002,47 @@ components:
           description: Định danh UUID.
         userEmail:
           type: string
+          description: Email của khách.
         status:
           $ref: "#/components/schemas/OrderStatus"
+          description: Trạng thái (giá trị trong enum).
         items:
           type: array
           items:
             $ref: "#/components/schemas/OrderItem"
+          description: Các dòng chi tiết.
         subtotal:
           type: number
+          description: Tổng tiền hàng trước phí vận chuyển và giảm giá, số nguyên VND.
         discountAmount:
           type: number
+          description: Số tiền được giảm, số nguyên VND.
         shippingFee:
           type: number
+          description: Phí vận chuyển, số nguyên VND.
         total:
           type: number
+          description: Tổng phải trả = subtotal − discountAmount + shippingFee, số nguyên VND.
         shippingAddress:
           anyOf:
             - $ref: "#/components/schemas/ShippingAddressInput"
             - type: "null"
+          description: Địa chỉ giao hàng tại thời điểm đặt (snapshot).
         payment:
           anyOf:
             - $ref: "#/components/schemas/Payment"
             - type: "null"
+          description: Thanh toán gần nhất của đơn; null nếu chưa có.
         shipment:
           anyOf:
             - $ref: "#/components/schemas/Shipment"
             - type: "null"
+          description: Vận đơn gần nhất; null nếu chưa có.
         coupon:
           anyOf:
             - $ref: "#/components/schemas/OrderCouponInfo"
             - type: "null"
+          description: Mã giảm giá đã áp dụng; null nếu không có.
         createdAt:
           type: string
           format: date-time
@@ -46917,8 +47063,10 @@ components:
       properties:
         code:
           type: string
+          description: Mã giảm giá đã áp dụng.
         discountAmount:
           type: number
+          description: Số tiền được giảm, số nguyên VND.
         couponId:
           type: string
           format: uuid
@@ -46936,22 +47084,31 @@ components:
           description: Định danh UUID.
         sku:
           type: string
+          description: Mã SKU duy nhất của biến thể.
         size:
           type: string
+          description: Kích cỡ của biến thể (S, M, L…); "default" khi sản phẩm không chia size.
         color:
           type: string
+          description: Màu của biến thể; "default" khi sản phẩm không chia màu.
         thumbnailUrl:
           type: string
+          description: URL ảnh đại diện; chuỗi rỗng nếu không có.
         discountAmount:
           type: number
+          description: Số tiền được giảm, số nguyên VND.
         lineTotal:
           type: number
+          description: Thành tiền của dòng = unitPrice × quantity, chưa trừ giảm giá (giảm giá tính ở cấp đơn), số nguyên VND.
         cancelledQuantity:
           type: number
+          description: Số lượng đã huỷ của dòng.
         fulfilledQuantity:
           type: number
+          description: Số lượng đã giao cho đơn vị vận chuyển.
         returnedQuantity:
           type: number
+          description: Số lượng đã nhận trả.
         variantId:
           type:
             - string
@@ -46960,12 +47117,16 @@ components:
           description: Định danh UUID.
         productId:
           type: string
+          description: ID sản phẩm (cột STRING, không bắt buộc UUID).
         productName:
           type: string
+          description: Tên sản phẩm tại thời điểm tạo dòng (snapshot).
         quantity:
           type: number
+          description: Số lượng.
         unitPrice:
           type: number
+          description: Đơn giá tại thời điểm tạo dòng, số nguyên VND.
       required:
         - productId
         - productName
@@ -46988,6 +47149,7 @@ components:
           description: Định danh UUID.
         quantity:
           type: number
+          description: Số lượng.
       required:
         - orderItemId
         - quantity
@@ -47034,12 +47196,15 @@ components:
           $ref: "#/components/schemas/PaymentProvider"
         amount:
           type: number
+          description: Số tiền, số nguyên VND.
         status:
           $ref: "#/components/schemas/PaymentStatus"
+          description: Trạng thái (giá trị trong enum).
         externalId:
           type:
             - string
             - "null"
+          description: Mã giao dịch phía nhà cung cấp.
         paidAt:
           type:
             - string
@@ -47048,6 +47213,7 @@ components:
           description: Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
         checkoutUrl:
           type: string
+          description: URL trang thanh toán của nhà cung cấp; chuyển khách tới đây.
       required:
         - id
         - orderId
@@ -47069,14 +47235,18 @@ components:
           $ref: "#/components/schemas/PaymentProvider"
         status:
           $ref: "#/components/schemas/PaymentAttemptStatus"
+          description: Trạng thái (giá trị trong enum).
         amount:
           type: number
+          description: Số tiền, số nguyên VND.
         currency:
           type: string
+          description: Mã tiền tệ ISO 4217; hiện luôn là VND.
         checkoutUrl:
           type:
             - string
             - "null"
+          description: URL trang thanh toán của nhà cung cấp; chuyển khách tới đây.
         reconciliation:
           type: string
           enum:
@@ -47085,6 +47255,7 @@ components:
             - matched
             - mismatch
             - unreconciled
+          description: Kết quả đối soát với nhà cung cấp.
         expiresAt:
           type: string
           format: date-time
@@ -47097,6 +47268,7 @@ components:
           description: Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
         version:
           type: number
+          description: Số phiên bản bản ghi, tăng mỗi lần ghi; gửi lại qua expectedVersion để tránh ghi đè.
       required:
         - id
         - orderId
@@ -47135,20 +47307,26 @@ components:
       properties:
         slug:
           type: string
+          description: Slug duy nhất dùng trong URL.
         status:
           $ref: "#/components/schemas/ProductPublicationStatus"
           description: Trạng thái xuất bản draft/active/inactive/archived. Storefront list chỉ trả active và có ít nhất một SKU
             active đủ điều kiện lọc.
         brand:
           type: string
+          description: Thương hiệu.
         material:
           type: string
+          description: Chất liệu.
         careInstructions:
           type: string
+          description: Hướng dẫn bảo quản.
         seoTitle:
           type: string
+          description: Tiêu đề SEO; trống thì dùng tên.
         seoDescription:
           type: string
+          description: Mô tả SEO.
         sizeGuideId:
           type:
             - string
@@ -47157,6 +47335,7 @@ components:
           description: Định danh UUID.
         version:
           type: number
+          description: Số phiên bản bản ghi, tăng mỗi lần ghi; gửi lại qua expectedVersion để tránh ghi đè.
         createdAt:
           type: string
           format: date-time
@@ -47167,14 +47346,17 @@ components:
           description: Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
         id:
           type: string
+          description: Định danh bản ghi.
         name:
           type: string
+          description: Tên hiển thị.
         price:
           type: number
           description: Giá cơ sở của sản phẩm, số nguyên VND. Đồng bộ tồn kho cập nhật về giá thấp nhất của SKU active; filter giá
             và facets luôn dùng giá SKU, không dùng trực tiếp trường này.
         description:
           type: string
+          description: Mô tả.
         thumbnailUrl:
           type: string
           description: "URL hiển thị: ưu tiên thumbnail, rồi ảnh gallery đầu tiên, hoặc chuỗi rỗng nếu không có ảnh."
@@ -47247,6 +47429,7 @@ components:
       properties:
         storageId:
           type: string
+          description: Khoá file trong storage (chuỗi, không phải UUID).
         id:
           type: string
           format: uuid
@@ -47257,8 +47440,10 @@ components:
           description: Định danh UUID.
         url:
           type: string
+          description: URL truy cập file.
         sortOrder:
           type: number
+          description: Thứ tự hiển thị, nhỏ đứng trước.
       required:
         - storageId
         - id
@@ -47357,6 +47542,7 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/VariantInput"
+          description: Biến thể cần tạo mới.
         update:
           type: array
           items:
@@ -47395,10 +47581,12 @@ components:
                 type: number
             required:
               - id
+          description: Biến thể cần cập nhật.
         delete:
           type: array
           items:
             type: string
+          description: ID biến thể cần xoá.
     Promotion:
       type: object
       properties:
@@ -47408,28 +47596,36 @@ components:
           description: Định danh UUID.
         name:
           type: string
+          description: Tên hiển thị.
         type:
           $ref: "#/components/schemas/CouponType"
         value:
           type: number
+          description: "Giá trị giảm: phần trăm khi type=percent, số tiền VND khi type=fixed."
         minOrderAmount:
           type: number
+          description: Giá trị đơn tối thiểu để áp dụng (VND).
         maxDiscount:
           type:
             - number
             - "null"
+          description: Mức giảm tối đa (VND); null nếu không giới hạn.
         variantIds:
           type: array
           items:
             type: string
+          description: Danh sách ID biến thể áp dụng; rỗng là mọi biến thể.
         categoryIds:
           type: array
           items:
             type: string
+          description: Danh sách ID danh mục áp dụng; rỗng là mọi danh mục.
         priority:
           type: number
+          description: Độ ưu tiên.
         isActive:
           type: boolean
+          description: Đang bật.
         startsAt:
           type:
             - string
@@ -47444,6 +47640,7 @@ components:
           description: Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
         version:
           type: number
+          description: Số phiên bản bản ghi, tăng mỗi lần ghi; gửi lại qua expectedVersion để tránh ghi đè.
       required:
         - id
         - name
@@ -47463,20 +47660,28 @@ components:
       properties:
         productId:
           type: string
+          description: ID sản phẩm (cột STRING, không bắt buộc UUID).
         productName:
           type: string
+          description: Tên sản phẩm tại thời điểm tạo dòng (snapshot).
         sku:
           type: string
+          description: Mã SKU duy nhất của biến thể.
         size:
           type: string
+          description: Kích cỡ của biến thể (S, M, L…); "default" khi sản phẩm không chia size.
         color:
           type: string
+          description: Màu của biến thể; "default" khi sản phẩm không chia màu.
         thumbnailUrl:
           type: string
+          description: URL ảnh đại diện; chuỗi rỗng nếu không có.
         discountAmount:
           type: number
+          description: Số tiền được giảm, số nguyên VND.
         lineTotal:
           type: number
+          description: Thành tiền của dòng = unitPrice × quantity, chưa trừ giảm giá (giảm giá tính ở cấp đơn), số nguyên VND.
         variantId:
           type: string
           format: uuid
@@ -47489,8 +47694,10 @@ components:
           description: Định danh UUID.
         quantity:
           type: number
+          description: Số lượng.
         unitPrice:
           type: number
+          description: Đơn giá tại thời điểm tạo dòng, số nguyên VND.
       required:
         - productId
         - productName
@@ -47517,10 +47724,12 @@ components:
           type:
             - string
             - "null"
+          description: Mã giao dịch phía nhà cung cấp.
         manualReference:
           type:
             - string
             - "null"
+          description: Mã tham chiếu do nhân viên nhập khi xác nhận thủ công.
         returnId:
           type:
             - string
@@ -47531,8 +47740,10 @@ components:
           $ref: "#/components/schemas/RefundAttemptStatus"
         attemptNumber:
           type: number
+          description: Lần thử thanh toán, bắt đầu từ 1.
         version:
           type: number
+          description: Số phiên bản bản ghi, tăng mỗi lần ghi; gửi lại qua expectedVersion để tránh ghi đè.
         id:
           type: string
           format: uuid
@@ -47547,12 +47758,15 @@ components:
           description: Định danh UUID.
         amount:
           type: number
+          description: Số tiền, số nguyên VND.
         status:
           $ref: "#/components/schemas/RefundStatus"
+          description: Trạng thái (giá trị trong enum).
         reason:
           type:
             - string
             - "null"
+          description: Lý do do người dùng nhập.
         createdAt:
           type: string
           format: date-time
@@ -47600,6 +47814,7 @@ components:
             - failed
             - pending
             - ready
+          description: Trạng thái (giá trị trong enum).
         expiresAt:
           type: string
           format: date-time
@@ -47608,6 +47823,7 @@ components:
           type:
             - string
             - "null"
+          description: URL tải file; hết hạn sau một thời gian.
       required:
         - id
         - report
@@ -47626,10 +47842,13 @@ components:
       properties:
         from:
           type: string
+          description: Trạng thái trước.
         to:
           type: string
+          description: Trạng thái sau.
         timezone:
           type: string
+          description: Múi giờ IANA, ví dụ Asia/Ho_Chi_Minh.
       required:
         - from
         - to
@@ -47643,8 +47862,10 @@ components:
           description: Định danh UUID.
         saleableQuantity:
           type: number
+          description: Số lượng nhận trả còn bán lại được.
         damagedQuantity:
           type: number
+          description: Số lượng nhận trả bị hỏng, không bán lại.
       required:
         - orderItemId
         - saleableQuantity
@@ -47666,28 +47887,35 @@ components:
           description: Định danh UUID.
         status:
           $ref: "#/components/schemas/ReturnStatus"
+          description: Trạng thái (giá trị trong enum).
         reason:
           type: string
+          description: Lý do do người dùng nhập.
         resolution:
           type:
             - string
             - "null"
+          description: Ghi chú xử lý của nhân viên; null khi chưa xử lý.
         items:
           type: array
           items:
             $ref: "#/components/schemas/OrderQuantityInput"
+          description: Các dòng chi tiết.
         evidenceIds:
           type: array
           items:
             type: string
+          description: ID file bằng chứng (ảnh) khách gửi kèm.
         inspection:
           type:
             - array
             - "null"
           items:
             $ref: "#/components/schemas/ReturnInspection"
+          description: Kết quả kiểm tra hàng trả về.
         version:
           type: number
+          description: Số phiên bản bản ghi, tăng mỗi lần ghi; gửi lại qua expectedVersion để tránh ghi đè.
         createdAt:
           type: string
           format: date-time
@@ -47724,34 +47952,43 @@ components:
             - hidden
             - pending
             - published
+          description: Trạng thái kiểm duyệt.
         verifiedPurchase:
           type: boolean
+          description: Người đánh giá đã mua sản phẩm.
         imageIds:
           type: array
           items:
             type: string
+          description: Danh sách ID ảnh, theo thứ tự hiển thị.
         reply:
           type:
             - string
             - "null"
+          description: Phản hồi của shop; null nếu chưa có.
         version:
           type: number
+          description: Số phiên bản bản ghi, tăng mỗi lần ghi; gửi lại qua expectedVersion để tránh ghi đè.
         id:
           type: string
           format: uuid
           description: Định danh UUID.
         productId:
           type: string
+          description: ID sản phẩm (cột STRING, không bắt buộc UUID).
         userId:
           type: string
           format: uuid
           description: Định danh UUID.
         userEmail:
           type: string
+          description: Email của khách.
         rating:
           type: number
+          description: Số sao 1–5.
         comment:
           type: string
+          description: Nội dung đánh giá.
         createdAt:
           type: string
           format: date-time
@@ -47775,6 +48012,7 @@ components:
           $ref: "#/components/schemas/FulfillmentStatus"
         version:
           type: number
+          description: Số phiên bản bản ghi, tăng mỗi lần ghi; gửi lại qua expectedVersion để tránh ghi đè.
         id:
           type: string
           format: uuid
@@ -47785,14 +48023,17 @@ components:
           description: Định danh UUID.
         status:
           $ref: "#/components/schemas/ShipmentStatus"
+          description: Trạng thái (giá trị trong enum).
         carrier:
           type:
             - string
             - "null"
+          description: Đơn vị vận chuyển.
         trackingCode:
           type:
             - string
             - "null"
+          description: Mã vận đơn của đơn vị vận chuyển.
         shippedAt:
           type:
             - string
@@ -47823,12 +48064,16 @@ components:
       properties:
         fullName:
           type: string
+          description: Họ tên người nhận.
         phone:
           type: string
+          description: Số điện thoại.
         line1:
           type: string
+          description: Địa chỉ (số nhà, đường).
         city:
           type: string
+          description: Tỉnh/thành phố.
       required:
         - fullName
         - phone
@@ -47843,24 +48088,32 @@ components:
           description: Định danh UUID.
         name:
           type: string
+          description: Tên hiển thị.
         cities:
           type: array
           items:
             type: string
+          description: Tỉnh/thành áp dụng; rỗng là toàn quốc.
         active:
           type: boolean
+          description: Đang bật.
         codEnabled:
           type: boolean
+          description: Cho phép thanh toán khi nhận hàng.
         fee:
           type: number
+          description: Phí, số nguyên VND.
         freeAbove:
           type:
             - number
             - "null"
+          description: Miễn phí vận chuyển khi tiền hàng từ mức này (VND); null nếu không áp dụng.
         estimatedDays:
           type: number
+          description: Số ngày giao dự kiến.
         version:
           type: number
+          description: Số phiên bản bản ghi, tăng mỗi lần ghi; gửi lại qua expectedVersion để tránh ghi đè.
       required:
         - id
         - name
@@ -47880,16 +48133,22 @@ components:
           description: Định danh UUID.
         methodName:
           type: string
+          description: Tên phương thức vận chuyển tại thời điểm báo giá.
         methodVersion:
           type: number
+          description: Phiên bản cấu hình phương thức vận chuyển đã dùng để tính phí.
         fee:
           type: number
+          description: Phí, số nguyên VND.
         codEnabled:
           type: boolean
+          description: Cho phép thanh toán khi nhận hàng.
         estimatedDays:
           type: number
+          description: Số ngày giao dự kiến.
         currency:
           type: string
+          description: Mã tiền tệ ISO 4217; hiện luôn là VND.
       required:
         - methodId
         - methodName
@@ -47903,12 +48162,16 @@ components:
       properties:
         logoUrl:
           type: string
+          description: URL logo.
         name:
           type: string
+          description: Tên hiển thị.
         supportEmail:
           type: string
+          description: Email hỗ trợ hiển thị cho khách.
         supportPhone:
           type: string
+          description: Số điện thoại hỗ trợ.
         logoFileId:
           type:
             - string
@@ -47917,12 +48180,16 @@ components:
           description: Định danh UUID.
         defaultLocale:
           type: string
+          description: Ngôn ngữ mặc định.
         currency:
           type: string
+          description: Mã tiền tệ ISO 4217; hiện luôn là VND.
         timezone:
           type: string
+          description: Múi giờ IANA, ví dụ Asia/Ho_Chi_Minh.
         version:
           type: number
+          description: Số phiên bản bản ghi, tăng mỗi lần ghi; gửi lại qua expectedVersion để tránh ghi đè.
       required:
         - logoUrl
         - name
@@ -47942,10 +48209,12 @@ components:
           description: Định danh UUID.
         name:
           type: string
+          description: Tên hiển thị.
         measurements:
           $ref: "#/components/schemas/JsonValue"
         version:
           type: number
+          description: Số phiên bản bản ghi, tăng mỗi lần ghi; gửi lại qua expectedVersion để tránh ghi đè.
       required:
         - id
         - name
@@ -47968,12 +48237,15 @@ components:
           description: Định danh UUID.
         body:
           type: string
+          description: Nội dung tin nhắn.
         internal:
           type: boolean
+          description: Ghi chú nội bộ, khách không thấy.
         attachmentIds:
           type: array
           items:
             type: string
+          description: ID file đính kèm.
         createdAt:
           type: string
           format: date-time
@@ -48005,10 +48277,13 @@ components:
           description: Định danh UUID.
         subject:
           type: string
+          description: Tiêu đề.
         category:
           type: string
+          description: Nhóm.
         status:
           $ref: "#/components/schemas/SupportTicketStatus"
+          description: Trạng thái (giá trị trong enum).
         assigneeId:
           type:
             - string
@@ -48017,6 +48292,7 @@ components:
           description: Định danh UUID.
         version:
           type: number
+          description: Số phiên bản bản ghi, tăng mỗi lần ghi; gửi lại qua expectedVersion để tránh ghi đè.
         createdAt:
           type: string
           format: date-time
@@ -48043,8 +48319,10 @@ components:
       properties:
         currentPassword:
           type: string
+          description: Mật khẩu hiện tại.
         newPassword:
           type: string
+          description: Mật khẩu mới.
       required:
         - newPassword
     UpdateProfileInput:
@@ -48052,12 +48330,15 @@ components:
       properties:
         displayName:
           type: string
+          description: Tên hiển thị.
         phone:
           type:
             - string
             - "null"
+          description: Số điện thoại.
         avatarStorageId:
           type: string
+          description: storageId của ảnh đại diện đã upload.
     UploadTicket:
       type: object
       properties:
@@ -48074,18 +48355,22 @@ components:
             - return
             - review
             - support
+          description: Mục đích upload, quyết định loại và giới hạn file.
         resourceId:
           type:
             - string
             - "null"
+          description: ID tài nguyên liên quan.
         status:
           type: string
           enum:
             - completed
             - pending
             - rejected
+          description: Trạng thái (giá trị trong enum).
         private:
           type: boolean
+          description: File riêng tư, chỉ tải qua URL có ký.
         expiresAt:
           type: string
           format: date-time
@@ -48098,6 +48383,7 @@ components:
           description: Định danh UUID.
         maxBytes:
           type: number
+          description: Dung lượng tối đa được upload (byte).
       required:
         - id
         - purpose
@@ -48116,28 +48402,36 @@ components:
           description: Định danh UUID.
         email:
           type: string
+          description: Địa chỉ email.
         role:
           $ref: "#/components/schemas/Role"
+          description: Vai trò.
         displayName:
           type:
             - string
             - "null"
+          description: Tên hiển thị.
         phone:
           type:
             - string
             - "null"
+          description: Số điện thoại.
         locale:
           type: string
+          description: Ngôn ngữ (vi hoặc en).
         timezone:
           type: string
+          description: Múi giờ IANA, ví dụ Asia/Ho_Chi_Minh.
         accountStatus:
           type: string
           enum:
             - active
             - blocked
             - closed
+          description: Trạng thái tài khoản.
         emailVerified:
           type: boolean
+          description: Email đã xác minh.
         staffRole:
           type:
             - string
@@ -48150,8 +48444,10 @@ components:
             - owner
             - support
             - null
+          description: Vai trò nhân viên; null với khách.
         version:
           type: number
+          description: Số phiên bản bản ghi, tăng mỗi lần ghi; gửi lại qua expectedVersion để tránh ghi đè.
         avatarId:
           type:
             - string
@@ -48160,8 +48456,10 @@ components:
           description: Định danh UUID.
         avatarUrl:
           type: string
+          description: URL ảnh đại diện; null nếu chưa có.
         hasPassword:
           type: boolean
+          description: Tài khoản đã đặt mật khẩu (false với tài khoản chỉ đăng nhập Google).
       required:
         - id
         - email
@@ -48171,33 +48469,43 @@ components:
       properties:
         sku:
           type: string
+          description: Mã SKU duy nhất của biến thể.
         barcode:
           type:
             - string
             - "null"
+          description: Mã vạch của biến thể; null nếu chưa có.
         size:
           type: string
+          description: Kích cỡ của biến thể (S, M, L…); "default" khi sản phẩm không chia size.
         color:
           type: string
+          description: Màu của biến thể; "default" khi sản phẩm không chia màu.
         price:
           type: number
+          description: Giá bán, số nguyên VND.
         status:
           type: string
           enum:
             - active
             - inactive
+          description: Trạng thái (giá trị trong enum).
         isDefault:
           type: boolean
+          description: Bản ghi mặc định.
         imageIds:
           type: array
           items:
             type: string
+          description: Danh sách ID ảnh, theo thứ tự hiển thị.
         imageStorageIds:
           type: array
           items:
             type: string
+          description: Danh sách storageId của ảnh đã upload, theo thứ tự hiển thị.
         stock:
           type: number
+          description: Tồn kho khả dụng.
       required:
         - sku
         - size
@@ -48213,14 +48521,18 @@ components:
           description: Định danh UUID.
         name:
           type: string
+          description: Tên hiển thị.
         email:
           type: string
+          description: Địa chỉ email.
         emailVerified:
           type: boolean
           default: false
           readOnly: true
+          description: Email đã xác minh.
         image:
           type: string
+          description: Ảnh đính kèm; null nếu không có.
         createdAt:
           type: string
           format: date-time
@@ -48233,10 +48545,12 @@ components:
           type: string
           default: user
           readOnly: true
+          description: Vai trò.
         accountStatus:
           type: string
           default: active
           readOnly: true
+          description: Trạng thái tài khoản.
       required:
         - id
         - name
@@ -48258,6 +48572,7 @@ components:
           description: Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
         token:
           type: string
+          description: Token phiên Better Auth.
         createdAt:
           type: string
           format: date-time
@@ -48268,8 +48583,10 @@ components:
           description: Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
         ipAddress:
           type: string
+          description: Địa chỉ IP của phiên.
         userAgent:
           type: string
+          description: User-Agent của trình duyệt.
         userId:
           type: string
           format: uuid
@@ -48287,20 +48604,26 @@ components:
         id:
           type: string
           readOnly: true
+          description: Định danh bản ghi.
         accountId:
           type: string
+          description: ID tài khoản phía nhà cung cấp.
         providerId:
           type: string
+          description: Nhà cung cấp đăng nhập (credential, google…).
         userId:
           type: string
           format: uuid
           description: Định danh UUID.
         accessToken:
           type: string
+          description: Access token của nhà cung cấp OAuth.
         refreshToken:
           type: string
+          description: Refresh token (chỉ route JWT cũ).
         idToken:
           type: string
+          description: ID token của nhà cung cấp OAuth.
         accessTokenExpiresAt:
           type: string
           format: date-time
@@ -48311,8 +48634,10 @@ components:
           description: Thời điểm ISO 8601 kèm múi giờ, ví dụ 2026-12-01T08:00:00.000Z.
         scope:
           type: string
+          description: Quyền OAuth đã cấp.
         password:
           type: string
+          description: Mật khẩu.
         createdAt:
           type: string
           format: date-time
@@ -48334,10 +48659,13 @@ components:
         id:
           type: string
           readOnly: true
+          description: Định danh bản ghi.
         identifier:
           type: string
+          description: Đối tượng cần xác minh (email…).
         value:
           type: string
+          description: Giá trị cần xác minh (Better Auth).
         expiresAt:
           type: string
           format: date-time

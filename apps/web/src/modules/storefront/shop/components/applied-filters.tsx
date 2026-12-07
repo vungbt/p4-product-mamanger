@@ -2,6 +2,7 @@ import { Button, useFormatters } from '@itclabs/react-ui';
 import type { Category } from '@p4/api-sdk/shared';
 import { RemovableFilterChip } from '@p4/blocks';
 import { useTranslation } from 'react-i18next';
+import { useVariantColors, variantColor } from '@/libraries/variant-colors';
 import type { ShopFilters } from '@/modules/storefront/shop/hooks/use-shop-page';
 import { formatPriceRange } from '@/utils/price-range';
 
@@ -24,6 +25,8 @@ export default function AppliedFilters({
   const { t } = useTranslation();
 
   const { formatCurrency } = useFormatters();
+
+  const palette = useVariantColors();
 
   const without = (values: readonly string[] | undefined, value: string) => {
     const rest = values?.filter((item) => item !== value);
@@ -54,7 +57,7 @@ export default function AppliedFilters({
     })),
     ...(filters.color ?? []).map((color) => ({
       id: `color-${color}`,
-      label: `${t('storefront.shop.color')}: ${color}`,
+      label: `${t('storefront.shop.color')}: ${variantColor(color, palette).label}`,
       remove: () => onUpdate({ color: without(filters.color, color) }),
     })),
     ...(filters.minPrice !== undefined || filters.maxPrice !== undefined
