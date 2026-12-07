@@ -14,6 +14,9 @@ export async function authGetAccountInfo(sdk: ApiSdk, input: AuthGetAccountInfoI
   const result = await sdk.GET('/api/auth/account-info', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/auth/account-info. */
+
+export type AuthGetAccountInfoResponse = Awaited<ReturnType<typeof authGetAccountInfo>>;
 
 /** GET /api/auth/callback/{id} (auth_get__callback_id_). */
 export type AuthGetCallbackIdInput = Omit<
@@ -26,6 +29,9 @@ export async function authGetCallbackId(sdk: ApiSdk, input: AuthGetCallbackIdInp
   if (!result.response.ok) throw new ApiSdkError(result.response.status, result.error);
   return;
 }
+/** Unwrapped result of GET /api/auth/callback/{id}. */
+
+export type AuthGetCallbackIdResponse = Awaited<ReturnType<typeof authGetCallbackId>>;
 
 /** GET /api/auth/delete-user/callback (auth_get__delete_user_callback). */
 export type AuthGetDeleteUserCallbackInput = Omit<
@@ -40,6 +46,16 @@ export async function authGetDeleteUserCallback(
   const result = await sdk.GET('/api/auth/delete-user/callback', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/auth/delete-user/callback. */
+
+export type AuthGetDeleteUserCallbackQuery = NonNullable<
+  paths['/api/auth/delete-user/callback']['get']['parameters']['query']
+>;
+/** Unwrapped result of GET /api/auth/delete-user/callback. */
+
+export type AuthGetDeleteUserCallbackResponse = Awaited<
+  ReturnType<typeof authGetDeleteUserCallback>
+>;
 
 /** GET /api/auth/error (auth_get__error). */
 export type AuthGetErrorInput = Omit<FetchOptions<paths['/api/auth/error']['get']>, 'parseAs'>;
@@ -48,6 +64,9 @@ export async function authGetError(sdk: ApiSdk, input: AuthGetErrorInput = {}) {
   const result = await sdk.GET('/api/auth/error', { ...input, parseAs: 'text' });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/auth/error. */
+
+export type AuthGetErrorResponse = Awaited<ReturnType<typeof authGetError>>;
 
 /** GET /api/auth/get-session (auth_get__get_session). */
 export type AuthGetGetSessionInput = Omit<
@@ -59,6 +78,9 @@ export async function authGetGetSession(sdk: ApiSdk, input: AuthGetGetSessionInp
   const result = await sdk.GET('/api/auth/get-session', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/auth/get-session. */
+
+export type AuthGetGetSessionResponse = Awaited<ReturnType<typeof authGetGetSession>>;
 
 /** GET /api/auth/list-accounts (auth_get__list_accounts). */
 export type AuthGetListAccountsInput = Omit<
@@ -70,6 +92,9 @@ export async function authGetListAccounts(sdk: ApiSdk, input: AuthGetListAccount
   const result = await sdk.GET('/api/auth/list-accounts', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/auth/list-accounts. */
+
+export type AuthGetListAccountsResponse = Awaited<ReturnType<typeof authGetListAccounts>>;
 
 /** GET /api/auth/list-sessions (auth_get__list_sessions). */
 export type AuthGetListSessionsInput = Omit<
@@ -81,6 +106,9 @@ export async function authGetListSessions(sdk: ApiSdk, input: AuthGetListSession
   const result = await sdk.GET('/api/auth/list-sessions', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/auth/list-sessions. */
+
+export type AuthGetListSessionsResponse = Awaited<ReturnType<typeof authGetListSessions>>;
 
 /** GET /api/auth/ok (auth_get__ok). */
 export type AuthGetOkInput = Omit<FetchOptions<paths['/api/auth/ok']['get']>, 'parseAs'>;
@@ -89,6 +117,9 @@ export async function authGetOk(sdk: ApiSdk, input: AuthGetOkInput = {}) {
   const result = await sdk.GET('/api/auth/ok', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/auth/ok. */
+
+export type AuthGetOkResponse = Awaited<ReturnType<typeof authGetOk>>;
 
 /** GET /api/auth/reset-password/{token} (auth_get__reset_password_token_). */
 export type AuthGetResetPasswordTokenInput = Omit<
@@ -103,6 +134,16 @@ export async function authGetResetPasswordToken(
   const result = await sdk.GET('/api/auth/reset-password/{token}', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/auth/reset-password/{token}. */
+
+export type AuthGetResetPasswordTokenQuery = NonNullable<
+  paths['/api/auth/reset-password/{token}']['get']['parameters']['query']
+>;
+/** Unwrapped result of GET /api/auth/reset-password/{token}. */
+
+export type AuthGetResetPasswordTokenResponse = Awaited<
+  ReturnType<typeof authGetResetPasswordToken>
+>;
 
 /** GET /api/auth/verify-email (auth_get__verify_email). */
 export type AuthGetVerifyEmailInput = Omit<
@@ -114,6 +155,14 @@ export async function authGetVerifyEmail(sdk: ApiSdk, input: AuthGetVerifyEmailI
   const result = await sdk.GET('/api/auth/verify-email', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/auth/verify-email. */
+
+export type AuthGetVerifyEmailQuery = NonNullable<
+  paths['/api/auth/verify-email']['get']['parameters']['query']
+>;
+/** Unwrapped result of GET /api/auth/verify-email. */
+
+export type AuthGetVerifyEmailResponse = Awaited<ReturnType<typeof authGetVerifyEmail>>;
 
 /** POST /api/auth/callback/{id} (auth_post__callback_id_). */
 export type AuthPostCallbackIdInput = Omit<
@@ -126,6 +175,14 @@ export async function authPostCallbackId(sdk: ApiSdk, input: AuthPostCallbackIdI
   if (!result.response.ok) throw new ApiSdkError(result.response.status, result.error);
   return;
 }
+/** JSON body of POST /api/auth/callback/{id}. */
+
+export type AuthPostCallbackIdBody = NonNullable<
+  paths['/api/auth/callback/{id}']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/auth/callback/{id}. */
+
+export type AuthPostCallbackIdResponse = Awaited<ReturnType<typeof authPostCallbackId>>;
 
 /** POST /api/auth/change-email (auth_post__change_email). */
 export type AuthPostChangeEmailInput = Omit<
@@ -137,6 +194,14 @@ export async function authPostChangeEmail(sdk: ApiSdk, input: AuthPostChangeEmai
   const result = await sdk.POST('/api/auth/change-email', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/auth/change-email. */
+
+export type AuthPostChangeEmailBody = NonNullable<
+  paths['/api/auth/change-email']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/auth/change-email. */
+
+export type AuthPostChangeEmailResponse = Awaited<ReturnType<typeof authPostChangeEmail>>;
 
 /** POST /api/auth/change-password (auth_post__change_password). */
 export type AuthPostChangePasswordInput = Omit<
@@ -148,6 +213,14 @@ export async function authPostChangePassword(sdk: ApiSdk, input: AuthPostChangeP
   const result = await sdk.POST('/api/auth/change-password', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/auth/change-password. */
+
+export type AuthPostChangePasswordBody = NonNullable<
+  paths['/api/auth/change-password']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/auth/change-password. */
+
+export type AuthPostChangePasswordResponse = Awaited<ReturnType<typeof authPostChangePassword>>;
 
 /** POST /api/auth/delete-user (auth_post__delete_user). */
 export type AuthPostDeleteUserInput = Omit<
@@ -159,6 +232,14 @@ export async function authPostDeleteUser(sdk: ApiSdk, input: AuthPostDeleteUserI
   const result = await sdk.POST('/api/auth/delete-user', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/auth/delete-user. */
+
+export type AuthPostDeleteUserBody = NonNullable<
+  paths['/api/auth/delete-user']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/auth/delete-user. */
+
+export type AuthPostDeleteUserResponse = Awaited<ReturnType<typeof authPostDeleteUser>>;
 
 /** POST /api/auth/get-access-token (auth_post__get_access_token). */
 export type AuthPostGetAccessTokenInput = Omit<
@@ -170,6 +251,14 @@ export async function authPostGetAccessToken(sdk: ApiSdk, input: AuthPostGetAcce
   const result = await sdk.POST('/api/auth/get-access-token', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/auth/get-access-token. */
+
+export type AuthPostGetAccessTokenBody = NonNullable<
+  paths['/api/auth/get-access-token']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/auth/get-access-token. */
+
+export type AuthPostGetAccessTokenResponse = Awaited<ReturnType<typeof authPostGetAccessToken>>;
 
 /** POST /api/auth/get-session (auth_post__get_session). */
 export type AuthPostGetSessionInput = Omit<
@@ -181,6 +270,14 @@ export async function authPostGetSession(sdk: ApiSdk, input: AuthPostGetSessionI
   const result = await sdk.POST('/api/auth/get-session', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/auth/get-session. */
+
+export type AuthPostGetSessionBody = NonNullable<
+  paths['/api/auth/get-session']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/auth/get-session. */
+
+export type AuthPostGetSessionResponse = Awaited<ReturnType<typeof authPostGetSession>>;
 
 /** POST /api/auth/link-social (auth_post__link_social). */
 export type AuthPostLinkSocialInput = Omit<
@@ -192,6 +289,14 @@ export async function authPostLinkSocial(sdk: ApiSdk, input: AuthPostLinkSocialI
   const result = await sdk.POST('/api/auth/link-social', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/auth/link-social. */
+
+export type AuthPostLinkSocialBody = NonNullable<
+  paths['/api/auth/link-social']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/auth/link-social. */
+
+export type AuthPostLinkSocialResponse = Awaited<ReturnType<typeof authPostLinkSocial>>;
 
 /** POST /api/auth/refresh-token (auth_post__refresh_token). */
 export type AuthPostRefreshTokenInput = Omit<
@@ -203,6 +308,14 @@ export async function authPostRefreshToken(sdk: ApiSdk, input: AuthPostRefreshTo
   const result = await sdk.POST('/api/auth/refresh-token', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/auth/refresh-token. */
+
+export type AuthPostRefreshTokenBody = NonNullable<
+  paths['/api/auth/refresh-token']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/auth/refresh-token. */
+
+export type AuthPostRefreshTokenResponse = Awaited<ReturnType<typeof authPostRefreshToken>>;
 
 /** POST /api/auth/request-password-reset (auth_post__request_password_reset). */
 export type AuthPostRequestPasswordResetInput = Omit<
@@ -217,6 +330,16 @@ export async function authPostRequestPasswordReset(
   const result = await sdk.POST('/api/auth/request-password-reset', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/auth/request-password-reset. */
+
+export type AuthPostRequestPasswordResetBody = NonNullable<
+  paths['/api/auth/request-password-reset']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/auth/request-password-reset. */
+
+export type AuthPostRequestPasswordResetResponse = Awaited<
+  ReturnType<typeof authPostRequestPasswordReset>
+>;
 
 /** POST /api/auth/reset-password (auth_post__reset_password). */
 export type AuthPostResetPasswordInput = Omit<
@@ -228,6 +351,14 @@ export async function authPostResetPassword(sdk: ApiSdk, input: AuthPostResetPas
   const result = await sdk.POST('/api/auth/reset-password', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/auth/reset-password. */
+
+export type AuthPostResetPasswordBody = NonNullable<
+  paths['/api/auth/reset-password']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/auth/reset-password. */
+
+export type AuthPostResetPasswordResponse = Awaited<ReturnType<typeof authPostResetPassword>>;
 
 /** POST /api/auth/revoke-other-sessions (auth_post__revoke_other_sessions). */
 export type AuthPostRevokeOtherSessionsInput = Omit<
@@ -242,6 +373,16 @@ export async function authPostRevokeOtherSessions(
   const result = await sdk.POST('/api/auth/revoke-other-sessions', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/auth/revoke-other-sessions. */
+
+export type AuthPostRevokeOtherSessionsBody = NonNullable<
+  paths['/api/auth/revoke-other-sessions']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/auth/revoke-other-sessions. */
+
+export type AuthPostRevokeOtherSessionsResponse = Awaited<
+  ReturnType<typeof authPostRevokeOtherSessions>
+>;
 
 /** POST /api/auth/revoke-session (auth_post__revoke_session). */
 export type AuthPostRevokeSessionInput = Omit<
@@ -253,6 +394,14 @@ export async function authPostRevokeSession(sdk: ApiSdk, input: AuthPostRevokeSe
   const result = await sdk.POST('/api/auth/revoke-session', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/auth/revoke-session. */
+
+export type AuthPostRevokeSessionBody = NonNullable<
+  paths['/api/auth/revoke-session']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/auth/revoke-session. */
+
+export type AuthPostRevokeSessionResponse = Awaited<ReturnType<typeof authPostRevokeSession>>;
 
 /** POST /api/auth/revoke-sessions (auth_post__revoke_sessions). */
 export type AuthPostRevokeSessionsInput = Omit<
@@ -264,6 +413,14 @@ export async function authPostRevokeSessions(sdk: ApiSdk, input: AuthPostRevokeS
   const result = await sdk.POST('/api/auth/revoke-sessions', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/auth/revoke-sessions. */
+
+export type AuthPostRevokeSessionsBody = NonNullable<
+  paths['/api/auth/revoke-sessions']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/auth/revoke-sessions. */
+
+export type AuthPostRevokeSessionsResponse = Awaited<ReturnType<typeof authPostRevokeSessions>>;
 
 /** POST /api/auth/send-verification-email (auth_post__send_verification_email). */
 export type AuthPostSendVerificationEmailInput = Omit<
@@ -278,6 +435,16 @@ export async function authPostSendVerificationEmail(
   const result = await sdk.POST('/api/auth/send-verification-email', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/auth/send-verification-email. */
+
+export type AuthPostSendVerificationEmailBody = NonNullable<
+  paths['/api/auth/send-verification-email']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/auth/send-verification-email. */
+
+export type AuthPostSendVerificationEmailResponse = Awaited<
+  ReturnType<typeof authPostSendVerificationEmail>
+>;
 
 /** POST /api/auth/sign-in/email (auth_post__sign_in_email). */
 export type AuthPostSignInEmailInput = Omit<
@@ -289,6 +456,14 @@ export async function authPostSignInEmail(sdk: ApiSdk, input: AuthPostSignInEmai
   const result = await sdk.POST('/api/auth/sign-in/email', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/auth/sign-in/email. */
+
+export type AuthPostSignInEmailBody = NonNullable<
+  paths['/api/auth/sign-in/email']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/auth/sign-in/email. */
+
+export type AuthPostSignInEmailResponse = Awaited<ReturnType<typeof authPostSignInEmail>>;
 
 /** POST /api/auth/sign-in/social (auth_post__sign_in_social). */
 export type AuthPostSignInSocialInput = Omit<
@@ -300,6 +475,14 @@ export async function authPostSignInSocial(sdk: ApiSdk, input: AuthPostSignInSoc
   const result = await sdk.POST('/api/auth/sign-in/social', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/auth/sign-in/social. */
+
+export type AuthPostSignInSocialBody = NonNullable<
+  paths['/api/auth/sign-in/social']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/auth/sign-in/social. */
+
+export type AuthPostSignInSocialResponse = Awaited<ReturnType<typeof authPostSignInSocial>>;
 
 /** POST /api/auth/sign-out (auth_post__sign_out). */
 export type AuthPostSignOutInput = Omit<
@@ -311,6 +494,14 @@ export async function authPostSignOut(sdk: ApiSdk, input: AuthPostSignOutInput =
   const result = await sdk.POST('/api/auth/sign-out', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/auth/sign-out. */
+
+export type AuthPostSignOutBody = NonNullable<
+  paths['/api/auth/sign-out']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/auth/sign-out. */
+
+export type AuthPostSignOutResponse = Awaited<ReturnType<typeof authPostSignOut>>;
 
 /** POST /api/auth/sign-up/email (auth_post__sign_up_email). */
 export type AuthPostSignUpEmailInput = Omit<
@@ -322,6 +513,14 @@ export async function authPostSignUpEmail(sdk: ApiSdk, input: AuthPostSignUpEmai
   const result = await sdk.POST('/api/auth/sign-up/email', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/auth/sign-up/email. */
+
+export type AuthPostSignUpEmailBody = NonNullable<
+  paths['/api/auth/sign-up/email']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/auth/sign-up/email. */
+
+export type AuthPostSignUpEmailResponse = Awaited<ReturnType<typeof authPostSignUpEmail>>;
 
 /** POST /api/auth/unlink-account (auth_post__unlink_account). */
 export type AuthPostUnlinkAccountInput = Omit<
@@ -333,6 +532,14 @@ export async function authPostUnlinkAccount(sdk: ApiSdk, input: AuthPostUnlinkAc
   const result = await sdk.POST('/api/auth/unlink-account', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/auth/unlink-account. */
+
+export type AuthPostUnlinkAccountBody = NonNullable<
+  paths['/api/auth/unlink-account']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/auth/unlink-account. */
+
+export type AuthPostUnlinkAccountResponse = Awaited<ReturnType<typeof authPostUnlinkAccount>>;
 
 /** POST /api/auth/update-session (auth_post__update_session). */
 export type AuthPostUpdateSessionInput = Omit<
@@ -344,6 +551,14 @@ export async function authPostUpdateSession(sdk: ApiSdk, input: AuthPostUpdateSe
   const result = await sdk.POST('/api/auth/update-session', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/auth/update-session. */
+
+export type AuthPostUpdateSessionBody = NonNullable<
+  paths['/api/auth/update-session']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/auth/update-session. */
+
+export type AuthPostUpdateSessionResponse = Awaited<ReturnType<typeof authPostUpdateSession>>;
 
 /** POST /api/auth/update-user (auth_post__update_user). */
 export type AuthPostUpdateUserInput = Omit<
@@ -355,6 +570,14 @@ export async function authPostUpdateUser(sdk: ApiSdk, input: AuthPostUpdateUserI
   const result = await sdk.POST('/api/auth/update-user', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/auth/update-user. */
+
+export type AuthPostUpdateUserBody = NonNullable<
+  paths['/api/auth/update-user']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/auth/update-user. */
+
+export type AuthPostUpdateUserResponse = Awaited<ReturnType<typeof authPostUpdateUser>>;
 
 /** POST /api/auth/verify-password (auth_post__verify_password). */
 export type AuthPostVerifyPasswordInput = Omit<
@@ -366,6 +589,14 @@ export async function authPostVerifyPassword(sdk: ApiSdk, input: AuthPostVerifyP
   const result = await sdk.POST('/api/auth/verify-password', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/auth/verify-password. */
+
+export type AuthPostVerifyPasswordBody = NonNullable<
+  paths['/api/auth/verify-password']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/auth/verify-password. */
+
+export type AuthPostVerifyPasswordResponse = Awaited<ReturnType<typeof authPostVerifyPassword>>;
 
 /** DELETE /api/addresses/{id} (delete_api_addresses_id). */
 export type DeleteAddressesIdInput = Omit<
@@ -377,6 +608,9 @@ export async function deleteAddressesId(sdk: ApiSdk, input: DeleteAddressesIdInp
   const result = await sdk.DELETE('/api/addresses/{id}', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of DELETE /api/addresses/{id}. */
+
+export type DeleteAddressesIdResponse = Awaited<ReturnType<typeof deleteAddressesId>>;
 
 /** DELETE /api/cart/items (delete_api_cart_items). */
 export type DeleteCartItemsInput = Omit<
@@ -388,6 +622,14 @@ export async function deleteCartItems(sdk: ApiSdk, input: DeleteCartItemsInput) 
   const result = await sdk.DELETE('/api/cart/items', { ...input });
   return unwrap(result);
 }
+/** JSON body of DELETE /api/cart/items. */
+
+export type DeleteCartItemsBody = NonNullable<
+  paths['/api/cart/items']['delete']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of DELETE /api/cart/items. */
+
+export type DeleteCartItemsResponse = Awaited<ReturnType<typeof deleteCartItems>>;
 
 /** DELETE /api/cart/items/{id} (delete_api_cart_items_id). */
 export type DeleteCartItemsIdInput = Omit<
@@ -399,6 +641,14 @@ export async function deleteCartItemsId(sdk: ApiSdk, input: DeleteCartItemsIdInp
   const result = await sdk.DELETE('/api/cart/items/{id}', { ...input });
   return unwrap(result);
 }
+/** JSON body of DELETE /api/cart/items/{id}. */
+
+export type DeleteCartItemsIdBody = NonNullable<
+  paths['/api/cart/items/{id}']['delete']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of DELETE /api/cart/items/{id}. */
+
+export type DeleteCartItemsIdResponse = Awaited<ReturnType<typeof deleteCartItemsId>>;
 
 /** DELETE /api/categories/{id} (delete_api_categories_id). */
 export type DeleteCategoriesIdInput = Omit<
@@ -410,6 +660,9 @@ export async function deleteCategoriesId(sdk: ApiSdk, input: DeleteCategoriesIdI
   const result = await sdk.DELETE('/api/categories/{id}', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of DELETE /api/categories/{id}. */
+
+export type DeleteCategoriesIdResponse = Awaited<ReturnType<typeof deleteCategoriesId>>;
 
 /** DELETE /api/coupons/{id} (delete_api_coupons_id). */
 export type DeleteCouponsIdInput = Omit<
@@ -421,6 +674,9 @@ export async function deleteCouponsId(sdk: ApiSdk, input: DeleteCouponsIdInput) 
   const result = await sdk.DELETE('/api/coupons/{id}', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of DELETE /api/coupons/{id}. */
+
+export type DeleteCouponsIdResponse = Awaited<ReturnType<typeof deleteCouponsId>>;
 
 /** DELETE /api/files/{id} (delete_api_files_id). */
 export type DeleteFilesIdInput = Omit<FetchOptions<paths['/api/files/{id}']['delete']>, 'parseAs'>;
@@ -429,6 +685,9 @@ export async function deleteFilesId(sdk: ApiSdk, input: DeleteFilesIdInput) {
   const result = await sdk.DELETE('/api/files/{id}', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of DELETE /api/files/{id}. */
+
+export type DeleteFilesIdResponse = Awaited<ReturnType<typeof deleteFilesId>>;
 
 /** DELETE /api/me/sessions/{id} (delete_api_me_sessions_id). */
 export type DeleteMeSessionsIdInput = Omit<
@@ -440,6 +699,9 @@ export async function deleteMeSessionsId(sdk: ApiSdk, input: DeleteMeSessionsIdI
   const result = await sdk.DELETE('/api/me/sessions/{id}', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of DELETE /api/me/sessions/{id}. */
+
+export type DeleteMeSessionsIdResponse = Awaited<ReturnType<typeof deleteMeSessionsId>>;
 
 /** DELETE /api/products/{id} (delete_api_products_id). */
 export type DeleteProductsIdInput = Omit<
@@ -451,6 +713,9 @@ export async function deleteProductsId(sdk: ApiSdk, input: DeleteProductsIdInput
   const result = await sdk.DELETE('/api/products/{id}', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of DELETE /api/products/{id}. */
+
+export type DeleteProductsIdResponse = Awaited<ReturnType<typeof deleteProductsId>>;
 
 /** DELETE /api/products/{id}/images/{imageId} (delete_api_products_id_images_imageId). */
 export type DeleteProductsIdImagesImageIdInput = Omit<
@@ -465,6 +730,11 @@ export async function deleteProductsIdImagesImageId(
   const result = await sdk.DELETE('/api/products/{id}/images/{imageId}', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of DELETE /api/products/{id}/images/{imageId}. */
+
+export type DeleteProductsIdImagesImageIdResponse = Awaited<
+  ReturnType<typeof deleteProductsIdImagesImageId>
+>;
 
 /** DELETE /api/products/{id}/reviews/{reviewId} (delete_api_products_id_reviews_reviewId). */
 export type DeleteProductsIdReviewsReviewIdInput = Omit<
@@ -479,6 +749,11 @@ export async function deleteProductsIdReviewsReviewId(
   const result = await sdk.DELETE('/api/products/{id}/reviews/{reviewId}', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of DELETE /api/products/{id}/reviews/{reviewId}. */
+
+export type DeleteProductsIdReviewsReviewIdResponse = Awaited<
+  ReturnType<typeof deleteProductsIdReviewsReviewId>
+>;
 
 /** DELETE /api/stock-alert-subscriptions/{id} (delete_api_stock_alert_subscriptions_id). */
 export type DeleteStockAlertSubscriptionsIdInput = Omit<
@@ -493,6 +768,11 @@ export async function deleteStockAlertSubscriptionsId(
   const result = await sdk.DELETE('/api/stock-alert-subscriptions/{id}', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of DELETE /api/stock-alert-subscriptions/{id}. */
+
+export type DeleteStockAlertSubscriptionsIdResponse = Awaited<
+  ReturnType<typeof deleteStockAlertSubscriptionsId>
+>;
 
 /** DELETE /api/wishlist/items/{productId} (delete_api_wishlist_items_productId). */
 export type DeleteWishlistItemsProductIdInput = Omit<
@@ -507,6 +787,11 @@ export async function deleteWishlistItemsProductId(
   const result = await sdk.DELETE('/api/wishlist/items/{productId}', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of DELETE /api/wishlist/items/{productId}. */
+
+export type DeleteWishlistItemsProductIdResponse = Awaited<
+  ReturnType<typeof deleteWishlistItemsProductId>
+>;
 
 /** GET /api/addresses (get_api_addresses). */
 export type GetAddressesInput = Omit<FetchOptions<paths['/api/addresses']['get']>, 'parseAs'>;
@@ -515,6 +800,12 @@ export async function getAddresses(sdk: ApiSdk, input: GetAddressesInput = {}) {
   const result = await sdk.GET('/api/addresses', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/addresses. */
+
+export type GetAddressesQuery = NonNullable<paths['/api/addresses']['get']['parameters']['query']>;
+/** Unwrapped result of GET /api/addresses. */
+
+export type GetAddressesResponse = Awaited<ReturnType<typeof getAddresses>>;
 
 /** GET /api/admin/audit-logs (get_api_admin_audit_logs). */
 export type GetAdminAuditLogsInput = Omit<
@@ -526,6 +817,14 @@ export async function getAdminAuditLogs(sdk: ApiSdk, input: GetAdminAuditLogsInp
   const result = await sdk.GET('/api/admin/audit-logs', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/admin/audit-logs. */
+
+export type GetAdminAuditLogsQuery = NonNullable<
+  paths['/api/admin/audit-logs']['get']['parameters']['query']
+>;
+/** Unwrapped result of GET /api/admin/audit-logs. */
+
+export type GetAdminAuditLogsResponse = Awaited<ReturnType<typeof getAdminAuditLogs>>;
 
 /** GET /api/admin/audit-logs/{id} (get_api_admin_audit_logs_id). */
 export type GetAdminAuditLogsIdInput = Omit<
@@ -537,6 +836,9 @@ export async function getAdminAuditLogsId(sdk: ApiSdk, input: GetAdminAuditLogsI
   const result = await sdk.GET('/api/admin/audit-logs/{id}', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/admin/audit-logs/{id}. */
+
+export type GetAdminAuditLogsIdResponse = Awaited<ReturnType<typeof getAdminAuditLogsId>>;
 
 /** GET /api/admin/banners (get_api_admin_banners). */
 export type GetAdminBannersInput = Omit<
@@ -548,6 +850,14 @@ export async function getAdminBanners(sdk: ApiSdk, input: GetAdminBannersInput =
   const result = await sdk.GET('/api/admin/banners', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/admin/banners. */
+
+export type GetAdminBannersQuery = NonNullable<
+  paths['/api/admin/banners']['get']['parameters']['query']
+>;
+/** Unwrapped result of GET /api/admin/banners. */
+
+export type GetAdminBannersResponse = Awaited<ReturnType<typeof getAdminBanners>>;
 
 /** GET /api/admin/banners/{id} (get_api_admin_banners_id). */
 export type GetAdminBannersIdInput = Omit<
@@ -559,6 +869,9 @@ export async function getAdminBannersId(sdk: ApiSdk, input: GetAdminBannersIdInp
   const result = await sdk.GET('/api/admin/banners/{id}', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/admin/banners/{id}. */
+
+export type GetAdminBannersIdResponse = Awaited<ReturnType<typeof getAdminBannersId>>;
 
 /** GET /api/admin/collections (get_api_admin_collections). */
 export type GetAdminCollectionsInput = Omit<
@@ -570,6 +883,14 @@ export async function getAdminCollections(sdk: ApiSdk, input: GetAdminCollection
   const result = await sdk.GET('/api/admin/collections', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/admin/collections. */
+
+export type GetAdminCollectionsQuery = NonNullable<
+  paths['/api/admin/collections']['get']['parameters']['query']
+>;
+/** Unwrapped result of GET /api/admin/collections. */
+
+export type GetAdminCollectionsResponse = Awaited<ReturnType<typeof getAdminCollections>>;
 
 /** GET /api/admin/collections/{id} (get_api_admin_collections_id). */
 export type GetAdminCollectionsIdInput = Omit<
@@ -581,6 +902,9 @@ export async function getAdminCollectionsId(sdk: ApiSdk, input: GetAdminCollecti
   const result = await sdk.GET('/api/admin/collections/{id}', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/admin/collections/{id}. */
+
+export type GetAdminCollectionsIdResponse = Awaited<ReturnType<typeof getAdminCollectionsId>>;
 
 /** GET /api/admin/coupons/{id} (get_api_admin_coupons_id). */
 export type GetAdminCouponsIdInput = Omit<
@@ -592,6 +916,9 @@ export async function getAdminCouponsId(sdk: ApiSdk, input: GetAdminCouponsIdInp
   const result = await sdk.GET('/api/admin/coupons/{id}', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/admin/coupons/{id}. */
+
+export type GetAdminCouponsIdResponse = Awaited<ReturnType<typeof getAdminCouponsId>>;
 
 /** GET /api/admin/coupons/{id}/redemptions (get_api_admin_coupons_id_redemptions). */
 export type GetAdminCouponsIdRedemptionsInput = Omit<
@@ -606,6 +933,16 @@ export async function getAdminCouponsIdRedemptions(
   const result = await sdk.GET('/api/admin/coupons/{id}/redemptions', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/admin/coupons/{id}/redemptions. */
+
+export type GetAdminCouponsIdRedemptionsQuery = NonNullable<
+  paths['/api/admin/coupons/{id}/redemptions']['get']['parameters']['query']
+>;
+/** Unwrapped result of GET /api/admin/coupons/{id}/redemptions. */
+
+export type GetAdminCouponsIdRedemptionsResponse = Awaited<
+  ReturnType<typeof getAdminCouponsIdRedemptions>
+>;
 
 /** GET /api/admin/customers (get_api_admin_customers). */
 export type GetAdminCustomersInput = Omit<
@@ -617,6 +954,14 @@ export async function getAdminCustomers(sdk: ApiSdk, input: GetAdminCustomersInp
   const result = await sdk.GET('/api/admin/customers', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/admin/customers. */
+
+export type GetAdminCustomersQuery = NonNullable<
+  paths['/api/admin/customers']['get']['parameters']['query']
+>;
+/** Unwrapped result of GET /api/admin/customers. */
+
+export type GetAdminCustomersResponse = Awaited<ReturnType<typeof getAdminCustomers>>;
 
 /** GET /api/admin/exchanges (get_api_admin_exchanges). */
 export type GetAdminExchangesInput = Omit<
@@ -628,6 +973,14 @@ export async function getAdminExchanges(sdk: ApiSdk, input: GetAdminExchangesInp
   const result = await sdk.GET('/api/admin/exchanges', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/admin/exchanges. */
+
+export type GetAdminExchangesQuery = NonNullable<
+  paths['/api/admin/exchanges']['get']['parameters']['query']
+>;
+/** Unwrapped result of GET /api/admin/exchanges. */
+
+export type GetAdminExchangesResponse = Awaited<ReturnType<typeof getAdminExchanges>>;
 
 /** GET /api/admin/home-layout (get_api_admin_home_layout). */
 export type GetAdminHomeLayoutInput = Omit<
@@ -639,6 +992,9 @@ export async function getAdminHomeLayout(sdk: ApiSdk, input: GetAdminHomeLayoutI
   const result = await sdk.GET('/api/admin/home-layout', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/admin/home-layout. */
+
+export type GetAdminHomeLayoutResponse = Awaited<ReturnType<typeof getAdminHomeLayout>>;
 
 /** GET /api/admin/import-templates/{resource} (get_api_admin_import_templates_resource). */
 export type GetAdminImportTemplatesResourceInput = Omit<
@@ -653,6 +1009,11 @@ export async function getAdminImportTemplatesResource(
   const result = await sdk.GET('/api/admin/import-templates/{resource}', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/admin/import-templates/{resource}. */
+
+export type GetAdminImportTemplatesResourceResponse = Awaited<
+  ReturnType<typeof getAdminImportTemplatesResource>
+>;
 
 /** GET /api/admin/inventory (get_api_admin_inventory). */
 export type GetAdminInventoryInput = Omit<
@@ -664,6 +1025,14 @@ export async function getAdminInventory(sdk: ApiSdk, input: GetAdminInventoryInp
   const result = await sdk.GET('/api/admin/inventory', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/admin/inventory. */
+
+export type GetAdminInventoryQuery = NonNullable<
+  paths['/api/admin/inventory']['get']['parameters']['query']
+>;
+/** Unwrapped result of GET /api/admin/inventory. */
+
+export type GetAdminInventoryResponse = Awaited<ReturnType<typeof getAdminInventory>>;
 
 /** GET /api/admin/inventory/movements (get_api_admin_inventory_movements). */
 export type GetAdminInventoryMovementsInput = Omit<
@@ -678,6 +1047,16 @@ export async function getAdminInventoryMovements(
   const result = await sdk.GET('/api/admin/inventory/movements', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/admin/inventory/movements. */
+
+export type GetAdminInventoryMovementsQuery = NonNullable<
+  paths['/api/admin/inventory/movements']['get']['parameters']['query']
+>;
+/** Unwrapped result of GET /api/admin/inventory/movements. */
+
+export type GetAdminInventoryMovementsResponse = Awaited<
+  ReturnType<typeof getAdminInventoryMovements>
+>;
 
 /** GET /api/admin/inventory/reconciliation (get_api_admin_inventory_reconciliation). */
 export type GetAdminInventoryReconciliationInput = Omit<
@@ -692,6 +1071,11 @@ export async function getAdminInventoryReconciliation(
   const result = await sdk.GET('/api/admin/inventory/reconciliation', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/admin/inventory/reconciliation. */
+
+export type GetAdminInventoryReconciliationResponse = Awaited<
+  ReturnType<typeof getAdminInventoryReconciliation>
+>;
 
 /** GET /api/admin/jobs (get_api_admin_jobs). */
 export type GetAdminJobsInput = Omit<FetchOptions<paths['/api/admin/jobs']['get']>, 'parseAs'>;
@@ -700,6 +1084,12 @@ export async function getAdminJobs(sdk: ApiSdk, input: GetAdminJobsInput = {}) {
   const result = await sdk.GET('/api/admin/jobs', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/admin/jobs. */
+
+export type GetAdminJobsQuery = NonNullable<paths['/api/admin/jobs']['get']['parameters']['query']>;
+/** Unwrapped result of GET /api/admin/jobs. */
+
+export type GetAdminJobsResponse = Awaited<ReturnType<typeof getAdminJobs>>;
 
 /** GET /api/admin/jobs/{id} (get_api_admin_jobs_id). */
 export type GetAdminJobsIdInput = Omit<
@@ -711,6 +1101,9 @@ export async function getAdminJobsId(sdk: ApiSdk, input: GetAdminJobsIdInput) {
   const result = await sdk.GET('/api/admin/jobs/{id}', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/admin/jobs/{id}. */
+
+export type GetAdminJobsIdResponse = Awaited<ReturnType<typeof getAdminJobsId>>;
 
 /** GET /api/admin/navigation/{placement} (get_api_admin_navigation_placement). */
 export type GetAdminNavigationPlacementInput = Omit<
@@ -725,6 +1118,11 @@ export async function getAdminNavigationPlacement(
   const result = await sdk.GET('/api/admin/navigation/{placement}', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/admin/navigation/{placement}. */
+
+export type GetAdminNavigationPlacementResponse = Awaited<
+  ReturnType<typeof getAdminNavigationPlacement>
+>;
 
 /** GET /api/admin/notification-templates (get_api_admin_notification_templates). */
 export type GetAdminNotificationTemplatesInput = Omit<
@@ -739,6 +1137,16 @@ export async function getAdminNotificationTemplates(
   const result = await sdk.GET('/api/admin/notification-templates', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/admin/notification-templates. */
+
+export type GetAdminNotificationTemplatesQuery = NonNullable<
+  paths['/api/admin/notification-templates']['get']['parameters']['query']
+>;
+/** Unwrapped result of GET /api/admin/notification-templates. */
+
+export type GetAdminNotificationTemplatesResponse = Awaited<
+  ReturnType<typeof getAdminNotificationTemplates>
+>;
 
 /** GET /api/admin/pages (get_api_admin_pages). */
 export type GetAdminPagesInput = Omit<FetchOptions<paths['/api/admin/pages']['get']>, 'parseAs'>;
@@ -747,6 +1155,14 @@ export async function getAdminPages(sdk: ApiSdk, input: GetAdminPagesInput = {})
   const result = await sdk.GET('/api/admin/pages', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/admin/pages. */
+
+export type GetAdminPagesQuery = NonNullable<
+  paths['/api/admin/pages']['get']['parameters']['query']
+>;
+/** Unwrapped result of GET /api/admin/pages. */
+
+export type GetAdminPagesResponse = Awaited<ReturnType<typeof getAdminPages>>;
 
 /** GET /api/admin/pages/{id} (get_api_admin_pages_id). */
 export type GetAdminPagesIdInput = Omit<
@@ -758,6 +1174,9 @@ export async function getAdminPagesId(sdk: ApiSdk, input: GetAdminPagesIdInput) 
   const result = await sdk.GET('/api/admin/pages/{id}', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/admin/pages/{id}. */
+
+export type GetAdminPagesIdResponse = Awaited<ReturnType<typeof getAdminPagesId>>;
 
 /** GET /api/admin/pages/{id}/revisions (get_api_admin_pages_id_revisions). */
 export type GetAdminPagesIdRevisionsInput = Omit<
@@ -769,6 +1188,14 @@ export async function getAdminPagesIdRevisions(sdk: ApiSdk, input: GetAdminPages
   const result = await sdk.GET('/api/admin/pages/{id}/revisions', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/admin/pages/{id}/revisions. */
+
+export type GetAdminPagesIdRevisionsQuery = NonNullable<
+  paths['/api/admin/pages/{id}/revisions']['get']['parameters']['query']
+>;
+/** Unwrapped result of GET /api/admin/pages/{id}/revisions. */
+
+export type GetAdminPagesIdRevisionsResponse = Awaited<ReturnType<typeof getAdminPagesIdRevisions>>;
 
 /** GET /api/admin/posts (get_api_admin_posts). */
 export type GetAdminPostsInput = Omit<FetchOptions<paths['/api/admin/posts']['get']>, 'parseAs'>;
@@ -777,6 +1204,14 @@ export async function getAdminPosts(sdk: ApiSdk, input: GetAdminPostsInput = {})
   const result = await sdk.GET('/api/admin/posts', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/admin/posts. */
+
+export type GetAdminPostsQuery = NonNullable<
+  paths['/api/admin/posts']['get']['parameters']['query']
+>;
+/** Unwrapped result of GET /api/admin/posts. */
+
+export type GetAdminPostsResponse = Awaited<ReturnType<typeof getAdminPosts>>;
 
 /** GET /api/admin/posts/{id} (get_api_admin_posts_id). */
 export type GetAdminPostsIdInput = Omit<
@@ -788,6 +1223,9 @@ export async function getAdminPostsId(sdk: ApiSdk, input: GetAdminPostsIdInput) 
   const result = await sdk.GET('/api/admin/posts/{id}', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/admin/posts/{id}. */
+
+export type GetAdminPostsIdResponse = Awaited<ReturnType<typeof getAdminPostsId>>;
 
 /** GET /api/admin/posts/{id}/revisions (get_api_admin_posts_id_revisions). */
 export type GetAdminPostsIdRevisionsInput = Omit<
@@ -799,6 +1237,14 @@ export async function getAdminPostsIdRevisions(sdk: ApiSdk, input: GetAdminPosts
   const result = await sdk.GET('/api/admin/posts/{id}/revisions', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/admin/posts/{id}/revisions. */
+
+export type GetAdminPostsIdRevisionsQuery = NonNullable<
+  paths['/api/admin/posts/{id}/revisions']['get']['parameters']['query']
+>;
+/** Unwrapped result of GET /api/admin/posts/{id}/revisions. */
+
+export type GetAdminPostsIdRevisionsResponse = Awaited<ReturnType<typeof getAdminPostsIdRevisions>>;
 
 /** GET /api/admin/products (get_api_admin_products). */
 export type GetAdminProductsInput = Omit<
@@ -810,6 +1256,14 @@ export async function getAdminProducts(sdk: ApiSdk, input: GetAdminProductsInput
   const result = await sdk.GET('/api/admin/products', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/admin/products. */
+
+export type GetAdminProductsQuery = NonNullable<
+  paths['/api/admin/products']['get']['parameters']['query']
+>;
+/** Unwrapped result of GET /api/admin/products. */
+
+export type GetAdminProductsResponse = Awaited<ReturnType<typeof getAdminProducts>>;
 
 /** GET /api/admin/products/{id} (get_api_admin_products_id). */
 export type GetAdminProductsIdInput = Omit<
@@ -821,6 +1275,9 @@ export async function getAdminProductsId(sdk: ApiSdk, input: GetAdminProductsIdI
   const result = await sdk.GET('/api/admin/products/{id}', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/admin/products/{id}. */
+
+export type GetAdminProductsIdResponse = Awaited<ReturnType<typeof getAdminProductsId>>;
 
 /** GET /api/admin/products/{id}/variants (get_api_admin_products_id_variants). */
 export type GetAdminProductsIdVariantsInput = Omit<
@@ -835,6 +1292,11 @@ export async function getAdminProductsIdVariants(
   const result = await sdk.GET('/api/admin/products/{id}/variants', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/admin/products/{id}/variants. */
+
+export type GetAdminProductsIdVariantsResponse = Awaited<
+  ReturnType<typeof getAdminProductsIdVariants>
+>;
 
 /** GET /api/admin/promotions (get_api_admin_promotions). */
 export type GetAdminPromotionsInput = Omit<
@@ -846,6 +1308,14 @@ export async function getAdminPromotions(sdk: ApiSdk, input: GetAdminPromotionsI
   const result = await sdk.GET('/api/admin/promotions', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/admin/promotions. */
+
+export type GetAdminPromotionsQuery = NonNullable<
+  paths['/api/admin/promotions']['get']['parameters']['query']
+>;
+/** Unwrapped result of GET /api/admin/promotions. */
+
+export type GetAdminPromotionsResponse = Awaited<ReturnType<typeof getAdminPromotions>>;
 
 /** GET /api/admin/promotions/{id} (get_api_admin_promotions_id). */
 export type GetAdminPromotionsIdInput = Omit<
@@ -857,6 +1327,9 @@ export async function getAdminPromotionsId(sdk: ApiSdk, input: GetAdminPromotion
   const result = await sdk.GET('/api/admin/promotions/{id}', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/admin/promotions/{id}. */
+
+export type GetAdminPromotionsIdResponse = Awaited<ReturnType<typeof getAdminPromotionsId>>;
 
 /** GET /api/admin/report-exports/{id} (get_api_admin_report_exports_id). */
 export type GetAdminReportExportsIdInput = Omit<
@@ -868,6 +1341,9 @@ export async function getAdminReportExportsId(sdk: ApiSdk, input: GetAdminReport
   const result = await sdk.GET('/api/admin/report-exports/{id}', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/admin/report-exports/{id}. */
+
+export type GetAdminReportExportsIdResponse = Awaited<ReturnType<typeof getAdminReportExportsId>>;
 
 /** GET /api/admin/report-exports/{id}/download (get_api_admin_report_exports_id_download). */
 export type GetAdminReportExportsIdDownloadInput = Omit<
@@ -885,6 +1361,11 @@ export async function getAdminReportExportsIdDownload(
   });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/admin/report-exports/{id}/download. */
+
+export type GetAdminReportExportsIdDownloadResponse = Awaited<
+  ReturnType<typeof getAdminReportExportsIdDownload>
+>;
 
 /** GET /api/admin/reports/inventory (get_api_admin_reports_inventory). */
 export type GetAdminReportsInventoryInput = Omit<
@@ -896,6 +1377,14 @@ export async function getAdminReportsInventory(sdk: ApiSdk, input: GetAdminRepor
   const result = await sdk.GET('/api/admin/reports/inventory', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/admin/reports/inventory. */
+
+export type GetAdminReportsInventoryQuery = NonNullable<
+  paths['/api/admin/reports/inventory']['get']['parameters']['query']
+>;
+/** Unwrapped result of GET /api/admin/reports/inventory. */
+
+export type GetAdminReportsInventoryResponse = Awaited<ReturnType<typeof getAdminReportsInventory>>;
 
 /** GET /api/admin/reports/orders (get_api_admin_reports_orders). */
 export type GetAdminReportsOrdersInput = Omit<
@@ -907,6 +1396,14 @@ export async function getAdminReportsOrders(sdk: ApiSdk, input: GetAdminReportsO
   const result = await sdk.GET('/api/admin/reports/orders', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/admin/reports/orders. */
+
+export type GetAdminReportsOrdersQuery = NonNullable<
+  paths['/api/admin/reports/orders']['get']['parameters']['query']
+>;
+/** Unwrapped result of GET /api/admin/reports/orders. */
+
+export type GetAdminReportsOrdersResponse = Awaited<ReturnType<typeof getAdminReportsOrders>>;
 
 /** GET /api/admin/reports/products (get_api_admin_reports_products). */
 export type GetAdminReportsProductsInput = Omit<
@@ -918,6 +1415,14 @@ export async function getAdminReportsProducts(sdk: ApiSdk, input: GetAdminReport
   const result = await sdk.GET('/api/admin/reports/products', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/admin/reports/products. */
+
+export type GetAdminReportsProductsQuery = NonNullable<
+  paths['/api/admin/reports/products']['get']['parameters']['query']
+>;
+/** Unwrapped result of GET /api/admin/reports/products. */
+
+export type GetAdminReportsProductsResponse = Awaited<ReturnType<typeof getAdminReportsProducts>>;
 
 /** GET /api/admin/reports/sales (get_api_admin_reports_sales). */
 export type GetAdminReportsSalesInput = Omit<
@@ -929,6 +1434,14 @@ export async function getAdminReportsSales(sdk: ApiSdk, input: GetAdminReportsSa
   const result = await sdk.GET('/api/admin/reports/sales', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/admin/reports/sales. */
+
+export type GetAdminReportsSalesQuery = NonNullable<
+  paths['/api/admin/reports/sales']['get']['parameters']['query']
+>;
+/** Unwrapped result of GET /api/admin/reports/sales. */
+
+export type GetAdminReportsSalesResponse = Awaited<ReturnType<typeof getAdminReportsSales>>;
 
 /** GET /api/admin/returns (get_api_admin_returns). */
 export type GetAdminReturnsInput = Omit<
@@ -940,6 +1453,14 @@ export async function getAdminReturns(sdk: ApiSdk, input: GetAdminReturnsInput =
   const result = await sdk.GET('/api/admin/returns', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/admin/returns. */
+
+export type GetAdminReturnsQuery = NonNullable<
+  paths['/api/admin/returns']['get']['parameters']['query']
+>;
+/** Unwrapped result of GET /api/admin/returns. */
+
+export type GetAdminReturnsResponse = Awaited<ReturnType<typeof getAdminReturns>>;
 
 /** GET /api/admin/reviews (get_api_admin_reviews). */
 export type GetAdminReviewsInput = Omit<
@@ -951,6 +1472,14 @@ export async function getAdminReviews(sdk: ApiSdk, input: GetAdminReviewsInput =
   const result = await sdk.GET('/api/admin/reviews', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/admin/reviews. */
+
+export type GetAdminReviewsQuery = NonNullable<
+  paths['/api/admin/reviews']['get']['parameters']['query']
+>;
+/** Unwrapped result of GET /api/admin/reviews. */
+
+export type GetAdminReviewsResponse = Awaited<ReturnType<typeof getAdminReviews>>;
 
 /** GET /api/admin/roles (get_api_admin_roles). */
 export type GetAdminRolesInput = Omit<FetchOptions<paths['/api/admin/roles']['get']>, 'parseAs'>;
@@ -959,6 +1488,9 @@ export async function getAdminRoles(sdk: ApiSdk, input: GetAdminRolesInput = {})
   const result = await sdk.GET('/api/admin/roles', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/admin/roles. */
+
+export type GetAdminRolesResponse = Awaited<ReturnType<typeof getAdminRoles>>;
 
 /** GET /api/admin/settings/commerce (get_api_admin_settings_commerce). */
 export type GetAdminSettingsCommerceInput = Omit<
@@ -973,6 +1505,9 @@ export async function getAdminSettingsCommerce(
   const result = await sdk.GET('/api/admin/settings/commerce', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/admin/settings/commerce. */
+
+export type GetAdminSettingsCommerceResponse = Awaited<ReturnType<typeof getAdminSettingsCommerce>>;
 
 /** GET /api/admin/settings/shop (get_api_admin_settings_shop). */
 export type GetAdminSettingsShopInput = Omit<
@@ -984,6 +1519,9 @@ export async function getAdminSettingsShop(sdk: ApiSdk, input: GetAdminSettingsS
   const result = await sdk.GET('/api/admin/settings/shop', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/admin/settings/shop. */
+
+export type GetAdminSettingsShopResponse = Awaited<ReturnType<typeof getAdminSettingsShop>>;
 
 /** GET /api/admin/shipping-methods (get_api_admin_shipping_methods). */
 export type GetAdminShippingMethodsInput = Omit<
@@ -998,6 +1536,14 @@ export async function getAdminShippingMethods(
   const result = await sdk.GET('/api/admin/shipping-methods', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/admin/shipping-methods. */
+
+export type GetAdminShippingMethodsQuery = NonNullable<
+  paths['/api/admin/shipping-methods']['get']['parameters']['query']
+>;
+/** Unwrapped result of GET /api/admin/shipping-methods. */
+
+export type GetAdminShippingMethodsResponse = Awaited<ReturnType<typeof getAdminShippingMethods>>;
 
 /** GET /api/admin/shipping-methods/{id} (get_api_admin_shipping_methods_id). */
 export type GetAdminShippingMethodsIdInput = Omit<
@@ -1012,6 +1558,11 @@ export async function getAdminShippingMethodsId(
   const result = await sdk.GET('/api/admin/shipping-methods/{id}', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/admin/shipping-methods/{id}. */
+
+export type GetAdminShippingMethodsIdResponse = Awaited<
+  ReturnType<typeof getAdminShippingMethodsId>
+>;
 
 /** GET /api/admin/size-guides (get_api_admin_size_guides). */
 export type GetAdminSizeGuidesInput = Omit<
@@ -1023,6 +1574,14 @@ export async function getAdminSizeGuides(sdk: ApiSdk, input: GetAdminSizeGuidesI
   const result = await sdk.GET('/api/admin/size-guides', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/admin/size-guides. */
+
+export type GetAdminSizeGuidesQuery = NonNullable<
+  paths['/api/admin/size-guides']['get']['parameters']['query']
+>;
+/** Unwrapped result of GET /api/admin/size-guides. */
+
+export type GetAdminSizeGuidesResponse = Awaited<ReturnType<typeof getAdminSizeGuides>>;
 
 /** GET /api/admin/size-guides/{id} (get_api_admin_size_guides_id). */
 export type GetAdminSizeGuidesIdInput = Omit<
@@ -1034,6 +1593,9 @@ export async function getAdminSizeGuidesId(sdk: ApiSdk, input: GetAdminSizeGuide
   const result = await sdk.GET('/api/admin/size-guides/{id}', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/admin/size-guides/{id}. */
+
+export type GetAdminSizeGuidesIdResponse = Awaited<ReturnType<typeof getAdminSizeGuidesId>>;
 
 /** GET /api/admin/staff (get_api_admin_staff). */
 export type GetAdminStaffInput = Omit<FetchOptions<paths['/api/admin/staff']['get']>, 'parseAs'>;
@@ -1042,6 +1604,14 @@ export async function getAdminStaff(sdk: ApiSdk, input: GetAdminStaffInput = {})
   const result = await sdk.GET('/api/admin/staff', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/admin/staff. */
+
+export type GetAdminStaffQuery = NonNullable<
+  paths['/api/admin/staff']['get']['parameters']['query']
+>;
+/** Unwrapped result of GET /api/admin/staff. */
+
+export type GetAdminStaffResponse = Awaited<ReturnType<typeof getAdminStaff>>;
 
 /** GET /api/admin/support/tickets (get_api_admin_support_tickets). */
 export type GetAdminSupportTicketsInput = Omit<
@@ -1053,6 +1623,14 @@ export async function getAdminSupportTickets(sdk: ApiSdk, input: GetAdminSupport
   const result = await sdk.GET('/api/admin/support/tickets', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/admin/support/tickets. */
+
+export type GetAdminSupportTicketsQuery = NonNullable<
+  paths['/api/admin/support/tickets']['get']['parameters']['query']
+>;
+/** Unwrapped result of GET /api/admin/support/tickets. */
+
+export type GetAdminSupportTicketsResponse = Awaited<ReturnType<typeof getAdminSupportTickets>>;
 
 /** GET /api/admin/system/contracts (get_api_admin_system_contracts). */
 export type GetAdminSystemContractsInput = Omit<
@@ -1067,6 +1645,9 @@ export async function getAdminSystemContracts(
   const result = await sdk.GET('/api/admin/system/contracts', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/admin/system/contracts. */
+
+export type GetAdminSystemContractsResponse = Awaited<ReturnType<typeof getAdminSystemContracts>>;
 
 /** GET /api/admin/variants (get_api_admin_variants). */
 export type GetAdminVariantsInput = Omit<
@@ -1078,6 +1659,14 @@ export async function getAdminVariants(sdk: ApiSdk, input: GetAdminVariantsInput
   const result = await sdk.GET('/api/admin/variants', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/admin/variants. */
+
+export type GetAdminVariantsQuery = NonNullable<
+  paths['/api/admin/variants']['get']['parameters']['query']
+>;
+/** Unwrapped result of GET /api/admin/variants. */
+
+export type GetAdminVariantsResponse = Awaited<ReturnType<typeof getAdminVariants>>;
 
 /** GET /api/auth/me (get_api_auth_me). */
 export type GetAuthMeInput = Omit<FetchOptions<paths['/api/auth/me']['get']>, 'parseAs'>;
@@ -1086,6 +1675,9 @@ export async function getAuthMe(sdk: ApiSdk, input: GetAuthMeInput = {}) {
   const result = await sdk.GET('/api/auth/me', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/auth/me. */
+
+export type GetAuthMeResponse = Awaited<ReturnType<typeof getAuthMe>>;
 
 /** GET /api/cancellation-requests/{id} (get_api_cancellation_requests_id). */
 export type GetCancellationRequestsIdInput = Omit<
@@ -1100,6 +1692,11 @@ export async function getCancellationRequestsId(
   const result = await sdk.GET('/api/cancellation-requests/{id}', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/cancellation-requests/{id}. */
+
+export type GetCancellationRequestsIdResponse = Awaited<
+  ReturnType<typeof getCancellationRequestsId>
+>;
 
 /** GET /api/cart (get_api_cart). */
 export type GetCartInput = Omit<FetchOptions<paths['/api/cart']['get']>, 'parseAs'>;
@@ -1108,6 +1705,9 @@ export async function getCart(sdk: ApiSdk, input: GetCartInput = {}) {
   const result = await sdk.GET('/api/cart', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/cart. */
+
+export type GetCartResponse = Awaited<ReturnType<typeof getCart>>;
 
 /** GET /api/categories (get_api_categories). */
 export type GetCategoriesInput = Omit<FetchOptions<paths['/api/categories']['get']>, 'parseAs'>;
@@ -1116,6 +1716,14 @@ export async function getCategories(sdk: ApiSdk, input: GetCategoriesInput = {})
   const result = await sdk.GET('/api/categories', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/categories. */
+
+export type GetCategoriesQuery = NonNullable<
+  paths['/api/categories']['get']['parameters']['query']
+>;
+/** Unwrapped result of GET /api/categories. */
+
+export type GetCategoriesResponse = Awaited<ReturnType<typeof getCategories>>;
 
 /** GET /api/categories/{id} (get_api_categories_id). */
 export type GetCategoriesIdInput = Omit<
@@ -1127,6 +1735,9 @@ export async function getCategoriesId(sdk: ApiSdk, input: GetCategoriesIdInput) 
   const result = await sdk.GET('/api/categories/{id}', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/categories/{id}. */
+
+export type GetCategoriesIdResponse = Awaited<ReturnType<typeof getCategoriesId>>;
 
 /** GET /api/checkout/quotes/{id} (get_api_checkout_quotes_id). */
 export type GetCheckoutQuotesIdInput = Omit<
@@ -1138,6 +1749,9 @@ export async function getCheckoutQuotesId(sdk: ApiSdk, input: GetCheckoutQuotesI
   const result = await sdk.GET('/api/checkout/quotes/{id}', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/checkout/quotes/{id}. */
+
+export type GetCheckoutQuotesIdResponse = Awaited<ReturnType<typeof getCheckoutQuotesId>>;
 
 /** GET /api/collections (get_api_collections). */
 export type GetCollectionsInput = Omit<FetchOptions<paths['/api/collections']['get']>, 'parseAs'>;
@@ -1146,6 +1760,14 @@ export async function getCollections(sdk: ApiSdk, input: GetCollectionsInput = {
   const result = await sdk.GET('/api/collections', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/collections. */
+
+export type GetCollectionsQuery = NonNullable<
+  paths['/api/collections']['get']['parameters']['query']
+>;
+/** Unwrapped result of GET /api/collections. */
+
+export type GetCollectionsResponse = Awaited<ReturnType<typeof getCollections>>;
 
 /** GET /api/collections/{slug} (get_api_collections_slug). */
 export type GetCollectionsSlugInput = Omit<
@@ -1157,6 +1779,9 @@ export async function getCollectionsSlug(sdk: ApiSdk, input: GetCollectionsSlugI
   const result = await sdk.GET('/api/collections/{slug}', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/collections/{slug}. */
+
+export type GetCollectionsSlugResponse = Awaited<ReturnType<typeof getCollectionsSlug>>;
 
 /** GET /api/coupons (get_api_coupons). */
 export type GetCouponsInput = Omit<FetchOptions<paths['/api/coupons']['get']>, 'parseAs'>;
@@ -1165,6 +1790,12 @@ export async function getCoupons(sdk: ApiSdk, input: GetCouponsInput = {}) {
   const result = await sdk.GET('/api/coupons', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/coupons. */
+
+export type GetCouponsQuery = NonNullable<paths['/api/coupons']['get']['parameters']['query']>;
+/** Unwrapped result of GET /api/coupons. */
+
+export type GetCouponsResponse = Awaited<ReturnType<typeof getCoupons>>;
 
 /** GET /api/dashboard/stats (get_api_dashboard_stats). */
 export type GetDashboardStatsInput = Omit<
@@ -1176,6 +1807,9 @@ export async function getDashboardStats(sdk: ApiSdk, input: GetDashboardStatsInp
   const result = await sdk.GET('/api/dashboard/stats', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/dashboard/stats. */
+
+export type GetDashboardStatsResponse = Awaited<ReturnType<typeof getDashboardStats>>;
 
 /** GET /api/exchanges/{id} (get_api_exchanges_id). */
 export type GetExchangesIdInput = Omit<
@@ -1187,6 +1821,9 @@ export async function getExchangesId(sdk: ApiSdk, input: GetExchangesIdInput) {
   const result = await sdk.GET('/api/exchanges/{id}', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/exchanges/{id}. */
+
+export type GetExchangesIdResponse = Awaited<ReturnType<typeof getExchangesId>>;
 
 /** GET /api/exchanges/mine (get_api_exchanges_mine). */
 export type GetExchangesMineInput = Omit<
@@ -1198,6 +1835,14 @@ export async function getExchangesMine(sdk: ApiSdk, input: GetExchangesMineInput
   const result = await sdk.GET('/api/exchanges/mine', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/exchanges/mine. */
+
+export type GetExchangesMineQuery = NonNullable<
+  paths['/api/exchanges/mine']['get']['parameters']['query']
+>;
+/** Unwrapped result of GET /api/exchanges/mine. */
+
+export type GetExchangesMineResponse = Awaited<ReturnType<typeof getExchangesMine>>;
 
 /** GET /api/files/{id}/download (get_api_files_id_download). */
 export type GetFilesIdDownloadInput = Omit<
@@ -1209,6 +1854,9 @@ export async function getFilesIdDownload(sdk: ApiSdk, input: GetFilesIdDownloadI
   const result = await sdk.GET('/api/files/{id}/download', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/files/{id}/download. */
+
+export type GetFilesIdDownloadResponse = Awaited<ReturnType<typeof getFilesIdDownload>>;
 
 /** GET /api/files/sign-upload-url (get_api_files_sign_upload_url). */
 export type GetFilesSignUploadUrlInput = Omit<
@@ -1220,6 +1868,14 @@ export async function getFilesSignUploadUrl(sdk: ApiSdk, input: GetFilesSignUplo
   const result = await sdk.GET('/api/files/sign-upload-url', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/files/sign-upload-url. */
+
+export type GetFilesSignUploadUrlQuery = NonNullable<
+  paths['/api/files/sign-upload-url']['get']['parameters']['query']
+>;
+/** Unwrapped result of GET /api/files/sign-upload-url. */
+
+export type GetFilesSignUploadUrlResponse = Awaited<ReturnType<typeof getFilesSignUploadUrl>>;
 
 /** GET /api/files/sign-upload-urls (get_api_files_sign_upload_urls). */
 export type GetFilesSignUploadUrlsInput = Omit<
@@ -1231,6 +1887,14 @@ export async function getFilesSignUploadUrls(sdk: ApiSdk, input: GetFilesSignUpl
   const result = await sdk.GET('/api/files/sign-upload-urls', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/files/sign-upload-urls. */
+
+export type GetFilesSignUploadUrlsQuery = NonNullable<
+  paths['/api/files/sign-upload-urls']['get']['parameters']['query']
+>;
+/** Unwrapped result of GET /api/files/sign-upload-urls. */
+
+export type GetFilesSignUploadUrlsResponse = Awaited<ReturnType<typeof getFilesSignUploadUrls>>;
 
 /** GET /api/files/uploads/{id} (get_api_files_uploads_id). */
 export type GetFilesUploadsIdInput = Omit<
@@ -1242,6 +1906,9 @@ export async function getFilesUploadsId(sdk: ApiSdk, input: GetFilesUploadsIdInp
   const result = await sdk.GET('/api/files/uploads/{id}', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/files/uploads/{id}. */
+
+export type GetFilesUploadsIdResponse = Awaited<ReturnType<typeof getFilesUploadsId>>;
 
 /** GET /health (get_health). */
 export type GetHealthInput = Omit<FetchOptions<paths['/health']['get']>, 'parseAs'>;
@@ -1250,6 +1917,9 @@ export async function getHealth(sdk: ApiSdk, input: GetHealthInput = {}) {
   const result = await sdk.GET('/health', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /health. */
+
+export type GetHealthResponse = Awaited<ReturnType<typeof getHealth>>;
 
 /** GET /health/live (get_health_live). */
 export type GetHealthLiveInput = Omit<FetchOptions<paths['/health/live']['get']>, 'parseAs'>;
@@ -1258,6 +1928,9 @@ export async function getHealthLive(sdk: ApiSdk, input: GetHealthLiveInput = {})
   const result = await sdk.GET('/health/live', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /health/live. */
+
+export type GetHealthLiveResponse = Awaited<ReturnType<typeof getHealthLive>>;
 
 /** GET /health/ready (get_health_ready). */
 export type GetHealthReadyInput = Omit<FetchOptions<paths['/health/ready']['get']>, 'parseAs'>;
@@ -1266,6 +1939,9 @@ export async function getHealthReady(sdk: ApiSdk, input: GetHealthReadyInput = {
   const result = await sdk.GET('/health/ready', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /health/ready. */
+
+export type GetHealthReadyResponse = Awaited<ReturnType<typeof getHealthReady>>;
 
 /** GET /api/internal/metrics (get_api_internal_metrics). */
 export type GetInternalMetricsInput = Omit<
@@ -1277,6 +1953,9 @@ export async function getInternalMetrics(sdk: ApiSdk, input: GetInternalMetricsI
   const result = await sdk.GET('/api/internal/metrics', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/internal/metrics. */
+
+export type GetInternalMetricsResponse = Awaited<ReturnType<typeof getInternalMetrics>>;
 
 /** GET /api/me/capabilities (get_api_me_capabilities). */
 export type GetMeCapabilitiesInput = Omit<
@@ -1288,6 +1967,9 @@ export async function getMeCapabilities(sdk: ApiSdk, input: GetMeCapabilitiesInp
   const result = await sdk.GET('/api/me/capabilities', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/me/capabilities. */
+
+export type GetMeCapabilitiesResponse = Awaited<ReturnType<typeof getMeCapabilities>>;
 
 /** GET /api/me/notification-preferences (get_api_me_notification_preferences). */
 export type GetMeNotificationPreferencesInput = Omit<
@@ -1302,6 +1984,11 @@ export async function getMeNotificationPreferences(
   const result = await sdk.GET('/api/me/notification-preferences', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/me/notification-preferences. */
+
+export type GetMeNotificationPreferencesResponse = Awaited<
+  ReturnType<typeof getMeNotificationPreferences>
+>;
 
 /** GET /api/me/preferences (get_api_me_preferences). */
 export type GetMePreferencesInput = Omit<
@@ -1313,6 +2000,9 @@ export async function getMePreferences(sdk: ApiSdk, input: GetMePreferencesInput
   const result = await sdk.GET('/api/me/preferences', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/me/preferences. */
+
+export type GetMePreferencesResponse = Awaited<ReturnType<typeof getMePreferences>>;
 
 /** GET /api/me/profile (get_api_me_profile). */
 export type GetMeProfileInput = Omit<FetchOptions<paths['/api/me/profile']['get']>, 'parseAs'>;
@@ -1321,6 +2011,9 @@ export async function getMeProfile(sdk: ApiSdk, input: GetMeProfileInput = {}) {
   const result = await sdk.GET('/api/me/profile', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/me/profile. */
+
+export type GetMeProfileResponse = Awaited<ReturnType<typeof getMeProfile>>;
 
 /** GET /api/me/sessions (get_api_me_sessions). */
 export type GetMeSessionsInput = Omit<FetchOptions<paths['/api/me/sessions']['get']>, 'parseAs'>;
@@ -1329,6 +2022,9 @@ export async function getMeSessions(sdk: ApiSdk, input: GetMeSessionsInput = {})
   const result = await sdk.GET('/api/me/sessions', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/me/sessions. */
+
+export type GetMeSessionsResponse = Awaited<ReturnType<typeof getMeSessions>>;
 
 /** GET /api/navigation/{placement} (get_api_navigation_placement). */
 export type GetNavigationPlacementInput = Omit<
@@ -1340,6 +2036,9 @@ export async function getNavigationPlacement(sdk: ApiSdk, input: GetNavigationPl
   const result = await sdk.GET('/api/navigation/{placement}', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/navigation/{placement}. */
+
+export type GetNavigationPlacementResponse = Awaited<ReturnType<typeof getNavigationPlacement>>;
 
 /** GET /api/notifications (get_api_notifications). */
 export type GetNotificationsInput = Omit<
@@ -1351,6 +2050,14 @@ export async function getNotifications(sdk: ApiSdk, input: GetNotificationsInput
   const result = await sdk.GET('/api/notifications', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/notifications. */
+
+export type GetNotificationsQuery = NonNullable<
+  paths['/api/notifications']['get']['parameters']['query']
+>;
+/** Unwrapped result of GET /api/notifications. */
+
+export type GetNotificationsResponse = Awaited<ReturnType<typeof getNotifications>>;
 
 /** GET /api/notifications/unread-count (get_api_notifications_unread_count). */
 export type GetNotificationsUnreadCountInput = Omit<
@@ -1365,6 +2072,11 @@ export async function getNotificationsUnreadCount(
   const result = await sdk.GET('/api/notifications/unread-count', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/notifications/unread-count. */
+
+export type GetNotificationsUnreadCountResponse = Awaited<
+  ReturnType<typeof getNotificationsUnreadCount>
+>;
 
 /** GET /api/orders (get_api_orders). */
 export type GetOrdersInput = Omit<FetchOptions<paths['/api/orders']['get']>, 'parseAs'>;
@@ -1373,6 +2085,12 @@ export async function getOrders(sdk: ApiSdk, input: GetOrdersInput = {}) {
   const result = await sdk.GET('/api/orders', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/orders. */
+
+export type GetOrdersQuery = NonNullable<paths['/api/orders']['get']['parameters']['query']>;
+/** Unwrapped result of GET /api/orders. */
+
+export type GetOrdersResponse = Awaited<ReturnType<typeof getOrders>>;
 
 /** GET /api/orders/{id} (get_api_orders_id). */
 export type GetOrdersIdInput = Omit<FetchOptions<paths['/api/orders/{id}']['get']>, 'parseAs'>;
@@ -1381,6 +2099,9 @@ export async function getOrdersId(sdk: ApiSdk, input: GetOrdersIdInput) {
   const result = await sdk.GET('/api/orders/{id}', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/orders/{id}. */
+
+export type GetOrdersIdResponse = Awaited<ReturnType<typeof getOrdersId>>;
 
 /** GET /api/orders/{id}/events (get_api_orders_id_events). */
 export type GetOrdersIdEventsInput = Omit<
@@ -1392,6 +2113,14 @@ export async function getOrdersIdEvents(sdk: ApiSdk, input: GetOrdersIdEventsInp
   const result = await sdk.GET('/api/orders/{id}/events', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/orders/{id}/events. */
+
+export type GetOrdersIdEventsQuery = NonNullable<
+  paths['/api/orders/{id}/events']['get']['parameters']['query']
+>;
+/** Unwrapped result of GET /api/orders/{id}/events. */
+
+export type GetOrdersIdEventsResponse = Awaited<ReturnType<typeof getOrdersIdEvents>>;
 
 /** GET /api/orders/{id}/payments (get_api_orders_id_payments). */
 export type GetOrdersIdPaymentsInput = Omit<
@@ -1403,6 +2132,9 @@ export async function getOrdersIdPayments(sdk: ApiSdk, input: GetOrdersIdPayment
   const result = await sdk.GET('/api/orders/{id}/payments', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/orders/{id}/payments. */
+
+export type GetOrdersIdPaymentsResponse = Awaited<ReturnType<typeof getOrdersIdPayments>>;
 
 /** GET /api/orders/{id}/shipments (get_api_orders_id_shipments). */
 export type GetOrdersIdShipmentsInput = Omit<
@@ -1414,6 +2146,9 @@ export async function getOrdersIdShipments(sdk: ApiSdk, input: GetOrdersIdShipme
   const result = await sdk.GET('/api/orders/{id}/shipments', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/orders/{id}/shipments. */
+
+export type GetOrdersIdShipmentsResponse = Awaited<ReturnType<typeof getOrdersIdShipments>>;
 
 /** GET /api/orders/mine (get_api_orders_mine). */
 export type GetOrdersMineInput = Omit<FetchOptions<paths['/api/orders/mine']['get']>, 'parseAs'>;
@@ -1422,6 +2157,14 @@ export async function getOrdersMine(sdk: ApiSdk, input: GetOrdersMineInput = {})
   const result = await sdk.GET('/api/orders/mine', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/orders/mine. */
+
+export type GetOrdersMineQuery = NonNullable<
+  paths['/api/orders/mine']['get']['parameters']['query']
+>;
+/** Unwrapped result of GET /api/orders/mine. */
+
+export type GetOrdersMineResponse = Awaited<ReturnType<typeof getOrdersMine>>;
 
 /** GET /api/pages/{slug} (get_api_pages_slug). */
 export type GetPagesSlugInput = Omit<FetchOptions<paths['/api/pages/{slug}']['get']>, 'parseAs'>;
@@ -1430,6 +2173,9 @@ export async function getPagesSlug(sdk: ApiSdk, input: GetPagesSlugInput) {
   const result = await sdk.GET('/api/pages/{slug}', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/pages/{slug}. */
+
+export type GetPagesSlugResponse = Awaited<ReturnType<typeof getPagesSlug>>;
 
 /** GET /api/policies/current (get_api_policies_current). */
 export type GetPoliciesCurrentInput = Omit<
@@ -1441,6 +2187,9 @@ export async function getPoliciesCurrent(sdk: ApiSdk, input: GetPoliciesCurrentI
   const result = await sdk.GET('/api/policies/current', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/policies/current. */
+
+export type GetPoliciesCurrentResponse = Awaited<ReturnType<typeof getPoliciesCurrent>>;
 
 /** GET /api/post-categories (get_api_post_categories). */
 export type GetPostCategoriesInput = Omit<
@@ -1452,6 +2201,14 @@ export async function getPostCategories(sdk: ApiSdk, input: GetPostCategoriesInp
   const result = await sdk.GET('/api/post-categories', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/post-categories. */
+
+export type GetPostCategoriesQuery = NonNullable<
+  paths['/api/post-categories']['get']['parameters']['query']
+>;
+/** Unwrapped result of GET /api/post-categories. */
+
+export type GetPostCategoriesResponse = Awaited<ReturnType<typeof getPostCategories>>;
 
 /** GET /api/posts (get_api_posts). */
 export type GetPostsInput = Omit<FetchOptions<paths['/api/posts']['get']>, 'parseAs'>;
@@ -1460,6 +2217,12 @@ export async function getPosts(sdk: ApiSdk, input: GetPostsInput = {}) {
   const result = await sdk.GET('/api/posts', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/posts. */
+
+export type GetPostsQuery = NonNullable<paths['/api/posts']['get']['parameters']['query']>;
+/** Unwrapped result of GET /api/posts. */
+
+export type GetPostsResponse = Awaited<ReturnType<typeof getPosts>>;
 
 /** GET /api/posts/{slug} (get_api_posts_slug). */
 export type GetPostsSlugInput = Omit<FetchOptions<paths['/api/posts/{slug}']['get']>, 'parseAs'>;
@@ -1468,6 +2231,9 @@ export async function getPostsSlug(sdk: ApiSdk, input: GetPostsSlugInput) {
   const result = await sdk.GET('/api/posts/{slug}', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/posts/{slug}. */
+
+export type GetPostsSlugResponse = Awaited<ReturnType<typeof getPostsSlug>>;
 
 /** GET /api/post-tags (get_api_post_tags). */
 export type GetPostTagsInput = Omit<FetchOptions<paths['/api/post-tags']['get']>, 'parseAs'>;
@@ -1476,6 +2242,12 @@ export async function getPostTags(sdk: ApiSdk, input: GetPostTagsInput = {}) {
   const result = await sdk.GET('/api/post-tags', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/post-tags. */
+
+export type GetPostTagsQuery = NonNullable<paths['/api/post-tags']['get']['parameters']['query']>;
+/** Unwrapped result of GET /api/post-tags. */
+
+export type GetPostTagsResponse = Awaited<ReturnType<typeof getPostTags>>;
 
 /** GET /api/processes (get_api_processes). */
 export type GetProcessesInput = Omit<FetchOptions<paths['/api/processes']['get']>, 'parseAs'>;
@@ -1484,6 +2256,12 @@ export async function getProcesses(sdk: ApiSdk, input: GetProcessesInput = {}) {
   const result = await sdk.GET('/api/processes', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/processes. */
+
+export type GetProcessesQuery = NonNullable<paths['/api/processes']['get']['parameters']['query']>;
+/** Unwrapped result of GET /api/processes. */
+
+export type GetProcessesResponse = Awaited<ReturnType<typeof getProcesses>>;
 
 /** GET /api/processes/{id} (get_api_processes_id). */
 export type GetProcessesIdInput = Omit<
@@ -1495,6 +2273,9 @@ export async function getProcessesId(sdk: ApiSdk, input: GetProcessesIdInput) {
   const result = await sdk.GET('/api/processes/{id}', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/processes/{id}. */
+
+export type GetProcessesIdResponse = Awaited<ReturnType<typeof getProcessesId>>;
 
 /** GET /api/processes/{id}/download (get_api_processes_id_download). */
 export type GetProcessesIdDownloadInput = Omit<
@@ -1506,6 +2287,9 @@ export async function getProcessesIdDownload(sdk: ApiSdk, input: GetProcessesIdD
   const result = await sdk.GET('/api/processes/{id}/download', { ...input, parseAs: 'blob' });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/processes/{id}/download. */
+
+export type GetProcessesIdDownloadResponse = Awaited<ReturnType<typeof getProcessesIdDownload>>;
 
 /** GET /api/processes/{id}/items (get_api_processes_id_items). */
 export type GetProcessesIdItemsInput = Omit<
@@ -1517,6 +2301,14 @@ export async function getProcessesIdItems(sdk: ApiSdk, input: GetProcessesIdItem
   const result = await sdk.GET('/api/processes/{id}/items', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/processes/{id}/items. */
+
+export type GetProcessesIdItemsQuery = NonNullable<
+  paths['/api/processes/{id}/items']['get']['parameters']['query']
+>;
+/** Unwrapped result of GET /api/processes/{id}/items. */
+
+export type GetProcessesIdItemsResponse = Awaited<ReturnType<typeof getProcessesIdItems>>;
 
 /** GET /api/products (get_api_products). */
 export type GetProductsInput = Omit<FetchOptions<paths['/api/products']['get']>, 'parseAs'>;
@@ -1525,6 +2317,12 @@ export async function getProducts(sdk: ApiSdk, input: GetProductsInput = {}) {
   const result = await sdk.GET('/api/products', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/products. */
+
+export type GetProductsQuery = NonNullable<paths['/api/products']['get']['parameters']['query']>;
+/** Unwrapped result of GET /api/products. */
+
+export type GetProductsResponse = Awaited<ReturnType<typeof getProducts>>;
 
 /** GET /api/products/by-slug/{slug} (get_api_products_by_slug_slug). */
 export type GetProductsBySlugSlugInput = Omit<
@@ -1536,6 +2334,9 @@ export async function getProductsBySlugSlug(sdk: ApiSdk, input: GetProductsBySlu
   const result = await sdk.GET('/api/products/by-slug/{slug}', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/products/by-slug/{slug}. */
+
+export type GetProductsBySlugSlugResponse = Awaited<ReturnType<typeof getProductsBySlugSlug>>;
 
 /** GET /api/products/facets (get_api_products_facets). */
 export type GetProductsFacetsInput = Omit<
@@ -1547,6 +2348,14 @@ export async function getProductsFacets(sdk: ApiSdk, input: GetProductsFacetsInp
   const result = await sdk.GET('/api/products/facets', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/products/facets. */
+
+export type GetProductsFacetsQuery = NonNullable<
+  paths['/api/products/facets']['get']['parameters']['query']
+>;
+/** Unwrapped result of GET /api/products/facets. */
+
+export type GetProductsFacetsResponse = Awaited<ReturnType<typeof getProductsFacets>>;
 
 /** GET /api/products/{id} (get_api_products_id). */
 export type GetProductsIdInput = Omit<FetchOptions<paths['/api/products/{id}']['get']>, 'parseAs'>;
@@ -1555,6 +2364,9 @@ export async function getProductsId(sdk: ApiSdk, input: GetProductsIdInput) {
   const result = await sdk.GET('/api/products/{id}', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/products/{id}. */
+
+export type GetProductsIdResponse = Awaited<ReturnType<typeof getProductsId>>;
 
 /** GET /api/products/{id}/reviews (get_api_products_id_reviews). */
 export type GetProductsIdReviewsInput = Omit<
@@ -1566,6 +2378,14 @@ export async function getProductsIdReviews(sdk: ApiSdk, input: GetProductsIdRevi
   const result = await sdk.GET('/api/products/{id}/reviews', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/products/{id}/reviews. */
+
+export type GetProductsIdReviewsQuery = NonNullable<
+  paths['/api/products/{id}/reviews']['get']['parameters']['query']
+>;
+/** Unwrapped result of GET /api/products/{id}/reviews. */
+
+export type GetProductsIdReviewsResponse = Awaited<ReturnType<typeof getProductsIdReviews>>;
 
 /** GET /api/products/{id}/review-summary (get_api_products_id_review_summary). */
 export type GetProductsIdReviewSummaryInput = Omit<
@@ -1580,6 +2400,11 @@ export async function getProductsIdReviewSummary(
   const result = await sdk.GET('/api/products/{id}/review-summary', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/products/{id}/review-summary. */
+
+export type GetProductsIdReviewSummaryResponse = Awaited<
+  ReturnType<typeof getProductsIdReviewSummary>
+>;
 
 /** GET /api/products/{id}/variants (get_api_products_id_variants). */
 export type GetProductsIdVariantsInput = Omit<
@@ -1591,6 +2416,9 @@ export async function getProductsIdVariants(sdk: ApiSdk, input: GetProductsIdVar
   const result = await sdk.GET('/api/products/{id}/variants', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/products/{id}/variants. */
+
+export type GetProductsIdVariantsResponse = Awaited<ReturnType<typeof getProductsIdVariants>>;
 
 /** GET /api/refunds (get_api_refunds). */
 export type GetRefundsInput = Omit<FetchOptions<paths['/api/refunds']['get']>, 'parseAs'>;
@@ -1599,6 +2427,12 @@ export async function getRefunds(sdk: ApiSdk, input: GetRefundsInput = {}) {
   const result = await sdk.GET('/api/refunds', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/refunds. */
+
+export type GetRefundsQuery = NonNullable<paths['/api/refunds']['get']['parameters']['query']>;
+/** Unwrapped result of GET /api/refunds. */
+
+export type GetRefundsResponse = Awaited<ReturnType<typeof getRefunds>>;
 
 /** GET /api/refunds/{id} (get_api_refunds_id). */
 export type GetRefundsIdInput = Omit<FetchOptions<paths['/api/refunds/{id}']['get']>, 'parseAs'>;
@@ -1607,6 +2441,9 @@ export async function getRefundsId(sdk: ApiSdk, input: GetRefundsIdInput) {
   const result = await sdk.GET('/api/refunds/{id}', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/refunds/{id}. */
+
+export type GetRefundsIdResponse = Awaited<ReturnType<typeof getRefundsId>>;
 
 /** GET /api/returns/{id} (get_api_returns_id). */
 export type GetReturnsIdInput = Omit<FetchOptions<paths['/api/returns/{id}']['get']>, 'parseAs'>;
@@ -1615,6 +2452,9 @@ export async function getReturnsId(sdk: ApiSdk, input: GetReturnsIdInput) {
   const result = await sdk.GET('/api/returns/{id}', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/returns/{id}. */
+
+export type GetReturnsIdResponse = Awaited<ReturnType<typeof getReturnsId>>;
 
 /** GET /api/returns/mine (get_api_returns_mine). */
 export type GetReturnsMineInput = Omit<FetchOptions<paths['/api/returns/mine']['get']>, 'parseAs'>;
@@ -1623,6 +2463,14 @@ export async function getReturnsMine(sdk: ApiSdk, input: GetReturnsMineInput = {
   const result = await sdk.GET('/api/returns/mine', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/returns/mine. */
+
+export type GetReturnsMineQuery = NonNullable<
+  paths['/api/returns/mine']['get']['parameters']['query']
+>;
+/** Unwrapped result of GET /api/returns/mine. */
+
+export type GetReturnsMineResponse = Awaited<ReturnType<typeof getReturnsMine>>;
 
 /** GET /api/search/suggestions (get_api_search_suggestions). */
 export type GetSearchSuggestionsInput = Omit<
@@ -1634,6 +2482,14 @@ export async function getSearchSuggestions(sdk: ApiSdk, input: GetSearchSuggesti
   const result = await sdk.GET('/api/search/suggestions', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/search/suggestions. */
+
+export type GetSearchSuggestionsQuery = NonNullable<
+  paths['/api/search/suggestions']['get']['parameters']['query']
+>;
+/** Unwrapped result of GET /api/search/suggestions. */
+
+export type GetSearchSuggestionsResponse = Awaited<ReturnType<typeof getSearchSuggestions>>;
 
 /** GET /api/shipments/{id}/events (get_api_shipments_id_events). */
 export type GetShipmentsIdEventsInput = Omit<
@@ -1645,6 +2501,9 @@ export async function getShipmentsIdEvents(sdk: ApiSdk, input: GetShipmentsIdEve
   const result = await sdk.GET('/api/shipments/{id}/events', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/shipments/{id}/events. */
+
+export type GetShipmentsIdEventsResponse = Awaited<ReturnType<typeof getShipmentsIdEvents>>;
 
 /** GET /api/shop/config (get_api_shop_config). */
 export type GetShopConfigInput = Omit<FetchOptions<paths['/api/shop/config']['get']>, 'parseAs'>;
@@ -1653,6 +2512,9 @@ export async function getShopConfig(sdk: ApiSdk, input: GetShopConfigInput = {})
   const result = await sdk.GET('/api/shop/config', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/shop/config. */
+
+export type GetShopConfigResponse = Awaited<ReturnType<typeof getShopConfig>>;
 
 /** GET /api/stock-alert-subscriptions/mine (get_api_stock_alert_subscriptions_mine). */
 export type GetStockAlertSubscriptionsMineInput = Omit<
@@ -1667,6 +2529,16 @@ export async function getStockAlertSubscriptionsMine(
   const result = await sdk.GET('/api/stock-alert-subscriptions/mine', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/stock-alert-subscriptions/mine. */
+
+export type GetStockAlertSubscriptionsMineQuery = NonNullable<
+  paths['/api/stock-alert-subscriptions/mine']['get']['parameters']['query']
+>;
+/** Unwrapped result of GET /api/stock-alert-subscriptions/mine. */
+
+export type GetStockAlertSubscriptionsMineResponse = Awaited<
+  ReturnType<typeof getStockAlertSubscriptionsMine>
+>;
 
 /** GET /api/storefront/home (get_api_storefront_home). */
 export type GetStorefrontHomeInput = Omit<
@@ -1678,6 +2550,9 @@ export async function getStorefrontHome(sdk: ApiSdk, input: GetStorefrontHomeInp
   const result = await sdk.GET('/api/storefront/home', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/storefront/home. */
+
+export type GetStorefrontHomeResponse = Awaited<ReturnType<typeof getStorefrontHome>>;
 
 /** GET /api/support/tickets/{id} (get_api_support_tickets_id). */
 export type GetSupportTicketsIdInput = Omit<
@@ -1689,6 +2564,9 @@ export async function getSupportTicketsId(sdk: ApiSdk, input: GetSupportTicketsI
   const result = await sdk.GET('/api/support/tickets/{id}', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of GET /api/support/tickets/{id}. */
+
+export type GetSupportTicketsIdResponse = Awaited<ReturnType<typeof getSupportTicketsId>>;
 
 /** GET /api/support/tickets/{id}/messages (get_api_support_tickets_id_messages). */
 export type GetSupportTicketsIdMessagesInput = Omit<
@@ -1703,6 +2581,16 @@ export async function getSupportTicketsIdMessages(
   const result = await sdk.GET('/api/support/tickets/{id}/messages', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/support/tickets/{id}/messages. */
+
+export type GetSupportTicketsIdMessagesQuery = NonNullable<
+  paths['/api/support/tickets/{id}/messages']['get']['parameters']['query']
+>;
+/** Unwrapped result of GET /api/support/tickets/{id}/messages. */
+
+export type GetSupportTicketsIdMessagesResponse = Awaited<
+  ReturnType<typeof getSupportTicketsIdMessages>
+>;
 
 /** GET /api/support/tickets/mine (get_api_support_tickets_mine). */
 export type GetSupportTicketsMineInput = Omit<
@@ -1714,6 +2602,14 @@ export async function getSupportTicketsMine(sdk: ApiSdk, input: GetSupportTicket
   const result = await sdk.GET('/api/support/tickets/mine', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/support/tickets/mine. */
+
+export type GetSupportTicketsMineQuery = NonNullable<
+  paths['/api/support/tickets/mine']['get']['parameters']['query']
+>;
+/** Unwrapped result of GET /api/support/tickets/mine. */
+
+export type GetSupportTicketsMineResponse = Awaited<ReturnType<typeof getSupportTicketsMine>>;
 
 /** GET /api/wishlist (get_api_wishlist). */
 export type GetWishlistInput = Omit<FetchOptions<paths['/api/wishlist']['get']>, 'parseAs'>;
@@ -1722,6 +2618,12 @@ export async function getWishlist(sdk: ApiSdk, input: GetWishlistInput = {}) {
   const result = await sdk.GET('/api/wishlist', { ...input });
   return unwrap(result);
 }
+/** Query string of GET /api/wishlist. */
+
+export type GetWishlistQuery = NonNullable<paths['/api/wishlist']['get']['parameters']['query']>;
+/** Unwrapped result of GET /api/wishlist. */
+
+export type GetWishlistResponse = Awaited<ReturnType<typeof getWishlist>>;
 
 /** PATCH /api/addresses/{id}/default (patch_api_addresses_id_default). */
 export type PatchAddressesIdDefaultInput = Omit<
@@ -1733,6 +2635,9 @@ export async function patchAddressesIdDefault(sdk: ApiSdk, input: PatchAddresses
   const result = await sdk.PATCH('/api/addresses/{id}/default', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of PATCH /api/addresses/{id}/default. */
+
+export type PatchAddressesIdDefaultResponse = Awaited<ReturnType<typeof patchAddressesIdDefault>>;
 
 /** PATCH /api/admin/banners/{id} (patch_api_admin_banners_id). */
 export type PatchAdminBannersIdInput = Omit<
@@ -1744,6 +2649,14 @@ export async function patchAdminBannersId(sdk: ApiSdk, input: PatchAdminBannersI
   const result = await sdk.PATCH('/api/admin/banners/{id}', { ...input });
   return unwrap(result);
 }
+/** JSON body of PATCH /api/admin/banners/{id}. */
+
+export type PatchAdminBannersIdBody = NonNullable<
+  paths['/api/admin/banners/{id}']['patch']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of PATCH /api/admin/banners/{id}. */
+
+export type PatchAdminBannersIdResponse = Awaited<ReturnType<typeof patchAdminBannersId>>;
 
 /** PATCH /api/admin/collections/{id} (patch_api_admin_collections_id). */
 export type PatchAdminCollectionsIdInput = Omit<
@@ -1755,6 +2668,14 @@ export async function patchAdminCollectionsId(sdk: ApiSdk, input: PatchAdminColl
   const result = await sdk.PATCH('/api/admin/collections/{id}', { ...input });
   return unwrap(result);
 }
+/** JSON body of PATCH /api/admin/collections/{id}. */
+
+export type PatchAdminCollectionsIdBody = NonNullable<
+  paths['/api/admin/collections/{id}']['patch']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of PATCH /api/admin/collections/{id}. */
+
+export type PatchAdminCollectionsIdResponse = Awaited<ReturnType<typeof patchAdminCollectionsId>>;
 
 /** PATCH /api/admin/customers/{id}/status (patch_api_admin_customers_id_status). */
 export type PatchAdminCustomersIdStatusInput = Omit<
@@ -1769,6 +2690,16 @@ export async function patchAdminCustomersIdStatus(
   const result = await sdk.PATCH('/api/admin/customers/{id}/status', { ...input });
   return unwrap(result);
 }
+/** JSON body of PATCH /api/admin/customers/{id}/status. */
+
+export type PatchAdminCustomersIdStatusBody = NonNullable<
+  paths['/api/admin/customers/{id}/status']['patch']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of PATCH /api/admin/customers/{id}/status. */
+
+export type PatchAdminCustomersIdStatusResponse = Awaited<
+  ReturnType<typeof patchAdminCustomersIdStatus>
+>;
 
 /** PATCH /api/admin/home-layout (patch_api_admin_home_layout). */
 export type PatchAdminHomeLayoutInput = Omit<
@@ -1780,6 +2711,14 @@ export async function patchAdminHomeLayout(sdk: ApiSdk, input: PatchAdminHomeLay
   const result = await sdk.PATCH('/api/admin/home-layout', { ...input });
   return unwrap(result);
 }
+/** JSON body of PATCH /api/admin/home-layout. */
+
+export type PatchAdminHomeLayoutBody = NonNullable<
+  paths['/api/admin/home-layout']['patch']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of PATCH /api/admin/home-layout. */
+
+export type PatchAdminHomeLayoutResponse = Awaited<ReturnType<typeof patchAdminHomeLayout>>;
 
 /** PATCH /api/admin/navigation/{placement} (patch_api_admin_navigation_placement). */
 export type PatchAdminNavigationPlacementInput = Omit<
@@ -1794,6 +2733,16 @@ export async function patchAdminNavigationPlacement(
   const result = await sdk.PATCH('/api/admin/navigation/{placement}', { ...input });
   return unwrap(result);
 }
+/** JSON body of PATCH /api/admin/navigation/{placement}. */
+
+export type PatchAdminNavigationPlacementBody = NonNullable<
+  paths['/api/admin/navigation/{placement}']['patch']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of PATCH /api/admin/navigation/{placement}. */
+
+export type PatchAdminNavigationPlacementResponse = Awaited<
+  ReturnType<typeof patchAdminNavigationPlacement>
+>;
 
 /** PATCH /api/admin/pages/{id} (patch_api_admin_pages_id). */
 export type PatchAdminPagesIdInput = Omit<
@@ -1805,6 +2754,14 @@ export async function patchAdminPagesId(sdk: ApiSdk, input: PatchAdminPagesIdInp
   const result = await sdk.PATCH('/api/admin/pages/{id}', { ...input });
   return unwrap(result);
 }
+/** JSON body of PATCH /api/admin/pages/{id}. */
+
+export type PatchAdminPagesIdBody = NonNullable<
+  paths['/api/admin/pages/{id}']['patch']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of PATCH /api/admin/pages/{id}. */
+
+export type PatchAdminPagesIdResponse = Awaited<ReturnType<typeof patchAdminPagesId>>;
 
 /** PATCH /api/admin/post-categories/{id} (patch_api_admin_post_categories_id). */
 export type PatchAdminPostCategoriesIdInput = Omit<
@@ -1819,6 +2776,16 @@ export async function patchAdminPostCategoriesId(
   const result = await sdk.PATCH('/api/admin/post-categories/{id}', { ...input });
   return unwrap(result);
 }
+/** JSON body of PATCH /api/admin/post-categories/{id}. */
+
+export type PatchAdminPostCategoriesIdBody = NonNullable<
+  paths['/api/admin/post-categories/{id}']['patch']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of PATCH /api/admin/post-categories/{id}. */
+
+export type PatchAdminPostCategoriesIdResponse = Awaited<
+  ReturnType<typeof patchAdminPostCategoriesId>
+>;
 
 /** PATCH /api/admin/posts/{id} (patch_api_admin_posts_id). */
 export type PatchAdminPostsIdInput = Omit<
@@ -1830,6 +2797,14 @@ export async function patchAdminPostsId(sdk: ApiSdk, input: PatchAdminPostsIdInp
   const result = await sdk.PATCH('/api/admin/posts/{id}', { ...input });
   return unwrap(result);
 }
+/** JSON body of PATCH /api/admin/posts/{id}. */
+
+export type PatchAdminPostsIdBody = NonNullable<
+  paths['/api/admin/posts/{id}']['patch']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of PATCH /api/admin/posts/{id}. */
+
+export type PatchAdminPostsIdResponse = Awaited<ReturnType<typeof patchAdminPostsId>>;
 
 /** PATCH /api/admin/post-tags/{id} (patch_api_admin_post_tags_id). */
 export type PatchAdminPostTagsIdInput = Omit<
@@ -1841,6 +2816,14 @@ export async function patchAdminPostTagsId(sdk: ApiSdk, input: PatchAdminPostTag
   const result = await sdk.PATCH('/api/admin/post-tags/{id}', { ...input });
   return unwrap(result);
 }
+/** JSON body of PATCH /api/admin/post-tags/{id}. */
+
+export type PatchAdminPostTagsIdBody = NonNullable<
+  paths['/api/admin/post-tags/{id}']['patch']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of PATCH /api/admin/post-tags/{id}. */
+
+export type PatchAdminPostTagsIdResponse = Awaited<ReturnType<typeof patchAdminPostTagsId>>;
 
 /** PATCH /api/admin/promotions/{id} (patch_api_admin_promotions_id). */
 export type PatchAdminPromotionsIdInput = Omit<
@@ -1852,6 +2835,14 @@ export async function patchAdminPromotionsId(sdk: ApiSdk, input: PatchAdminPromo
   const result = await sdk.PATCH('/api/admin/promotions/{id}', { ...input });
   return unwrap(result);
 }
+/** JSON body of PATCH /api/admin/promotions/{id}. */
+
+export type PatchAdminPromotionsIdBody = NonNullable<
+  paths['/api/admin/promotions/{id}']['patch']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of PATCH /api/admin/promotions/{id}. */
+
+export type PatchAdminPromotionsIdResponse = Awaited<ReturnType<typeof patchAdminPromotionsId>>;
 
 /** PATCH /api/admin/settings/commerce (patch_api_admin_settings_commerce). */
 export type PatchAdminSettingsCommerceInput = Omit<
@@ -1866,6 +2857,16 @@ export async function patchAdminSettingsCommerce(
   const result = await sdk.PATCH('/api/admin/settings/commerce', { ...input });
   return unwrap(result);
 }
+/** JSON body of PATCH /api/admin/settings/commerce. */
+
+export type PatchAdminSettingsCommerceBody = NonNullable<
+  paths['/api/admin/settings/commerce']['patch']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of PATCH /api/admin/settings/commerce. */
+
+export type PatchAdminSettingsCommerceResponse = Awaited<
+  ReturnType<typeof patchAdminSettingsCommerce>
+>;
 
 /** PATCH /api/admin/settings/shop (patch_api_admin_settings_shop). */
 export type PatchAdminSettingsShopInput = Omit<
@@ -1877,6 +2878,14 @@ export async function patchAdminSettingsShop(sdk: ApiSdk, input: PatchAdminSetti
   const result = await sdk.PATCH('/api/admin/settings/shop', { ...input });
   return unwrap(result);
 }
+/** JSON body of PATCH /api/admin/settings/shop. */
+
+export type PatchAdminSettingsShopBody = NonNullable<
+  paths['/api/admin/settings/shop']['patch']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of PATCH /api/admin/settings/shop. */
+
+export type PatchAdminSettingsShopResponse = Awaited<ReturnType<typeof patchAdminSettingsShop>>;
 
 /** PATCH /api/admin/shipping-methods/{id} (patch_api_admin_shipping_methods_id). */
 export type PatchAdminShippingMethodsIdInput = Omit<
@@ -1891,6 +2900,16 @@ export async function patchAdminShippingMethodsId(
   const result = await sdk.PATCH('/api/admin/shipping-methods/{id}', { ...input });
   return unwrap(result);
 }
+/** JSON body of PATCH /api/admin/shipping-methods/{id}. */
+
+export type PatchAdminShippingMethodsIdBody = NonNullable<
+  paths['/api/admin/shipping-methods/{id}']['patch']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of PATCH /api/admin/shipping-methods/{id}. */
+
+export type PatchAdminShippingMethodsIdResponse = Awaited<
+  ReturnType<typeof patchAdminShippingMethodsId>
+>;
 
 /** PATCH /api/admin/size-guides/{id} (patch_api_admin_size_guides_id). */
 export type PatchAdminSizeGuidesIdInput = Omit<
@@ -1902,6 +2921,14 @@ export async function patchAdminSizeGuidesId(sdk: ApiSdk, input: PatchAdminSizeG
   const result = await sdk.PATCH('/api/admin/size-guides/{id}', { ...input });
   return unwrap(result);
 }
+/** JSON body of PATCH /api/admin/size-guides/{id}. */
+
+export type PatchAdminSizeGuidesIdBody = NonNullable<
+  paths['/api/admin/size-guides/{id}']['patch']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of PATCH /api/admin/size-guides/{id}. */
+
+export type PatchAdminSizeGuidesIdResponse = Awaited<ReturnType<typeof patchAdminSizeGuidesId>>;
 
 /** PATCH /api/admin/staff/{id}/role (patch_api_admin_staff_id_role). */
 export type PatchAdminStaffIdRoleInput = Omit<
@@ -1913,6 +2940,14 @@ export async function patchAdminStaffIdRole(sdk: ApiSdk, input: PatchAdminStaffI
   const result = await sdk.PATCH('/api/admin/staff/{id}/role', { ...input });
   return unwrap(result);
 }
+/** JSON body of PATCH /api/admin/staff/{id}/role. */
+
+export type PatchAdminStaffIdRoleBody = NonNullable<
+  paths['/api/admin/staff/{id}/role']['patch']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of PATCH /api/admin/staff/{id}/role. */
+
+export type PatchAdminStaffIdRoleResponse = Awaited<ReturnType<typeof patchAdminStaffIdRole>>;
 
 /** PATCH /api/admin/staff/{id}/status (patch_api_admin_staff_id_status). */
 export type PatchAdminStaffIdStatusInput = Omit<
@@ -1924,6 +2959,14 @@ export async function patchAdminStaffIdStatus(sdk: ApiSdk, input: PatchAdminStaf
   const result = await sdk.PATCH('/api/admin/staff/{id}/status', { ...input });
   return unwrap(result);
 }
+/** JSON body of PATCH /api/admin/staff/{id}/status. */
+
+export type PatchAdminStaffIdStatusBody = NonNullable<
+  paths['/api/admin/staff/{id}/status']['patch']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of PATCH /api/admin/staff/{id}/status. */
+
+export type PatchAdminStaffIdStatusResponse = Awaited<ReturnType<typeof patchAdminStaffIdStatus>>;
 
 /** PATCH /api/auth/me (patch_api_auth_me). */
 export type PatchAuthMeInput = Omit<FetchOptions<paths['/api/auth/me']['patch']>, 'parseAs'>;
@@ -1932,6 +2975,14 @@ export async function patchAuthMe(sdk: ApiSdk, input: PatchAuthMeInput) {
   const result = await sdk.PATCH('/api/auth/me', { ...input });
   return unwrap(result);
 }
+/** JSON body of PATCH /api/auth/me. */
+
+export type PatchAuthMeBody = NonNullable<
+  paths['/api/auth/me']['patch']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of PATCH /api/auth/me. */
+
+export type PatchAuthMeResponse = Awaited<ReturnType<typeof patchAuthMe>>;
 
 /** PATCH /api/auth/password (patch_api_auth_password). */
 export type PatchAuthPasswordInput = Omit<
@@ -1943,6 +2994,14 @@ export async function patchAuthPassword(sdk: ApiSdk, input: PatchAuthPasswordInp
   const result = await sdk.PATCH('/api/auth/password', { ...input });
   return unwrap(result);
 }
+/** JSON body of PATCH /api/auth/password. */
+
+export type PatchAuthPasswordBody = NonNullable<
+  paths['/api/auth/password']['patch']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of PATCH /api/auth/password. */
+
+export type PatchAuthPasswordResponse = Awaited<ReturnType<typeof patchAuthPassword>>;
 
 /** PATCH /api/cart/items/{id} (patch_api_cart_items_id). */
 export type PatchCartItemsIdInput = Omit<
@@ -1954,6 +3013,14 @@ export async function patchCartItemsId(sdk: ApiSdk, input: PatchCartItemsIdInput
   const result = await sdk.PATCH('/api/cart/items/{id}', { ...input });
   return unwrap(result);
 }
+/** JSON body of PATCH /api/cart/items/{id}. */
+
+export type PatchCartItemsIdBody = NonNullable<
+  paths['/api/cart/items/{id}']['patch']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of PATCH /api/cart/items/{id}. */
+
+export type PatchCartItemsIdResponse = Awaited<ReturnType<typeof patchCartItemsId>>;
 
 /** PATCH /api/me/notification-preferences (patch_api_me_notification_preferences). */
 export type PatchMeNotificationPreferencesInput = Omit<
@@ -1968,6 +3035,16 @@ export async function patchMeNotificationPreferences(
   const result = await sdk.PATCH('/api/me/notification-preferences', { ...input });
   return unwrap(result);
 }
+/** JSON body of PATCH /api/me/notification-preferences. */
+
+export type PatchMeNotificationPreferencesBody = NonNullable<
+  paths['/api/me/notification-preferences']['patch']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of PATCH /api/me/notification-preferences. */
+
+export type PatchMeNotificationPreferencesResponse = Awaited<
+  ReturnType<typeof patchMeNotificationPreferences>
+>;
 
 /** PATCH /api/me/preferences (patch_api_me_preferences). */
 export type PatchMePreferencesInput = Omit<
@@ -1979,6 +3056,14 @@ export async function patchMePreferences(sdk: ApiSdk, input: PatchMePreferencesI
   const result = await sdk.PATCH('/api/me/preferences', { ...input });
   return unwrap(result);
 }
+/** JSON body of PATCH /api/me/preferences. */
+
+export type PatchMePreferencesBody = NonNullable<
+  paths['/api/me/preferences']['patch']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of PATCH /api/me/preferences. */
+
+export type PatchMePreferencesResponse = Awaited<ReturnType<typeof patchMePreferences>>;
 
 /** PATCH /api/me/profile (patch_api_me_profile). */
 export type PatchMeProfileInput = Omit<FetchOptions<paths['/api/me/profile']['patch']>, 'parseAs'>;
@@ -1987,6 +3072,14 @@ export async function patchMeProfile(sdk: ApiSdk, input: PatchMeProfileInput) {
   const result = await sdk.PATCH('/api/me/profile', { ...input });
   return unwrap(result);
 }
+/** JSON body of PATCH /api/me/profile. */
+
+export type PatchMeProfileBody = NonNullable<
+  paths['/api/me/profile']['patch']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of PATCH /api/me/profile. */
+
+export type PatchMeProfileResponse = Awaited<ReturnType<typeof patchMeProfile>>;
 
 /** PATCH /api/products/{id} (patch_api_products_id). */
 export type PatchProductsIdInput = Omit<
@@ -1998,6 +3091,14 @@ export async function patchProductsId(sdk: ApiSdk, input: PatchProductsIdInput) 
   const result = await sdk.PATCH('/api/products/{id}', { ...input });
   return unwrap(result);
 }
+/** JSON body of PATCH /api/products/{id}. */
+
+export type PatchProductsIdBody = NonNullable<
+  paths['/api/products/{id}']['patch']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of PATCH /api/products/{id}. */
+
+export type PatchProductsIdResponse = Awaited<ReturnType<typeof patchProductsId>>;
 
 /** PATCH /api/products/{id}/publication (patch_api_products_id_publication). */
 export type PatchProductsIdPublicationInput = Omit<
@@ -2012,6 +3113,16 @@ export async function patchProductsIdPublication(
   const result = await sdk.PATCH('/api/products/{id}/publication', { ...input });
   return unwrap(result);
 }
+/** JSON body of PATCH /api/products/{id}/publication. */
+
+export type PatchProductsIdPublicationBody = NonNullable<
+  paths['/api/products/{id}/publication']['patch']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of PATCH /api/products/{id}/publication. */
+
+export type PatchProductsIdPublicationResponse = Awaited<
+  ReturnType<typeof patchProductsIdPublication>
+>;
 
 /** PATCH /api/products/{id}/variants/{variantId} (patch_api_products_id_variants_variantId). */
 export type PatchProductsIdVariantsVariantIdInput = Omit<
@@ -2026,6 +3137,16 @@ export async function patchProductsIdVariantsVariantId(
   const result = await sdk.PATCH('/api/products/{id}/variants/{variantId}', { ...input });
   return unwrap(result);
 }
+/** JSON body of PATCH /api/products/{id}/variants/{variantId}. */
+
+export type PatchProductsIdVariantsVariantIdBody = NonNullable<
+  paths['/api/products/{id}/variants/{variantId}']['patch']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of PATCH /api/products/{id}/variants/{variantId}. */
+
+export type PatchProductsIdVariantsVariantIdResponse = Awaited<
+  ReturnType<typeof patchProductsIdVariantsVariantId>
+>;
 
 /** PATCH /api/products/{id}/variants/{variantId}/images (patch_api_products_id_variants_variantId_images). */
 export type PatchProductsIdVariantsVariantIdImagesInput = Omit<
@@ -2040,6 +3161,16 @@ export async function patchProductsIdVariantsVariantIdImages(
   const result = await sdk.PATCH('/api/products/{id}/variants/{variantId}/images', { ...input });
   return unwrap(result);
 }
+/** JSON body of PATCH /api/products/{id}/variants/{variantId}/images. */
+
+export type PatchProductsIdVariantsVariantIdImagesBody = NonNullable<
+  paths['/api/products/{id}/variants/{variantId}/images']['patch']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of PATCH /api/products/{id}/variants/{variantId}/images. */
+
+export type PatchProductsIdVariantsVariantIdImagesResponse = Awaited<
+  ReturnType<typeof patchProductsIdVariantsVariantIdImages>
+>;
 
 /** PATCH /api/reviews/{id} (patch_api_reviews_id). */
 export type PatchReviewsIdInput = Omit<
@@ -2051,6 +3182,14 @@ export async function patchReviewsId(sdk: ApiSdk, input: PatchReviewsIdInput) {
   const result = await sdk.PATCH('/api/reviews/{id}', { ...input });
   return unwrap(result);
 }
+/** JSON body of PATCH /api/reviews/{id}. */
+
+export type PatchReviewsIdBody = NonNullable<
+  paths['/api/reviews/{id}']['patch']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of PATCH /api/reviews/{id}. */
+
+export type PatchReviewsIdResponse = Awaited<ReturnType<typeof patchReviewsId>>;
 
 /** POST /api/addresses (post_api_addresses). */
 export type PostAddressesInput = Omit<FetchOptions<paths['/api/addresses']['post']>, 'parseAs'>;
@@ -2059,6 +3198,14 @@ export async function postAddresses(sdk: ApiSdk, input: PostAddressesInput) {
   const result = await sdk.POST('/api/addresses', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/addresses. */
+
+export type PostAddressesBody = NonNullable<
+  paths['/api/addresses']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/addresses. */
+
+export type PostAddressesResponse = Awaited<ReturnType<typeof postAddresses>>;
 
 /** POST /api/admin/banners (post_api_admin_banners). */
 export type PostAdminBannersInput = Omit<
@@ -2070,6 +3217,14 @@ export async function postAdminBanners(sdk: ApiSdk, input: PostAdminBannersInput
   const result = await sdk.POST('/api/admin/banners', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/admin/banners. */
+
+export type PostAdminBannersBody = NonNullable<
+  paths['/api/admin/banners']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/admin/banners. */
+
+export type PostAdminBannersResponse = Awaited<ReturnType<typeof postAdminBanners>>;
 
 /** POST /api/admin/collections (post_api_admin_collections). */
 export type PostAdminCollectionsInput = Omit<
@@ -2081,6 +3236,14 @@ export async function postAdminCollections(sdk: ApiSdk, input: PostAdminCollecti
   const result = await sdk.POST('/api/admin/collections', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/admin/collections. */
+
+export type PostAdminCollectionsBody = NonNullable<
+  paths['/api/admin/collections']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/admin/collections. */
+
+export type PostAdminCollectionsResponse = Awaited<ReturnType<typeof postAdminCollections>>;
 
 /** POST /api/admin/exports (post_api_admin_exports). */
 export type PostAdminExportsInput = Omit<
@@ -2092,6 +3255,14 @@ export async function postAdminExports(sdk: ApiSdk, input: PostAdminExportsInput
   const result = await sdk.POST('/api/admin/exports', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/admin/exports. */
+
+export type PostAdminExportsBody = NonNullable<
+  paths['/api/admin/exports']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/admin/exports. */
+
+export type PostAdminExportsResponse = Awaited<ReturnType<typeof postAdminExports>>;
 
 /** POST /api/admin/imports/{resource} (post_api_admin_imports_resource). */
 export type PostAdminImportsResourceInput = Omit<
@@ -2107,6 +3278,9 @@ export async function postAdminImportsResource(sdk: ApiSdk, input: PostAdminImpo
   });
   return unwrap(result);
 }
+/** Unwrapped result of POST /api/admin/imports/{resource}. */
+
+export type PostAdminImportsResourceResponse = Awaited<ReturnType<typeof postAdminImportsResource>>;
 
 /** POST /api/admin/inventory/adjustments (post_api_admin_inventory_adjustments). */
 export type PostAdminInventoryAdjustmentsInput = Omit<
@@ -2121,6 +3295,16 @@ export async function postAdminInventoryAdjustments(
   const result = await sdk.POST('/api/admin/inventory/adjustments', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/admin/inventory/adjustments. */
+
+export type PostAdminInventoryAdjustmentsBody = NonNullable<
+  paths['/api/admin/inventory/adjustments']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/admin/inventory/adjustments. */
+
+export type PostAdminInventoryAdjustmentsResponse = Awaited<
+  ReturnType<typeof postAdminInventoryAdjustments>
+>;
 
 /** POST /api/admin/inventory/receipts (post_api_admin_inventory_receipts). */
 export type PostAdminInventoryReceiptsInput = Omit<
@@ -2135,6 +3319,16 @@ export async function postAdminInventoryReceipts(
   const result = await sdk.POST('/api/admin/inventory/receipts', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/admin/inventory/receipts. */
+
+export type PostAdminInventoryReceiptsBody = NonNullable<
+  paths['/api/admin/inventory/receipts']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/admin/inventory/receipts. */
+
+export type PostAdminInventoryReceiptsResponse = Awaited<
+  ReturnType<typeof postAdminInventoryReceipts>
+>;
 
 /** POST /api/admin/jobs/{id}/retry (post_api_admin_jobs_id_retry). */
 export type PostAdminJobsIdRetryInput = Omit<
@@ -2146,6 +3340,9 @@ export async function postAdminJobsIdRetry(sdk: ApiSdk, input: PostAdminJobsIdRe
   const result = await sdk.POST('/api/admin/jobs/{id}/retry', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of POST /api/admin/jobs/{id}/retry. */
+
+export type PostAdminJobsIdRetryResponse = Awaited<ReturnType<typeof postAdminJobsIdRetry>>;
 
 /** POST /api/admin/operations/inventory-reconciliation (post_api_admin_operations_inventory_reconciliation). */
 export type PostAdminOperationsInventoryReconciliationInput = Omit<
@@ -2160,6 +3357,11 @@ export async function postAdminOperationsInventoryReconciliation(
   const result = await sdk.POST('/api/admin/operations/inventory-reconciliation', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of POST /api/admin/operations/inventory-reconciliation. */
+
+export type PostAdminOperationsInventoryReconciliationResponse = Awaited<
+  ReturnType<typeof postAdminOperationsInventoryReconciliation>
+>;
 
 /** POST /api/admin/pages (post_api_admin_pages). */
 export type PostAdminPagesInput = Omit<FetchOptions<paths['/api/admin/pages']['post']>, 'parseAs'>;
@@ -2168,6 +3370,14 @@ export async function postAdminPages(sdk: ApiSdk, input: PostAdminPagesInput) {
   const result = await sdk.POST('/api/admin/pages', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/admin/pages. */
+
+export type PostAdminPagesBody = NonNullable<
+  paths['/api/admin/pages']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/admin/pages. */
+
+export type PostAdminPagesResponse = Awaited<ReturnType<typeof postAdminPages>>;
 
 /** POST /api/admin/pages/{id}/archive (post_api_admin_pages_id_archive). */
 export type PostAdminPagesIdArchiveInput = Omit<
@@ -2179,6 +3389,14 @@ export async function postAdminPagesIdArchive(sdk: ApiSdk, input: PostAdminPages
   const result = await sdk.POST('/api/admin/pages/{id}/archive', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/admin/pages/{id}/archive. */
+
+export type PostAdminPagesIdArchiveBody = NonNullable<
+  paths['/api/admin/pages/{id}/archive']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/admin/pages/{id}/archive. */
+
+export type PostAdminPagesIdArchiveResponse = Awaited<ReturnType<typeof postAdminPagesIdArchive>>;
 
 /** POST /api/admin/pages/{id}/publish (post_api_admin_pages_id_publish). */
 export type PostAdminPagesIdPublishInput = Omit<
@@ -2190,6 +3408,14 @@ export async function postAdminPagesIdPublish(sdk: ApiSdk, input: PostAdminPages
   const result = await sdk.POST('/api/admin/pages/{id}/publish', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/admin/pages/{id}/publish. */
+
+export type PostAdminPagesIdPublishBody = NonNullable<
+  paths['/api/admin/pages/{id}/publish']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/admin/pages/{id}/publish. */
+
+export type PostAdminPagesIdPublishResponse = Awaited<ReturnType<typeof postAdminPagesIdPublish>>;
 
 /** POST /api/admin/payments/{id}/cod-collection (post_api_admin_payments_id_cod_collection). */
 export type PostAdminPaymentsIdCodCollectionInput = Omit<
@@ -2204,6 +3430,16 @@ export async function postAdminPaymentsIdCodCollection(
   const result = await sdk.POST('/api/admin/payments/{id}/cod-collection', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/admin/payments/{id}/cod-collection. */
+
+export type PostAdminPaymentsIdCodCollectionBody = NonNullable<
+  paths['/api/admin/payments/{id}/cod-collection']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/admin/payments/{id}/cod-collection. */
+
+export type PostAdminPaymentsIdCodCollectionResponse = Awaited<
+  ReturnType<typeof postAdminPaymentsIdCodCollection>
+>;
 
 /** POST /api/admin/payments/{id}/reconcile (post_api_admin_payments_id_reconcile). */
 export type PostAdminPaymentsIdReconcileInput = Omit<
@@ -2218,6 +3454,11 @@ export async function postAdminPaymentsIdReconcile(
   const result = await sdk.POST('/api/admin/payments/{id}/reconcile', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of POST /api/admin/payments/{id}/reconcile. */
+
+export type PostAdminPaymentsIdReconcileResponse = Awaited<
+  ReturnType<typeof postAdminPaymentsIdReconcile>
+>;
 
 /** POST /api/admin/post-categories (post_api_admin_post_categories). */
 export type PostAdminPostCategoriesInput = Omit<
@@ -2229,6 +3470,14 @@ export async function postAdminPostCategories(sdk: ApiSdk, input: PostAdminPostC
   const result = await sdk.POST('/api/admin/post-categories', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/admin/post-categories. */
+
+export type PostAdminPostCategoriesBody = NonNullable<
+  paths['/api/admin/post-categories']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/admin/post-categories. */
+
+export type PostAdminPostCategoriesResponse = Awaited<ReturnType<typeof postAdminPostCategories>>;
 
 /** POST /api/admin/posts (post_api_admin_posts). */
 export type PostAdminPostsInput = Omit<FetchOptions<paths['/api/admin/posts']['post']>, 'parseAs'>;
@@ -2237,6 +3486,14 @@ export async function postAdminPosts(sdk: ApiSdk, input: PostAdminPostsInput) {
   const result = await sdk.POST('/api/admin/posts', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/admin/posts. */
+
+export type PostAdminPostsBody = NonNullable<
+  paths['/api/admin/posts']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/admin/posts. */
+
+export type PostAdminPostsResponse = Awaited<ReturnType<typeof postAdminPosts>>;
 
 /** POST /api/admin/posts/{id}/archive (post_api_admin_posts_id_archive). */
 export type PostAdminPostsIdArchiveInput = Omit<
@@ -2248,6 +3505,14 @@ export async function postAdminPostsIdArchive(sdk: ApiSdk, input: PostAdminPosts
   const result = await sdk.POST('/api/admin/posts/{id}/archive', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/admin/posts/{id}/archive. */
+
+export type PostAdminPostsIdArchiveBody = NonNullable<
+  paths['/api/admin/posts/{id}/archive']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/admin/posts/{id}/archive. */
+
+export type PostAdminPostsIdArchiveResponse = Awaited<ReturnType<typeof postAdminPostsIdArchive>>;
 
 /** POST /api/admin/posts/{id}/publish (post_api_admin_posts_id_publish). */
 export type PostAdminPostsIdPublishInput = Omit<
@@ -2259,6 +3524,14 @@ export async function postAdminPostsIdPublish(sdk: ApiSdk, input: PostAdminPosts
   const result = await sdk.POST('/api/admin/posts/{id}/publish', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/admin/posts/{id}/publish. */
+
+export type PostAdminPostsIdPublishBody = NonNullable<
+  paths['/api/admin/posts/{id}/publish']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/admin/posts/{id}/publish. */
+
+export type PostAdminPostsIdPublishResponse = Awaited<ReturnType<typeof postAdminPostsIdPublish>>;
 
 /** POST /api/admin/post-tags (post_api_admin_post_tags). */
 export type PostAdminPostTagsInput = Omit<
@@ -2270,6 +3543,14 @@ export async function postAdminPostTags(sdk: ApiSdk, input: PostAdminPostTagsInp
   const result = await sdk.POST('/api/admin/post-tags', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/admin/post-tags. */
+
+export type PostAdminPostTagsBody = NonNullable<
+  paths['/api/admin/post-tags']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/admin/post-tags. */
+
+export type PostAdminPostTagsResponse = Awaited<ReturnType<typeof postAdminPostTags>>;
 
 /** POST /api/admin/promotions (post_api_admin_promotions). */
 export type PostAdminPromotionsInput = Omit<
@@ -2281,6 +3562,14 @@ export async function postAdminPromotions(sdk: ApiSdk, input: PostAdminPromotion
   const result = await sdk.POST('/api/admin/promotions', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/admin/promotions. */
+
+export type PostAdminPromotionsBody = NonNullable<
+  paths['/api/admin/promotions']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/admin/promotions. */
+
+export type PostAdminPromotionsResponse = Awaited<ReturnType<typeof postAdminPromotions>>;
 
 /** POST /api/admin/refunds/{id}/manual-confirmation (post_api_admin_refunds_id_manual_confirmation). */
 export type PostAdminRefundsIdManualConfirmationInput = Omit<
@@ -2295,6 +3584,16 @@ export async function postAdminRefundsIdManualConfirmation(
   const result = await sdk.POST('/api/admin/refunds/{id}/manual-confirmation', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/admin/refunds/{id}/manual-confirmation. */
+
+export type PostAdminRefundsIdManualConfirmationBody = NonNullable<
+  paths['/api/admin/refunds/{id}/manual-confirmation']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/admin/refunds/{id}/manual-confirmation. */
+
+export type PostAdminRefundsIdManualConfirmationResponse = Awaited<
+  ReturnType<typeof postAdminRefundsIdManualConfirmation>
+>;
 
 /** POST /api/admin/refunds/{id}/reconcile (post_api_admin_refunds_id_reconcile). */
 export type PostAdminRefundsIdReconcileInput = Omit<
@@ -2309,6 +3608,11 @@ export async function postAdminRefundsIdReconcile(
   const result = await sdk.POST('/api/admin/refunds/{id}/reconcile', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of POST /api/admin/refunds/{id}/reconcile. */
+
+export type PostAdminRefundsIdReconcileResponse = Awaited<
+  ReturnType<typeof postAdminRefundsIdReconcile>
+>;
 
 /** POST /api/admin/refunds/{id}/retry (post_api_admin_refunds_id_retry). */
 export type PostAdminRefundsIdRetryInput = Omit<
@@ -2320,6 +3624,14 @@ export async function postAdminRefundsIdRetry(sdk: ApiSdk, input: PostAdminRefun
   const result = await sdk.POST('/api/admin/refunds/{id}/retry', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/admin/refunds/{id}/retry. */
+
+export type PostAdminRefundsIdRetryBody = NonNullable<
+  paths['/api/admin/refunds/{id}/retry']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/admin/refunds/{id}/retry. */
+
+export type PostAdminRefundsIdRetryResponse = Awaited<ReturnType<typeof postAdminRefundsIdRetry>>;
 
 /** POST /api/admin/report-exports (post_api_admin_report_exports). */
 export type PostAdminReportExportsInput = Omit<
@@ -2331,6 +3643,14 @@ export async function postAdminReportExports(sdk: ApiSdk, input: PostAdminReport
   const result = await sdk.POST('/api/admin/report-exports', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/admin/report-exports. */
+
+export type PostAdminReportExportsBody = NonNullable<
+  paths['/api/admin/report-exports']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/admin/report-exports. */
+
+export type PostAdminReportExportsResponse = Awaited<ReturnType<typeof postAdminReportExports>>;
 
 /** POST /api/admin/shipping-methods (post_api_admin_shipping_methods). */
 export type PostAdminShippingMethodsInput = Omit<
@@ -2342,6 +3662,14 @@ export async function postAdminShippingMethods(sdk: ApiSdk, input: PostAdminShip
   const result = await sdk.POST('/api/admin/shipping-methods', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/admin/shipping-methods. */
+
+export type PostAdminShippingMethodsBody = NonNullable<
+  paths['/api/admin/shipping-methods']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/admin/shipping-methods. */
+
+export type PostAdminShippingMethodsResponse = Awaited<ReturnType<typeof postAdminShippingMethods>>;
 
 /** POST /api/admin/size-guides (post_api_admin_size_guides). */
 export type PostAdminSizeGuidesInput = Omit<
@@ -2353,6 +3681,14 @@ export async function postAdminSizeGuides(sdk: ApiSdk, input: PostAdminSizeGuide
   const result = await sdk.POST('/api/admin/size-guides', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/admin/size-guides. */
+
+export type PostAdminSizeGuidesBody = NonNullable<
+  paths['/api/admin/size-guides']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/admin/size-guides. */
+
+export type PostAdminSizeGuidesResponse = Awaited<ReturnType<typeof postAdminSizeGuides>>;
 
 /** POST /api/admin/staff/invitations (post_api_admin_staff_invitations). */
 export type PostAdminStaffInvitationsInput = Omit<
@@ -2367,6 +3703,16 @@ export async function postAdminStaffInvitations(
   const result = await sdk.POST('/api/admin/staff/invitations', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/admin/staff/invitations. */
+
+export type PostAdminStaffInvitationsBody = NonNullable<
+  paths['/api/admin/staff/invitations']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/admin/staff/invitations. */
+
+export type PostAdminStaffInvitationsResponse = Awaited<
+  ReturnType<typeof postAdminStaffInvitations>
+>;
 
 /** POST /api/admin/support/tickets/{id}/assign (post_api_admin_support_tickets_id_assign). */
 export type PostAdminSupportTicketsIdAssignInput = Omit<
@@ -2381,6 +3727,16 @@ export async function postAdminSupportTicketsIdAssign(
   const result = await sdk.POST('/api/admin/support/tickets/{id}/assign', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/admin/support/tickets/{id}/assign. */
+
+export type PostAdminSupportTicketsIdAssignBody = NonNullable<
+  paths['/api/admin/support/tickets/{id}/assign']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/admin/support/tickets/{id}/assign. */
+
+export type PostAdminSupportTicketsIdAssignResponse = Awaited<
+  ReturnType<typeof postAdminSupportTicketsIdAssign>
+>;
 
 /** POST /api/auth/email-verification-requests (post_api_auth_email_verification_requests). */
 export type PostAuthEmailVerificationRequestsInput = Omit<
@@ -2395,6 +3751,16 @@ export async function postAuthEmailVerificationRequests(
   const result = await sdk.POST('/api/auth/email-verification-requests', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/auth/email-verification-requests. */
+
+export type PostAuthEmailVerificationRequestsBody = NonNullable<
+  paths['/api/auth/email-verification-requests']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/auth/email-verification-requests. */
+
+export type PostAuthEmailVerificationRequestsResponse = Awaited<
+  ReturnType<typeof postAuthEmailVerificationRequests>
+>;
 
 /** POST /api/auth/email-verifications (post_api_auth_email_verifications). */
 export type PostAuthEmailVerificationsInput = Omit<
@@ -2409,6 +3775,16 @@ export async function postAuthEmailVerifications(
   const result = await sdk.POST('/api/auth/email-verifications', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/auth/email-verifications. */
+
+export type PostAuthEmailVerificationsBody = NonNullable<
+  paths['/api/auth/email-verifications']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/auth/email-verifications. */
+
+export type PostAuthEmailVerificationsResponse = Awaited<
+  ReturnType<typeof postAuthEmailVerifications>
+>;
 
 /** POST /api/auth/google (post_api_auth_google). */
 export type PostAuthGoogleInput = Omit<FetchOptions<paths['/api/auth/google']['post']>, 'parseAs'>;
@@ -2417,6 +3793,14 @@ export async function postAuthGoogle(sdk: ApiSdk, input: PostAuthGoogleInput) {
   const result = await sdk.POST('/api/auth/google', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/auth/google. */
+
+export type PostAuthGoogleBody = NonNullable<
+  paths['/api/auth/google']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/auth/google. */
+
+export type PostAuthGoogleResponse = Awaited<ReturnType<typeof postAuthGoogle>>;
 
 /** POST /api/auth/login (post_api_auth_login). */
 export type PostAuthLoginInput = Omit<FetchOptions<paths['/api/auth/login']['post']>, 'parseAs'>;
@@ -2425,6 +3809,14 @@ export async function postAuthLogin(sdk: ApiSdk, input: PostAuthLoginInput) {
   const result = await sdk.POST('/api/auth/login', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/auth/login. */
+
+export type PostAuthLoginBody = NonNullable<
+  paths['/api/auth/login']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/auth/login. */
+
+export type PostAuthLoginResponse = Awaited<ReturnType<typeof postAuthLogin>>;
 
 /** POST /api/auth/logout (post_api_auth_logout). */
 export type PostAuthLogoutInput = Omit<FetchOptions<paths['/api/auth/logout']['post']>, 'parseAs'>;
@@ -2433,6 +3825,14 @@ export async function postAuthLogout(sdk: ApiSdk, input: PostAuthLogoutInput = {
   const result = await sdk.POST('/api/auth/logout', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/auth/logout. */
+
+export type PostAuthLogoutBody = NonNullable<
+  paths['/api/auth/logout']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/auth/logout. */
+
+export type PostAuthLogoutResponse = Awaited<ReturnType<typeof postAuthLogout>>;
 
 /** POST /api/auth/password-reset-requests (post_api_auth_password_reset_requests). */
 export type PostAuthPasswordResetRequestsInput = Omit<
@@ -2447,6 +3847,16 @@ export async function postAuthPasswordResetRequests(
   const result = await sdk.POST('/api/auth/password-reset-requests', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/auth/password-reset-requests. */
+
+export type PostAuthPasswordResetRequestsBody = NonNullable<
+  paths['/api/auth/password-reset-requests']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/auth/password-reset-requests. */
+
+export type PostAuthPasswordResetRequestsResponse = Awaited<
+  ReturnType<typeof postAuthPasswordResetRequests>
+>;
 
 /** POST /api/auth/password-resets (post_api_auth_password_resets). */
 export type PostAuthPasswordResetsInput = Omit<
@@ -2458,6 +3868,14 @@ export async function postAuthPasswordResets(sdk: ApiSdk, input: PostAuthPasswor
   const result = await sdk.POST('/api/auth/password-resets', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/auth/password-resets. */
+
+export type PostAuthPasswordResetsBody = NonNullable<
+  paths['/api/auth/password-resets']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/auth/password-resets. */
+
+export type PostAuthPasswordResetsResponse = Awaited<ReturnType<typeof postAuthPasswordResets>>;
 
 /** POST /api/auth/refresh (post_api_auth_refresh). */
 export type PostAuthRefreshInput = Omit<
@@ -2469,6 +3887,14 @@ export async function postAuthRefresh(sdk: ApiSdk, input: PostAuthRefreshInput) 
   const result = await sdk.POST('/api/auth/refresh', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/auth/refresh. */
+
+export type PostAuthRefreshBody = NonNullable<
+  paths['/api/auth/refresh']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/auth/refresh. */
+
+export type PostAuthRefreshResponse = Awaited<ReturnType<typeof postAuthRefresh>>;
 
 /** POST /api/auth/register (post_api_auth_register). */
 export type PostAuthRegisterInput = Omit<
@@ -2480,6 +3906,14 @@ export async function postAuthRegister(sdk: ApiSdk, input: PostAuthRegisterInput
   const result = await sdk.POST('/api/auth/register', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/auth/register. */
+
+export type PostAuthRegisterBody = NonNullable<
+  paths['/api/auth/register']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/auth/register. */
+
+export type PostAuthRegisterResponse = Awaited<ReturnType<typeof postAuthRegister>>;
 
 /** POST /api/cancellation-requests/{id}/approve (post_api_cancellation_requests_id_approve). */
 export type PostCancellationRequestsIdApproveInput = Omit<
@@ -2494,6 +3928,16 @@ export async function postCancellationRequestsIdApprove(
   const result = await sdk.POST('/api/cancellation-requests/{id}/approve', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/cancellation-requests/{id}/approve. */
+
+export type PostCancellationRequestsIdApproveBody = NonNullable<
+  paths['/api/cancellation-requests/{id}/approve']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/cancellation-requests/{id}/approve. */
+
+export type PostCancellationRequestsIdApproveResponse = Awaited<
+  ReturnType<typeof postCancellationRequestsIdApprove>
+>;
 
 /** POST /api/cancellation-requests/{id}/reject (post_api_cancellation_requests_id_reject). */
 export type PostCancellationRequestsIdRejectInput = Omit<
@@ -2508,6 +3952,16 @@ export async function postCancellationRequestsIdReject(
   const result = await sdk.POST('/api/cancellation-requests/{id}/reject', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/cancellation-requests/{id}/reject. */
+
+export type PostCancellationRequestsIdRejectBody = NonNullable<
+  paths['/api/cancellation-requests/{id}/reject']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/cancellation-requests/{id}/reject. */
+
+export type PostCancellationRequestsIdRejectResponse = Awaited<
+  ReturnType<typeof postCancellationRequestsIdReject>
+>;
 
 /** POST /api/cart/items (post_api_cart_items). */
 export type PostCartItemsInput = Omit<FetchOptions<paths['/api/cart/items']['post']>, 'parseAs'>;
@@ -2516,6 +3970,14 @@ export async function postCartItems(sdk: ApiSdk, input: PostCartItemsInput) {
   const result = await sdk.POST('/api/cart/items', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/cart/items. */
+
+export type PostCartItemsBody = NonNullable<
+  paths['/api/cart/items']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/cart/items. */
+
+export type PostCartItemsResponse = Awaited<ReturnType<typeof postCartItems>>;
 
 /** POST /api/cart/merge (post_api_cart_merge). */
 export type PostCartMergeInput = Omit<FetchOptions<paths['/api/cart/merge']['post']>, 'parseAs'>;
@@ -2524,6 +3986,14 @@ export async function postCartMerge(sdk: ApiSdk, input: PostCartMergeInput) {
   const result = await sdk.POST('/api/cart/merge', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/cart/merge. */
+
+export type PostCartMergeBody = NonNullable<
+  paths['/api/cart/merge']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/cart/merge. */
+
+export type PostCartMergeResponse = Awaited<ReturnType<typeof postCartMerge>>;
 
 /** POST /api/categories (post_api_categories). */
 export type PostCategoriesInput = Omit<FetchOptions<paths['/api/categories']['post']>, 'parseAs'>;
@@ -2532,6 +4002,14 @@ export async function postCategories(sdk: ApiSdk, input: PostCategoriesInput) {
   const result = await sdk.POST('/api/categories', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/categories. */
+
+export type PostCategoriesBody = NonNullable<
+  paths['/api/categories']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/categories. */
+
+export type PostCategoriesResponse = Awaited<ReturnType<typeof postCategories>>;
 
 /** POST /api/checkout/quotes (post_api_checkout_quotes). */
 export type PostCheckoutQuotesInput = Omit<
@@ -2543,6 +4021,14 @@ export async function postCheckoutQuotes(sdk: ApiSdk, input: PostCheckoutQuotesI
   const result = await sdk.POST('/api/checkout/quotes', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/checkout/quotes. */
+
+export type PostCheckoutQuotesBody = NonNullable<
+  paths['/api/checkout/quotes']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/checkout/quotes. */
+
+export type PostCheckoutQuotesResponse = Awaited<ReturnType<typeof postCheckoutQuotes>>;
 
 /** POST /api/coupons (post_api_coupons). */
 export type PostCouponsInput = Omit<FetchOptions<paths['/api/coupons']['post']>, 'parseAs'>;
@@ -2551,6 +4037,14 @@ export async function postCoupons(sdk: ApiSdk, input: PostCouponsInput) {
   const result = await sdk.POST('/api/coupons', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/coupons. */
+
+export type PostCouponsBody = NonNullable<
+  paths['/api/coupons']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/coupons. */
+
+export type PostCouponsResponse = Awaited<ReturnType<typeof postCoupons>>;
 
 /** POST /api/coupons/preview (post_api_coupons_preview). */
 export type PostCouponsPreviewInput = Omit<
@@ -2562,6 +4056,14 @@ export async function postCouponsPreview(sdk: ApiSdk, input: PostCouponsPreviewI
   const result = await sdk.POST('/api/coupons/preview', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/coupons/preview. */
+
+export type PostCouponsPreviewBody = NonNullable<
+  paths['/api/coupons/preview']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/coupons/preview. */
+
+export type PostCouponsPreviewResponse = Awaited<ReturnType<typeof postCouponsPreview>>;
 
 /** POST /api/exchanges/{id}/approve (post_api_exchanges_id_approve). */
 export type PostExchangesIdApproveInput = Omit<
@@ -2573,6 +4075,14 @@ export async function postExchangesIdApprove(sdk: ApiSdk, input: PostExchangesId
   const result = await sdk.POST('/api/exchanges/{id}/approve', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/exchanges/{id}/approve. */
+
+export type PostExchangesIdApproveBody = NonNullable<
+  paths['/api/exchanges/{id}/approve']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/exchanges/{id}/approve. */
+
+export type PostExchangesIdApproveResponse = Awaited<ReturnType<typeof postExchangesIdApprove>>;
 
 /** POST /api/exchanges/{id}/create-replacement (post_api_exchanges_id_create_replacement). */
 export type PostExchangesIdCreateReplacementInput = Omit<
@@ -2587,6 +4097,16 @@ export async function postExchangesIdCreateReplacement(
   const result = await sdk.POST('/api/exchanges/{id}/create-replacement', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/exchanges/{id}/create-replacement. */
+
+export type PostExchangesIdCreateReplacementBody = NonNullable<
+  paths['/api/exchanges/{id}/create-replacement']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/exchanges/{id}/create-replacement. */
+
+export type PostExchangesIdCreateReplacementResponse = Awaited<
+  ReturnType<typeof postExchangesIdCreateReplacement>
+>;
 
 /** POST /api/exchanges/{id}/reject (post_api_exchanges_id_reject). */
 export type PostExchangesIdRejectInput = Omit<
@@ -2598,6 +4118,14 @@ export async function postExchangesIdReject(sdk: ApiSdk, input: PostExchangesIdR
   const result = await sdk.POST('/api/exchanges/{id}/reject', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/exchanges/{id}/reject. */
+
+export type PostExchangesIdRejectBody = NonNullable<
+  paths['/api/exchanges/{id}/reject']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/exchanges/{id}/reject. */
+
+export type PostExchangesIdRejectResponse = Awaited<ReturnType<typeof postExchangesIdReject>>;
 
 /** POST /api/files/uploads (post_api_files_uploads). */
 export type PostFilesUploadsInput = Omit<
@@ -2609,6 +4137,14 @@ export async function postFilesUploads(sdk: ApiSdk, input: PostFilesUploadsInput
   const result = await sdk.POST('/api/files/uploads', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/files/uploads. */
+
+export type PostFilesUploadsBody = NonNullable<
+  paths['/api/files/uploads']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/files/uploads. */
+
+export type PostFilesUploadsResponse = Awaited<ReturnType<typeof postFilesUploads>>;
 
 /** POST /api/files/uploads/batch (post_api_files_uploads_batch). */
 export type PostFilesUploadsBatchInput = Omit<
@@ -2620,6 +4156,14 @@ export async function postFilesUploadsBatch(sdk: ApiSdk, input: PostFilesUploads
   const result = await sdk.POST('/api/files/uploads/batch', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/files/uploads/batch. */
+
+export type PostFilesUploadsBatchBody = NonNullable<
+  paths['/api/files/uploads/batch']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/files/uploads/batch. */
+
+export type PostFilesUploadsBatchResponse = Awaited<ReturnType<typeof postFilesUploadsBatch>>;
 
 /** POST /api/files/uploads/batch/complete (post_api_files_uploads_batch_complete). */
 export type PostFilesUploadsBatchCompleteInput = Omit<
@@ -2634,6 +4178,16 @@ export async function postFilesUploadsBatchComplete(
   const result = await sdk.POST('/api/files/uploads/batch/complete', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/files/uploads/batch/complete. */
+
+export type PostFilesUploadsBatchCompleteBody = NonNullable<
+  paths['/api/files/uploads/batch/complete']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/files/uploads/batch/complete. */
+
+export type PostFilesUploadsBatchCompleteResponse = Awaited<
+  ReturnType<typeof postFilesUploadsBatchComplete>
+>;
 
 /** POST /api/files/uploads/{id}/complete (post_api_files_uploads_id_complete). */
 export type PostFilesUploadsIdCompleteInput = Omit<
@@ -2648,6 +4202,11 @@ export async function postFilesUploadsIdComplete(
   const result = await sdk.POST('/api/files/uploads/{id}/complete', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of POST /api/files/uploads/{id}/complete. */
+
+export type PostFilesUploadsIdCompleteResponse = Awaited<
+  ReturnType<typeof postFilesUploadsIdComplete>
+>;
 
 /** POST /api/me/email-change-requests (post_api_me_email_change_requests). */
 export type PostMeEmailChangeRequestsInput = Omit<
@@ -2662,6 +4221,16 @@ export async function postMeEmailChangeRequests(
   const result = await sdk.POST('/api/me/email-change-requests', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/me/email-change-requests. */
+
+export type PostMeEmailChangeRequestsBody = NonNullable<
+  paths['/api/me/email-change-requests']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/me/email-change-requests. */
+
+export type PostMeEmailChangeRequestsResponse = Awaited<
+  ReturnType<typeof postMeEmailChangeRequests>
+>;
 
 /** POST /api/me/email-changes/confirm (post_api_me_email_changes_confirm). */
 export type PostMeEmailChangesConfirmInput = Omit<
@@ -2676,6 +4245,16 @@ export async function postMeEmailChangesConfirm(
   const result = await sdk.POST('/api/me/email-changes/confirm', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/me/email-changes/confirm. */
+
+export type PostMeEmailChangesConfirmBody = NonNullable<
+  paths['/api/me/email-changes/confirm']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/me/email-changes/confirm. */
+
+export type PostMeEmailChangesConfirmResponse = Awaited<
+  ReturnType<typeof postMeEmailChangesConfirm>
+>;
 
 /** POST /api/me/sessions/revoke-others (post_api_me_sessions_revoke_others). */
 export type PostMeSessionsRevokeOthersInput = Omit<
@@ -2690,6 +4269,11 @@ export async function postMeSessionsRevokeOthers(
   const result = await sdk.POST('/api/me/sessions/revoke-others', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of POST /api/me/sessions/revoke-others. */
+
+export type PostMeSessionsRevokeOthersResponse = Awaited<
+  ReturnType<typeof postMeSessionsRevokeOthers>
+>;
 
 /** POST /api/notifications/{id}/read (post_api_notifications_id_read). */
 export type PostNotificationsIdReadInput = Omit<
@@ -2701,6 +4285,9 @@ export async function postNotificationsIdRead(sdk: ApiSdk, input: PostNotificati
   const result = await sdk.POST('/api/notifications/{id}/read', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of POST /api/notifications/{id}/read. */
+
+export type PostNotificationsIdReadResponse = Awaited<ReturnType<typeof postNotificationsIdRead>>;
 
 /** POST /api/notifications/read-all (post_api_notifications_read_all). */
 export type PostNotificationsReadAllInput = Omit<
@@ -2715,6 +4302,9 @@ export async function postNotificationsReadAll(
   const result = await sdk.POST('/api/notifications/read-all', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of POST /api/notifications/read-all. */
+
+export type PostNotificationsReadAllResponse = Awaited<ReturnType<typeof postNotificationsReadAll>>;
 
 /** POST /api/order-items/{id}/reviews (post_api_order_items_id_reviews). */
 export type PostOrderItemsIdReviewsInput = Omit<
@@ -2726,6 +4316,14 @@ export async function postOrderItemsIdReviews(sdk: ApiSdk, input: PostOrderItems
   const result = await sdk.POST('/api/order-items/{id}/reviews', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/order-items/{id}/reviews. */
+
+export type PostOrderItemsIdReviewsBody = NonNullable<
+  paths['/api/order-items/{id}/reviews']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/order-items/{id}/reviews. */
+
+export type PostOrderItemsIdReviewsResponse = Awaited<ReturnType<typeof postOrderItemsIdReviews>>;
 
 /** POST /api/orders (post_api_orders). */
 export type PostOrdersInput = Omit<FetchOptions<paths['/api/orders']['post']>, 'parseAs'>;
@@ -2734,6 +4332,14 @@ export async function postOrders(sdk: ApiSdk, input: PostOrdersInput) {
   const result = await sdk.POST('/api/orders', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/orders. */
+
+export type PostOrdersBody = NonNullable<
+  paths['/api/orders']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/orders. */
+
+export type PostOrdersResponse = Awaited<ReturnType<typeof postOrders>>;
 
 /** POST /api/orders/{id}/cancel (post_api_orders_id_cancel). */
 export type PostOrdersIdCancelInput = Omit<
@@ -2745,6 +4351,9 @@ export async function postOrdersIdCancel(sdk: ApiSdk, input: PostOrdersIdCancelI
   const result = await sdk.POST('/api/orders/{id}/cancel', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of POST /api/orders/{id}/cancel. */
+
+export type PostOrdersIdCancelResponse = Awaited<ReturnType<typeof postOrdersIdCancel>>;
 
 /** POST /api/orders/{id}/cancellation-requests (post_api_orders_id_cancellation_requests). */
 export type PostOrdersIdCancellationRequestsInput = Omit<
@@ -2759,6 +4368,16 @@ export async function postOrdersIdCancellationRequests(
   const result = await sdk.POST('/api/orders/{id}/cancellation-requests', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/orders/{id}/cancellation-requests. */
+
+export type PostOrdersIdCancellationRequestsBody = NonNullable<
+  paths['/api/orders/{id}/cancellation-requests']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/orders/{id}/cancellation-requests. */
+
+export type PostOrdersIdCancellationRequestsResponse = Awaited<
+  ReturnType<typeof postOrdersIdCancellationRequests>
+>;
 
 /** POST /api/orders/{id}/confirm (post_api_orders_id_confirm). */
 export type PostOrdersIdConfirmInput = Omit<
@@ -2770,6 +4389,14 @@ export async function postOrdersIdConfirm(sdk: ApiSdk, input: PostOrdersIdConfir
   const result = await sdk.POST('/api/orders/{id}/confirm', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/orders/{id}/confirm. */
+
+export type PostOrdersIdConfirmBody = NonNullable<
+  paths['/api/orders/{id}/confirm']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/orders/{id}/confirm. */
+
+export type PostOrdersIdConfirmResponse = Awaited<ReturnType<typeof postOrdersIdConfirm>>;
 
 /** POST /api/orders/{id}/exchanges (post_api_orders_id_exchanges). */
 export type PostOrdersIdExchangesInput = Omit<
@@ -2781,6 +4408,14 @@ export async function postOrdersIdExchanges(sdk: ApiSdk, input: PostOrdersIdExch
   const result = await sdk.POST('/api/orders/{id}/exchanges', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/orders/{id}/exchanges. */
+
+export type PostOrdersIdExchangesBody = NonNullable<
+  paths['/api/orders/{id}/exchanges']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/orders/{id}/exchanges. */
+
+export type PostOrdersIdExchangesResponse = Awaited<ReturnType<typeof postOrdersIdExchanges>>;
 
 /** POST /api/orders/{id}/payment-attempts (post_api_orders_id_payment_attempts). */
 export type PostOrdersIdPaymentAttemptsInput = Omit<
@@ -2795,6 +4430,16 @@ export async function postOrdersIdPaymentAttempts(
   const result = await sdk.POST('/api/orders/{id}/payment-attempts', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/orders/{id}/payment-attempts. */
+
+export type PostOrdersIdPaymentAttemptsBody = NonNullable<
+  paths['/api/orders/{id}/payment-attempts']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/orders/{id}/payment-attempts. */
+
+export type PostOrdersIdPaymentAttemptsResponse = Awaited<
+  ReturnType<typeof postOrdersIdPaymentAttempts>
+>;
 
 /** POST /api/orders/{id}/refunds (post_api_orders_id_refunds). */
 export type PostOrdersIdRefundsInput = Omit<
@@ -2806,6 +4451,14 @@ export async function postOrdersIdRefunds(sdk: ApiSdk, input: PostOrdersIdRefund
   const result = await sdk.POST('/api/orders/{id}/refunds', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/orders/{id}/refunds. */
+
+export type PostOrdersIdRefundsBody = NonNullable<
+  paths['/api/orders/{id}/refunds']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/orders/{id}/refunds. */
+
+export type PostOrdersIdRefundsResponse = Awaited<ReturnType<typeof postOrdersIdRefunds>>;
 
 /** POST /api/orders/{id}/returns (post_api_orders_id_returns). */
 export type PostOrdersIdReturnsInput = Omit<
@@ -2817,6 +4470,14 @@ export async function postOrdersIdReturns(sdk: ApiSdk, input: PostOrdersIdReturn
   const result = await sdk.POST('/api/orders/{id}/returns', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/orders/{id}/returns. */
+
+export type PostOrdersIdReturnsBody = NonNullable<
+  paths['/api/orders/{id}/returns']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/orders/{id}/returns. */
+
+export type PostOrdersIdReturnsResponse = Awaited<ReturnType<typeof postOrdersIdReturns>>;
 
 /** POST /api/orders/{id}/shipments (post_api_orders_id_shipments). */
 export type PostOrdersIdShipmentsInput = Omit<
@@ -2828,6 +4489,14 @@ export async function postOrdersIdShipments(sdk: ApiSdk, input: PostOrdersIdShip
   const result = await sdk.POST('/api/orders/{id}/shipments', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/orders/{id}/shipments. */
+
+export type PostOrdersIdShipmentsBody = NonNullable<
+  paths['/api/orders/{id}/shipments']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/orders/{id}/shipments. */
+
+export type PostOrdersIdShipmentsResponse = Awaited<ReturnType<typeof postOrdersIdShipments>>;
 
 /** POST /api/orders/{id}/start-processing (post_api_orders_id_start_processing). */
 export type PostOrdersIdStartProcessingInput = Omit<
@@ -2842,6 +4511,16 @@ export async function postOrdersIdStartProcessing(
   const result = await sdk.POST('/api/orders/{id}/start-processing', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/orders/{id}/start-processing. */
+
+export type PostOrdersIdStartProcessingBody = NonNullable<
+  paths['/api/orders/{id}/start-processing']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/orders/{id}/start-processing. */
+
+export type PostOrdersIdStartProcessingResponse = Awaited<
+  ReturnType<typeof postOrdersIdStartProcessing>
+>;
 
 /** POST /api/payments/{id}/mock-pay (post_api_payments_id_mock_pay). */
 export type PostPaymentsIdMockPayInput = Omit<
@@ -2853,6 +4532,9 @@ export async function postPaymentsIdMockPay(sdk: ApiSdk, input: PostPaymentsIdMo
   const result = await sdk.POST('/api/payments/{id}/mock-pay', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of POST /api/payments/{id}/mock-pay. */
+
+export type PostPaymentsIdMockPayResponse = Awaited<ReturnType<typeof postPaymentsIdMockPay>>;
 
 /** POST /api/payments/webhook/stripe (post_api_payments_webhook_stripe). */
 export type PostPaymentsWebhookStripeInput = Omit<
@@ -2868,6 +4550,16 @@ export async function postPaymentsWebhookStripe(
   if (!result.response.ok) throw new ApiSdkError(result.response.status, result.error);
   return;
 }
+/** JSON body of POST /api/payments/webhook/stripe. */
+
+export type PostPaymentsWebhookStripeBody = NonNullable<
+  paths['/api/payments/webhook/stripe']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/payments/webhook/stripe. */
+
+export type PostPaymentsWebhookStripeResponse = Awaited<
+  ReturnType<typeof postPaymentsWebhookStripe>
+>;
 
 /** POST /api/processes/{id}/cancel (post_api_processes_id_cancel). */
 export type PostProcessesIdCancelInput = Omit<
@@ -2879,6 +4571,14 @@ export async function postProcessesIdCancel(sdk: ApiSdk, input: PostProcessesIdC
   const result = await sdk.POST('/api/processes/{id}/cancel', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/processes/{id}/cancel. */
+
+export type PostProcessesIdCancelBody = NonNullable<
+  paths['/api/processes/{id}/cancel']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/processes/{id}/cancel. */
+
+export type PostProcessesIdCancelResponse = Awaited<ReturnType<typeof postProcessesIdCancel>>;
 
 /** POST /api/processes/{id}/confirm (post_api_processes_id_confirm). */
 export type PostProcessesIdConfirmInput = Omit<
@@ -2890,6 +4590,14 @@ export async function postProcessesIdConfirm(sdk: ApiSdk, input: PostProcessesId
   const result = await sdk.POST('/api/processes/{id}/confirm', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/processes/{id}/confirm. */
+
+export type PostProcessesIdConfirmBody = NonNullable<
+  paths['/api/processes/{id}/confirm']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/processes/{id}/confirm. */
+
+export type PostProcessesIdConfirmResponse = Awaited<ReturnType<typeof postProcessesIdConfirm>>;
 
 /** POST /api/products (post_api_products). */
 export type PostProductsInput = Omit<FetchOptions<paths['/api/products']['post']>, 'parseAs'>;
@@ -2898,6 +4606,14 @@ export async function postProducts(sdk: ApiSdk, input: PostProductsInput) {
   const result = await sdk.POST('/api/products', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/products. */
+
+export type PostProductsBody = NonNullable<
+  paths['/api/products']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/products. */
+
+export type PostProductsResponse = Awaited<ReturnType<typeof postProducts>>;
 
 /** POST /api/products/{id}/images (post_api_products_id_images). */
 export type PostProductsIdImagesInput = Omit<
@@ -2909,6 +4625,14 @@ export async function postProductsIdImages(sdk: ApiSdk, input: PostProductsIdIma
   const result = await sdk.POST('/api/products/{id}/images', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/products/{id}/images. */
+
+export type PostProductsIdImagesBody = NonNullable<
+  paths['/api/products/{id}/images']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/products/{id}/images. */
+
+export type PostProductsIdImagesResponse = Awaited<ReturnType<typeof postProductsIdImages>>;
 
 /** POST /api/products/{id}/reviews (post_api_products_id_reviews). */
 export type PostProductsIdReviewsInput = Omit<
@@ -2920,6 +4644,14 @@ export async function postProductsIdReviews(sdk: ApiSdk, input: PostProductsIdRe
   const result = await sdk.POST('/api/products/{id}/reviews', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/products/{id}/reviews. */
+
+export type PostProductsIdReviewsBody = NonNullable<
+  paths['/api/products/{id}/reviews']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/products/{id}/reviews. */
+
+export type PostProductsIdReviewsResponse = Awaited<ReturnType<typeof postProductsIdReviews>>;
 
 /** POST /api/products/{id}/variants (post_api_products_id_variants). */
 export type PostProductsIdVariantsInput = Omit<
@@ -2931,6 +4663,14 @@ export async function postProductsIdVariants(sdk: ApiSdk, input: PostProductsIdV
   const result = await sdk.POST('/api/products/{id}/variants', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/products/{id}/variants. */
+
+export type PostProductsIdVariantsBody = NonNullable<
+  paths['/api/products/{id}/variants']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/products/{id}/variants. */
+
+export type PostProductsIdVariantsResponse = Awaited<ReturnType<typeof postProductsIdVariants>>;
 
 /** POST /api/returns/{id}/approve (post_api_returns_id_approve). */
 export type PostReturnsIdApproveInput = Omit<
@@ -2942,6 +4682,14 @@ export async function postReturnsIdApprove(sdk: ApiSdk, input: PostReturnsIdAppr
   const result = await sdk.POST('/api/returns/{id}/approve', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/returns/{id}/approve. */
+
+export type PostReturnsIdApproveBody = NonNullable<
+  paths['/api/returns/{id}/approve']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/returns/{id}/approve. */
+
+export type PostReturnsIdApproveResponse = Awaited<ReturnType<typeof postReturnsIdApprove>>;
 
 /** POST /api/returns/{id}/complete (post_api_returns_id_complete). */
 export type PostReturnsIdCompleteInput = Omit<
@@ -2953,6 +4701,14 @@ export async function postReturnsIdComplete(sdk: ApiSdk, input: PostReturnsIdCom
   const result = await sdk.POST('/api/returns/{id}/complete', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/returns/{id}/complete. */
+
+export type PostReturnsIdCompleteBody = NonNullable<
+  paths['/api/returns/{id}/complete']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/returns/{id}/complete. */
+
+export type PostReturnsIdCompleteResponse = Awaited<ReturnType<typeof postReturnsIdComplete>>;
 
 /** POST /api/returns/{id}/inspect (post_api_returns_id_inspect). */
 export type PostReturnsIdInspectInput = Omit<
@@ -2964,6 +4720,14 @@ export async function postReturnsIdInspect(sdk: ApiSdk, input: PostReturnsIdInsp
   const result = await sdk.POST('/api/returns/{id}/inspect', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/returns/{id}/inspect. */
+
+export type PostReturnsIdInspectBody = NonNullable<
+  paths['/api/returns/{id}/inspect']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/returns/{id}/inspect. */
+
+export type PostReturnsIdInspectResponse = Awaited<ReturnType<typeof postReturnsIdInspect>>;
 
 /** POST /api/returns/{id}/in-transit (post_api_returns_id_in_transit). */
 export type PostReturnsIdInTransitInput = Omit<
@@ -2975,6 +4739,14 @@ export async function postReturnsIdInTransit(sdk: ApiSdk, input: PostReturnsIdIn
   const result = await sdk.POST('/api/returns/{id}/in-transit', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/returns/{id}/in-transit. */
+
+export type PostReturnsIdInTransitBody = NonNullable<
+  paths['/api/returns/{id}/in-transit']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/returns/{id}/in-transit. */
+
+export type PostReturnsIdInTransitResponse = Awaited<ReturnType<typeof postReturnsIdInTransit>>;
 
 /** POST /api/returns/{id}/receive (post_api_returns_id_receive). */
 export type PostReturnsIdReceiveInput = Omit<
@@ -2986,6 +4758,14 @@ export async function postReturnsIdReceive(sdk: ApiSdk, input: PostReturnsIdRece
   const result = await sdk.POST('/api/returns/{id}/receive', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/returns/{id}/receive. */
+
+export type PostReturnsIdReceiveBody = NonNullable<
+  paths['/api/returns/{id}/receive']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/returns/{id}/receive. */
+
+export type PostReturnsIdReceiveResponse = Awaited<ReturnType<typeof postReturnsIdReceive>>;
 
 /** POST /api/returns/{id}/reject (post_api_returns_id_reject). */
 export type PostReturnsIdRejectInput = Omit<
@@ -2997,6 +4777,14 @@ export async function postReturnsIdReject(sdk: ApiSdk, input: PostReturnsIdRejec
   const result = await sdk.POST('/api/returns/{id}/reject', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/returns/{id}/reject. */
+
+export type PostReturnsIdRejectBody = NonNullable<
+  paths['/api/returns/{id}/reject']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/returns/{id}/reject. */
+
+export type PostReturnsIdRejectResponse = Awaited<ReturnType<typeof postReturnsIdReject>>;
 
 /** POST /api/reviews/{id}/moderation (post_api_reviews_id_moderation). */
 export type PostReviewsIdModerationInput = Omit<
@@ -3008,6 +4796,14 @@ export async function postReviewsIdModeration(sdk: ApiSdk, input: PostReviewsIdM
   const result = await sdk.POST('/api/reviews/{id}/moderation', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/reviews/{id}/moderation. */
+
+export type PostReviewsIdModerationBody = NonNullable<
+  paths['/api/reviews/{id}/moderation']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/reviews/{id}/moderation. */
+
+export type PostReviewsIdModerationResponse = Awaited<ReturnType<typeof postReviewsIdModeration>>;
 
 /** POST /api/reviews/{id}/reports (post_api_reviews_id_reports). */
 export type PostReviewsIdReportsInput = Omit<
@@ -3019,6 +4815,14 @@ export async function postReviewsIdReports(sdk: ApiSdk, input: PostReviewsIdRepo
   const result = await sdk.POST('/api/reviews/{id}/reports', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/reviews/{id}/reports. */
+
+export type PostReviewsIdReportsBody = NonNullable<
+  paths['/api/reviews/{id}/reports']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/reviews/{id}/reports. */
+
+export type PostReviewsIdReportsResponse = Awaited<ReturnType<typeof postReviewsIdReports>>;
 
 /** POST /api/shipments/{id}/cancel (post_api_shipments_id_cancel). */
 export type PostShipmentsIdCancelInput = Omit<
@@ -3030,6 +4834,14 @@ export async function postShipmentsIdCancel(sdk: ApiSdk, input: PostShipmentsIdC
   const result = await sdk.POST('/api/shipments/{id}/cancel', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/shipments/{id}/cancel. */
+
+export type PostShipmentsIdCancelBody = NonNullable<
+  paths['/api/shipments/{id}/cancel']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/shipments/{id}/cancel. */
+
+export type PostShipmentsIdCancelResponse = Awaited<ReturnType<typeof postShipmentsIdCancel>>;
 
 /** POST /api/shipments/{id}/deliver (post_api_shipments_id_deliver). */
 export type PostShipmentsIdDeliverInput = Omit<
@@ -3041,6 +4853,14 @@ export async function postShipmentsIdDeliver(sdk: ApiSdk, input: PostShipmentsId
   const result = await sdk.POST('/api/shipments/{id}/deliver', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/shipments/{id}/deliver. */
+
+export type PostShipmentsIdDeliverBody = NonNullable<
+  paths['/api/shipments/{id}/deliver']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/shipments/{id}/deliver. */
+
+export type PostShipmentsIdDeliverResponse = Awaited<ReturnType<typeof postShipmentsIdDeliver>>;
 
 /** POST /api/shipments/{id}/fail (post_api_shipments_id_fail). */
 export type PostShipmentsIdFailInput = Omit<
@@ -3052,6 +4872,14 @@ export async function postShipmentsIdFail(sdk: ApiSdk, input: PostShipmentsIdFai
   const result = await sdk.POST('/api/shipments/{id}/fail', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/shipments/{id}/fail. */
+
+export type PostShipmentsIdFailBody = NonNullable<
+  paths['/api/shipments/{id}/fail']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/shipments/{id}/fail. */
+
+export type PostShipmentsIdFailResponse = Awaited<ReturnType<typeof postShipmentsIdFail>>;
 
 /** POST /api/shipments/{id}/handover (post_api_shipments_id_handover). */
 export type PostShipmentsIdHandoverInput = Omit<
@@ -3063,6 +4891,14 @@ export async function postShipmentsIdHandover(sdk: ApiSdk, input: PostShipmentsI
   const result = await sdk.POST('/api/shipments/{id}/handover', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/shipments/{id}/handover. */
+
+export type PostShipmentsIdHandoverBody = NonNullable<
+  paths['/api/shipments/{id}/handover']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/shipments/{id}/handover. */
+
+export type PostShipmentsIdHandoverResponse = Awaited<ReturnType<typeof postShipmentsIdHandover>>;
 
 /** POST /api/shipments/{id}/lose (post_api_shipments_id_lose). */
 export type PostShipmentsIdLoseInput = Omit<
@@ -3074,6 +4910,14 @@ export async function postShipmentsIdLose(sdk: ApiSdk, input: PostShipmentsIdLos
   const result = await sdk.POST('/api/shipments/{id}/lose', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/shipments/{id}/lose. */
+
+export type PostShipmentsIdLoseBody = NonNullable<
+  paths['/api/shipments/{id}/lose']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/shipments/{id}/lose. */
+
+export type PostShipmentsIdLoseResponse = Awaited<ReturnType<typeof postShipmentsIdLose>>;
 
 /** POST /api/shipments/{id}/out-for-delivery (post_api_shipments_id_out_for_delivery). */
 export type PostShipmentsIdOutForDeliveryInput = Omit<
@@ -3088,6 +4932,16 @@ export async function postShipmentsIdOutForDelivery(
   const result = await sdk.POST('/api/shipments/{id}/out-for-delivery', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/shipments/{id}/out-for-delivery. */
+
+export type PostShipmentsIdOutForDeliveryBody = NonNullable<
+  paths['/api/shipments/{id}/out-for-delivery']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/shipments/{id}/out-for-delivery. */
+
+export type PostShipmentsIdOutForDeliveryResponse = Awaited<
+  ReturnType<typeof postShipmentsIdOutForDelivery>
+>;
 
 /** POST /api/shipments/{id}/pack (post_api_shipments_id_pack). */
 export type PostShipmentsIdPackInput = Omit<
@@ -3099,6 +4953,14 @@ export async function postShipmentsIdPack(sdk: ApiSdk, input: PostShipmentsIdPac
   const result = await sdk.POST('/api/shipments/{id}/pack', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/shipments/{id}/pack. */
+
+export type PostShipmentsIdPackBody = NonNullable<
+  paths['/api/shipments/{id}/pack']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/shipments/{id}/pack. */
+
+export type PostShipmentsIdPackResponse = Awaited<ReturnType<typeof postShipmentsIdPack>>;
 
 /** POST /api/shipments/{id}/ready (post_api_shipments_id_ready). */
 export type PostShipmentsIdReadyInput = Omit<
@@ -3110,6 +4972,14 @@ export async function postShipmentsIdReady(sdk: ApiSdk, input: PostShipmentsIdRe
   const result = await sdk.POST('/api/shipments/{id}/ready', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/shipments/{id}/ready. */
+
+export type PostShipmentsIdReadyBody = NonNullable<
+  paths['/api/shipments/{id}/ready']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/shipments/{id}/ready. */
+
+export type PostShipmentsIdReadyResponse = Awaited<ReturnType<typeof postShipmentsIdReady>>;
 
 /** POST /api/shipments/{id}/return (post_api_shipments_id_return). */
 export type PostShipmentsIdReturnInput = Omit<
@@ -3121,6 +4991,14 @@ export async function postShipmentsIdReturn(sdk: ApiSdk, input: PostShipmentsIdR
   const result = await sdk.POST('/api/shipments/{id}/return', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/shipments/{id}/return. */
+
+export type PostShipmentsIdReturnBody = NonNullable<
+  paths['/api/shipments/{id}/return']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/shipments/{id}/return. */
+
+export type PostShipmentsIdReturnResponse = Awaited<ReturnType<typeof postShipmentsIdReturn>>;
 
 /** POST /api/shipping/quotes (post_api_shipping_quotes). */
 export type PostShippingQuotesInput = Omit<
@@ -3132,6 +5010,14 @@ export async function postShippingQuotes(sdk: ApiSdk, input: PostShippingQuotesI
   const result = await sdk.POST('/api/shipping/quotes', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/shipping/quotes. */
+
+export type PostShippingQuotesBody = NonNullable<
+  paths['/api/shipping/quotes']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/shipping/quotes. */
+
+export type PostShippingQuotesResponse = Awaited<ReturnType<typeof postShippingQuotes>>;
 
 /** POST /api/staff/invitations/accept (post_api_staff_invitations_accept). */
 export type PostStaffInvitationsAcceptInput = Omit<
@@ -3146,6 +5032,16 @@ export async function postStaffInvitationsAccept(
   const result = await sdk.POST('/api/staff/invitations/accept', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/staff/invitations/accept. */
+
+export type PostStaffInvitationsAcceptBody = NonNullable<
+  paths['/api/staff/invitations/accept']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/staff/invitations/accept. */
+
+export type PostStaffInvitationsAcceptResponse = Awaited<
+  ReturnType<typeof postStaffInvitationsAccept>
+>;
 
 /** POST /api/stock-alert-subscriptions (post_api_stock_alert_subscriptions). */
 export type PostStockAlertSubscriptionsInput = Omit<
@@ -3160,6 +5056,16 @@ export async function postStockAlertSubscriptions(
   const result = await sdk.POST('/api/stock-alert-subscriptions', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/stock-alert-subscriptions. */
+
+export type PostStockAlertSubscriptionsBody = NonNullable<
+  paths['/api/stock-alert-subscriptions']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/stock-alert-subscriptions. */
+
+export type PostStockAlertSubscriptionsResponse = Awaited<
+  ReturnType<typeof postStockAlertSubscriptions>
+>;
 
 /** POST /api/support/tickets (post_api_support_tickets). */
 export type PostSupportTicketsInput = Omit<
@@ -3171,6 +5077,14 @@ export async function postSupportTickets(sdk: ApiSdk, input: PostSupportTicketsI
   const result = await sdk.POST('/api/support/tickets', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/support/tickets. */
+
+export type PostSupportTicketsBody = NonNullable<
+  paths['/api/support/tickets']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/support/tickets. */
+
+export type PostSupportTicketsResponse = Awaited<ReturnType<typeof postSupportTickets>>;
 
 /** POST /api/support/tickets/{id}/close (post_api_support_tickets_id_close). */
 export type PostSupportTicketsIdCloseInput = Omit<
@@ -3185,6 +5099,16 @@ export async function postSupportTicketsIdClose(
   const result = await sdk.POST('/api/support/tickets/{id}/close', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/support/tickets/{id}/close. */
+
+export type PostSupportTicketsIdCloseBody = NonNullable<
+  paths['/api/support/tickets/{id}/close']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/support/tickets/{id}/close. */
+
+export type PostSupportTicketsIdCloseResponse = Awaited<
+  ReturnType<typeof postSupportTicketsIdClose>
+>;
 
 /** POST /api/support/tickets/{id}/messages (post_api_support_tickets_id_messages). */
 export type PostSupportTicketsIdMessagesInput = Omit<
@@ -3199,6 +5123,16 @@ export async function postSupportTicketsIdMessages(
   const result = await sdk.POST('/api/support/tickets/{id}/messages', { ...input });
   return unwrap(result);
 }
+/** JSON body of POST /api/support/tickets/{id}/messages. */
+
+export type PostSupportTicketsIdMessagesBody = NonNullable<
+  paths['/api/support/tickets/{id}/messages']['post']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of POST /api/support/tickets/{id}/messages. */
+
+export type PostSupportTicketsIdMessagesResponse = Awaited<
+  ReturnType<typeof postSupportTicketsIdMessages>
+>;
 
 /** PUT /api/addresses/{id} (put_api_addresses_id). */
 export type PutAddressesIdInput = Omit<
@@ -3210,6 +5144,14 @@ export async function putAddressesId(sdk: ApiSdk, input: PutAddressesIdInput) {
   const result = await sdk.PUT('/api/addresses/{id}', { ...input });
   return unwrap(result);
 }
+/** JSON body of PUT /api/addresses/{id}. */
+
+export type PutAddressesIdBody = NonNullable<
+  paths['/api/addresses/{id}']['put']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of PUT /api/addresses/{id}. */
+
+export type PutAddressesIdResponse = Awaited<ReturnType<typeof putAddressesId>>;
 
 /** PUT /api/admin/notification-templates (put_api_admin_notification_templates). */
 export type PutAdminNotificationTemplatesInput = Omit<
@@ -3224,6 +5166,16 @@ export async function putAdminNotificationTemplates(
   const result = await sdk.PUT('/api/admin/notification-templates', { ...input });
   return unwrap(result);
 }
+/** JSON body of PUT /api/admin/notification-templates. */
+
+export type PutAdminNotificationTemplatesBody = NonNullable<
+  paths['/api/admin/notification-templates']['put']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of PUT /api/admin/notification-templates. */
+
+export type PutAdminNotificationTemplatesResponse = Awaited<
+  ReturnType<typeof putAdminNotificationTemplates>
+>;
 
 /** PUT /api/categories/{id} (put_api_categories_id). */
 export type PutCategoriesIdInput = Omit<
@@ -3235,6 +5187,14 @@ export async function putCategoriesId(sdk: ApiSdk, input: PutCategoriesIdInput) 
   const result = await sdk.PUT('/api/categories/{id}', { ...input });
   return unwrap(result);
 }
+/** JSON body of PUT /api/categories/{id}. */
+
+export type PutCategoriesIdBody = NonNullable<
+  paths['/api/categories/{id}']['put']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of PUT /api/categories/{id}. */
+
+export type PutCategoriesIdResponse = Awaited<ReturnType<typeof putCategoriesId>>;
 
 /** PUT /api/coupons/{id} (put_api_coupons_id). */
 export type PutCouponsIdInput = Omit<FetchOptions<paths['/api/coupons/{id}']['put']>, 'parseAs'>;
@@ -3243,6 +5203,14 @@ export async function putCouponsId(sdk: ApiSdk, input: PutCouponsIdInput) {
   const result = await sdk.PUT('/api/coupons/{id}', { ...input });
   return unwrap(result);
 }
+/** JSON body of PUT /api/coupons/{id}. */
+
+export type PutCouponsIdBody = NonNullable<
+  paths['/api/coupons/{id}']['put']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of PUT /api/coupons/{id}. */
+
+export type PutCouponsIdResponse = Awaited<ReturnType<typeof putCouponsId>>;
 
 /** PUT /api/products/{id} (put_api_products_id). */
 export type PutProductsIdInput = Omit<FetchOptions<paths['/api/products/{id}']['put']>, 'parseAs'>;
@@ -3251,6 +5219,14 @@ export async function putProductsId(sdk: ApiSdk, input: PutProductsIdInput) {
   const result = await sdk.PUT('/api/products/{id}', { ...input });
   return unwrap(result);
 }
+/** JSON body of PUT /api/products/{id}. */
+
+export type PutProductsIdBody = NonNullable<
+  paths['/api/products/{id}']['put']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of PUT /api/products/{id}. */
+
+export type PutProductsIdResponse = Awaited<ReturnType<typeof putProductsId>>;
 
 /** PUT /api/reviews/{id}/reply (put_api_reviews_id_reply). */
 export type PutReviewsIdReplyInput = Omit<
@@ -3262,6 +5238,14 @@ export async function putReviewsIdReply(sdk: ApiSdk, input: PutReviewsIdReplyInp
   const result = await sdk.PUT('/api/reviews/{id}/reply', { ...input });
   return unwrap(result);
 }
+/** JSON body of PUT /api/reviews/{id}/reply. */
+
+export type PutReviewsIdReplyBody = NonNullable<
+  paths['/api/reviews/{id}/reply']['put']['requestBody']
+>['content']['application/json'];
+/** Unwrapped result of PUT /api/reviews/{id}/reply. */
+
+export type PutReviewsIdReplyResponse = Awaited<ReturnType<typeof putReviewsIdReply>>;
 
 /** PUT /api/wishlist/items/{productId} (put_api_wishlist_items_productId). */
 export type PutWishlistItemsProductIdInput = Omit<
@@ -3276,6 +5260,11 @@ export async function putWishlistItemsProductId(
   const result = await sdk.PUT('/api/wishlist/items/{productId}', { ...input });
   return unwrap(result);
 }
+/** Unwrapped result of PUT /api/wishlist/items/{productId}. */
+
+export type PutWishlistItemsProductIdResponse = Awaited<
+  ReturnType<typeof putWishlistItemsProductId>
+>;
 
 export const apiOperations = {
   authGetAccountInfo,
