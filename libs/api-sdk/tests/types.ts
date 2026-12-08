@@ -45,9 +45,10 @@ void sdk.GET('/api/products', {
       q: 'shirt',
       page: 2,
       pageSize: 10,
-      categoryId: 'category',
-      size: 'M',
-      color: 'red',
+      // Repeated filters are arrays; the client sends `?size=M&size=L`.
+      categoryId: ['category'],
+      size: ['M', 'L'],
+      color: ['red'],
       availability: 'in_stock',
       minPrice: 100,
       maxPrice: 1000,

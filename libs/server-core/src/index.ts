@@ -36,12 +36,13 @@ export { handleErrorApi, notFoundHandler } from './http/error-handler.js';
 export { currentUser, requestBody, routeId, uuidRouteId } from './http/http-input.js';
 export { requestContext } from './http/request-context.js';
 export { baseMiddleware } from './http/response.js';
-export { type ValidationConfig, validate } from './http/validation.js';
+export { MAX_QUERY_LIST_ITEMS, type ValidationConfig, validate } from './http/validation.js';
 export { dateRange, numberRange, searchPattern } from './list/list-filters.js';
 export {
   dateFilters,
   dateQueryRule,
   type ListLocals,
+  queryList,
   queryNumber,
   queryText,
   uuidQueryRule,

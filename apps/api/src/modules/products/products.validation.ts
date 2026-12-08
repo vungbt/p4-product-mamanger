@@ -1,15 +1,20 @@
 import {
+  queryList,
   queryNumber,
   queryText,
   uuidQueryRule,
   validate,
   validateListQuery,
 } from '@p4/server-core';
-import type {
-  AdminProductListQuery,
-  ListQuery,
-  ProductListQuery,
-  ProductPublicationStatus,
+import {
+  type AdminProductListQuery,
+  type ListQuery,
+  PRODUCT_AVAILABILITY_VALUES,
+  PRODUCT_LIST_ARRAY_FIELDS,
+  PRODUCT_SORT_FIELDS,
+  type ProductListQuery,
+  type ProductPublicationStatus,
+  type ProductSortField,
 } from '@p4/shared';
 import type { NextFunction, Request, Response } from 'express';
 
@@ -62,15 +67,13 @@ export const validateAddImage = validate({
   },
 });
 
-type ProductSortField = NonNullable<ProductListQuery['sortBy']>;
-
-const sortFields: ProductSortField[] = ['name', 'price', 'stock', 'createdAt'];
+const sortFields = [...PRODUCT_SORT_FIELDS];
 
 const productListRules = (query: Request['query']) => ({
   categoryId: uuidQueryRule,
   size: 'string|max:80',
   color: 'string|max:80',
-  availability: 'sometimes|required|in:in_stock,out_of_stock',
+  availability: `sometimes|required|in:${PRODUCT_AVAILABILITY_VALUES.join(',')}`,
   minRating: 'sometimes|required|numeric|min:1|max:5',
   minPrice: 'sometimes|required|numeric|min:0|max:2147483647',
   maxPrice: `sometimes|required|numeric|min:${queryNumber(query, 'minPrice') ?? 0}|max:2147483647`,
@@ -83,15 +86,12 @@ const normalizeProductList = (
   base: ListQuery<ProductSortField>,
 ): ProductListQuery => ({
   ...base,
-  categoryId: queryText(query, 'categoryId'),
-  size: queryText(query, 'size')?.toUpperCase(),
-  color: queryText(query, 'color')?.toLowerCase(),
-  availability:
-    queryText(query, 'availability') === 'in_stock'
-      ? 'in_stock'
-      : queryText(query, 'availability') === 'out_of_stock'
-        ? 'out_of_stock'
-        : undefined,
+  categoryId: queryList(query, 'categoryId'),
+  size: queryList(query, 'size', (size) => size.toUpperCase()),
+  color: queryList(query, 'color', (color) => color.toLowerCase()),
+  availability: PRODUCT_AVAILABILITY_VALUES.find(
+    (value) => value === queryText(query, 'availability'),
+  ),
   minRating: queryNumber(query, 'minRating'),
   minPrice: queryNumber(query, 'minPrice'),
   maxPrice: queryNumber(query, 'maxPrice'),
@@ -104,6 +104,7 @@ export const validateProductsListQuery = validateListQuery({
   defaultSort: 'createdAt',
   defaultOrder: 'asc',
   legacy: false,
+  arrayFields: PRODUCT_LIST_ARRAY_FIELDS,
   rules: productListRules,
   normalize: normalizeProductList,
 });
@@ -121,6 +122,7 @@ export const validateAdminProductsListQuery = validateListQuery({
   defaultSort: 'createdAt',
   defaultOrder: 'asc',
   legacy: false,
+  arrayFields: PRODUCT_LIST_ARRAY_FIELDS,
   rules: (query) => ({
     ...productListRules(query),
     status: `sometimes|required|in:${publicationStatuses.join(',')}`,

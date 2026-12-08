@@ -10,6 +10,10 @@ export type StorefrontProductListQuery = NonNullable<
   paths['/api/products']['get']['parameters']['query']
 >;
 
+export type StorefrontProductFacetsQuery = NonNullable<
+  paths['/api/products/facets']['get']['parameters']['query']
+>;
+
 export type ProductInput =
   paths['/api/products']['post']['requestBody']['content']['application/json'];
 // The update service rejects stock even though the current OpenAPI PATCH schema includes it.
@@ -37,6 +41,9 @@ export type ProductImageInput =
 export type Product =
   paths['/api/admin/products']['get']['responses'][200]['content']['application/json']['data'][number];
 
+export type StorefrontProductFacets =
+  paths['/api/products/facets']['get']['responses'][200]['content']['application/json']['data'];
+
 export type ProductDetail =
   paths['/api/admin/products/{id}']['get']['responses'][200]['content']['application/json']['data'];
 
@@ -50,6 +57,8 @@ export function createProductApi(sdk: ApiSdk) {
       operations.getAdminProductsIdVariants(sdk, { params: { path: { id } }, signal }),
     storefrontList: (query?: StorefrontProductListQuery, signal?: AbortSignal) =>
       operations.getProducts(sdk, { params: { query }, signal }),
+    storefrontFacets: (query?: StorefrontProductFacetsQuery, signal?: AbortSignal) =>
+      operations.getProductsFacets(sdk, { params: { query }, signal }),
     storefrontDetail: (id: string, signal?: AbortSignal) =>
       operations.getProductsId(sdk, { params: { path: { id } }, signal }),
     bySlug: (slug: string, signal?: AbortSignal) =>

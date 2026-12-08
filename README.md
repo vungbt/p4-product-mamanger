@@ -73,8 +73,7 @@ pnpm docker:up       # postgres + api
 ```
 
 **Auto deploy** — push vào `main`, sau khi workflow `API` / `Frontend` pass,
-[.github/workflows/deploy.yml](.github/workflows/deploy.yml) deploy P4 API, P4 web,
-Stay API, Stay web — chỉ target có file đổi so với tag `deployed/<target>`. Chạy tay
+[.github/workflows/deploy.yml](.github/workflows/deploy.yml) deploy P4 API và P4 web — chỉ target có file đổi so với tag `deployed/<target>`. Chạy tay
 (Actions → Deploy → Run workflow) để ép deploy một target. Cần secret `DEPLOY_SSH_KEY`,
 `DEPLOY_KNOWN_HOSTS` và variable `P4_VITE_GOOGLE_CLIENT_ID`. Mỗi lần deploy API đều backup
 DB vào `backups/predeploy` (30 ngày), chờ `/health`, chỉ giữ image `latest` + `previous`
@@ -185,7 +184,7 @@ Requires Node.js >= 22.12 và React 19. Chạy `pnpm install` để cài depende
 [Mục lục tài liệu](documents/README.md) tách theo dự án:
 
 - **P4:** thứ tự triển khai Admin và Storefront — [62 task riêng](documents/p4/frontend/README.md).
-- **Stay (quản lý nhà trọ):** [backlog 29 task](documents/stay/README.md), [quy tắc tính tiền](documents/stay/rules.md), [mô hình dữ liệu](documents/stay/data-model.md).
+- **Stay (quản lý nhà trọ):** đã chuyển sang repo private [vungbt/scm-repo](https://github.com/vungbt/scm-repo).
 
 ## SDK, auth và audit
 

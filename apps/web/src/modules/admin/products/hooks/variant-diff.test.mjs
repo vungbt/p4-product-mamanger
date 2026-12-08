@@ -1,9 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
-  customVariantColor,
   ensureRowDefault,
-  matchVariantColor,
   saveVariantRow,
   toggleVariantRemoval,
   variantDiff,
@@ -119,30 +117,6 @@ test('SKU images retain independent uploads and emit only ordered image changes'
   ]);
   rows[0].images = [];
   assert.deepEqual(variantDiff(rows, previous).changes.update[0].imageStorageIds, []);
-});
-
-const colors = [
-  { value: 'Đen', label: 'Black', color: '#000000' },
-  { value: 'Trắng', label: 'White', color: '#FFFFFF' },
-];
-
-test('stored colour names match palette values and labels regardless of case or diacritics', () => {
-  for (const value of ['Đen', 'đen', 'DEN', ' den ', 'BLACK', 'black']) {
-    assert.equal(matchVariantColor(value, colors), colors[0]);
-  }
-  assert.equal(matchVariantColor('TRANG', colors), colors[1]);
-  assert.equal(matchVariantColor('Tra\u0306\u0301ng', colors), colors[1]);
-  assert.equal(matchVariantColor('Custom blue', colors), undefined);
-  assert.deepEqual(customVariantColor('#12AbEF'), {
-    value: '#12AbEF',
-    label: '#12AbEF',
-    color: '#12AbEF',
-  });
-  assert.deepEqual(customVariantColor('Custom blue'), {
-    value: 'Custom blue',
-    label: 'Custom blue',
-    color: 'var(--color-muted)',
-  });
 });
 
 test('dialog add and edit preserve unrelated rows and send only explicit changes', () => {

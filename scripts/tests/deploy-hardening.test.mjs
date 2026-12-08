@@ -130,7 +130,12 @@ function deploy(target, overrides = {}, followUp = false) {
         ...overrides,
       }),
     );
-    const env = { ...process.env, PATH: `${root}:${process.env.PATH}`, DEPLOY_TEST_STATE: stateFile, DEPLOY_TEST_ROOT: root };
+    const env = {
+      ...process.env,
+      PATH: `${root}:${process.env.PATH}`,
+      DEPLOY_TEST_STATE: stateFile,
+      DEPLOY_TEST_ROOT: root,
+    };
     let result = spawnSync('bash', [path.join(root, 'api.sh'), target, root, 'new-sha'], {
       env,
       encoding: 'utf8',
@@ -138,24 +143,46 @@ function deploy(target, overrides = {}, followUp = false) {
     });
     if (followUp) {
       assert.equal(result.status, 0, result.stderr);
-      result = spawnSync('bash', ['-c', 'source scripts/lib/deploy.sh; SERVER=test; verify_public_api "$1" "$2" https://example.test/health new-sha', 'public-test', target, root], {
-        env, encoding: 'utf8', timeout: 10000,
-      });
+      result = spawnSync(
+        'bash',
+        [
+          '-c',
+          'source scripts/lib/deploy.sh; SERVER=test; verify_public_api "$1" "$2" https://example.test/health new-sha',
+          'public-test',
+          target,
+          root,
+        ],
+        {
+          env,
+          encoding: 'utf8',
+          timeout: 10000,
+        },
+      );
       if (followUp === 'manual') {
         assert.equal(result.status, 0, result.stderr);
         assert.equal(existsSync(path.join(root, `.${target}-rollback`)), false);
-        result = spawnSync('bash', [path.join(root, 'api.sh'), target, root, 'new-sha', 'rollback'], {
-          env, encoding: 'utf8', timeout: 10000,
-        });
+        result = spawnSync(
+          'bash',
+          [path.join(root, 'api.sh'), target, root, 'new-sha', 'rollback'],
+          {
+            env,
+            encoding: 'utf8',
+            timeout: 10000,
+          },
+        );
       }
     }
-    return { ...result, state: JSON.parse(readFileSync(stateFile)), rollbackState: existsSync(path.join(root, `.${target}-rollback`)) };
+    return {
+      ...result,
+      state: JSON.parse(readFileSync(stateFile)),
+      rollbackState: existsSync(path.join(root, `.${target}-rollback`)),
+    };
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
 }
 
-for (const target of ['p4-api', 'stay-api']) {
+for (const target of ['p4-api']) {
   test(`${target}: stdin-reading backup cannot swallow deploy; verifies new image`, () => {
     const result = deploy(target);
     assert.equal(result.status, 0, result.stderr);
@@ -182,7 +209,12 @@ for (const target of ['p4-api', 'stay-api']) {
     assert.match(result.stderr, /Rollback healthy/);
   });
   test(`${target}: first deploy without any existing image fails safely`, () => {
-    const result = deploy(target, { latest: null, previous: null, running: null, health: 'stale-sha' });
+    const result = deploy(target, {
+      latest: null,
+      previous: null,
+      running: null,
+      health: 'stale-sha',
+    });
     assert.equal(result.status, 1, result.stderr);
     assert.equal(result.state.previous, null);
     assert.equal(result.state.latest, 'new');
@@ -237,7 +269,9 @@ for (const target of ['p4-api', 'stay-api']) {
     assert.equal(result.state.previous, 'older');
     assert.equal(result.state.prunedOlder, false);
     assert.deepEqual(result.state.removed, ['new']);
-    assert.ok(result.state.calls.some(call => call[0] === 'ssh' && call[2]?.includes('rollback')));
+    assert.ok(
+      result.state.calls.some((call) => call[0] === 'ssh' && call[2]?.includes('rollback')),
+    );
     assert.equal(result.rollbackState, false);
   });
   test(`${target}: successful public verification finalizes to latest and previous only`, () => {
@@ -249,7 +283,9 @@ for (const target of ['p4-api', 'stay-api']) {
     assert.equal(result.state.pin, null);
     assert.equal(result.rollbackState, false);
     assert.equal(result.state.prunedOlder, true);
-    assert.ok(result.state.calls.some(call => call[0] === 'ssh' && call[2]?.endsWith(' finalize')));
+    assert.ok(
+      result.state.calls.some((call) => call[0] === 'ssh' && call[2]?.endsWith(' finalize')),
+    );
     assert.doesNotMatch(result.stderr, /Warning/);
   });
   test(`${target}: finalize failure warns without failing the verified deploy`, () => {
@@ -261,7 +297,9 @@ for (const target of ['p4-api', 'stay-api']) {
     assert.equal(result.state.pin, 'older');
     assert.equal(result.rollbackState, true);
     assert.match(result.stderr, /Warning: API deploy finalization failed/);
-    assert.ok(!result.state.calls.some(call => call[0] === 'ssh' && call[2]?.endsWith(' rollback')));
+    assert.ok(
+      !result.state.calls.some((call) => call[0] === 'ssh' && call[2]?.endsWith(' rollback')),
+    );
   });
   test(`${target}: manual rollback after finalize falls back to previous`, () => {
     const result = deploy(target, { publicHealth: 'new-sha' }, 'manual');

@@ -32,13 +32,13 @@ export default function StorefrontRegisterPage() {
 
   const signUpMutation = useAuthPostSignUpEmail();
   const resendMutation = useAuthPostSendVerificationEmail();
-  const verifyCallbackUrl = `${window.location.origin}/verify-email`;
+  const verifyCallbackUrl = `${window.location.origin}${ROUTES.storefront.verifyEmail}`;
 
   const { fieldSchemas, formSchema } = useMemo(() => {
     const fields = {
       fullName: v.pipe(v.string(), v.trim(), v.minLength(2, t('auth.fullNameRequired'))),
       email: v.pipe(v.string(), v.trim(), v.email(t('auth.emailInvalid'))),
-      password: v.pipe(v.string(), v.minLength(6, t('auth.passwordMinLength'))),
+      password: v.pipe(v.string(), v.minLength(8, t('auth.passwordMinLength'))),
       confirmPassword: v.pipe(v.string(), v.minLength(1, t('auth.confirmPasswordRequired'))),
     };
 

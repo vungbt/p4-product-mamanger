@@ -151,3 +151,98 @@ test('legacy array endpoints remain unpaginated without list parameters', () => 
   assert.equal(parse(validateProductsListQuery, {}).pageSize, 10);
   assert.equal(parse(validateOrdersListQuery, {}).pageSize, 10);
 });
+
+// Model/query stubs exercise the service SQL without opening a database connection.
+test('facets omit only their own filters and start all four queries concurrently', async (t) => {
+  const { facets } = await import('../dist/modules/discovery/discovery.service.js');
+  const { sequelize } = await import('../dist/sequelize/models/index.js');
+  const statements = [];
+  const finish = [];
+  t.mock.method(sequelize, 'query', (sql) => {
+    statements.push(sql);
+    return new Promise((resolve) => finish.push(() => resolve([[], {}])));
+  });
+  const query = Object.freeze({
+    page: 1,
+    pageSize: 10,
+    size: ["L' OR 1=1 --", 'XL'],
+    color: ['Blue'],
+    categoryId: ['category-id', 'other-id'],
+    q: 'shirt%_',
+    availability: 'in_stock',
+    minRating: 4,
+    minPrice: 100,
+    maxPrice: 200,
+    minStock: 0,
+    maxStock: 10,
+  });
+  const pending = facets(query);
+  assert.equal(statements.length, 4);
+  for (const resolve of finish) resolve();
+  assert.deepEqual(await pending, { sizes: [], colors: [], categories: [], range: null });
+
+  const [sizes, colors, categories, range] = statements;
+  for (const sql of statements) {
+    assert.match(sql, /p.status = 'active'/);
+    assert.equal(sql.match(/v.status = 'active'/g)?.length, 1);
+    assert.match(sql, /v.on_hand - v.reserved > 0/);
+    assert.match(sql, /AVG\(r.rating\)/);
+    assert.match(sql, /p.stock >= 0 AND p.stock <= 10/);
+    assert.ok(sql.includes(sequelize.escape('%shirt\\%\\_%')));
+  }
+  assert.doesNotMatch(sizes, /v.size IN/);
+  assert.match(sizes, /LOWER\(v.size\) <> 'default'/);
+  assert.match(colors, /LOWER\(v.color\) <> 'default'/);
+  assert.match(sizes, /v.color IN \('Blue'\).*v.price >= 100.*v.price <= 200/);
+  assert.doesNotMatch(colors, /v.color IN/);
+  assert.ok(
+    colors.includes(`v.size IN (${query.size.map((size) => sequelize.escape(size)).join(', ')})`),
+  );
+  assert.doesNotMatch(categories, /p.category_id IN/);
+  assert.match(categories, /EXISTS \(SELECT 1 FROM product_variants v/);
+  for (const sql of [sizes, colors, range]) assert.doesNotMatch(sql, /EXISTS/);
+  for (const sql of [sizes, colors, range])
+    assert.match(sql, /p.category_id IN \('category-id', 'other-id'\)/);
+  assert.match(range, /FILTER \(WHERE v.price >= 100 AND v.price <= 200\)/);
+  assert.doesNotMatch(range.split('FROM products')[1], /v.price [<>]=/);
+});
+
+test('storefront always requires an active eligible variant; admin stays unchanged', async (t) => {
+  const { listProducts } = await import('../dist/modules/products/products.service.js');
+  const { ProductModel } = await import('../dist/sequelize/models/index.js');
+  const { Op } = await import('sequelize');
+  const options = [];
+  t.mock.method(ProductModel, 'findAndCountAll', async (query) => {
+    options.push(query);
+    return { rows: [], count: 0 };
+  });
+  const query = { page: 1, pageSize: 10 };
+  await listProducts(query);
+  await listProducts(query, true);
+  await listProducts({ ...query, size: ['M', 'L'], color: ['Blue'] });
+  const predicates = options[0].where[Op.and];
+  assert.deepEqual(predicates[0], { status: 'active' });
+  assert.match(predicates[1].val, /EXISTS .*v.status = 'active'/);
+  assert.equal(options[1].where, undefined);
+  assert.match(options[2].where[Op.and][1].val, /v.size IN \('M', 'L'\) AND v.color IN \('Blue'\)/);
+});
+
+test('repeated product filters normalize to distinct arrays; single values still work', () => {
+  const single = parse(validateProductsListQuery, { size: ' m ', color: 'Blue' });
+  assert.deepEqual(single.size, ['M']);
+  assert.deepEqual(single.color, ['blue']);
+
+  const many = parse(validateProductsListQuery, {
+    size: ['m', 'L', 'M'],
+    categoryId: ['8a6e0804-2bd0-4672-b79d-d97027f9071e', '1db66f24-4d81-45f2-ae29-0c716b7eb8d8'],
+  });
+  assert.deepEqual(many.size, ['M', 'L']);
+  assert.equal(many.categoryId.length, 2);
+
+  for (const query of [
+    { categoryId: ['8a6e0804-2bd0-4672-b79d-d97027f9071e', 'bad'] },
+    { size: Array.from({ length: 21 }, (_, index) => `S${index}`) },
+    { size: { x: '1' } },
+  ])
+    assert.throws(() => parse(validateProductsListQuery, query), /input_valid_error|InputValid/i);
+});

@@ -84,8 +84,9 @@ callbacks của TanStack Query. Query truyền AbortSignal xuống request.
 dùng được cho prefetch/cache invalidation và cấu hình TanStack nâng cao. Core
 `createCategoryApi(sdk)` dùng được ngoài React; caller không cần gọi `unwrap`.
 
-Category là resource đầu tiên có hook nghiệp vụ. Các API còn lại đã có typed client,
-chưa có named hooks; bổ sung theo resource khi ghép màn tương ứng.
+Màn hình dùng resource hook (tên nghiệp vụ như `useCategories`, `useStorefrontProducts`)
+khi resource đó có; chỉ dùng hook sinh `useGetX` cho operation chưa có resource hook.
+Hai loại dùng chung query key nên không tách cache.
 
 Kiểm chứng filter/sort/paging bằng API local thật (chỉ đọc seed categories):
 
@@ -161,8 +162,12 @@ Các hooks tên ngắn cho luồng sản phẩm được cung cấp thêm, dùng
 và query key với các operation sinh:
 
 - Admin: `useProducts(query)`, `useProduct(id)`, `useProductVariants(id)`.
-- Storefront: `useStorefrontProducts(query)`, `useStorefrontProduct(id)`,
-  `useProductBySlug(slug)`.
+- Storefront: `useStorefrontProducts(query, settings?)`,
+  `useStorefrontProductFacets(query, settings?)`, `useStorefrontProduct(id)`,
+  `useProductBySlug(slug)`. `settings` nhận option React Query (trừ `queryKey`/`queryFn`),
+  ví dụ `{ placeholderData: keepPreviousData }` để giữ trang cũ khi đổi filter/trang.
+  Facets trả mọi nhóm trong một request: mỗi nhóm bỏ qua filter của chính nó, `range`
+  bỏ qua filter giá, `range.total` bằng `meta.total` của list cùng query.
 - Sản phẩm: `useCreateProduct()`, `useUpdateProduct()`, `useDeleteProduct()`,
   `useUpdateProductPublication()`.
 - SKU/gallery: `useCreateProductVariant()`, `useUpdateProductVariant()`,

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import * as v from 'valibot';
-import { readQueryParam, writeQueryParam } from '../src/hooks/use-query-param';
+import { queryListSchema, readQueryParam, writeQueryParam } from '../src/hooks/use-query-param';
 
 const schema = v.object({
   page: v.optional(
@@ -67,3 +67,17 @@ function compileChecks() {
   writeQueryParam(schema, new URLSearchParams(), { sortField: 'name' });
 }
 void compileChecks;
+
+test('repeated params become a deduplicated list; invalid items are dropped, not the list', () => {
+  const lists = v.object({ size: queryListSchema(v.pipe(v.string(), v.minLength(1))) });
+
+  assert.deepEqual(readQueryParam(lists, new URLSearchParams('size=M')), { size: ['M'] });
+  assert.deepEqual(readQueryParam(lists, new URLSearchParams('size=M&size=L&size=M&size=')), {
+    size: ['M', 'L'],
+  });
+  assert.deepEqual(readQueryParam(lists, new URLSearchParams('size=')), { size: undefined });
+  assert.equal(
+    writeQueryParam(lists, new URLSearchParams(), { size: ['S', 'M'] }).toString(),
+    'size=S&size=M',
+  );
+});

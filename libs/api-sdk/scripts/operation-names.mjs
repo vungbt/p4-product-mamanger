@@ -10,6 +10,9 @@ export function operationNames(operationId, method) {
     helper,
     hook: `use${title(helper)}`,
     input: `${title(helper)}Input`,
+    query: `${title(helper)}Query`,
+    body: `${title(helper)}Body`,
+    response: `${title(helper)}Response`,
     options: `${helper}${method === 'get' ? 'QueryOptions' : 'MutationOptions'}`,
   };
 }

@@ -36,7 +36,7 @@ export default function ResetPasswordPage() {
 
   const { fieldSchemas, formSchema } = useMemo(() => {
     const fields = {
-      newPassword: v.pipe(v.string(), v.minLength(6, t('auth.passwordMinLength'))),
+      newPassword: v.pipe(v.string(), v.minLength(8, t('auth.passwordMinLength'))),
       confirmPassword: v.pipe(v.string(), v.minLength(1, t('auth.confirmPasswordRequired'))),
     };
     return {

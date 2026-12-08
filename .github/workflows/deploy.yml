@@ -1,7 +1,7 @@
 name: Deploy
 
-# Deploys after CI passes on main: the API workflow ships the P4 and Stay APIs, the Frontend
-# workflow ships the P4 and Stay web apps. Each target deploys only when its files changed since
+# Deploys after CI passes on main: the API workflow ships the P4 API, the Frontend
+# workflow ships the P4 web app. Each target deploys only when its files changed since
 # the commit tagged deployed/<target>; run it manually to force a target.
 on:
   workflow_run:
@@ -13,7 +13,7 @@ on:
       target:
         description: Target to deploy
         type: choice
-        options: [p4-api, p4-web, stay-api, stay-web]
+        options: [p4-api, p4-web]
 
 permissions:
   contents: write
@@ -49,16 +49,14 @@ jobs:
           shared="package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json"
           declare -A paths=(
             [p4-api]="apps/api libs/ability libs/server-core libs/shared libs/processes libs/realtime docker-compose.yml deploy/backup/p4-db-backup.sh scripts/deploy.prod.sh scripts/lib deploy/remote .github/workflows/deploy.yml $shared"
-            [stay-api]="apps/stay/api libs/ability libs/server-core libs/shared libs/stay/shared libs/stay/billing docker-compose.stay.yml deploy/backup/stay-db-backup.sh scripts/deploy.stay.sh scripts/lib deploy/remote .github/workflows/deploy.yml $shared"
-            [p4-web]="apps/web libs :!libs/stay scripts/deploy.web.sh scripts/lib deploy/remote .github/workflows/deploy.yml $shared"
-            [stay-web]="apps/stay/web libs scripts/deploy.stay.sh scripts/lib deploy/remote .github/workflows/deploy.yml $shared"
+            [p4-web]="apps/web libs scripts/deploy.web.sh scripts/lib deploy/remote .github/workflows/deploy.yml $shared"
           )
           if [ "$EVENT" = workflow_dispatch ]; then
             candidates="$INPUT_TARGET"
           elif [ "$WORKFLOW" = API ]; then
-            candidates="p4-api stay-api"
+            candidates="p4-api"
           else
-            candidates="p4-web stay-web"
+            candidates="p4-web"
           fi
 
           git fetch --tags --force --quiet
@@ -131,11 +129,6 @@ jobs:
             User root
             IdentityFile ~/.ssh/deploy_key
             IdentitiesOnly yes
-          Host stay-prod
-            HostName 45.117.178.128
-            User root
-            IdentityFile ~/.ssh/deploy_key
-            IdentitiesOnly yes
           EOF
 
       - name: Deploy ${{ matrix.target }}
@@ -146,8 +139,6 @@ jobs:
           case "${{ matrix.target }}" in
             p4-api)   ./scripts/deploy.prod.sh ;;
             p4-web)   ./scripts/deploy.web.sh ;;
-            stay-api) ./scripts/deploy.stay.sh --api ;;
-            stay-web) ./scripts/deploy.stay.sh --web ;;
           esac
 
       - name: Verify public release
@@ -158,9 +149,7 @@ jobs:
         run: |
           case "$TARGET" in
             p4-api)   kind=api; url=https://p4-api.itclabs.site/health ;;
-            stay-api) kind=api; url=https://stay-api.itclabs.site/health ;;
             p4-web)   kind=web; url=https://p4.itclabs.site/index.html ;;
-            stay-web) kind=web; url=https://stay.itclabs.site/index.html ;;
           esac
           bash deploy/remote/verify.sh "$kind" "$url?version=$EXPECTED_SHA" "$EXPECTED_SHA"
 
