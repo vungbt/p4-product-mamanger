@@ -29,7 +29,9 @@ function currentLocale() {
 }
 
 export function getAuthClient() {
-  authClient ??= createP4AuthClient(absoluteApiUrl());
+  authClient ??= createP4AuthClient(absoluteApiUrl(), {
+    getHeaders: () => ({ 'Accept-Language': currentLocale() }),
+  });
   return authClient;
 }
 
