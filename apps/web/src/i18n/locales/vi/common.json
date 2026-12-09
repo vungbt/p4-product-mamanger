@@ -1,6 +1,6 @@
 {
   "account": {
-    "profileTitle": "Hồ sơ ",
+    "profileTitle": "Hồ sơ",
     "profileSection": "Thông tin cá nhân",
     "avatar": "Ảnh đại diện",
     "avatarUploadFailed": "Không thể tải ảnh đại diện lên.",
@@ -25,7 +25,14 @@
     "newEmail": "Email mới",
     "requestEmailChange": "Gửi yêu cầu đổi email",
     "emailChangeSentNeutral": "Nếu thông tin hợp lệ, liên kết xác nhận đã được gửi tới email mới.",
-    "emailChangeRequestFailed": "Không thể gửi yêu cầu đổi email."
+    "emailChangeRequestFailed": "Không thể gửi yêu cầu đổi email.",
+    "emailChangeConfirm": "Xác nhận đổi email",
+    "emailChangeConfirmSubtitle": "Hoàn tất cập nhật địa chỉ email đăng nhập mới của bạn.",
+    "emailChangeMissingToken": "Thiếu mã xác nhận đổi email trong liên kết.",
+    "emailChangeConfirming": "Đang xác nhận đổi email...",
+    "emailChangeConfirmFailed": "Liên kết xác nhận không hợp lệ hoặc đã hết hạn.",
+    "emailChangeConfirmSuccess": "Email đăng nhập của bạn đã được cập nhật thành công.",
+    "backToProfile": "Quay lại hồ sơ"
   },
   "selects": {
     "loadFailed": "Không thể tải dữ liệu."

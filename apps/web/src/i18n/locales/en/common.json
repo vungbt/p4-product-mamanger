@@ -25,7 +25,14 @@
     "newEmail": "New email",
     "requestEmailChange": "Request email change",
     "emailChangeSentNeutral": "If the details are valid, a confirmation link has been sent to the new email.",
-    "emailChangeRequestFailed": "Could not request email change."
+    "emailChangeRequestFailed": "Could not request email change.",
+    "emailChangeConfirm": "Confirm email change",
+    "emailChangeConfirmSubtitle": "Complete updating your new login email address.",
+    "emailChangeMissingToken": "The email change confirmation token is missing from this link.",
+    "emailChangeConfirming": "Confirming email change...",
+    "emailChangeConfirmFailed": "This confirmation link is invalid or has expired.",
+    "emailChangeConfirmSuccess": "Your login email has been updated successfully.",
+    "backToProfile": "Back to profile"
   },
   "selects": {
     "loadFailed": "Could not load data."
