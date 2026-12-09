@@ -116,7 +116,7 @@
     "loginFailed": "Đăng nhập thất bại",
     "invalidCredentials": "Sai tài khoản hoặc mật khẩu",
     "unauthorized": "Không có quyền truy cập",
-    "registerFailed": "Đăng ký thất bại",
+    "registerFailed": "Email này đã được đăng ký. Vui lòng dùng email khác.",
     "registerCheckEmail": "Chúng tôi đã gửi email xác minh tới {{email}}. Vui lòng kiểm tra hộp thư để kích hoạt tài khoản.",
     "resendVerification": "Gửi lại email xác minh",
     "verificationResent": "Đã gửi lại email xác minh",
@@ -136,14 +136,7 @@
     "resetPasswordTitle": "Đặt lại mật khẩu",
     "resetPasswordSubtitle": "Nhập mật khẩu mới cho tài khoản của bạn.",
     "resetPasswordInvalidToken": "Liên kết đặt lại mật khẩu thiếu mã xác thực, không hợp lệ hoặc đã hết hạn.",
-    "requestNewResetLink": "Yêu cầu liên kết mới",
-    "resetPasswordSubmit": "Đặt lại mật khẩu",
-    "resetPasswordSuccess": "Đặt lại mật khẩu thành công. Vui lòng đăng nhập lại.",
-    "resetPasswordFailed": "Không thể đặt lại mật khẩu",
-    "errorTokenExpired": "Liên kết xác minh đã hết hạn. Vui lòng yêu cầu liên kết mới.",
-    "errorInvalidToken": "Liên kết xác minh không hợp lệ.",
-    "errorUserNotFound": "Không tìm thấy tài khoản tương ứng.",
-    "errorEmailExists": "Email này đã được đăng ký."
+    "requestNewResetLink": "Yêu cầu liên kết mới"
   },
   "menu": {
     "home": "Trang chủ",

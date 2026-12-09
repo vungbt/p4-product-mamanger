@@ -10,27 +10,24 @@ import {
 import { toast } from '@itclabs/react-ui/toast';
 import { useQueryClient } from '@p4/api-client';
 import { useAuthPostResetPassword } from '@p4/api-sdk/react';
+import { getErrorMessage } from '@p4/api-sdk/shared';
 import { clearAuthSession } from '@p4/auth';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import * as v from 'valibot';
 import { ROUTES } from '@/constants/constants';
-import { resolveAuthError, resolveAuthErrorCode } from '@/libraries/auth-error';
 
 export default function ResetPasswordPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const [searchParams] = useSearchParams();
-  const [submitError, setSubmitError] = useState<string>();
+  const [resenError, setResendError] = useState<string>();
 
   const token = searchParams.get('token')?.trim() ?? '';
   const urlError = searchParams.get('error')?.trim();
   const hasInvalidToken = !token || Boolean(urlError);
-  const invalidTokenMessage = urlError
-    ? resolveAuthErrorCode(urlError, t('auth.resetPasswordInvalidToken'), t)
-    : t('auth.resetPasswordInvalidToken');
 
   const resetMutation = useAuthPostResetPassword();
 
@@ -63,7 +60,7 @@ export default function ResetPasswordPage() {
       onSubmit: formSchema,
     },
     onSubmit: async ({ value }) => {
-      setSubmitError(undefined);
+      setResendError(undefined);
       const parsed = v.parse(formSchema, value);
 
       try {
@@ -78,7 +75,7 @@ export default function ResetPasswordPage() {
         toast.success(t('auth.resetPasswordSuccess'));
         navigate(ROUTES.storefront.login, { replace: true });
       } catch (error) {
-        setSubmitError(resolveAuthError(error, t('auth.resetPasswordFailed'), t));
+        setResendError(getErrorMessage(error, t('auth.resetPasswordFailed')));
       }
     },
   });
@@ -93,7 +90,7 @@ export default function ResetPasswordPage() {
 
         {hasInvalidToken ? (
           <div className="grid gap-4">
-            <Alert tone="danger">{invalidTokenMessage}</Alert>
+            <Alert tone="danger">{t('auth.resetPasswordInvalidToken')}</Alert>
             <Link
               to={ROUTES.storefront.forgotPassword}
               className="inline-flex h-10 items-center justify-center rounded-control bg-ink px-4 text-ui-sm font-medium text-canvas transition-colors hover:bg-ink/90"
@@ -103,7 +100,7 @@ export default function ResetPasswordPage() {
           </div>
         ) : (
           <Form form={form} schema={fieldSchemas} className="grid gap-4">
-            {submitError ? <Alert tone="danger">{submitError}</Alert> : null}
+            {resenError ? <Alert tone="danger">{resenError}</Alert> : null}
             <FormField name="newPassword" label={t('auth.newPassword')} required className="mb-0">
               <InputPassword
                 placeholder={t('auth.passwordPlaceholder')}

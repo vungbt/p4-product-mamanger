@@ -12,12 +12,12 @@ import {
 } from '@itclabs/react-ui';
 import { toast } from '@itclabs/react-ui/toast';
 import { useAuthPostSendVerificationEmail, useAuthPostSignUpEmail } from '@p4/api-sdk/react';
+import { getErrorMessage } from '@p4/api-sdk/shared';
 import { useMemo, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router-dom';
 import * as v from 'valibot';
 import { ROUTES } from '@/constants/constants';
-import { resolveAuthError } from '@/libraries/auth-error';
 import BrandLogo from '@/libraries/brand-logo';
 import GoogleLoginButton from '@/libraries/google-login-button';
 import LanguageSwitcher from '@/libraries/language-switcher';
@@ -27,12 +27,12 @@ export default function StorefrontRegisterPage() {
   const navigate = useNavigate();
   const year = new Date().getFullYear();
 
-  const [submitError, setSubmitError] = useState<string>();
+  const [resendError, setResendError] = useState<string>();
   const [submittedEmail, setSubmittedEmail] = useState<string>();
 
   const signUpMutation = useAuthPostSignUpEmail();
   const resendMutation = useAuthPostSendVerificationEmail();
-  const verifyCallbackUrl = `${window.location.origin}${ROUTES.storefront.verifyEmail}`;
+  const verifyCallbackUrl = `${origin}${ROUTES.storefront.verifyEmail}?verified=1`;
 
   const { fieldSchemas, formSchema } = useMemo(() => {
     const fields = {
@@ -65,7 +65,7 @@ export default function StorefrontRegisterPage() {
       onSubmit: formSchema,
     },
     onSubmit: async ({ value }) => {
-      setSubmitError(undefined);
+      setResendError(undefined);
       const parsed = v.parse(formSchema, value);
 
       try {
@@ -79,7 +79,7 @@ export default function StorefrontRegisterPage() {
         });
         setSubmittedEmail(parsed.email);
       } catch (error) {
-        setSubmitError(resolveAuthError(error, t('auth.registerFailed'), t));
+        setResendError(getErrorMessage(error, t('auth.registerFailed')));
       }
     },
   });
@@ -127,7 +127,7 @@ export default function StorefrontRegisterPage() {
                     });
                     toast.success(t('auth.verificationResent'));
                   } catch (error) {
-                    toast.error(resolveAuthError(error, t('auth.verificationResendFailed'), t));
+                    toast.error(getErrorMessage(error, t('auth.verificationResendFailed')));
                   }
                 }}
               >
@@ -142,7 +142,7 @@ export default function StorefrontRegisterPage() {
             </div>
           ) : (
             <Form form={form} schema={fieldSchemas} className="relative grid gap-5">
-              {submitError ? <Alert tone="danger">{submitError}</Alert> : null}
+              {resendError ? <Alert tone="danger">{resendError}</Alert> : null}
               <div className="grid gap-5 sm:grid-cols-2">
                 <FormField name="fullName" label={t('auth.fullName')} required className="mb-0">
                   <Input
