@@ -5,6 +5,7 @@ import { auditedTransaction, recordAudit } from '@/shared/audit/audited-command.
 import { seal } from '@/shared/commerce/encryption.js';
 import { enqueueEvent } from '@/shared/commerce/persistence.js';
 import { env } from './env.js';
+import { i18next } from './i18n.js';
 import { isBlockedPassword } from './production.js';
 
 export const authPool = new pg.Pool({
@@ -37,8 +38,24 @@ async function queueAuthEmail({ userId, email, url, purpose }: AuthEmailRequest)
 
 export const authAuditActions = AUTH_AUDIT_ACTIONS;
 
+const AUTH_LANGUAGES = ['vi', 'en'];
+
+/** Better Auth errors in the request language, from `error.json` › `better_auth.<CODE>`. */
+function translateAuthError(code: string, acceptLanguage: string | null) {
+  const language =
+    acceptLanguage
+      ?.split(',')
+      .map((part) => part.split(';')[0]?.trim().slice(0, 2).toLowerCase())
+      .find((tag) => tag !== undefined && AUTH_LANGUAGES.includes(tag)) ?? env.defaultLocale;
+  const key = `better_auth.${code}`;
+  const message = i18next.getFixedT(language, 'error')(key);
+
+  return message === key ? undefined : message;
+}
+
 export const auth = createBetterAuth({
   appName: 'P4 Store',
+  translateError: translateAuthError,
   baseURL:
     process.env.BETTER_AUTH_URL ?? process.env.PUBLIC_API_URL ?? `http://127.0.0.1:${env.port}`,
   secret: process.env.BETTER_AUTH_SECRET ?? env.jwt.secret,
