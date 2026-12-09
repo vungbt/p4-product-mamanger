@@ -1,4 +1,32 @@
 {
+  "account": {
+    "profileTitle": "Profile & account preferences",
+    "profileSection": "Personal information",
+    "avatar": "Avatar",
+    "avatarUploadFailed": "Could not upload avatar.",
+    "displayName": "Display name",
+    "displayNamePlaceholder": "Enter display name",
+    "displayNameRequired": "Display name is required",
+    "phone": "Phone number",
+    "phonePlaceholder": "Enter phone number",
+    "saveProfile": "Save profile",
+    "profileSaved": "Profile updated",
+    "profileLoadFailed": "Could not load profile.",
+    "profileSaveFailed": "Could not update profile.",
+    "preferencesSection": "Language & timezone",
+    "locale": "Language",
+    "timezone": "Timezone",
+    "timezoneRequired": "Timezone is required",
+    "savePreferences": "Save preferences",
+    "preferencesSaved": "Preferences updated",
+    "preferencesLoadFailed": "Could not load preferences.",
+    "preferencesSaveFailed": "Could not update preferences.",
+    "emailChangeSection": "Change login email",
+    "newEmail": "New email",
+    "requestEmailChange": "Request email change",
+    "emailChangeSentNeutral": "If the details are valid, a confirmation link has been sent to the new email.",
+    "emailChangeRequestFailed": "Could not request email change."
+  },
   "selects": {
     "loadFailed": "Could not load data."
   },

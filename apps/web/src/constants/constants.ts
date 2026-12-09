@@ -20,6 +20,8 @@ export const ROUTES = {
     collectionDetailPattern: '/collections/:slug',
     collectionDetail: (slug: string) => `/collections/${encodeURIComponent(slug)}`,
     cart: '/cart',
+    profile: '/account/profile',
+    emailChange: '/account/email-change',
   },
   admin: {
     login: '/admin/login',
@@ -31,6 +33,8 @@ export const ROUTES = {
     'product-detail': (id: string) => `/admin/products/${id}`,
     'product-variants': '/admin/products/variants',
     orders: '/admin/orders',
+    profile: '/admin/profile',
+    'email-change': '/admin/email-change',
   },
 } as const;
 
