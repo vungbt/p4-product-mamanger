@@ -285,7 +285,10 @@ export function createBetterAuth(options: BetterAuthFactoryOptions) {
               Reflect.get(user, 'accountStatus') !== 'active' ||
               (social && blockedSocialRoles.some((blocked) => blocked === role))
             )
-              throw new APIError('FORBIDDEN', { message: 'Account is not active.' });
+              throw new APIError('FORBIDDEN', {
+                code: 'ACCOUNT_NOT_ACTIVE',
+                message: 'Account is not active.',
+              });
           },
         },
       },

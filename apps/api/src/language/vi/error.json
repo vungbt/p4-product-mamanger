@@ -74,6 +74,8 @@
     "SESSION_EXPIRED": "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.",
     "CREDENTIAL_ACCOUNT_NOT_FOUND": "Tài khoản chưa có mật khẩu.",
     "VALIDATION_ERROR": "Dữ liệu không hợp lệ.",
-    "MISSING_FIELD": "Thiếu thông tin bắt buộc."
+    "MISSING_FIELD": "Thiếu thông tin bắt buộc.",
+    "ACCOUNT_NOT_ACTIVE": "Tài khoản đang bị khoá hoặc chưa được kích hoạt.",
+    "TOO_MANY_REQUESTS": "Bạn thao tác quá nhiều lần. Vui lòng thử lại sau."
   }
 }

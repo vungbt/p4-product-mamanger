@@ -82,3 +82,21 @@ export const auth = createBetterAuth({
       }
     : {}),
 });
+
+/**
+ * Better Auth's rate limiter answers before any hook runs, so its 429 is localized here; every
+ * other auth error is localized by `translateError` in the after hook.
+ */
+export async function authHandler(request: Request): Promise<Response> {
+  const response = await auth.handler(request);
+
+  if (response.status !== 429) return response;
+  const code = 'TOO_MANY_REQUESTS';
+  const message = translateAuthError(code, request.headers.get('accept-language'));
+
+  if (!message) return response;
+  return new Response(JSON.stringify({ code, message }), {
+    status: 429,
+    headers: response.headers,
+  });
+}

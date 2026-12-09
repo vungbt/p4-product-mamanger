@@ -74,6 +74,8 @@
     "SESSION_EXPIRED": "Your session has expired. Please sign in again.",
     "CREDENTIAL_ACCOUNT_NOT_FOUND": "This account has no password.",
     "VALIDATION_ERROR": "Invalid data.",
-    "MISSING_FIELD": "A required field is missing."
+    "MISSING_FIELD": "A required field is missing.",
+    "ACCOUNT_NOT_ACTIVE": "This account is disabled or not yet active.",
+    "TOO_MANY_REQUESTS": "Too many requests. Please try again later."
   }
 }
