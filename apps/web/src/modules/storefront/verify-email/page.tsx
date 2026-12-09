@@ -21,6 +21,7 @@ export default function VerifyEmailScreen() {
   const { t } = useTranslation();
   const [searchParams] = useSearchParams();
   const token = searchParams.get('token')?.trim() ?? '';
+  const hasTokenParam = searchParams.has('token');
   const urlError = searchParams.get('error')?.trim();
 
   const [resendError, setResendError] = useState<string>();
@@ -78,7 +79,9 @@ export default function VerifyEmailScreen() {
             {resolveAuthErrorCode(urlError, t('auth.verifyEmailFailed'), t)}
           </Alert>
         ) : !token ? (
-          <Alert tone="warning">{t('auth.verifyEmailMissingToken')}</Alert>
+          hasTokenParam ? (
+            <Alert tone="warning">{t('auth.verifyEmailMissingToken')}</Alert>
+          ) : null
         ) : verifyQuery.isPending ? (
           <div className="grid gap-3" aria-busy="true">
             <Skeleton className="h-12 w-full rounded-control" />
