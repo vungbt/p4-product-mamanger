@@ -11,6 +11,8 @@ const CollectionsScreen = lazy(() => import('@/modules/storefront/collections/pa
 const CollectionDetailScreen = lazy(() => import('@/modules/storefront/collections/detail-page'));
 const CartScreen = lazy(() => import('@/modules/storefront/cart/page'));
 const StorefrontLayout = lazy(() => import('@/modules/storefront/layout/layout'));
+const AccountProfileScreen = lazy(() => import('@/modules/account/profile/page'));
+const AccountEmailChangeScreen = lazy(() => import('@/modules/account/email-change/page'));
 
 export const storefrontLoginRoute: IRoute = {
   path: ROUTES.storefront.login,
@@ -87,6 +89,21 @@ export const storefrontPortalRoutes: IRoute[] = [
         label: 'Cart',
         iconName: 'briefcase',
         component: CartScreen,
+        exact: true,
+        hideInMenu: true,
+      },
+      {
+        path: ROUTES.storefront.profile,
+        name: 'storefront-profile',
+        component: AccountProfileScreen,
+        authority: ['user'],
+        exact: true,
+        hideInMenu: true,
+      },
+      {
+        path: ROUTES.storefront.emailChange,
+        name: 'storefront-email-change',
+        component: AccountEmailChangeScreen,
         exact: true,
         hideInMenu: true,
       },
