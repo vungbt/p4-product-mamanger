@@ -32,7 +32,23 @@ export async function publishRealtime(
   });
   return row;
 }
+/** Replayable window: older events are deleted and a client that far behind reloads instead. */
+const REALTIME_RETENTION_DAYS = 7;
+
+export async function sweepRealtimeEvents() {
+  await sequelize.query(
+    `DELETE FROM realtime_events WHERE id IN (SELECT id FROM realtime_events WHERE created_at < NOW() - INTERVAL '${REALTIME_RETENTION_DAYS} days' ORDER BY id LIMIT 5000)`,
+  );
+}
+/** Whether events after `offset` may have been swept, so a replay could silently miss some. */
+async function offsetSwept(offset: string) {
+  if (offset === '0') return false;
+  const oldest = await RealtimeEventModel.min<string, RealtimeEventModel>('id');
+
+  return oldest !== null && BigInt(offset) < BigInt(oldest);
+}
 export async function replayRealtime(userId: string, offset: string) {
+  if (await offsetSwept(offset)) return { events: [], resync: true };
   const rows = await RealtimeEventModel.findAll({
     where: { userId, id: { [Op.gt]: offset } },
     order: [['id', 'ASC']],
@@ -112,6 +128,8 @@ export async function attachRealtime(server: HttpServer) {
         return;
       }
       await connection.query(`LISTEN ${REALTIME_CHANNEL}`);
+      // Wake-ups sent while the listener was down are gone: every connected user reads again.
+      for (const userId of bus.eventNames()) bus.emit(userId);
     } catch {
       void connection.end().catch(() => {});
       retry();
