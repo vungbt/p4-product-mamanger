@@ -9018,6 +9018,7 @@ paths:
           sortBy: 'createdAt',
           sortOrder: 'asc',
           q: 'áo',
+          createdFrom: '2026-01-31',
         };
 
 
@@ -9080,6 +9081,13 @@ paths:
             type: string
             maxLength: 255
           description: Chuỗi tìm kiếm; phạm vi tìm theo từng resource.
+        - name: createdFrom
+          in: query
+          schema:
+            type: string
+            format: date
+            example: 2026-01-31
+          description: Tạo từ ngày (YYYY-MM-DD hoặc ISO UTC), tính cả ngày này.
       responses:
         "200":
           description: Thành công
@@ -9137,6 +9145,7 @@ paths:
               sortBy: 'createdAt',
               sortOrder: 'asc',
               q: 'áo',
+              createdFrom: '2026-01-31',
             };
 
 

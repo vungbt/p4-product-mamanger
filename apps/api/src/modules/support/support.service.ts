@@ -13,6 +13,7 @@ import { auditedTransaction, recordAudit } from '@/shared/audit/audited-command.
 import { enqueueEvent } from '@/shared/commerce/persistence.js';
 import { assertVersion } from '@/shared/commerce/transitions.js';
 import { selectFields } from '@/utils/select-fields.js';
+import { publishRoom } from '../realtime/realtime.service.js';
 export function ticketDto(row: SupportTicketModel): SupportTicket {
   return {
     ...selectFields(row, [
@@ -42,6 +43,14 @@ export async function ownedTicket(user: User, id: string, transaction?: Transact
   if (!row) throw new NotFound();
   if (!canAccessRecord(user, 'read', 'Support', row)) throw new Forbidden();
   return row;
+}
+/** Announces a ticket change (and the message that caused it) once the transaction commits. */
+export function publishSupport(
+  ticketId: string,
+  messageId: string | null,
+  transaction: Transaction,
+) {
+  return publishRoom({ kind: 'support', ticketId, messageId }, transaction);
 }
 async function validateAttachments(userId: string, ids: string[], transaction: Transaction) {
   for (const id of ids) {
@@ -88,7 +97,7 @@ export async function createTicket(
       },
       { transaction },
     );
-    await SupportMessageModel.create(
+    const message = await SupportMessageModel.create(
       {
         id: randomUUID(),
         ticketId: row.id,
@@ -108,6 +117,7 @@ export async function createTicket(
       },
       transaction,
     );
+    await publishSupport(row.id, message.id, transaction);
     return ticketDto(row);
   });
 }
@@ -129,6 +139,7 @@ export async function addMessage(
       { transaction },
     );
     await row.update({ version: row.version + 1 }, { transaction });
+    await publishSupport(id, message.id, transaction);
     if (!input.internal)
       await enqueueEvent(
         {

@@ -1,10 +1,16 @@
 import { EventEmitter } from 'node:events';
 import type { Server as HttpServer } from 'node:http';
-import { createRealtimeServer } from '@p4/realtime/server';
-import { REALTIME_CHANNEL, type RealtimeEvent } from '@p4/realtime/shared';
+import { createRealtimeServer, type RealtimeBackend } from '@p4/realtime/server';
+import {
+  REALTIME_CHANNEL,
+  type RealtimeEvent,
+  ROOM_CHANNEL,
+  type RoomEvent,
+} from '@p4/realtime/shared';
 import { NotFound } from '@p4/server-core';
 import pg from 'pg';
 import { Op, type Transaction } from 'sequelize';
+import * as v from 'valibot';
 import { env } from '@/configs/env.js';
 import { NotificationModel, RealtimeEventModel, sequelize } from '@/sequelize/models/index.js';
 import { auditedTransaction } from '@/shared/audit/audited-command.js';
@@ -31,6 +37,34 @@ export async function publishRealtime(
     transaction,
   });
   return row;
+}
+const roomRelaySchema = v.object({
+  kind: v.literal('support'),
+  ticketId: v.pipe(v.string(), v.uuid()),
+  messageId: v.nullable(v.pipe(v.string(), v.uuid())),
+});
+/** What changed, sent through NOTIFY; each API instance loads the data and emits to its rooms. */
+export type RoomRelay = v.InferOutput<typeof roomRelaySchema>;
+export type RoomDelivery = { rooms: string[]; event: RoomEvent };
+export type RoomRelays = Record<RoomRelay['kind'], (relay: RoomRelay) => Promise<RoomDelivery[]>>;
+
+/**
+ * Queues a live room event. NOTIFY inside a transaction is delivered only on commit, so rolled
+ * back writes never reach a room.
+ */
+export async function publishRoom(relay: RoomRelay, transaction: Transaction) {
+  await sequelize.query('SELECT pg_notify(:channel,:payload)', {
+    replacements: { channel: ROOM_CHANNEL, payload: JSON.stringify(relay) },
+    transaction,
+  });
+}
+function parseRelay(payload: string) {
+  try {
+    const result = v.safeParse(roomRelaySchema, JSON.parse(payload));
+    return result.success ? result.output : null;
+  } catch {
+    return null;
+  }
 }
 /** Replayable window: older events are deleted and a client that far behind reloads instead. */
 const REALTIME_RETENTION_DAYS = 7;
@@ -83,8 +117,20 @@ export async function markNotificationRead(userId: string, id: string) {
     );
   });
 }
-export async function attachRealtime(server: HttpServer) {
+export async function attachRealtime(
+  server: HttpServer,
+  rooms: {
+    relays: RoomRelays;
+    initialRooms: NonNullable<RealtimeBackend['initialRooms']>;
+    authorizeRoom: NonNullable<RealtimeBackend['authorizeRoom']>;
+  },
+) {
   const bus = new EventEmitter();
+  let relayTo: ((deliveries: RoomDelivery[]) => void) | undefined;
+  const relayRoom = async (payload: string) => {
+    const relay = parseRelay(payload);
+    if (relay) relayTo?.(await rooms.relays[relay.kind](relay));
+  };
   bus.setMaxListeners(0);
   let client: pg.Client | null = null;
   let stopped = false;
@@ -120,6 +166,8 @@ export async function attachRealtime(server: HttpServer) {
         /^[a-f0-9-]{36}$/i.test(message.payload)
       )
         bus.emit(message.payload);
+      if (message.channel === ROOM_CHANNEL && typeof message.payload === 'string')
+        void relayRoom(message.payload).catch(() => {});
     });
     try {
       await connection.connect();
@@ -128,6 +176,7 @@ export async function attachRealtime(server: HttpServer) {
         return;
       }
       await connection.query(`LISTEN ${REALTIME_CHANNEL}`);
+      await connection.query(`LISTEN ${ROOM_CHANNEL}`);
       // Wake-ups sent while the listener was down are gone: every connected user reads again.
       for (const userId of bus.eventNames()) bus.emit(userId);
     } catch {
@@ -148,6 +197,8 @@ export async function attachRealtime(server: HttpServer) {
       },
       replay: replayRealtime,
       readNotification: markNotificationRead,
+      initialRooms: rooms.initialRooms,
+      authorizeRoom: rooms.authorizeRoom,
       subscribe: (userId, listener) => {
         bus.on(userId, listener);
         return () => {
@@ -157,6 +208,9 @@ export async function attachRealtime(server: HttpServer) {
     },
     Array.isArray(env.corsOrigin) ? env.corsOrigin : ['http://localhost:5173'],
   );
+  relayTo = (deliveries) => {
+    for (const { rooms: targets, event } of deliveries) io.to(targets).emit('room', event);
+  };
   return {
     io,
     close: async () => {
