@@ -1,9 +1,7 @@
 import type { StatusOption, TagTone } from '@itclabs/react-ui';
 import type { ProcessKind, ProcessSnapshot, ProcessState } from '@p4/processes/shared';
+import { isCancellableProcess } from '@p4/processes/shared';
 import { useTranslation } from 'react-i18next';
-
-/** States the API still accepts `POST /processes/{id}/cancel` for. */
-const CANCELLABLE: ProcessState[] = ['queued', 'running', 'awaiting_confirmation'];
 
 export const PROCESS_STATE_TONES: Record<ProcessState, TagTone> = {
   queued: 'neutral',
@@ -56,7 +54,7 @@ export function useProcessKindLabels(): Record<ProcessKind, string> {
 }
 
 export function canCancelProcess(process: Pick<ProcessSnapshot, 'state'>) {
-  return CANCELLABLE.includes(process.state);
+  return isCancellableProcess(process.state);
 }
 
 /**
