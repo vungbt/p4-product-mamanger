@@ -5,6 +5,8 @@ import { env } from '@/configs/env.js';
 export interface MailMessage {
   to: string;
   subject: string;
+  html: string;
+  /** Plain-text alternative for clients that do not show HTML. */
   text: string;
   /** Stable per delivery: every retry sends the same Message-ID, so receivers can drop repeats. */
   key: string;
@@ -28,7 +30,7 @@ function transport() {
   return mailer;
 }
 
-/** Sends one plain-text email through the SMTP relay; returns the Message-ID it used. */
+/** Sends one email through the SMTP relay; returns the Message-ID it used. */
 export async function sendMail(message: MailMessage) {
   if (!env.smtp.host)
     throw new BaseError('mail_provider_not_configured', 503, 'mail_provider_not_configured');
@@ -41,6 +43,7 @@ export async function sendMail(message: MailMessage) {
       from: env.smtp.from,
       to: message.to,
       subject: message.subject,
+      html: message.html,
       text: message.text,
       messageId,
     });

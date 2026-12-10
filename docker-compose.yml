@@ -64,6 +64,7 @@ services:
       SMTP_USER: ${SMTP_USER:-}
       SMTP_PASSWORD: ${SMTP_PASSWORD:-}
       MAIL_FROM: ${MAIL_FROM:-no-reply@itclabs.site}
+      PUBLIC_WEB_URL: ${PUBLIC_WEB_URL:-}
       PROCESS_STORAGE_DIR: /app/process-storage
       RUN_SEED: ${RUN_SEED:-false}
     volumes:

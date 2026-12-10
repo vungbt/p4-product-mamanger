@@ -45,6 +45,8 @@ export const env = {
     /** Per process. The worker needs about two per job slot (handler plus nested work). */
     poolMax: positiveInt(process.env.DATABASE_POOL_MAX, 10),
   },
+  /** Public origin of the web app; links in emails point here. */
+  webUrl: (process.env.PUBLIC_WEB_URL?.trim() || 'http://localhost:5173').replace(/\/+$/, ''),
   /** SMTP relay for account and notification email, sent by the worker. No host disables email. */
   smtp: {
     host: process.env.SMTP_HOST?.trim() || '',

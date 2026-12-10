@@ -1,7 +1,20 @@
 import { randomUUID } from 'node:crypto';
 import { BaseError } from '@p4/server-core';
-import type { Notification, NotificationPreferences } from '@p4/shared';
+import type { AccountTokenPurpose, Notification, NotificationPreferences } from '@p4/shared';
 import { Op } from 'sequelize';
+import {
+  ACCOUNT_WEB_ROUTES,
+  accountCopy,
+  commonText,
+  defaultNotificationCopy,
+  formatDateTime,
+  mailLocaleOf,
+  notificationAction,
+  notificationKind,
+  orderCodeOf,
+  orderDetails,
+} from '@/modules/mail/mail.content.js';
+import { recipientNameOf, sendLayoutEmail } from '@/modules/mail/mail.service.js';
 import {
   AccountTokenModel,
   type DomainEventModel,
@@ -20,7 +33,6 @@ import { unseal } from '@/shared/commerce/encryption.js';
 import { selectFields } from '@/utils/select-fields.js';
 import { markNotificationRead, publishRealtime } from '../realtime/realtime.service.js';
 import { supportStaffIds } from '../support/support.service.js';
-import { sendMail } from './mail.transport.js';
 
 export const TEMPLATE_TYPES = [
   'order.placed',
@@ -80,12 +92,17 @@ export async function authEmail(event: DomainEventModel) {
     typeof value.purpose !== 'string'
   )
     throw new BaseError('invalid_auth_mail_event');
-  await sendMail({
-    to: value.to,
-    subject: `P4: ${value.purpose}`,
-    text: value.url,
-    key: event.id,
-  });
+  if (value.purpose !== 'verify_email' && value.purpose !== 'password_reset')
+    throw new BaseError('invalid_auth_mail_event');
+  // Better Auth builds the link (its own endpoint, then a redirect to the web app).
+  await sendAccountEmail(
+    event,
+    account,
+    value.to,
+    value.purpose,
+    value.url,
+    new Date(payload.expiresAt),
+  );
 }
 
 export async function accountEmail(event: DomainEventModel) {
@@ -109,15 +126,64 @@ export async function accountEmail(event: DomainEventModel) {
     !('purpose' in value) ||
     typeof value.to !== 'string' ||
     typeof value.token !== 'string' ||
-    typeof value.purpose !== 'string'
+    typeof value.purpose !== 'string' ||
+    !isAccountTokenPurpose(value.purpose)
   )
     throw new BaseError('invalid_account_mail_event');
-  await sendMail({
-    to: value.to,
-    subject: `P4: ${value.purpose}`,
-    text: `Your ${value.purpose} token: ${value.token}\nExpires at ${record.expiresAt.toISOString()}.`,
+  const user = await UserModel.findByPk(record.userId);
+  if (user?.accountStatus !== 'active') return;
+  const link = `${ACCOUNT_WEB_ROUTES[value.purpose]}?${new URLSearchParams({ token: value.token })}`;
+  const extra =
+    'newEmail' in value && typeof value.newEmail === 'string'
+      ? { newEmail: value.newEmail }
+      : 'staffRole' in value && typeof value.staffRole === 'string'
+        ? { staffRole: value.staffRole }
+        : {};
+
+  await sendAccountEmail(event, user, value.to, value.purpose, link, record.expiresAt, extra);
+}
+
+const isAccountTokenPurpose = (purpose: string): purpose is AccountTokenPurpose =>
+  Object.hasOwn(ACCOUNT_WEB_ROUTES, purpose);
+
+/** Verify, reset, email change and staff invitation emails: one action link that expires. */
+async function sendAccountEmail(
+  event: DomainEventModel,
+  user: UserModel,
+  to: string,
+  purpose: AccountTokenPurpose,
+  href: string,
+  expiresAt: Date,
+  extra: { newEmail?: string; staffRole?: string } = {},
+) {
+  const locale = mailLocaleOf(user.locale);
+  const copy = accountCopy(locale, purpose);
+  const text = commonText(locale);
+  const details = [
+    ...(extra.newEmail ? [{ label: text.newEmail, value: extra.newEmail }] : []),
+    ...(extra.staffRole ? [{ label: text.role, value: extra.staffRole }] : []),
+    { label: text.expiresAt, value: formatDateTime(locale, expiresAt, user.timezone) },
+  ];
+
+  await sendLayoutEmail({
+    to,
     key: event.id,
+    locale,
+    recipientName: recipientNameOf(user),
+    kind: copy.kind,
+    title: copy.title,
+    content: copy.content,
+    details,
+    action: { label: copy.action, href },
   });
+}
+
+interface NotifyOptions {
+  /** Adds the order code to the title and the order/total rows to the email. */
+  order?: OrderModel;
+  /** Adds the ticket subject to the email. */
+  ticket?: SupportTicketModel;
+  stockSubscriptionId?: string;
 }
 
 async function notify(
@@ -125,16 +191,17 @@ async function notify(
   userId: string,
   type: string,
   href: string,
-  stockSubscriptionId?: string,
+  { order, ticket, stockSubscriptionId }: NotifyOptions = {},
 ) {
   const user = await UserModel.findByPk(userId);
   if (user?.accountStatus !== 'active') return;
   const pref = await preferences(userId);
-  const template = await NotificationTemplateModel.findOne({
-    where: { type, locale: user.locale },
-  });
-  const title = template?.subject ?? 'P4 Store';
-  const body = template?.body ?? `Update: ${type}`;
+  const locale = mailLocaleOf(user.locale);
+  // An admin template replaces the default copy, in the inbox and in the email alike.
+  const template = await NotificationTemplateModel.findOne({ where: { type, locale } });
+  const fallback = defaultNotificationCopy(locale, type, order && orderCodeOf(order.id));
+  const title = template?.subject ?? fallback.title;
+  const body = template?.body ?? fallback.content;
   const [inbox] = await NotificationModel.findOrCreate({
     where: { userId, eventId: event.id },
     defaults: {
@@ -178,11 +245,19 @@ async function notify(
     await delivery.update({ status: 'suppressed' });
     return;
   }
-  const reference = await sendMail({
+  const reference = await sendLayoutEmail({
     to: user.email,
-    subject: title,
-    text: `${body}\n${href}`,
     key: `${event.id}:${userId}`,
+    locale,
+    recipientName: recipientNameOf(user),
+    kind: notificationKind(type),
+    title,
+    content: body,
+    details: [
+      ...(order ? orderDetails(locale, order) : []),
+      ...(ticket ? [{ label: commonText(locale).ticket, value: ticket.subject }] : []),
+    ],
+    action: { label: notificationAction(locale, type), href },
   });
   await delivery.update({ status: 'delivered', providerReference: reference });
   if (subscription) await subscription.update({ status: 'notified' });
@@ -191,13 +266,13 @@ async function notify(
 export async function orderNotification(event: DomainEventModel) {
   const order = await OrderModel.findByPk(event.aggregateId);
   if (!order) return;
-  await notify(event, order.userId, event.type, `/shop/orders/${order.id}`);
+  await notify(event, order.userId, event.type, `/shop/orders/${order.id}`, { order });
 }
 export async function refundNotification(event: DomainEventModel) {
   const refund = await RefundModel.findByPk(event.aggregateId);
   if (!refund) return;
   const order = await OrderModel.findByPk(refund.orderId);
-  if (order) await notify(event, order.userId, event.type, `/shop/orders/${order.id}`);
+  if (order) await notify(event, order.userId, event.type, `/shop/orders/${order.id}`, { order });
 }
 export async function inventoryNotification(event: DomainEventModel) {
   const payload = event.payload;
@@ -214,7 +289,8 @@ export async function inventoryNotification(event: DomainEventModel) {
   const rows = await StockAlertSubscriptionModel.findAll({
     where: { variantId: event.aggregateId, status: 'active' },
   });
-  for (const row of rows) await notify(event, row.userId, 'stock.available', `/shop`, row.id);
+  for (const row of rows)
+    await notify(event, row.userId, 'stock.available', `/shop`, { stockSubscriptionId: row.id });
 }
 
 export async function readNotifications(userId: string, id?: string) {
@@ -267,5 +343,6 @@ export async function supportNotification(event: DomainEventModel) {
       userId,
       'support.message',
       userId === ticket.userId ? `/shop/support/${ticket.id}` : `/admin/support/${ticket.id}`,
+      { ticket },
     );
 }
