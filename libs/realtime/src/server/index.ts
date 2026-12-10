@@ -15,10 +15,20 @@ export interface RealtimeBackend {
   readNotification(userId: string, id: string): Promise<void>;
   subscribe?(userId: string, listener: () => void): () => void;
 }
+export interface RealtimeServerOptions {
+  /**
+   * Safety re-read when a wake-up (`subscribe`) was missed. Delivery is push-driven, so this stays
+   * long: database load must follow the event rate, not the number of open sockets.
+   */
+  fallbackReadMs?: number;
+  /** How often a connected socket's session is checked again. */
+  sessionCheckMs?: number;
+}
 export function createRealtimeServer(
   httpServer: HttpServer,
   backend: RealtimeBackend,
   origins: string[],
+  { fallbackReadMs = 60_000, sessionCheckMs = 300_000 }: RealtimeServerOptions = {},
 ) {
   const io = new Server<ClientEvents, ServerEvents, InterServerEvents, SocketData>(httpServer, {
     serveClient: false,
@@ -46,23 +56,34 @@ export function createRealtimeServer(
     }
     connections.set(socket.data.userId, count + 1);
     let reading = false;
+    let pending = false;
     let lastAck = 0;
+    const expire = () => {
+      socket.emit('session:expired');
+      socket.disconnect(true);
+    };
+    const checkSession = async () => {
+      const user = await backend.authenticate(socket.data.token).catch(() => null);
+      if (socket.connected && (!user || user.id !== socket.data.userId)) expire();
+    };
+    // A wake-up that lands while a read runs is kept and served right after it.
     const refresh = async () => {
-      if (reading || !socket.connected) return;
+      if (!socket.connected) return;
+      if (reading) {
+        pending = true;
+        return;
+      }
       reading = true;
       try {
-        const user = await backend.authenticate(socket.data.token);
-        if (!user || user.id !== socket.data.userId) {
-          socket.emit('session:expired');
-          socket.disconnect(true);
-          return;
-        }
-        const result = await backend.replay(user.id, socket.data.offset);
-        for (const event of result.events) {
-          socket.emit('event', event);
-          socket.data.offset = event.id;
-        }
-        if (result.resync) socket.emit('resync');
+        do {
+          pending = false;
+          const result = await backend.replay(socket.data.userId, socket.data.offset);
+          for (const event of result.events) {
+            socket.emit('event', event);
+            socket.data.offset = event.id;
+          }
+          if (result.resync) socket.emit('resync');
+        } while (pending && socket.connected);
       } catch {
         socket.emit('resync');
       } finally {
@@ -71,8 +92,10 @@ export function createRealtimeServer(
     };
     const unsubscribe = backend.subscribe?.(socket.data.userId, () => void refresh());
     void refresh();
-    const timer = setInterval(() => void refresh(), 2000);
-    timer.unref();
+    const readTimer = setInterval(() => void refresh(), fallbackReadMs);
+    const sessionTimer = setInterval(() => void checkSession(), sessionCheckMs);
+    readTimer.unref();
+    sessionTimer.unref();
     socket.on('notification:read', (payload, ack) => {
       if (Date.now() - lastAck < 250) {
         ack({ ok: false });
@@ -98,7 +121,8 @@ export function createRealtimeServer(
         Math.max(0, (connections.get(socket.data.userId) ?? 1) - 1),
       );
       if (!connections.get(socket.data.userId)) connections.delete(socket.data.userId);
-      clearInterval(timer);
+      clearInterval(readTimer);
+      clearInterval(sessionTimer);
       unsubscribe?.();
     });
   });

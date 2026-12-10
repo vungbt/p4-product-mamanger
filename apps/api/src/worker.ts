@@ -4,6 +4,7 @@ import { assertProductionConfig } from '@/configs/production.js';
 import { eventHandlers, scheduledContentSweep } from '@/modules/jobs/handlers.js';
 import { runNextEvent, sweepExpiredReservations } from '@/modules/jobs/jobs.service.js';
 import { sweepProcessFiles } from '@/modules/processes/process-retention.service.js';
+import { sweepRealtimeEvents } from '@/modules/realtime/realtime.service.js';
 import { sequelize } from '@/sequelize/models/index.js';
 
 let stopped = false;
@@ -27,6 +28,7 @@ async function main() {
           await sweepExpiredReservations();
           await scheduledContentSweep();
           await sweepProcessFiles();
+          await sweepRealtimeEvents();
           lastSweep = Date.now();
         } catch {
           logger.error('[worker] Scheduled sweep failed');
