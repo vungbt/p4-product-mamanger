@@ -14,6 +14,7 @@ import { AuthProvider } from '@/contexts/auth-context';
 import CapabilityAbilityProvider from '@/libraries/capability-ability-provider';
 import { cloudinaryImageUrl } from '@/libraries/cloudinary-image';
 import { UnsavedChangesProvider } from '@/libraries/forms/unsaved-changes';
+import { RealtimeProvider } from '@/libraries/realtime';
 import { uiTheme } from '@/libraries/ui-theme';
 import RouteConfigs from '@/routing/config.route';
 import MasterRoutes from '@/routing/master.route';
@@ -56,11 +57,13 @@ function Root() {
             onRefresh={refreshAuthSession}
             onLogout={revokeAuthSession}
           >
-            <CapabilityAbilityProvider>
-              <UnsavedChangesProvider>
-                <MasterRoutes routes={RouteConfigs} />
-              </UnsavedChangesProvider>
-            </CapabilityAbilityProvider>
+            <RealtimeProvider>
+              <CapabilityAbilityProvider>
+                <UnsavedChangesProvider>
+                  <MasterRoutes routes={RouteConfigs} />
+                </UnsavedChangesProvider>
+              </CapabilityAbilityProvider>
+            </RealtimeProvider>
           </AuthProvider>
         </ApiQueryProvider>
       </ToastProvider>

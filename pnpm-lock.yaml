@@ -429,6 +429,12 @@ importers:
       '@p4/i18n':
         specifier: workspace:*
         version: link:../../libs/i18n
+      '@p4/processes':
+        specifier: workspace:*
+        version: link:../../libs/processes
+      '@p4/realtime':
+        specifier: workspace:*
+        version: link:../../libs/realtime
       '@p4/shared':
         specifier: workspace:*
         version: link:../../libs/shared
