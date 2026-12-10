@@ -8,12 +8,12 @@ import {
   type RoomEvent,
 } from '@p4/realtime/shared';
 import { NotFound } from '@p4/server-core';
-import pg from 'pg';
 import { Op, type Transaction } from 'sequelize';
 import * as v from 'valibot';
 import { env } from '@/configs/env.js';
 import { NotificationModel, RealtimeEventModel, sequelize } from '@/sequelize/models/index.js';
 import { auditedTransaction } from '@/shared/audit/audited-command.js';
+import { listenPostgres } from '@/shared/pg-listener.js';
 import { findUserByToken } from '../auth/auth.service.js';
 
 export async function publishRealtime(
@@ -132,59 +132,18 @@ export async function attachRealtime(
     if (relay) relayTo?.(await rooms.relays[relay.kind](relay));
   };
   bus.setMaxListeners(0);
-  let client: pg.Client | null = null;
-  let stopped = false;
-  let reconnect: ReturnType<typeof setTimeout> | undefined;
-  const connect = async () => {
-    if (stopped) return;
-    const connection = new pg.Client({
-      host: env.database.host,
-      port: env.database.port,
-      user: env.database.username,
-      password: env.database.password,
-      database: env.database.name,
-      connectionTimeoutMillis: 5000,
-    });
-    client = connection;
-    const retry = () => {
-      if (stopped || reconnect) return;
-      reconnect = setTimeout(() => {
-        reconnect = undefined;
-        void connect();
-      }, 2000);
-      reconnect.unref();
-    };
-    connection.on('error', () => {
-      void connection.end().catch(() => {});
-      retry();
-    });
-    connection.on('end', retry);
-    connection.on('notification', (message) => {
-      if (
-        message.channel === REALTIME_CHANNEL &&
-        typeof message.payload === 'string' &&
-        /^[a-f0-9-]{36}$/i.test(message.payload)
-      )
-        bus.emit(message.payload);
-      if (message.channel === ROOM_CHANNEL && typeof message.payload === 'string')
-        void relayRoom(message.payload).catch(() => {});
-    });
-    try {
-      await connection.connect();
-      if (stopped) {
-        await connection.end();
-        return;
-      }
-      await connection.query(`LISTEN ${REALTIME_CHANNEL}`);
-      await connection.query(`LISTEN ${ROOM_CHANNEL}`);
-      // Wake-ups sent while the listener was down are gone: every connected user reads again.
+  const listener = await listenPostgres({
+    channels: [REALTIME_CHANNEL, ROOM_CHANNEL],
+    onNotification: (channel, payload) => {
+      if (channel === REALTIME_CHANNEL && payload && /^[a-f0-9-]{36}$/i.test(payload))
+        bus.emit(payload);
+      if (channel === ROOM_CHANNEL && payload) void relayRoom(payload).catch(() => {});
+    },
+    // Wake-ups sent while the listener was down are gone: every connected user reads again.
+    onConnect: () => {
       for (const userId of bus.eventNames()) bus.emit(userId);
-    } catch {
-      void connection.end().catch(() => {});
-      retry();
-    }
-  };
-  await connect();
+    },
+  });
   const io = createRealtimeServer(
     server,
     {
@@ -214,9 +173,7 @@ export async function attachRealtime(
   return {
     io,
     close: async () => {
-      stopped = true;
-      clearTimeout(reconnect);
-      await client?.end().catch(() => {});
+      await listener.close();
       await new Promise<void>((resolve) => io.close(() => resolve()));
     },
   };

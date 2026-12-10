@@ -15,6 +15,7 @@ export const sequelize = new Sequelize(
     dialect: 'postgres',
     dialectModule: pg,
     logging: false,
+    pool: { max: env.database.poolMax },
   },
 );
 

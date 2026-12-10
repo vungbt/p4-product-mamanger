@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { BaseError, requestStore } from '@p4/server-core';
-import { Op, type Transaction } from 'sequelize';
+import { Op, QueryTypes, type Transaction } from 'sequelize';
 import {
   DomainEventModel,
   InventoryReservationModel,
@@ -37,48 +37,121 @@ export function jobDto(row: DomainEventModel) {
   };
 }
 
-export async function claimEvent(now = new Date(), types?: readonly string[]) {
+/** How long a claim is valid; the runner renews it while the handler works (`heartbeatMs`). */
+const LEASE_MS = 90_000;
+const HEARTBEAT_MS = 30_000;
+/** Pending rows one claim looks at, so a busy aggregate does not hide the work behind it. */
+const CLAIM_CANDIDATES = 5;
+
+export interface JobLane {
+  /** Only these event types (a heavy lane). */
+  types?: readonly string[];
+  /** Every type except these (the default lane leaves heavy work to its own lane). */
+  excludeTypes?: readonly string[];
+  leaseMs?: number;
+  heartbeatMs?: number;
+}
+
+/**
+ * Claims the next runnable event. Two events of the same aggregate never run at once, also across
+ * worker processes: a candidate is taken only while no other event of its aggregate holds a live
+ * lease, checked again under an aggregate advisory lock so a claim committed meanwhile is seen.
+ */
+export async function claimEvent(
+  now = new Date(),
+  types?: readonly string[],
+  { excludeTypes, leaseMs = LEASE_MS }: Pick<JobLane, 'excludeTypes' | 'leaseMs'> = {},
+) {
   return auditedTransaction(async (transaction) => {
-    const row = await DomainEventModel.findOne({
-      where: {
-        ...(types ? { type: { [Op.in]: types } } : {}),
-        [Op.or]: [
-          { status: 'pending', availableAt: { [Op.lte]: now } },
-          { status: 'processing', leaseUntil: { [Op.lte]: now } },
-        ],
+    const candidates = await sequelize.query<{
+      id: string;
+      aggregate_type: string;
+      aggregate_id: string;
+    }>(
+      `SELECT e.id, e.aggregate_type, e.aggregate_id FROM domain_events e
+       WHERE ((e.status = 'pending' AND e.available_at <= :now)
+           OR (e.status = 'processing' AND e.lease_until <= :now))
+         ${types ? 'AND e.type IN (:types)' : ''}
+         ${excludeTypes?.length ? 'AND e.type NOT IN (:excludeTypes)' : ''}
+         AND NOT EXISTS (
+           SELECT 1 FROM domain_events busy
+           WHERE busy.aggregate_type = e.aggregate_type AND busy.aggregate_id = e.aggregate_id
+             AND busy.id <> e.id AND busy.status = 'processing' AND busy.lease_until > :now)
+       ORDER BY e.available_at ASC, e.id ASC
+       LIMIT :limit
+       FOR UPDATE OF e SKIP LOCKED`,
+      {
+        replacements: {
+          now,
+          types: types ?? [],
+          excludeTypes: excludeTypes ?? [],
+          limit: CLAIM_CANDIDATES,
+        },
+        type: QueryTypes.SELECT,
+        transaction,
       },
-      transaction,
-      lock: transaction.LOCK.UPDATE,
-      skipLocked: true,
-      order: [
-        ['availableAt', 'ASC'],
-        ['id', 'ASC'],
-      ],
-    });
-    if (!row) return null;
-    if (row.attempts >= MAX_ATTEMPTS) {
+    );
+    for (const candidate of candidates) {
+      const [lock] = await sequelize.query<{ locked: boolean }>(
+        'SELECT pg_try_advisory_xact_lock(hashtext(:key)) AS locked',
+        {
+          replacements: { key: `job:${candidate.aggregate_type}:${candidate.aggregate_id}` },
+          type: QueryTypes.SELECT,
+          transaction,
+        },
+      );
+      if (!lock?.locked) continue;
+      // A new statement sees a claim another worker committed after the candidate query ran.
+      const busy = await DomainEventModel.count({
+        where: {
+          aggregateType: candidate.aggregate_type,
+          aggregateId: candidate.aggregate_id,
+          id: { [Op.ne]: candidate.id },
+          status: 'processing',
+          leaseUntil: { [Op.gt]: now },
+        },
+        transaction,
+      });
+      if (busy > 0) continue;
+      const row = await DomainEventModel.findByPk(candidate.id, { transaction });
+      if (!row) continue;
+      if (row.attempts >= MAX_ATTEMPTS) {
+        await row.update(
+          {
+            status: 'dead_letter',
+            leaseToken: null,
+            leaseUntil: null,
+            lastErrorCode: 'lease_attempts_exhausted',
+          },
+          { transaction },
+        );
+        continue;
+      }
       await row.update(
         {
-          status: 'dead_letter',
-          leaseToken: null,
-          leaseUntil: null,
-          lastErrorCode: 'lease_attempts_exhausted',
+          status: 'processing',
+          attempts: row.attempts + 1,
+          leaseToken: randomUUID(),
+          leaseUntil: new Date(now.getTime() + leaseMs),
         },
         { transaction },
       );
-      return null;
+      return row;
     }
-    await row.update(
-      {
-        status: 'processing',
-        attempts: row.attempts + 1,
-        leaseToken: randomUUID(),
-        leaseUntil: new Date(now.getTime() + 90_000),
-      },
-      { transaction },
-    );
-    return row;
+    return null;
   });
+}
+
+/** Extends a live claim; a lost lease (reclaimed or finished) is left alone. */
+async function renewLease(event: DomainEventModel, leaseMs: number) {
+  await DomainEventModel.update(
+    { leaseUntil: new Date(Date.now() + leaseMs) },
+    {
+      where: { id: event.id, status: 'processing', leaseToken: event.leaseToken },
+      // Never join a transaction the handler happens to have open in this async context.
+      transaction: null,
+    },
+  );
 }
 
 export async function finishEvent(event: DomainEventModel, errorCode: string | null) {
@@ -124,9 +197,15 @@ export async function finishEvent(event: DomainEventModel, errorCode: string | n
   });
 }
 
-export async function runNextEvent(handlers: EventHandlers) {
-  const event = await claimEvent();
+export async function runNextEvent(
+  handlers: EventHandlers,
+  { types, excludeTypes, leaseMs = LEASE_MS, heartbeatMs = HEARTBEAT_MS }: JobLane = {},
+) {
+  const event = await claimEvent(new Date(), types, { excludeTypes, leaseMs });
   if (!event) return false;
+  // Long handlers (imports, exports) keep their claim so no other worker starts them again.
+  const heartbeat = setInterval(() => void renewLease(event, leaseMs).catch(() => {}), heartbeatMs);
+  heartbeat.unref();
   try {
     const handler = handlers.get(event.type);
     if (!handler) throw new BaseError('unsupported_event', 400, 'unsupported_event');
@@ -165,8 +244,10 @@ export async function runNextEvent(handlers: EventHandlers) {
       },
       () => handler(event),
     );
+    clearInterval(heartbeat);
     await finishEvent(event, null);
   } catch (error) {
+    clearInterval(heartbeat);
     await finishEvent(
       event,
       error instanceof BaseError && /^[a-z_]{1,80}$/.test(error.code)

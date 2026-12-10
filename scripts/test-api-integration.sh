@@ -24,7 +24,9 @@ pnpm db:migrate
 
 node dist/index.js > api.log 2>&1 &
 api_pid=$!
-node dist/worker.js > worker.log 2>&1 &
+# No heavy lane: process jobs (imports, exports, media batches) are run in-process by the tests,
+# some with stubbed providers; a worker woken by NOTIFY would otherwise race them for the job.
+WORKER_LANES=default node dist/worker.js > worker.log 2>&1 &
 worker_pid=$!
 trap 'kill "$api_pid" "$worker_pid" 2>/dev/null || true' EXIT
 
