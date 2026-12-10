@@ -8,6 +8,7 @@ import {
   OrderModel,
   SupportMessageModel,
   SupportTicketModel,
+  UserModel,
 } from '@/sequelize/models/index.js';
 import { auditedTransaction, recordAudit } from '@/shared/audit/audited-command.js';
 import { enqueueEvent } from '@/shared/commerce/persistence.js';
@@ -51,6 +52,28 @@ export function publishSupport(
   transaction: Transaction,
 ) {
   return publishRoom({ kind: 'support', ticketId, messageId }, transaction);
+}
+/** Active staff who can work support tickets: who hears about a customer message. */
+export async function supportStaffIds() {
+  const staff = await UserModel.findAll({ where: { role: 'admin', accountStatus: 'active' } });
+
+  return staff.filter((user) => hasAccess(user, 'manage', 'Support')).map((user) => user.id);
+}
+/** Queues the inbox/email notification; the worker routes it away from the author. */
+function enqueueSupportMessage(
+  ticket: SupportTicketModel,
+  authorId: string,
+  transaction: Transaction,
+) {
+  return enqueueEvent(
+    {
+      type: 'support.message',
+      aggregateType: 'support_ticket',
+      aggregateId: ticket.id,
+      payload: { ticketId: ticket.id, userId: ticket.userId, authorId },
+    },
+    transaction,
+  );
 }
 async function validateAttachments(userId: string, ids: string[], transaction: Transaction) {
   for (const id of ids) {
@@ -118,6 +141,7 @@ export async function createTicket(
       transaction,
     );
     await publishSupport(row.id, message.id, transaction);
+    await enqueueSupportMessage(row, user.id, transaction);
     return ticketDto(row);
   });
 }
@@ -140,16 +164,7 @@ export async function addMessage(
     );
     await row.update({ version: row.version + 1 }, { transaction });
     await publishSupport(id, message.id, transaction);
-    if (!input.internal)
-      await enqueueEvent(
-        {
-          type: 'support.message',
-          aggregateType: 'support_ticket',
-          aggregateId: id,
-          payload: { ticketId: id, userId: row.userId },
-        },
-        transaction,
-      );
+    if (!input.internal) await enqueueSupportMessage(row, user.id, transaction);
     await recordAudit(
       {
         actorId: user.id,

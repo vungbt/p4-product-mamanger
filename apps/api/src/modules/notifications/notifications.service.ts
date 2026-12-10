@@ -19,6 +19,7 @@ import { auditedTransaction } from '@/shared/audit/audited-command.js';
 import { unseal } from '@/shared/commerce/encryption.js';
 import { selectFields } from '@/utils/select-fields.js';
 import { markNotificationRead, publishRealtime } from '../realtime/realtime.service.js';
+import { supportStaffIds } from '../support/support.service.js';
 
 export const TEMPLATE_TYPES = [
   'order.placed',
@@ -255,7 +256,34 @@ export async function unreadCount(userId: string) {
   return { count: await NotificationModel.count({ where: { userId, readAt: { [Op.is]: null } } }) };
 }
 
+/**
+ * A customer message reaches the assignee (or every support staff member while the ticket is
+ * unassigned or its assignee left); a staff reply reaches the customer. The author is never
+ * notified. Events queued before `authorId` existed keep notifying the customer.
+ */
 export async function supportNotification(event: DomainEventModel) {
   const ticket = await SupportTicketModel.findByPk(event.aggregateId);
-  if (ticket) await notify(event, ticket.userId, 'support.message', `/shop/support/${ticket.id}`);
+  if (!ticket) return;
+
+  const payload = event.payload;
+  const authorId =
+    payload && typeof payload === 'object' && !Array.isArray(payload)
+      ? payload.authorId
+      : undefined;
+  let recipients = [ticket.userId];
+
+  if (typeof authorId === 'string' && authorId === ticket.userId) {
+    const staff = await supportStaffIds();
+
+    recipients =
+      ticket.assigneeId && staff.includes(ticket.assigneeId) ? [ticket.assigneeId] : staff;
+  }
+
+  for (const userId of recipients.filter((id) => id !== authorId))
+    await notify(
+      event,
+      userId,
+      'support.message',
+      userId === ticket.userId ? `/shop/support/${ticket.id}` : `/admin/support/${ticket.id}`,
+    );
 }
