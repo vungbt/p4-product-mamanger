@@ -15,6 +15,9 @@ import { processRefund } from '../refunds/refund-processing.service.js';
 import { generateExport } from '../reports/reports.service.js';
 import type { EventHandler, EventHandlers } from './jobs.service.js';
 
+/** Long-running work on its own worker lane, so it never delays emails and notifications. */
+export const HEAVY_JOB_TYPES = ['process.requested', 'report.export_requested'] as const;
+
 const handlers = new Map<string, EventHandler>([
   ['process.requested', runProcess],
   ['report.export_requested', generateExport],

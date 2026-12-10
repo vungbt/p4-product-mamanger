@@ -17,6 +17,13 @@ function parseCorsOrigins(raw: string | undefined): boolean | string[] {
     .filter(Boolean);
 }
 
+/** A positive integer from the environment, else `fallback`. */
+function positiveInt(raw: string | undefined, fallback: number) {
+  const value = Number(raw);
+
+  return Number.isInteger(value) && value > 0 ? value : fallback;
+}
+
 export const env = {
   port: Number(process.env.PORT) || 3001,
   nodeEnv: process.env.NODE_ENV ?? 'development',
@@ -35,6 +42,22 @@ export const env = {
     name: process.env.DATABASE_NAME || 'p4_product_manager',
     username: process.env.DATABASE_USERNAME || 'postgres',
     password: process.env.DATABASE_PASSWORD || 'postgres',
+    /** Per process. The worker needs about two per job slot (handler plus nested work). */
+    poolMax: positiveInt(process.env.DATABASE_POOL_MAX, 10),
+  },
+  worker: {
+    /** Job slots for everything except heavy work. */
+    concurrency: positiveInt(process.env.WORKER_CONCURRENCY, 2),
+    /** Job slots for imports and exports, so they never hold up emails and notifications. */
+    heavyConcurrency: positiveInt(process.env.WORKER_HEAVY_CONCURRENCY, 1),
+    /**
+     * Lanes this process runs (`heavy`, `default`, comma separated; both by default). Lets a
+     * dedicated container take imports/exports, and the integration tests run them in-process.
+     */
+    lanes: (process.env.WORKER_LANES || 'heavy,default')
+      .split(',')
+      .map((lane) => lane.trim())
+      .filter(Boolean),
   },
   cloudinary: {
     cloudName: process.env.CLOUDINARY_CLOUD_NAME || '',
