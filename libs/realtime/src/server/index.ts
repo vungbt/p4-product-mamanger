@@ -5,6 +5,8 @@ import {
   type ClientEvents,
   type InterServerEvents,
   type RealtimeEvent,
+  ROOM_NAME_PATTERN,
+  ROOMS,
   realtimeAuthSchema,
   type ServerEvents,
   type SocketData,
@@ -14,7 +16,15 @@ export interface RealtimeBackend {
   replay(userId: string, offset: string): Promise<{ events: RealtimeEvent[]; resync: boolean }>;
   readNotification(userId: string, id: string): Promise<void>;
   subscribe?(userId: string, listener: () => void): () => void;
+  /** Rooms a new socket joins next to `user:<id>`, such as a staff inbox. */
+  initialRooms?(userId: string): Promise<string[]>;
+  /**
+   * The Socket.IO rooms that serve a requested room (`ticket:<id>` may add its staff room), or an
+   * empty list when this user may not join it.
+   */
+  authorizeRoom?(userId: string, room: string): Promise<string[]>;
 }
+const MAX_JOINED_ROOMS = 20;
 export interface RealtimeServerOptions {
   /**
    * Safety re-read when a wake-up (`subscribe`) was missed. Delivery is push-driven, so this stays
@@ -90,6 +100,37 @@ export function createRealtimeServer(
         reading = false;
       }
     };
+    const joined = new Map<string, string[]>();
+    let lastJoin = 0;
+    void socket.join(ROOMS.user(socket.data.userId));
+    void backend
+      .initialRooms?.(socket.data.userId)
+      .then((rooms) => socket.join(rooms))
+      .catch(() => socket.emit('resync'));
+    socket.on('room:join', (payload, ack) => {
+      const room = typeof payload?.room === 'string' ? payload.room : '';
+      // Each join may read the database: refuse bursts and malformed names before that.
+      if (Date.now() - lastJoin < 100) return ack({ ok: false });
+      lastJoin = Date.now();
+      if (!ROOM_NAME_PATTERN.test(room) || !backend.authorizeRoom) return ack({ ok: false });
+      if (joined.has(room)) return ack({ ok: true });
+      if (joined.size >= MAX_JOINED_ROOMS) return ack({ ok: false });
+      void backend
+        .authorizeRoom(socket.data.userId, room)
+        .then(async (rooms) => {
+          if (rooms.length === 0 || !socket.connected) return ack({ ok: false });
+          joined.set(room, rooms);
+          await socket.join(rooms);
+          ack({ ok: true });
+        })
+        .catch(() => ack({ ok: false }));
+    });
+    socket.on('room:leave', (payload) => {
+      const rooms = typeof payload?.room === 'string' ? joined.get(payload.room) : undefined;
+      if (!rooms) return;
+      joined.delete(payload.room);
+      for (const room of rooms) void socket.leave(room);
+    });
     const unsubscribe = backend.subscribe?.(socket.data.userId, () => void refresh());
     void refresh();
     const readTimer = setInterval(() => void refresh(), fallbackReadMs);

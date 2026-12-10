@@ -5,6 +5,11 @@ import { authPool } from '@/configs/better-auth.js';
 import { env } from '@/configs/env.js';
 import { assertProductionConfig } from '@/configs/production.js';
 import { attachRealtime } from '@/modules/realtime/realtime.service.js';
+import {
+  authorizeSupportRoom,
+  relaySupport,
+  supportInitialRooms,
+} from '@/modules/support/support.realtime.js';
 import { sequelize } from '@/sequelize/models/index.js';
 
 async function main() {
@@ -14,7 +19,11 @@ async function main() {
 
   const app = createApp();
   const server = createServer(app);
-  const realtime = await attachRealtime(server);
+  const realtime = await attachRealtime(server, {
+    relays: { support: relaySupport },
+    initialRooms: supportInitialRooms,
+    authorizeRoom: authorizeSupportRoom,
+  });
   server.listen(env.port, () => {
     logger.info(`@p4/api listening on http://localhost:${env.port}`);
   });

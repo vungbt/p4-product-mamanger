@@ -2,6 +2,7 @@ import {
   applyAuditPolicies,
   buildPaginationMeta,
   currentUser,
+  dateQueryRule,
   listSearch,
   NotFound,
   queryText,
@@ -17,6 +18,7 @@ import {
   type SupportTicketListQuery,
 } from '@p4/shared';
 import { Router } from 'express';
+import { Op } from 'sequelize';
 import { hasAccess, requireAbility } from '@/middlewares/ability.middleware.js';
 import { authRequired } from '@/middlewares/auth.middleware.js';
 import { rateLimit } from '@/middlewares/rate-limit.middleware.js';
@@ -102,23 +104,30 @@ router.get(
     support.ticketDto(await support.ownedTicket(currentUser(req), uuidRouteId(req))),
   ),
 );
+type MessageListQuery = ListQuery<'createdAt'> & { createdFrom?: string };
+
+// `createdFrom` lets a chat that reconnected fetch only what it missed (merge by message ID).
 const messageList = validateListQuery({
   sortFields: ['createdAt'],
   defaultSort: 'createdAt',
-  rules: () => ({}),
-  normalize: (_query, base) => base,
+  rules: () => ({ createdFrom: dateQueryRule }),
+  normalize: (query, base): MessageListQuery => ({
+    ...base,
+    createdFrom: queryText(query, 'createdFrom'),
+  }),
 });
 router.get(
   '/support/tickets/:id/messages',
   authRequired,
   messageList,
-  listHandler(async (req, query: ListQuery<'createdAt'>) => {
+  listHandler(async (req, query: MessageListQuery) => {
     const id = uuidRouteId(req);
     const user = currentUser(req);
     await support.ownedTicket(user, id);
     const result = await SupportMessageModel.findAndCountAll({
       where: {
         ticketId: id,
+        ...(query.createdFrom ? { createdAt: { [Op.gte]: new Date(query.createdFrom) } } : {}),
         ...listSearch(SupportMessageModel, query.q, ['body']),
         ...(hasAccess(user, 'read', 'Support') ? {} : { internal: false }),
       },
@@ -185,6 +194,7 @@ router.post(
         },
         transaction,
       );
+      await support.publishSupport(row.id, null, transaction);
       return support.ticketDto(row);
     });
   }),
@@ -210,6 +220,7 @@ router.post(
         },
         transaction,
       );
+      await support.publishSupport(row.id, null, transaction);
       return support.ticketDto(row);
     });
   }),
