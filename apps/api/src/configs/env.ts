@@ -45,6 +45,18 @@ export const env = {
     /** Per process. The worker needs about two per job slot (handler plus nested work). */
     poolMax: positiveInt(process.env.DATABASE_POOL_MAX, 10),
   },
+  /** Public origin of the web app; links in emails point here. */
+  webUrl: (process.env.PUBLIC_WEB_URL?.trim() || 'http://localhost:5173').replace(/\/+$/, ''),
+  /** SMTP relay for account and notification email, sent by the worker. No host disables email. */
+  smtp: {
+    host: process.env.SMTP_HOST?.trim() || '',
+    port: positiveInt(process.env.SMTP_PORT, 587),
+    /** `true` for implicit TLS (port 465); otherwise the connection is upgraded with STARTTLS. */
+    secure: ['true', '1'].includes((process.env.SMTP_SECURE ?? '').trim().toLowerCase()),
+    user: process.env.SMTP_USER?.trim() || '',
+    password: process.env.SMTP_PASSWORD || '',
+    from: process.env.MAIL_FROM?.trim() || 'no-reply@p4.local',
+  },
   worker: {
     /** Job slots for everything except heavy work. */
     concurrency: positiveInt(process.env.WORKER_CONCURRENCY, 2),
