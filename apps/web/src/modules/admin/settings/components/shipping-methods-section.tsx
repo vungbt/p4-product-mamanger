@@ -1,0 +1,145 @@
+import {
+  Badge,
+  Button,
+  Card,
+  type ColumnDef,
+  DataTable,
+  Icon,
+  IconButton,
+  Input,
+} from '@itclabs/react-ui';
+import { keepPreviousData, useGetAdminShippingMethods } from '@p4/api-sdk/react';
+import type { GetAdminShippingMethodsResponse } from '@p4/api-sdk/shared';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { PAGE_SIZE_OPTIONS } from '@/constants/list';
+import ShippingMethodDialog from './shipping-method-dialog';
+
+type ShippingMethod = GetAdminShippingMethodsResponse['data'][number];
+
+export default function ShippingMethodsSection() {
+  const { t } = useTranslation();
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
+  const [search, setSearch] = useState('');
+  const [editing, setEditing] = useState<ShippingMethod | null | 'new'>(null);
+
+  const query = useGetAdminShippingMethods(
+    { params: { query: { page, pageSize, q: search.trim() || undefined } } },
+    { placeholderData: keepPreviousData },
+  );
+
+  const rows = query.data?.data ?? [];
+  const total = query.data?.meta.total ?? 0;
+
+  const columns: ColumnDef<ShippingMethod, unknown>[] = [
+    { accessorKey: 'name', header: t('adminSettings.shippingName'), enableHiding: false },
+    {
+      accessorKey: 'fee',
+      header: t('adminSettings.shippingFee'),
+      cell: ({ row }) => `${row.original.fee.toLocaleString('vi-VN')} ₫`,
+    },
+    {
+      accessorKey: 'freeAbove',
+      header: t('adminSettings.shippingFreeAbove'),
+      cell: ({ row }) =>
+        row.original.freeAbove != null
+          ? `${row.original.freeAbove.toLocaleString('vi-VN')} ₫`
+          : '—',
+    },
+    {
+      accessorKey: 'cities',
+      header: t('adminSettings.shippingCities'),
+      cell: ({ row }) =>
+        row.original.cities.length
+          ? row.original.cities.join(', ')
+          : t('adminSettings.shippingNationwide'),
+    },
+    {
+      accessorKey: 'codEnabled',
+      header: t('adminSettings.shippingCod'),
+      cell: ({ row }) => (
+        <Badge tone={row.original.codEnabled ? 'success' : 'neutral'}>
+          {row.original.codEnabled ? 'COD' : '—'}
+        </Badge>
+      ),
+    },
+    {
+      accessorKey: 'active',
+      header: t('adminSettings.shippingActive'),
+      cell: ({ row }) => (
+        <Badge tone={row.original.active ? 'success' : 'neutral'}>
+          {t(
+            row.original.active ? 'adminSettings.shippingActive' : 'adminSettings.shippingInactive',
+          )}
+        </Badge>
+      ),
+    },
+    {
+      id: 'actions',
+      header: t('adminSettings.shippingActions'),
+      enableSorting: false,
+      enableHiding: false,
+      cell: ({ row }) => (
+        <div className="flex justify-end">
+          <IconButton
+            icon="edit"
+            variant="ghost"
+            size="sm"
+            label={`${t('adminSettings.shippingEdit')}: ${row.original.name}`}
+            onClick={() => setEditing(row.original)}
+          />
+        </div>
+      ),
+    },
+  ];
+
+  return (
+    <Card
+      title={t('adminSettings.shippingTitle')}
+      action={
+        <Button onClick={() => setEditing('new')}>
+          <Icon name="plus" />
+          {t('adminSettings.shippingAdd')}
+        </Button>
+      }
+    >
+      <div className="mb-4 max-w-sm">
+        <Input
+          value={search}
+          placeholder={t('adminSettings.shippingSearch')}
+          onChange={(e) => {
+            setSearch(e.target.value);
+            setPage(1);
+          }}
+        />
+      </div>
+
+      <DataTable<ShippingMethod>
+        mode="server"
+        rows={rows}
+        rowId={(row) => row.id}
+        caption={t('adminSettings.shippingTitle')}
+        columns={columns}
+        rowCount={total}
+        state={{ pagination: { pageIndex: page - 1, pageSize }, sorting: [] }}
+        onStateChange={(next) => {
+          setPage(next.pagination.pageIndex + 1);
+          setPageSize(next.pagination.pageSize);
+        }}
+        pageSizeOptions={PAGE_SIZE_OPTIONS}
+        loading={query.isLoading}
+        error={query.isError ? t('adminSettings.loadError') : undefined}
+        onRetry={() => void query.refetch()}
+        emptyText={t('adminSettings.shippingEmpty')}
+      />
+
+      {editing !== null && (
+        <ShippingMethodDialog
+          method={editing === 'new' ? null : editing}
+          onClose={() => setEditing(null)}
+        />
+      )}
+    </Card>
+  );
+}

@@ -11,6 +11,7 @@ const AdminCategoriesScreen = lazy(() => import('@/modules/admin/categories/page
 const AdminOrdersScreen = lazy(() => import('@/modules/admin/orders/page'));
 const AdminProductVariantsScreen = lazy(() => import('@/modules/admin/products/variants/page'));
 const AdminLayout = lazy(() => import('@/modules/admin/layout/layout'));
+const AdminSettingsScreen = lazy(() => import('@/modules/admin/settings/page'));
 
 export const adminLoginRoute: IRoute = {
   path: ROUTES.admin.login,
@@ -105,6 +106,15 @@ export const adminPortalRoutes: IRoute[] = [
         label: 'Orders',
         iconName: 'receiptSearch',
         component: AdminOrdersScreen,
+        exact: true,
+      },
+      {
+        path: ROUTES.admin.settings,
+        name: 'admin-settings',
+        ability: { action: 'manage', subject: 'Settings' },
+        label: 'Settings',
+        iconName: 'settings',
+        component: AdminSettingsScreen,
         exact: true,
       },
     ],

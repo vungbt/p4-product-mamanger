@@ -31,6 +31,7 @@ export const ROUTES = {
     'product-detail': (id: string) => `/admin/products/${id}`,
     'product-variants': '/admin/products/variants',
     orders: '/admin/orders',
+    settings: '/admin/settings',
   },
 } as const;
 
