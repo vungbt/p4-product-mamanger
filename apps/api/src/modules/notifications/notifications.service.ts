@@ -20,6 +20,7 @@ import { unseal } from '@/shared/commerce/encryption.js';
 import { selectFields } from '@/utils/select-fields.js';
 import { markNotificationRead, publishRealtime } from '../realtime/realtime.service.js';
 import { supportStaffIds } from '../support/support.service.js';
+import { sendMail } from './mail.transport.js';
 
 export const TEMPLATE_TYPES = [
   'order.placed',
@@ -53,25 +54,6 @@ export function preferencesDto(row: NotificationPreferencesModel): NotificationP
   return selectFields(row, ['transactionalEmail', 'marketingEmail', 'stockEmail', 'version']);
 }
 
-export async function sendEmail(input: { to: string; subject: string; text: string; key: string }) {
-  const endpoint = process.env.MAIL_API_URL;
-  const token = process.env.MAIL_API_TOKEN;
-  if (!endpoint || !token)
-    throw new BaseError('mail_provider_not_configured', 503, 'mail_provider_not_configured');
-  const response = await fetch(endpoint, {
-    method: 'POST',
-    headers: {
-      'content-type': 'application/json',
-      authorization: `Bearer ${token}`,
-      'Idempotency-Key': input.key,
-    },
-    body: JSON.stringify({ to: input.to, subject: input.subject, text: input.text }),
-    signal: AbortSignal.timeout(15000),
-  });
-  if (!response.ok) throw new BaseError('mail_provider_failed', 502, 'mail_provider_failed');
-  return response.headers.get('x-message-id') ?? input.key;
-}
-
 export async function authEmail(event: DomainEventModel) {
   const account = await UserModel.findByPk(event.aggregateId);
   if (!account) throw new BaseError('auth_account_pending', 503, 'auth_account_pending');
@@ -98,7 +80,7 @@ export async function authEmail(event: DomainEventModel) {
     typeof value.purpose !== 'string'
   )
     throw new BaseError('invalid_auth_mail_event');
-  await sendEmail({
+  await sendMail({
     to: value.to,
     subject: `P4: ${value.purpose}`,
     text: value.url,
@@ -130,7 +112,7 @@ export async function accountEmail(event: DomainEventModel) {
     typeof value.purpose !== 'string'
   )
     throw new BaseError('invalid_account_mail_event');
-  await sendEmail({
+  await sendMail({
     to: value.to,
     subject: `P4: ${value.purpose}`,
     text: `Your ${value.purpose} token: ${value.token}\nExpires at ${record.expiresAt.toISOString()}.`,
@@ -196,7 +178,7 @@ async function notify(
     await delivery.update({ status: 'suppressed' });
     return;
   }
-  const reference = await sendEmail({
+  const reference = await sendMail({
     to: user.email,
     subject: title,
     text: `${body}\n${href}`,

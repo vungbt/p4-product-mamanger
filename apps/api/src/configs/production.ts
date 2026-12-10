@@ -1,7 +1,6 @@
 import {
   assertExplicitCors,
   assertHttpsAuthUrl,
-  assertHttpsMailTransport,
   assertSecret,
   createBlockedPasswordCheck,
 } from '@p4/server-core';
@@ -19,5 +18,4 @@ export function assertProductionConfig() {
 
   assertHttpsAuthUrl(process.env.BETTER_AUTH_URL ?? process.env.PUBLIC_API_URL);
   assertExplicitCors(env.corsOrigin);
-  assertHttpsMailTransport(process.env.MAIL_API_URL);
 }
