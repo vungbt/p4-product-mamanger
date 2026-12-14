@@ -47,3 +47,16 @@ test('published demo passwords are blocked in production', () => {
     assert.equal(isBlockedPassword(password), true, password);
   assert.equal(isBlockedPassword('a-private-password'), false);
 });
+
+test('email needs the public HTTPS web origin for its links', () => {
+  withEnv({ ...valid, SMTP_HOST: 'smtp.example.test', PUBLIC_WEB_URL: '' }, () =>
+    assert.throws(assertProductionConfig, /PUBLIC_WEB_URL/),
+  );
+  withEnv({ ...valid, SMTP_HOST: 'smtp.example.test', PUBLIC_WEB_URL: 'http://p4.test' }, () =>
+    assert.throws(assertProductionConfig, /PUBLIC_WEB_URL/),
+  );
+  withEnv(
+    { ...valid, SMTP_HOST: 'smtp.example.test', PUBLIC_WEB_URL: 'https://p4.itclabs.site' },
+    () => assert.doesNotThrow(assertProductionConfig),
+  );
+});

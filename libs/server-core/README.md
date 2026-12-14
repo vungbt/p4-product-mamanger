@@ -22,7 +22,7 @@ Build with `pnpm --filter @p4/server-core build` (the API's `prebuild`/`predev` 
 | Outbox and idempotency (`persistence/*`) | `createOutbox`, `createIdempotency` | `enqueueEvent` in the business transaction; `runIdempotent` with an advisory lock and stored replay. |
 | Auth (`auth/better-auth.ts`, `middleware/auth.ts`, `middleware/cookie-origin.ts`) | `createBetterAuth`, `AUTH_AUDIT_ACTIONS`, `createAuthRequired`, `requireRole`, `createCookieOriginGuard` | Better Auth sessions, bearer tokens and audit of auth actions; CSRF origin check for cookie writes. |
 | Rate limit (`middleware/rate-limit.ts`) | `createRateLimit` | Fixed window in the `rate_limit_buckets` table. |
-| Production config (`config/production.ts`) | `assertSecret`, `assertHttpsAuthUrl`, `assertExplicitCors`, `assertHttpsMailTransport`, `createBlockedPasswordCheck` | Fail fast on placeholder secrets, plain HTTP and wildcard CORS. |
+| Production config (`config/production.ts`) | `assertSecret`, `assertHttpsAuthUrl`, `assertExplicitCors`, `createBlockedPasswordCheck` | Fail fast on placeholder secrets, plain HTTP and wildcard CORS. |
 | Logging (`logger.ts`) | `logger` | Prefixed console logger; `debug` is silent in production. |
 
 | Authorization (`middleware/ability.ts`) | `createAbilityGuards` | `requireAbility`, `hasAccess`, `assertAccess`, `canAccessRecord`, `assertCanAccessRecord` for one app's `@p4/ability` kit. |

@@ -58,8 +58,13 @@ services:
       CHECKOUT_CANCEL_URL: ${CHECKOUT_CANCEL_URL:-}
       PUBLIC_API_URL: ${PUBLIC_API_URL:-}
       MAIL_ENCRYPTION_KEY: ${MAIL_ENCRYPTION_KEY:?MAIL_ENCRYPTION_KEY is required}
-      MAIL_API_URL: ${MAIL_API_URL:-}
-      MAIL_API_TOKEN: ${MAIL_API_TOKEN:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_SECURE: ${SMTP_SECURE:-false}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      MAIL_FROM: ${MAIL_FROM:-no-reply@itclabs.site}
+      PUBLIC_WEB_URL: ${PUBLIC_WEB_URL:-}
       PROCESS_STORAGE_DIR: /app/process-storage
       RUN_SEED: ${RUN_SEED:-false}
     volumes:

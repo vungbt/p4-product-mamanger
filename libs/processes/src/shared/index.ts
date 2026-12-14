@@ -84,6 +84,10 @@ export function isTerminalProcess(state: ProcessState) {
     state === 'cancelled'
   );
 }
+/** States `POST /processes/{id}/cancel` still accepts. */
+export function isCancellableProcess(state: ProcessState) {
+  return state === 'queued' || state === 'running' || state === 'awaiting_confirmation';
+}
 export function processProgress(processed: number, total: number) {
   return total > 0 ? Math.max(0, Math.min(100, Math.floor((processed * 100) / total))) : 0;
 }

@@ -61,6 +61,8 @@ export function mountOpenApiDocs(app: Express): void {
       theme: 'default',
       servers,
       defaultHttpClient: { targetKey: 'node', clientKey: 'axios' },
+      persistAuth: true,
+      authentication: { preferredSecurityScheme: 'bearerAuth' },
     }),
   );
 }
