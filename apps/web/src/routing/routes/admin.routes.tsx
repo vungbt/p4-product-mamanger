@@ -13,6 +13,9 @@ const AdminProductVariantsScreen = lazy(() => import('@/modules/admin/products/v
 const AdminProcessesScreen = lazy(() => import('@/modules/admin/processes/page'));
 const AdminProcessDetailScreen = lazy(() => import('@/modules/admin/processes/detail-page'));
 const AdminLayout = lazy(() => import('@/modules/admin/layout/layout'));
+const AdminPromotionsScreen = lazy(() => import('@/modules/admin/promotions/page'));
+const AdminCouponsScreen = lazy(() => import('@/modules/admin/coupons/page'));
+const AdminCouponDetailScreen = lazy(() => import('@/modules/admin/coupons/detail-page'));
 
 export const adminLoginRoute: IRoute = {
   path: ROUTES.admin.login,
@@ -122,6 +125,32 @@ export const adminPortalRoutes: IRoute[] = [
         name: 'process-detail',
         label: 'Process details',
         component: AdminProcessDetailScreen,
+        hideInMenu: true,
+      },
+      {
+        path: ROUTES.admin.promotions,
+        name: 'admin-promotions',
+        ability: { action: 'read', subject: 'Promotion' },
+        label: 'Promotions',
+        iconName: 'tag',
+        component: AdminPromotionsScreen,
+        exact: true,
+      },
+      {
+        path: ROUTES.admin.coupons,
+        name: 'admin-coupons',
+        ability: { action: 'read', subject: 'Promotion' },
+        label: 'Coupons',
+        iconName: 'ticket',
+        component: AdminCouponsScreen,
+        exact: true,
+      },
+      {
+        path: '/admin/coupons/:id',
+        name: 'coupon-detail',
+        ability: { action: 'read', subject: 'Promotion' },
+        label: 'Coupon details',
+        component: AdminCouponDetailScreen,
         hideInMenu: true,
       },
     ],
