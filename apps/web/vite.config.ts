@@ -52,6 +52,13 @@ export default defineConfig({
         changeOrigin: true,
         secure: false,
       },
+      // Realtime (process progress, notifications) shares the API origin.
+      '/socket.io': {
+        target: process.env.API_PROXY_TARGET ?? 'https://p4-api.itclabs.site',
+        changeOrigin: true,
+        secure: false,
+        ws: true,
+      },
     },
   },
 });

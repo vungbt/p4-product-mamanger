@@ -13369,6 +13369,7 @@ export interface paths {
      *       sortBy: 'createdAt',
      *       sortOrder: 'asc',
      *       q: 'áo',
+     *       createdFrom: '2026-01-31',
      *     };
      *
      *     export function useExample(id: string) {
@@ -29962,6 +29963,8 @@ export interface operations {
   get_api_support_tickets_id_messages: {
     parameters: {
       query?: {
+        /** @description Tạo từ ngày (YYYY-MM-DD hoặc ISO UTC), tính cả ngày này. */
+        createdFrom?: string;
         /** @description Trang bắt đầu từ 1; mặc định 1. */
         page?: number;
         /** @description Số phần tử mỗi trang; mặc định 10, tối đa 100. */

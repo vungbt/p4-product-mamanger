@@ -17,6 +17,7 @@ import { setAppLocale } from '@/i18n';
 import CapabilityAbilityProvider from '@/libraries/capability-ability-provider';
 import { cloudinaryImageUrl } from '@/libraries/cloudinary-image';
 import { UnsavedChangesProvider } from '@/libraries/forms/unsaved-changes';
+import { RealtimeProvider } from '@/libraries/realtime';
 import { uiTheme } from '@/libraries/ui-theme';
 import RouteConfigs from '@/routing/config.route';
 import MasterRoutes from '@/routing/master.route';
