@@ -1,6 +1,6 @@
 # Spec — FE-10 · Process center và kết nối realtime
 
-Nguồn [FE-10](../../documents/p4/frontend/fe-10.md) · Portal **Chung** · Trạng thái nguồn **Chưa bắt đầu**
+Nguồn [FE-10](../../documents/p4/frontend/fe-10.md) · Portal **Chung** · Trạng thái nguồn **Đã triển khai · Chờ review**
 
 ## Mục tiêu
 

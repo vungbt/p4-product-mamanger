@@ -4,6 +4,7 @@ import {
   clearErrors,
   Dialog,
   Form,
+  FormActions,
   FormField,
   Input,
   Switch,
@@ -141,13 +142,20 @@ export default function ShippingMethodDialog({ method, onClose }: Props) {
       <Form form={form} schema={schema} className="grid gap-4">
         {submitError && <Alert tone="danger">{submitError}</Alert>}
         {hasConflict && (
-          <Alert tone="warning">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span>{t('adminSettings.conflictWarning')}</span>
-              <Button size="sm" variant="secondary" onClick={() => void handleReloadLatest()}>
+          <Alert
+            tone="warning"
+            action={
+              <Button
+                size="sm"
+                variant="secondary"
+                loading={detailQuery.isFetching}
+                onClick={() => void handleReloadLatest()}
+              >
                 {t('adminSettings.reloadLatest')}
               </Button>
-            </div>
+            }
+          >
+            {t('adminSettings.conflictWarning')}
           </Alert>
         )}
         <FormField name="name" label={t('adminSettings.shippingName')} required className="mb-0">
@@ -194,14 +202,14 @@ export default function ShippingMethodDialog({ method, onClose }: Props) {
             )}
           </FormField>
         </div>
-        <div className="flex justify-end gap-2">
+        <FormActions>
           <Button type="button" variant="secondary" disabled={pending} onClick={onClose}>
             {t('adminSettings.cancel')}
           </Button>
           <Button type="submit" loading={pending}>
             {t('adminSettings.save')}
           </Button>
-        </div>
+        </FormActions>
       </Form>
     </Dialog>
   );

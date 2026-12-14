@@ -54,5 +54,28 @@
   "staff_already_exists": "Tài khoản này đã là nhân sự.",
   "account_registration_required": "Người nhận cần đăng ký tài khoản trước.",
   "rate_limit_exceeded": "Quá nhiều yêu cầu. Vui lòng thử lại sau.",
-  "unsupported_query_parameter": "Tham số truy vấn này không được hỗ trợ."
+  "unsupported_query_parameter": "Tham số truy vấn này không được hỗ trợ.",
+  "better_auth": {
+    "INVALID_TOKEN": "Liên kết không hợp lệ hoặc đã được sử dụng.",
+    "TOKEN_EXPIRED": "Liên kết đã hết hạn. Vui lòng yêu cầu liên kết mới.",
+    "USER_NOT_FOUND": "Không tìm thấy tài khoản.",
+    "INVALID_EMAIL": "Email không hợp lệ.",
+    "INVALID_PASSWORD": "Mật khẩu không đúng.",
+    "INVALID_EMAIL_OR_PASSWORD": "Email hoặc mật khẩu không đúng.",
+    "EMAIL_NOT_VERIFIED": "Email chưa được xác thực.",
+    "EMAIL_ALREADY_VERIFIED": "Email đã được xác thực.",
+    "EMAIL_MISMATCH": "Email không khớp với tài khoản đang đăng nhập.",
+    "PASSWORD_TOO_SHORT": "Mật khẩu tối thiểu 8 ký tự.",
+    "PASSWORD_TOO_LONG": "Mật khẩu tối đa 128 ký tự.",
+    "PASSWORD_COMPROMISED": "Mật khẩu này đã bị lộ công khai, vui lòng chọn mật khẩu khác.",
+    "USER_ALREADY_EXISTS": "Email này đã được đăng ký.",
+    "USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL": "Email này đã được đăng ký. Vui lòng dùng email khác.",
+    "FAILED_TO_CREATE_USER": "Không thể tạo tài khoản. Vui lòng thử lại.",
+    "SESSION_EXPIRED": "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.",
+    "CREDENTIAL_ACCOUNT_NOT_FOUND": "Tài khoản chưa có mật khẩu.",
+    "VALIDATION_ERROR": "Dữ liệu không hợp lệ.",
+    "MISSING_FIELD": "Thiếu thông tin bắt buộc.",
+    "ACCOUNT_NOT_ACTIVE": "Tài khoản đang bị khoá hoặc chưa được kích hoạt.",
+    "TOO_MANY_REQUESTS": "Bạn thao tác quá nhiều lần. Vui lòng thử lại sau."
+  }
 }

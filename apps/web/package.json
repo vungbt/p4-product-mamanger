@@ -8,8 +8,8 @@
     "build": "tsc -b && vite build",
     "lint": "pnpm -w exec biome check apps/web/src",
     "preview": "vite preview",
-    "prebuild": "pnpm --filter @p4/ability build && pnpm --filter @p4/api-sdk build",
-    "predev": "pnpm --filter @p4/ability build && pnpm --filter @p4/api-sdk build",
+    "prebuild": "pnpm --filter @p4/ability build && pnpm --filter @p4/api-sdk build && pnpm --filter @p4/processes build && pnpm --filter @p4/realtime build",
+    "predev": "pnpm --filter @p4/ability build && pnpm --filter @p4/api-sdk build && pnpm --filter @p4/processes build && pnpm --filter @p4/realtime build",
     "test": "node --import ./tests/register-aliases.mjs --test src/libraries/collection-editor/*.test.mjs src/modules/admin/products/hooks/*.test.mjs src/libraries/forms/*.test.mjs tests/*.test.ts"
   },
   "dependencies": {
@@ -20,6 +20,8 @@
     "@p4/auth": "workspace:*",
     "@p4/blocks": "workspace:*",
     "@p4/i18n": "workspace:*",
+    "@p4/processes": "workspace:*",
+    "@p4/realtime": "workspace:*",
     "@p4/shared": "workspace:*",
     "i18next": "catalog:",
     "react": "catalog:",

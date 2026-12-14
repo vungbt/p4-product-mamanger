@@ -1,7 +1,6 @@
 import {
   assertExplicitCors,
   assertHttpsAuthUrl,
-  assertHttpsMailTransport,
   assertSecret,
   createBlockedPasswordCheck,
 } from '@p4/server-core';
@@ -19,5 +18,7 @@ export function assertProductionConfig() {
 
   assertHttpsAuthUrl(process.env.BETTER_AUTH_URL ?? process.env.PUBLIC_API_URL);
   assertExplicitCors(env.corsOrigin);
-  assertHttpsMailTransport(process.env.MAIL_API_URL);
+  // Emails link to the web app; a missing or plain-HTTP origin would send customers to localhost.
+  if (process.env.SMTP_HOST?.trim() && !process.env.PUBLIC_WEB_URL?.trim().startsWith('https://'))
+    throw new Error('Production email requires PUBLIC_WEB_URL to be the public HTTPS web origin.');
 }
