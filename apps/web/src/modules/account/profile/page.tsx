@@ -5,7 +5,11 @@ import {
   Card,
   clearErrors,
   Form,
+  FormActions,
   FormField,
+  FormGrid,
+  FormLayout,
+  FormSection,
   FormSubmit,
   Input,
   InputPassword,
@@ -17,6 +21,7 @@ import {
   useAppForm,
 } from '@itclabs/react-ui';
 import { toast } from '@itclabs/react-ui/toast';
+import { refreshAuthSession } from '@p4/api-client';
 import {
   useGetMePreferences,
   useGetMeProfile,
@@ -26,10 +31,12 @@ import {
   useTicketUpload,
 } from '@p4/api-sdk/react';
 import { ApiSdkError, getErrorMessage } from '@p4/api-sdk/shared';
-import { UPLOAD_PURPOSES } from '@p4/shared';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link, useLocation } from 'react-router-dom';
 import * as v from 'valibot';
+import { ROUTES } from '@/constants/constants';
+import { type AppLocale, SUPPORTED_LOCALES, setAppLocale } from '@/i18n';
 
 const AVATAR_ACCEPT = 'image/png, image/jpg, image/jpeg, image/webp';
 
@@ -68,10 +75,12 @@ function ProfileSection() {
 
   const [submitError, setSubmitError] = useState<string>();
   const [uploadError, setUploadError] = useState('');
+  const [baseVersion, setBaseVersion] = useState<number | null>(null);
+  const [hasConflict, setHasConflict] = useState(false);
   const hydratedRef = useRef(false);
 
   const avatarUpload = useTicketUpload({
-    purpose: UPLOAD_PURPOSES[0],
+    purpose: 'avatar',
     mode: 'single',
     failureMessage: t('account.avatarUploadFailed'),
   });
@@ -87,25 +96,30 @@ function ProfileSection() {
   const form = useAppForm({
     defaultValues: { displayName: '', phone: '' },
     onSubmit: async ({ value }) => {
-      if (!profile || profile.version === undefined) return;
+      if (!profile || baseVersion === null) return;
       setSubmitError(undefined);
+      setHasConflict(false);
       clearErrors(form);
       const parsed = v.parse(v.object(fields), value);
       const latestUpload = avatarUpload.items.at(-1)?.result;
 
       try {
-        await patchProfile.mutateAsync({
+        const res = await patchProfile.mutateAsync({
           body: {
-            expectedVersion: profile.version,
+            expectedVersion: baseVersion,
             displayName: parsed.displayName,
             phone: parsed.phone || undefined,
             avatarStorageId: latestUpload?.storageId,
           },
         });
+        if (res.data.version !== undefined) {
+          setBaseVersion(res.data.version);
+        }
+        await refreshAuthSession();
         toast.success(t('account.profileSaved'));
       } catch (error) {
         applyFormError(form, error, t('account.profileSaveFailed'), setSubmitError, () => {
-          void profileQuery.refetch();
+          setHasConflict(true);
         });
       }
     },
@@ -117,8 +131,22 @@ function ProfileSection() {
       displayName: profile.displayName ?? '',
       phone: profile.phone ?? '',
     });
+    setBaseVersion(profile.version ?? null);
     hydratedRef.current = true;
   }, [profile, form]);
+
+  const handleReloadLatestProfile = async () => {
+    const res = await profileQuery.refetch();
+    const latest = res.data?.data;
+    if (!latest) return;
+    form.reset({
+      displayName: latest.displayName ?? '',
+      phone: latest.phone ?? '',
+    });
+    setBaseVersion(latest.version ?? null);
+    setHasConflict(false);
+    setSubmitError(undefined);
+  };
 
   const uploadItems: UploadGalleryItem[] = avatarUpload.items.map((item) => ({
     id: item.id,
@@ -157,105 +185,81 @@ function ProfileSection() {
   const previewAvatar = avatarUpload.items.at(-1)?.preview || profile.avatarUrl || undefined;
 
   return (
-    <Card title={t('account.profileSection')}>
-      <Form form={form} schema={fields} className="grid gap-4">
-        {submitError ? <Alert tone="danger">{submitError}</Alert> : null}
+    <Form form={form} schema={fields}>
+      <FormLayout size="full">
+        <FormSection variant="card" title={t('account.profileSection')}>
+          {submitError ? <Alert tone="danger">{submitError}</Alert> : null}
+          {hasConflict ? (
+            <Alert
+              tone="warning"
+              action={
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  loading={profileQuery.isFetching}
+                  onClick={() => void handleReloadLatestProfile()}
+                >
+                  {t('account.reloadLatest')}
+                </Button>
+              }
+            >
+              {t('account.conflictWarning')}
+            </Alert>
+          ) : null}
 
-        <div className="flex items-center gap-4">
-          <Avatar src={previewAvatar} size="lg" alt={''} />
-          <div className="flex gap-2">
-            <UploadField
-              variant="gallery"
-              label={t('account.avatar')}
-              items={uploadItems}
-              accept={AVATAR_ACCEPT}
-              maxFiles={1}
-              onValueChange={(files) => {
-                setUploadError('');
-                avatarUpload.add(files);
-              }}
-              onReject={setUploadError}
-              onItemRemove={(id) => avatarUpload.remove(id)}
-              onItemRetry={(id) => {
-                const item = avatarUpload.items.find((entry) => entry.id === id);
-                if (item) void avatarUpload.retry(item);
-              }}
-            />
-            {uploadError ? <Alert tone="danger">{uploadError}</Alert> : null}
+          <div className="flex items-center gap-4">
+            <Avatar src={previewAvatar} size="lg" alt="" />
+            <div className="flex gap-2">
+              <UploadField
+                variant="gallery"
+                label={t('account.avatar')}
+                items={uploadItems}
+                accept={AVATAR_ACCEPT}
+                maxFiles={1}
+                onValueChange={(files) => {
+                  setUploadError('');
+                  avatarUpload.add(files);
+                }}
+                onReject={setUploadError}
+                onItemRemove={(id) => avatarUpload.remove(id)}
+                onItemRetry={(id) => {
+                  const item = avatarUpload.items.find((entry) => entry.id === id);
+                  if (item) void avatarUpload.retry(item);
+                }}
+              />
+              {uploadError ? <Alert tone="danger">{uploadError}</Alert> : null}
+            </div>
           </div>
-        </div>
 
-        <FormField name="displayName" label={t('account.displayName')} required className="mb-0">
-          <Input placeholder={t('account.displayNamePlaceholder')} />
-        </FormField>
+          <FormGrid columns={1}>
+            <FormField name="displayName" label={t('account.displayName')} required>
+              <Input placeholder={t('account.displayNamePlaceholder')} />
+            </FormField>
 
-        <FormField name="phone" label={t('account.phone')} className="mb-0">
-          <Input placeholder={t('account.phonePlaceholder')} />
-        </FormField>
+            <FormField name="phone" label={t('account.phone')}>
+              <Input placeholder={t('account.phonePlaceholder')} />
+            </FormField>
+          </FormGrid>
 
-        <FormSubmit form={form}>
-          {(isSubmitting) => (
-            <Button type="submit" loading={isSubmitting} disabled={avatarUpload.busy}>
-              {t('account.saveProfile')}
-            </Button>
-          )}
-        </FormSubmit>
-      </Form>
-    </Card>
+          <FormActions>
+            <FormSubmit form={form}>
+              {(isSubmitting) => (
+                <Button type="submit" loading={isSubmitting} disabled={avatarUpload.busy}>
+                  {t('account.saveProfile')}
+                </Button>
+              )}
+            </FormSubmit>
+          </FormActions>
+        </FormSection>
+      </FormLayout>
+    </Form>
   );
 }
 
 function PreferencesSection() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const prefsQuery = useGetMePreferences();
-  const patchPrefs = usePatchMePreferences();
   const prefs = prefsQuery.data?.data;
-
-  const [submitError, setSubmitError] = useState<string>();
-  const hydratedRef = useRef(false);
-
-  const fields = useMemo(
-    () => ({
-      locale: v.picklist(['vi', 'en']),
-      timezone: v.pipe(v.string(), v.trim(), v.minLength(1, t('account.timezoneRequired'))),
-    }),
-    [t],
-  );
-
-  const form = useAppForm({
-    defaultValues: { locale: 'vi' as 'vi' | 'en', timezone: 'Asia/Ho_Chi_Minh' },
-    onSubmit: async ({ value }) => {
-      if (!prefs) return;
-      setSubmitError(undefined);
-      clearErrors(form);
-      const parsed = v.parse(v.object(fields), value);
-
-      try {
-        await patchPrefs.mutateAsync({
-          body: {
-            expectedVersion: prefs.version,
-            locale: parsed.locale,
-            timezone: parsed.timezone,
-          },
-        });
-        await i18n.changeLanguage(parsed.locale);
-        toast.success(t('account.preferencesSaved'));
-      } catch (error) {
-        applyFormError(form, error, t('account.preferencesSaveFailed'), setSubmitError, () => {
-          void prefsQuery.refetch();
-        });
-      }
-    },
-  });
-
-  useEffect(() => {
-    if (!prefs || hydratedRef.current) return;
-    form.reset({
-      locale: prefs.locale === 'en' ? 'en' : 'vi',
-      timezone: prefs.timezone || 'Asia/Ho_Chi_Minh',
-    });
-    hydratedRef.current = true;
-  }, [prefs, form]);
 
   if (prefsQuery.isPending) {
     return (
@@ -283,34 +287,147 @@ function PreferencesSection() {
   }
 
   return (
-    <Card title={t('account.preferencesSection')}>
-      <Form form={form} schema={fields} className="grid gap-4">
-        {submitError ? <Alert tone="danger">{submitError}</Alert> : null}
+    <PreferencesForm
+      prefs={prefs}
+      isFetching={prefsQuery.isFetching}
+      onRefetch={() => prefsQuery.refetch()}
+    />
+  );
+}
 
-        <FormField name="locale" label={t('account.locale')} required className="mb-0">
-          <Select
-            searchable={false}
-            clearable={false}
-            options={[
-              { value: 'vi', label: 'Tiếng Việt' },
-              { value: 'en', label: 'English' },
-            ]}
-          />
-        </FormField>
+type PreferencesData = NonNullable<ReturnType<typeof useGetMePreferences>['data']>['data'];
 
-        <FormField name="timezone" label={t('account.timezone')} required className="mb-0">
-          <Select clearable={false} options={TIMEZONE_OPTIONS} />
-        </FormField>
+function PreferencesForm({
+  prefs,
+  isFetching,
+  onRefetch,
+}: {
+  prefs: PreferencesData;
+  isFetching: boolean;
+  onRefetch: () => Promise<{ data?: { data: PreferencesData } }>;
+}) {
+  const { t } = useTranslation();
+  const patchPrefs = usePatchMePreferences();
 
-        <FormSubmit form={form}>
-          {(isSubmitting) => (
-            <Button type="submit" loading={isSubmitting}>
-              {t('account.savePreferences')}
-            </Button>
-          )}
-        </FormSubmit>
-      </Form>
-    </Card>
+  const initialLocale: AppLocale = prefs.locale === 'en' ? 'en' : 'vi';
+  const [submitError, setSubmitError] = useState<string>();
+  const [baseVersion, setBaseVersion] = useState(prefs.version);
+  const [hasConflict, setHasConflict] = useState(false);
+  const lastLocaleRef = useRef<AppLocale>(initialLocale);
+
+  const fields = useMemo(
+    () => ({
+      locale: v.picklist(SUPPORTED_LOCALES),
+      timezone: v.pipe(v.string(), v.trim(), v.minLength(1, t('account.timezoneRequired'))),
+    }),
+    [t],
+  );
+
+  const form = useAppForm({
+    defaultValues: { locale: initialLocale, timezone: prefs.timezone },
+    onSubmit: async ({ value }) => {
+      setSubmitError(undefined);
+      setHasConflict(false);
+      clearErrors(form);
+      const parsed = v.parse(v.object(fields), value);
+
+      try {
+        const res = await patchPrefs.mutateAsync({
+          body: {
+            expectedVersion: baseVersion,
+            locale: parsed.locale,
+            timezone: parsed.timezone,
+          },
+        });
+        setBaseVersion(res.data.version);
+        lastLocaleRef.current = parsed.locale;
+        setAppLocale(parsed.locale);
+        toast.success(t('account.preferencesSaved'));
+      } catch (error) {
+        applyFormError(form, error, t('account.preferencesSaveFailed'), setSubmitError, () => {
+          setHasConflict(true);
+        });
+      }
+    },
+  });
+
+  useEffect(() => {
+    const nextLocale: AppLocale = prefs.locale === 'en' ? 'en' : 'vi';
+    if (lastLocaleRef.current !== nextLocale) {
+      form.setFieldValue('locale', nextLocale);
+      setBaseVersion(prefs.version);
+      lastLocaleRef.current = nextLocale;
+    }
+  }, [prefs.locale, prefs.version, form]);
+
+  const handleReloadLatestPrefs = async () => {
+    const res = await onRefetch();
+    const latest = res.data?.data;
+    if (!latest) return;
+    const nextLocale: AppLocale = latest.locale === 'en' ? 'en' : 'vi';
+    form.reset({
+      locale: nextLocale,
+      timezone: latest.timezone,
+    });
+    setBaseVersion(latest.version);
+    lastLocaleRef.current = nextLocale;
+    setAppLocale(nextLocale);
+    setHasConflict(false);
+    setSubmitError(undefined);
+  };
+
+  return (
+    <Form form={form} schema={fields}>
+      <FormLayout size="full">
+        <FormSection variant="card" title={t('account.preferencesSection')}>
+          {submitError ? <Alert tone="danger">{submitError}</Alert> : null}
+          {hasConflict ? (
+            <Alert
+              tone="warning"
+              action={
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  loading={isFetching}
+                  onClick={() => void handleReloadLatestPrefs()}
+                >
+                  {t('account.reloadLatest')}
+                </Button>
+              }
+            >
+              {t('account.conflictWarning')}
+            </Alert>
+          ) : null}
+
+          <FormGrid columns={1}>
+            <FormField name="locale" label={t('account.locale')} required>
+              <Select
+                searchable={false}
+                clearable={false}
+                options={SUPPORTED_LOCALES.map((value) => ({
+                  value,
+                  label: value === 'vi' ? 'Tiếng Việt' : 'English',
+                }))}
+              />
+            </FormField>
+
+            <FormField name="timezone" label={t('account.timezone')} required>
+              <Select clearable={false} options={TIMEZONE_OPTIONS} />
+            </FormField>
+          </FormGrid>
+
+          <FormActions>
+            <FormSubmit form={form}>
+              {(isSubmitting) => (
+                <Button type="submit" loading={isSubmitting}>
+                  {t('account.savePreferences')}
+                </Button>
+              )}
+            </FormSubmit>
+          </FormActions>
+        </FormSection>
+      </FormLayout>
+    </Form>
   );
 }
 
@@ -319,6 +436,11 @@ function EmailChangeSection() {
   const requestEmailChange = usePostMeEmailChangeRequests();
   const [submitError, setSubmitError] = useState<string>();
   const [requested, setRequested] = useState(false);
+
+  const { pathname } = useLocation();
+  const confirmRoute = pathname.startsWith('/admin')
+    ? ROUTES.admin['email-change']
+    : ROUTES.storefront.emailChange;
 
   const fields = useMemo(
     () => ({
@@ -349,33 +471,48 @@ function EmailChangeSection() {
   });
 
   return (
-    <Card title={t('account.emailChangeSection')}>
-      <Form form={form} schema={fields} className="grid gap-4">
-        {requested ? <Alert tone="info">{t('account.emailChangeSentNeutral')}</Alert> : null}
-        {submitError ? <Alert tone="danger">{submitError}</Alert> : null}
+    <Form form={form} schema={fields}>
+      <FormLayout size="full">
+        <FormSection variant="card" title={t('account.emailChangeSection')}>
+          {requested ? (
+            <Alert
+              tone="info"
+              action={
+                <Link to={confirmRoute} className="text-ui-sm font-medium underline">
+                  {t('account.emailChangeGoConfirm')}
+                </Link>
+              }
+            >
+              {t('account.emailChangeSentNeutral')}
+            </Alert>
+          ) : null}
+          {submitError ? <Alert tone="danger">{submitError}</Alert> : null}
 
-        <FormField
-          name="currentPassword"
-          label={t('auth.currentPassword')}
-          required
-          className="mb-0"
-        >
-          <InputPassword autoComplete="current-password" />
-        </FormField>
+          <FormGrid columns={1}>
+            <FormField name="currentPassword" label={t('auth.currentPassword')} required>
+              <InputPassword
+                autoComplete="current-password"
+                placeholder={t('auth.currentPasswordRequired')}
+              />
+            </FormField>
 
-        <FormField name="email" label={t('account.newEmail')} required className="mb-0">
-          <Input type="email" placeholder={t('auth.emailPlaceholder')} autoComplete="email" />
-        </FormField>
+            <FormField name="email" label={t('account.newEmail')} required>
+              <Input type="email" placeholder={t('auth.emailPlaceholder')} autoComplete="email" />
+            </FormField>
+          </FormGrid>
 
-        <FormSubmit form={form}>
-          {(isSubmitting) => (
-            <Button type="submit" loading={isSubmitting}>
-              {t('account.requestEmailChange')}
-            </Button>
-          )}
-        </FormSubmit>
-      </Form>
-    </Card>
+          <FormActions>
+            <FormSubmit form={form}>
+              {(isSubmitting) => (
+                <Button type="submit" loading={isSubmitting}>
+                  {t('account.requestEmailChange')}
+                </Button>
+              )}
+            </FormSubmit>
+          </FormActions>
+        </FormSection>
+      </FormLayout>
+    </Form>
   );
 }
 

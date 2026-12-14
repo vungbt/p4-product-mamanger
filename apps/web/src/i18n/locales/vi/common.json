@@ -32,7 +32,12 @@
     "emailChangeConfirming": "Đang xác nhận đổi email...",
     "emailChangeConfirmFailed": "Liên kết xác nhận không hợp lệ hoặc đã hết hạn.",
     "emailChangeConfirmSuccess": "Email đăng nhập của bạn đã được cập nhật thành công.",
-    "backToProfile": "Quay lại hồ sơ"
+    "backToProfile": "Quay lại hồ sơ",
+    "emailChangeTokenLabel": "Mã xác nhận",
+    "emailChangeTokenPlaceholder": "Nhập mã xác nhận từ email",
+    "emailChangeTokenRequired": "Vui lòng nhập mã xác nhận",
+    "emailChangeSubmit": "Xác nhận đổi email",
+    "emailChangeGoConfirm": "Nhập mã xác nhận"
   },
   "selects": {
     "loadFailed": "Không thể tải dữ liệu."
