@@ -9,6 +9,8 @@
     "displayNameRequired": "Display name is required",
     "phone": "Phone number",
     "phonePlaceholder": "Enter phone number",
+    "phoneRequired": "Phone number is required",
+    "phoneMaxLength": "Phone number must be at most 20 characters",
     "saveProfile": "Save profile",
     "profileSaved": "Profile updated",
     "profileLoadFailed": "Could not load profile.",

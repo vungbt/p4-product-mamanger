@@ -70,14 +70,60 @@ function applyFormError(
 function ProfileSection() {
   const { t } = useTranslation();
   const profileQuery = useGetMeProfile();
-  const patchProfile = usePatchMeProfile();
   const profile = profileQuery.data?.data;
+
+  if (profileQuery.isPending) {
+    return (
+      <Card title={t('account.profileSection')}>
+        <Skeleton className="h-36 w-full rounded-control" />
+      </Card>
+    );
+  }
+
+  if (profileQuery.isError || !profile) {
+    return (
+      <Card title={t('account.profileSection')}>
+        <Alert
+          tone="danger"
+          action={
+            <Button size="sm" variant="secondary" onClick={() => void profileQuery.refetch()}>
+              {t('common.retry')}
+            </Button>
+          }
+        >
+          {getErrorMessage(profileQuery.error, t('account.profileLoadFailed'))}
+        </Alert>
+      </Card>
+    );
+  }
+
+  return (
+    <ProfileForm
+      profile={profile}
+      isFetching={profileQuery.isFetching}
+      onRefetch={() => profileQuery.refetch()}
+    />
+  );
+}
+
+type ProfileData = NonNullable<ReturnType<typeof useGetMeProfile>['data']>['data'];
+
+function ProfileForm({
+  profile,
+  isFetching,
+  onRefetch,
+}: {
+  profile: ProfileData;
+  isFetching: boolean;
+  onRefetch: () => Promise<{ data?: { data: ProfileData } }>;
+}) {
+  const { t } = useTranslation();
+  const patchProfile = usePatchMeProfile();
 
   const [submitError, setSubmitError] = useState<string>();
   const [uploadError, setUploadError] = useState('');
-  const [baseVersion, setBaseVersion] = useState<number | null>(null);
+  const [baseVersion, setBaseVersion] = useState<number | null>(profile.version ?? null);
   const [hasConflict, setHasConflict] = useState(false);
-  const hydratedRef = useRef(false);
 
   const avatarUpload = useTicketUpload({
     purpose: 'avatar',
@@ -85,18 +131,30 @@ function ProfileSection() {
     failureMessage: t('account.avatarUploadFailed'),
   });
 
+  const hasSavedPhone = Boolean(profile.phone);
+
   const fields = useMemo(
     () => ({
       displayName: v.pipe(v.string(), v.trim(), v.minLength(1, t('account.displayNameRequired'))),
-      phone: v.pipe(v.string(), v.trim()),
+      phone: hasSavedPhone
+        ? v.pipe(
+            v.string(),
+            v.trim(),
+            v.minLength(1, t('account.phoneRequired')),
+            v.maxLength(30, t('account.phoneMaxLength')),
+          )
+        : v.pipe(v.string(), v.trim(), v.maxLength(30, t('account.phoneMaxLength'))),
     }),
-    [t],
+    [t, hasSavedPhone],
   );
 
   const form = useAppForm({
-    defaultValues: { displayName: '', phone: '' },
+    defaultValues: {
+      displayName: profile.displayName ?? '',
+      phone: profile.phone ?? '',
+    },
     onSubmit: async ({ value }) => {
-      if (!profile || baseVersion === null) return;
+      if (baseVersion === null) return;
       setSubmitError(undefined);
       setHasConflict(false);
       clearErrors(form);
@@ -125,18 +183,8 @@ function ProfileSection() {
     },
   });
 
-  useEffect(() => {
-    if (!profile || hydratedRef.current) return;
-    form.reset({
-      displayName: profile.displayName ?? '',
-      phone: profile.phone ?? '',
-    });
-    setBaseVersion(profile.version ?? null);
-    hydratedRef.current = true;
-  }, [profile, form]);
-
   const handleReloadLatestProfile = async () => {
-    const res = await profileQuery.refetch();
+    const res = await onRefetch();
     const latest = res.data?.data;
     if (!latest) return;
     form.reset({
@@ -157,31 +205,6 @@ function ProfileSection() {
     error: item.error,
   }));
 
-  if (profileQuery.isPending) {
-    return (
-      <Card title={t('account.profileSection')}>
-        <Skeleton className="h-36 w-full rounded-control" />
-      </Card>
-    );
-  }
-
-  if (profileQuery.isError || !profile) {
-    return (
-      <Card title={t('account.profileSection')}>
-        <Alert
-          tone="danger"
-          action={
-            <Button size="sm" variant="secondary" onClick={() => void profileQuery.refetch()}>
-              {t('common.retry')}
-            </Button>
-          }
-        >
-          {getErrorMessage(profileQuery.error, t('account.profileLoadFailed'))}
-        </Alert>
-      </Card>
-    );
-  }
-
   const previewAvatar = avatarUpload.items.at(-1)?.preview || profile.avatarUrl || undefined;
 
   return (
@@ -196,7 +219,7 @@ function ProfileSection() {
                 <Button
                   size="sm"
                   variant="secondary"
-                  loading={profileQuery.isFetching}
+                  loading={isFetching}
                   onClick={() => void handleReloadLatestProfile()}
                 >
                   {t('account.reloadLatest')}
@@ -236,7 +259,7 @@ function ProfileSection() {
               <Input placeholder={t('account.displayNamePlaceholder')} />
             </FormField>
 
-            <FormField name="phone" label={t('account.phone')}>
+            <FormField name="phone" label={t('account.phone')} required={hasSavedPhone}>
               <Input placeholder={t('account.phonePlaceholder')} />
             </FormField>
           </FormGrid>

@@ -9,6 +9,8 @@
     "displayNameRequired": "Vui lòng nhập tên hiển thị",
     "phone": "Số điện thoại",
     "phonePlaceholder": "Nhập số điện thoại",
+    "phoneRequired": "Số điện thoại không được để trống",
+    "phoneMaxLength": "Số điện thoại tối đa 20 ký tự",
     "saveProfile": "Lưu hồ sơ",
     "profileSaved": "Đã cập nhật hồ sơ",
     "profileLoadFailed": "Không thể tải thông tin hồ sơ.",
