@@ -3,13 +3,19 @@ import {
   Button,
   Card,
   type ColumnDef,
+  type CurrencyCode,
   DataTable,
   Icon,
   IconButton,
   Input,
   useDebouncedCallback,
+  useFormatters,
 } from '@itclabs/react-ui';
-import { keepPreviousData, useGetAdminShippingMethods } from '@p4/api-sdk/react';
+import {
+  keepPreviousData,
+  useGetAdminSettingsShop,
+  useGetAdminShippingMethods,
+} from '@p4/api-sdk/react';
 import type { GetAdminShippingMethodsResponse } from '@p4/api-sdk/shared';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -24,7 +30,12 @@ export default function ShippingMethodsSection() {
   const [pageSize, setPageSize] = useState(10);
   const [search, setSearch] = useState('');
   const [appliedSearch, setAppliedSearch] = useState('');
-  const [editing, setEditing] = useState<ShippingMethod | null | 'new'>(null);
+  const [editing, setEditing] = useState<
+    { mode: 'create' } | { mode: 'edit'; method: ShippingMethod } | null
+  >(null);
+  const { formatCurrency } = useFormatters();
+  const shopQuery = useGetAdminSettingsShop();
+  const currency = (shopQuery.data?.data.currency ?? 'VND') as CurrencyCode;
 
   const debouncedSearch = useDebouncedCallback((value: string) => {
     setAppliedSearch(value);
@@ -44,15 +55,13 @@ export default function ShippingMethodsSection() {
     {
       accessorKey: 'fee',
       header: t('adminSettings.shippingFee'),
-      cell: ({ row }) => `${row.original.fee.toLocaleString('vi-VN')} ₫`,
+      cell: ({ row }) => formatCurrency(row.original.fee, currency),
     },
     {
       accessorKey: 'freeAbove',
       header: t('adminSettings.shippingFreeAbove'),
       cell: ({ row }) =>
-        row.original.freeAbove != null
-          ? `${row.original.freeAbove.toLocaleString('vi-VN')} ₫`
-          : '—',
+        row.original.freeAbove != null ? formatCurrency(row.original.freeAbove, currency) : '—',
     },
     {
       accessorKey: 'cities',
@@ -96,7 +105,7 @@ export default function ShippingMethodsSection() {
             variant="ghost"
             size="sm"
             label={`${t('adminSettings.shippingEdit')}: ${row.original.name}`}
-            onClick={() => setEditing(row.original)}
+            onClick={() => setEditing({ mode: 'edit', method: row.original })}
           />
         </div>
       ),
@@ -107,7 +116,7 @@ export default function ShippingMethodsSection() {
     <Card
       title={t('adminSettings.shippingTitle')}
       action={
-        <Button onClick={() => setEditing('new')}>
+        <Button onClick={() => setEditing({ mode: 'create' })}>
           <Icon name="plus" />
           {t('adminSettings.shippingAdd')}
         </Button>
@@ -159,7 +168,7 @@ export default function ShippingMethodsSection() {
 
       {editing !== null && (
         <ShippingMethodDialog
-          method={editing === 'new' ? null : editing}
+          method={editing.mode === 'create' ? null : editing.method}
           onClose={() => setEditing(null)}
         />
       )}

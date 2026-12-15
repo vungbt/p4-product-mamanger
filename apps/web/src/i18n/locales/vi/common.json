@@ -627,7 +627,9 @@
     "cancel": "Huỷ",
     "save": "Lưu",
     "requiredField": "Vui lòng nhập trường này.",
-    "invalidNumber": "Giá trị phải là số nguyên không âm."
+    "invalidNumber": "Giá trị phải là số nguyên không âm.",
+    "vi": "Tiếng Việt (VI)",
+    "en": "English (EN)"
   },
   "processes": {
     "intro": "Theo dõi các tác vụ chạy nền của bạn: import, export và upload nhiều ảnh. Tiến độ cập nhật trực tiếp.",

@@ -630,7 +630,9 @@
     "cancel": "Cancel",
     "save": "Save",
     "requiredField": "This field is required.",
-    "invalidNumber": "Must be a non-negative integer."
+    "invalidNumber": "Must be a non-negative integer.",
+    "vi": "Tiếng Việt (VI)",
+    "en": "English (EN)"
   },
   "processes": {
     "intro": "Track your background jobs: imports, exports and image batch uploads. Progress updates live.",

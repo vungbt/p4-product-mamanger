@@ -1,5 +1,4 @@
 import {
-  Alert,
   Button,
   Card,
   Form,
@@ -24,9 +23,14 @@ import { type AppLocale, SUPPORTED_LOCALES } from '@/i18n';
 
 type ShopSettings = GetAdminSettingsShopResponse['data'];
 
-const TIMEZONE_OPTIONS = (
-  typeof Intl.supportedValuesOf === 'function' ? Intl.supportedValuesOf('timeZone') : ['UTC']
-).map((tz) => ({ value: tz, label: tz }));
+const TIMEZONES = Array.from(
+  new Set([
+    'Asia/Ho_Chi_Minh',
+    'UTC',
+    ...(typeof Intl.supportedValuesOf === 'function' ? Intl.supportedValuesOf('timeZone') : []),
+  ]),
+);
+const TIMEZONE_OPTIONS = TIMEZONES.map((tz) => ({ value: tz, label: tz }));
 
 export default function ShopSettingsSection() {
   const { t } = useTranslation();
@@ -44,16 +48,10 @@ export default function ShopSettingsSection() {
   if (queryShop.isError || !shopData) {
     return (
       <Card title={t('adminSettings.shopTitle')}>
-        <Alert
-          tone="danger"
-          action={
-            <Button size="sm" variant="secondary" onClick={() => void queryShop.refetch()}>
-              {t('adminSettings.retry')}
-            </Button>
-          }
-        >
-          {t('adminSettings.loadError')}
-        </Alert>
+        <Button size="sm" variant="secondary" onClick={() => void queryShop.refetch()}>
+          {t('adminSettings.retry')}
+        </Button>
+        {t('adminSettings.loadError')}
       </Card>
     );
   }
@@ -96,7 +94,6 @@ function ShopSettingsSectionForm({ shopData }: { shopData: ShopSettings }) {
             supportPhone: value.supportPhone.trim(),
             defaultLocale: value.defaultLocale,
             timezone: value.timezone,
-            logoFileId: shopData.logoFileId ?? undefined,
             expectedVersion: baseVersion,
           },
         });
@@ -132,7 +129,7 @@ function ShopSettingsSectionForm({ shopData }: { shopData: ShopSettings }) {
                 clearable={false}
                 options={SUPPORTED_LOCALES.map((value) => ({
                   value,
-                  label: value === 'vi' ? 'Tiếng Việt (vi)' : 'English (en)',
+                  label: value === 'vi' ? t('adminSettings.vi') : t('adminSettings.en'),
                 }))}
               />
             </FormField>

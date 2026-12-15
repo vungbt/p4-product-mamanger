@@ -1,5 +1,4 @@
 import {
-  Alert,
   Button,
   Card,
   Form,
@@ -38,16 +37,10 @@ export default function CommerceSettingsSection() {
   if (queryCommerce.isError || !commerceData) {
     return (
       <Card title={t('adminSettings.commerceTitle')}>
-        <Alert
-          tone="danger"
-          action={
-            <Button size="sm" variant="secondary" onClick={() => void queryCommerce.refetch()}>
-              {t('adminSettings.retry')}
-            </Button>
-          }
-        >
-          {t('adminSettings.loadError')}
-        </Alert>
+        <Button size="sm" variant="secondary" onClick={() => void queryCommerce.refetch()}>
+          {t('adminSettings.retry')}
+        </Button>
+        {t('adminSettings.loadError')}
       </Card>
     );
   }
@@ -114,7 +107,7 @@ function CommerceSettingsForm({ commerceData }: { commerceData: CommerceData }) 
           title={t('adminSettings.commerceTitle')}
           description={t('adminSettings.versionLabel', { version: baseVersion })}
         >
-          <FormGrid columns={3}>
+          <FormGrid columns={2} className="flex flex-wrap">
             <FormField name="quoteTtlSeconds" label={t('adminSettings.quoteTtlSeconds')} required>
               <NumberInput min={60} max={3600} />
             </FormField>

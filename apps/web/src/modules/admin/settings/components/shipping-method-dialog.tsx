@@ -4,6 +4,7 @@ import {
   Form,
   FormActions,
   FormField,
+  FormSubmit,
   Input,
   NumberInput,
   Switch,
@@ -162,9 +163,13 @@ export default function ShippingMethodDialog({ method, onClose }: Props) {
           <Button type="button" variant="secondary" disabled={pending} onClick={onClose}>
             {t('adminSettings.cancel')}
           </Button>
-          <Button type="submit" loading={pending}>
-            {t('adminSettings.save')}
-          </Button>
+          <FormSubmit form={form}>
+            {(isSubmitting) => (
+              <Button type="submit" loading={isSubmitting || pending}>
+                {t('adminSettings.save')}
+              </Button>
+            )}
+          </FormSubmit>
         </FormActions>
       </Form>
     </Dialog>
