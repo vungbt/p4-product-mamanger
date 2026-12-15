@@ -15982,10 +15982,12 @@ export interface operations {
       content: {
         'application/json': {
           active: boolean;
+          endsAt?: string;
           href: string;
           key: string;
           /** @enum {string} */
           placement: 'home' | 'shop';
+          startsAt?: string;
           thumbnailFileId: string;
           title: string;
         };
@@ -16055,11 +16057,13 @@ export interface operations {
       content: {
         'application/json': {
           active: boolean;
+          endsAt?: string;
           expectedVersion: number;
           href: string;
           key: string;
           /** @enum {string} */
           placement: 'home' | 'shop';
+          startsAt?: string;
           thumbnailFileId: string;
           title: string;
         };
@@ -16138,8 +16142,10 @@ export interface operations {
       content: {
         'application/json': {
           active: boolean;
+          endsAt?: string;
           key: string;
           productIds: string[];
+          startsAt?: string;
           title: string;
         };
       };
@@ -16208,9 +16214,11 @@ export interface operations {
       content: {
         'application/json': {
           active: boolean;
+          endsAt?: string;
           expectedVersion: number;
           key: string;
           productIds: string[];
+          startsAt?: string;
           title: string;
         };
       };
@@ -16505,17 +16513,17 @@ export interface operations {
       path?: never;
       cookie?: never;
     };
-    requestBody?: {
+    requestBody: {
       content: {
         'application/json': {
           /** @enum {string} */
-          format?: 'csv' | 'xlsx';
+          format: 'csv' | 'xlsx';
           /** @description Bộ lọc theo allowlist của từng resource; field lạ bị từ chối. */
           query?: {
             [key: string]: string | number | boolean | null;
           };
           /** @enum {string} */
-          resource?:
+          resource:
             | 'categories'
             | 'inventory'
             | 'orders'
@@ -17457,7 +17465,7 @@ export interface operations {
           seoTitle?: string;
           slug: string;
           taxonomyIds?: string[];
-          thumbnailFileId?: string;
+          thumbnailFileId?: string | null;
           title: string;
         };
       };
@@ -17532,7 +17540,7 @@ export interface operations {
           seoTitle?: string;
           slug: string;
           taxonomyIds?: string[];
-          thumbnailFileId?: string;
+          thumbnailFileId?: string | null;
           title: string;
         };
       };
@@ -18022,7 +18030,7 @@ export interface operations {
           seoTitle?: string;
           slug: string;
           taxonomyIds?: string[];
-          thumbnailFileId?: string;
+          thumbnailFileId?: string | null;
           title: string;
         };
       };
@@ -18097,7 +18105,7 @@ export interface operations {
           seoTitle?: string;
           slug: string;
           taxonomyIds?: string[];
-          thumbnailFileId?: string;
+          thumbnailFileId?: string | null;
           title: string;
         };
       };
@@ -18422,14 +18430,18 @@ export interface operations {
     requestBody: {
       content: {
         'application/json': {
+          categoryIds?: string[];
+          endsAt?: string | null;
           isActive?: boolean;
-          maxDiscount?: number;
+          maxDiscount?: number | null;
           minOrderAmount?: number;
           name: string;
           priority?: number;
+          startsAt?: string | null;
           /** @enum {string} */
           type: 'fixed' | 'percent';
           value: number;
+          variantIds?: string[];
         };
       };
     };
@@ -18496,15 +18508,19 @@ export interface operations {
     requestBody: {
       content: {
         'application/json': {
+          categoryIds?: string[];
+          endsAt?: string | null;
           expectedVersion: number;
           isActive?: boolean;
-          maxDiscount?: number;
+          maxDiscount?: number | null;
           minOrderAmount?: number;
           name: string;
           priority?: number;
+          startsAt?: string | null;
           /** @enum {string} */
           type: 'fixed' | 'percent';
           value: number;
+          variantIds?: string[];
         };
       };
     };
@@ -19116,7 +19132,7 @@ export interface operations {
           /** @enum {string} */
           defaultLocale: 'en' | 'vi';
           expectedVersion: number;
-          logoFileId?: string;
+          logoFileId?: string | null;
           name: string;
           supportEmail: string;
           supportPhone: string;
@@ -19198,7 +19214,7 @@ export interface operations {
           codEnabled: boolean;
           estimatedDays: number;
           fee: number;
-          freeAbove?: number;
+          freeAbove: number | null;
           name: string;
         };
       };
@@ -19272,7 +19288,7 @@ export interface operations {
           estimatedDays: number;
           expectedVersion: number;
           fee: number;
-          freeAbove?: number;
+          freeAbove: number | null;
           name: string;
         };
       };
@@ -23857,10 +23873,10 @@ export interface operations {
       path?: never;
       cookie?: never;
     };
-    requestBody?: {
+    requestBody: {
       content: {
         'application/json': {
-          items?: components['schemas']['CartLineInput'][];
+          items: components['schemas']['CartLineInput'][];
         };
       };
     };
@@ -24373,15 +24389,19 @@ export interface operations {
     requestBody: {
       content: {
         'application/json': {
+          categoryIds?: string[];
           code: string;
+          endsAt?: string | null;
           expectedVersion?: number;
           isActive?: boolean;
-          maxDiscount?: number;
+          maxDiscount?: number | null;
           minOrderAmount?: number;
-          perUserLimit?: number;
+          perUserLimit?: number | null;
+          startsAt?: string | null;
           type: string;
-          usageLimit?: number;
+          usageLimit?: number | null;
           value: number;
+          variantIds?: string[];
         };
       };
     };
@@ -24418,16 +24438,20 @@ export interface operations {
     requestBody: {
       content: {
         'application/json': {
+          categoryIds?: string[];
           code: string;
+          endsAt?: string | null;
           expectedVersion?: number;
           isActive?: boolean;
-          maxDiscount?: number;
+          maxDiscount?: number | null;
           minOrderAmount?: number;
-          perUserLimit?: number;
+          perUserLimit?: number | null;
+          startsAt?: string | null;
           /** @enum {string} */
           type: 'fixed' | 'percent';
-          usageLimit?: number;
+          usageLimit?: number | null;
           value: number;
+          variantIds?: string[];
         };
       };
     };
@@ -25494,7 +25518,7 @@ export interface operations {
           avatarStorageId?: string;
           displayName?: string;
           expectedVersion: number;
-          phone?: string;
+          phone?: string | null;
         };
       };
     };
@@ -25999,7 +26023,7 @@ export interface operations {
       content: {
         'application/json': {
           expectedVersion: number;
-          items?: components['schemas']['OrderQuantityInput'][];
+          items: components['schemas']['OrderQuantityInput'][];
           reason: string;
         };
       };
@@ -26362,7 +26386,7 @@ export interface operations {
         'application/json': {
           evidenceIds?: string[];
           expectedVersion: number;
-          items?: components['schemas']['OrderQuantityInput'][];
+          items: components['schemas']['OrderQuantityInput'][];
           reason: string;
         };
       };
@@ -26433,7 +26457,7 @@ export interface operations {
         'application/json': {
           carrier: string;
           expectedVersion: number;
-          items?: components['schemas']['OrderQuantityInput'][];
+          items: components['schemas']['OrderQuantityInput'][];
         };
       };
     };
@@ -27462,7 +27486,7 @@ export interface operations {
         'application/json': {
           brand?: string;
           careInstructions?: string;
-          categoryId?: string;
+          categoryId?: string | null;
           description?: string;
           expectedVersion?: number;
           imageStorageIds?: string[];
@@ -27471,10 +27495,10 @@ export interface operations {
           price: number;
           seoDescription?: string;
           seoTitle?: string;
-          sizeGuideId?: string;
+          sizeGuideId?: string | null;
           slug?: string;
           stock?: number;
-          thumbnailStorageId?: string;
+          thumbnailStorageId?: string | null;
           /** @description Atomic SKU diff. Delete deactivates (history and inventory retained). Stock is create-only. Sold identity and reservation rules apply. Exactly one active default is ensured. */
           variants?: {
             create?: {
@@ -27621,7 +27645,7 @@ export interface operations {
         'application/json': {
           brand?: string;
           careInstructions?: string;
-          categoryId?: string;
+          categoryId?: string | null;
           description?: string;
           expectedVersion?: number;
           /** @description Complete ordered gallery excluding the thumbnail. Omission preserves it; an empty list detaches all images. Existing product files need no upload ticket; new files require an owned completed product upload. */
@@ -27631,7 +27655,7 @@ export interface operations {
           price?: number;
           seoDescription?: string;
           seoTitle?: string;
-          sizeGuideId?: string;
+          sizeGuideId?: string | null;
           slug?: string;
           stock?: number;
           /** @description Owned product upload or storage ID already attached to this product. Null clears the thumbnail; omission preserves it. The thumbnail is excluded from the gallery. */
@@ -27741,7 +27765,7 @@ export interface operations {
         'application/json': {
           brand?: string;
           careInstructions?: string;
-          categoryId?: string;
+          categoryId?: string | null;
           description?: string;
           expectedVersion?: number;
           /** @description Complete ordered gallery excluding the thumbnail. Omission preserves it; an empty list detaches all images. Existing product files need no upload ticket; new files require an owned completed product upload. */
@@ -27751,7 +27775,7 @@ export interface operations {
           price?: number;
           seoDescription?: string;
           seoTitle?: string;
-          sizeGuideId?: string;
+          sizeGuideId?: string | null;
           slug?: string;
           stock?: number;
           /** @description Owned product upload or storage ID already attached to this product. Null clears the thumbnail; omission preserves it. The thumbnail is excluded from the gallery. */
@@ -28250,7 +28274,7 @@ export interface operations {
     requestBody: {
       content: {
         'application/json': {
-          barcode?: string;
+          barcode?: string | null;
           color?: string;
           expectedVersion: number;
           isDefault?: boolean;
@@ -29559,7 +29583,7 @@ export interface operations {
       content: {
         'application/json': {
           city: string;
-          items?: components['schemas']['CartLineInput'][];
+          items: components['schemas']['CartLineInput'][];
           shippingMethodId?: string;
         };
       };
