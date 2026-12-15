@@ -22,10 +22,3 @@ export function applySettingsFormError(
     setSubmitError(getErrorMessage(error, fallback));
   }
 }
-
-export function parseCities(raw: string): string[] {
-  return raw
-    .split(',')
-    .map((item) => item.trim())
-    .filter(Boolean);
-}

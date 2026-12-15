@@ -1,26 +1,20 @@
 import {
-  Alert,
   Button,
-  clearErrors,
   Dialog,
   Form,
   FormActions,
   FormField,
   Input,
+  NumberInput,
   Switch,
   useAppForm,
+  useToast,
 } from '@itclabs/react-ui';
-import { toast } from '@itclabs/react-ui/toast';
-import {
-  useGetAdminShippingMethodsId,
-  usePatchAdminShippingMethodsId,
-  usePostAdminShippingMethods,
-} from '@p4/api-sdk/react';
+import { usePatchAdminShippingMethodsId, usePostAdminShippingMethods } from '@p4/api-sdk/react';
 import type { GetAdminShippingMethodsResponse } from '@p4/api-sdk/shared';
-import { useState } from 'react';
+import { getErrorMessage } from '@p4/api-sdk/shared';
 import { useTranslation } from 'react-i18next';
 import * as v from 'valibot';
-import { applySettingsFormError, parseCities } from '@/modules/admin/settings/utils';
 
 type ShippingMethod = GetAdminShippingMethodsResponse['data'][number];
 
@@ -32,21 +26,14 @@ type Props = {
 export default function ShippingMethodDialog({ method, onClose }: Props) {
   const { t } = useTranslation();
   const isEdit = Boolean(method);
+  const toast = useToast();
 
   const createMutation = usePostAdminShippingMethods();
   const updateMutation = usePatchAdminShippingMethodsId();
-  const detailQuery = useGetAdminShippingMethodsId(
-    { params: { path: { id: method?.id ?? '' } } },
-    { enabled: false },
-  );
-
-  const [submitError, setSubmitError] = useState<string>();
-  const [hasConflict, setHasConflict] = useState(false);
-  const [currentVersion, setCurrentVersion] = useState(method?.version ?? 1);
 
   const nonNegInt = v.pipe(
-    v.string(),
-    v.trim(),
+    v.union([v.string(), v.number(), v.null(), v.undefined()]),
+    v.transform((val) => (val == null ? '' : String(val).trim())),
     v.minLength(1, t('adminSettings.requiredField')),
     v.check((val) => /^\d+$/.test(val), t('adminSettings.invalidNumber')),
   );
@@ -55,11 +42,16 @@ export default function ShippingMethodDialog({ method, onClose }: Props) {
     name: v.pipe(v.string(), v.trim(), v.minLength(1, t('adminSettings.requiredField'))),
     fee: nonNegInt,
     freeAbove: v.pipe(
-      v.string(),
-      v.trim(),
+      v.union([v.string(), v.number(), v.null(), v.undefined()]),
+      v.transform((val) => (val == null ? '' : String(val).trim())),
       v.check((val) => val === '' || /^\d+$/.test(val), t('adminSettings.invalidNumber')),
     ),
-    estimatedDays: nonNegInt,
+    estimatedDays: v.pipe(
+      nonNegInt,
+      v.transform(Number),
+      v.minValue(1, t('adminSettings.shippingEstimatedDaysRange')),
+      v.maxValue(90, t('adminSettings.shippingEstimatedDaysRange')),
+    ),
     cities: v.string(),
     codEnabled: v.boolean(),
     active: v.boolean(),
@@ -71,20 +63,26 @@ export default function ShippingMethodDialog({ method, onClose }: Props) {
       fee: method ? String(method.fee) : '0',
       freeAbove: method?.freeAbove != null ? String(method.freeAbove) : '',
       estimatedDays: method ? String(method.estimatedDays) : '3',
-      cities: method?.cities.join(', ') ?? '',
+      cities:
+        method && !(method.cities.length === 1 && method.cities[0] === '*')
+          ? method.cities.join(', ')
+          : '',
       codEnabled: method?.codEnabled ?? true,
       active: method?.active ?? true,
     },
+
     onSubmit: async ({ value }) => {
-      setSubmitError(undefined);
-      setHasConflict(false);
-      clearErrors(form);
+      const freeAboveRaw = String(value.freeAbove ?? '').trim();
+      const parsedCities = value.cities
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean);
       const payload = {
         name: value.name.trim(),
         fee: Number(value.fee),
-        freeAbove: value.freeAbove.trim() ? Number(value.freeAbove) : undefined,
+        freeAbove: (freeAboveRaw ? Number(freeAboveRaw) : null) as unknown as number | undefined,
         estimatedDays: Number(value.estimatedDays),
-        cities: parseCities(value.cities),
+        cities: parsedCities.length ? parsedCities : ['*'],
         codEnabled: value.codEnabled,
         active: value.active,
       };
@@ -92,7 +90,7 @@ export default function ShippingMethodDialog({ method, onClose }: Props) {
         if (method) {
           await updateMutation.mutateAsync({
             params: { path: { id: method.id } },
-            body: { ...payload, expectedVersion: currentVersion },
+            body: { ...payload, expectedVersion: method.version },
           });
         } else {
           await createMutation.mutateAsync({ body: payload });
@@ -100,34 +98,10 @@ export default function ShippingMethodDialog({ method, onClose }: Props) {
         toast.success(t('adminSettings.shippingSaved'));
         onClose();
       } catch (error) {
-        applySettingsFormError(
-          form,
-          error,
-          t('adminSettings.shippingSaveFailed'),
-          setSubmitError,
-          () => setHasConflict(true),
-        );
+        toast.error(getErrorMessage(error, t('adminSettings.shippingSaveFailed')));
       }
     },
   });
-
-  const handleReloadLatest = async () => {
-    const res = await detailQuery.refetch();
-    const latest = res.data?.data;
-    if (!latest) return;
-    setCurrentVersion(latest.version);
-    setHasConflict(false);
-    setSubmitError(undefined);
-    form.reset({
-      name: latest.name,
-      fee: String(latest.fee),
-      freeAbove: latest.freeAbove != null ? String(latest.freeAbove) : '',
-      estimatedDays: String(latest.estimatedDays),
-      cities: latest.cities.join(', '),
-      codEnabled: latest.codEnabled,
-      active: latest.active,
-    });
-  };
 
   const pending = createMutation.isPending || updateMutation.isPending;
 
@@ -140,30 +114,12 @@ export default function ShippingMethodDialog({ method, onClose }: Props) {
       title={t(isEdit ? 'adminSettings.shippingEdit' : 'adminSettings.shippingCreate')}
     >
       <Form form={form} schema={schema} className="grid gap-4">
-        {submitError && <Alert tone="danger">{submitError}</Alert>}
-        {hasConflict && (
-          <Alert
-            tone="warning"
-            action={
-              <Button
-                size="sm"
-                variant="secondary"
-                loading={detailQuery.isFetching}
-                onClick={() => void handleReloadLatest()}
-              >
-                {t('adminSettings.reloadLatest')}
-              </Button>
-            }
-          >
-            {t('adminSettings.conflictWarning')}
-          </Alert>
-        )}
         <FormField name="name" label={t('adminSettings.shippingName')} required className="mb-0">
           <Input disabled={pending} />
         </FormField>
         <div className="grid gap-4 sm:grid-cols-2">
           <FormField name="fee" label={t('adminSettings.shippingFee')} required className="mb-0">
-            <Input type="number" min={0} disabled={pending} />
+            <NumberInput min={0} disabled={pending} />
           </FormField>
           <FormField
             name="estimatedDays"
@@ -171,11 +127,11 @@ export default function ShippingMethodDialog({ method, onClose }: Props) {
             required
             className="mb-0"
           >
-            <Input type="number" min={0} disabled={pending} />
+            <NumberInput min={1} max={90} disabled={pending} />
           </FormField>
         </div>
         <FormField name="freeAbove" label={t('adminSettings.shippingFreeAbove')} className="mb-0">
-          <Input type="number" min={0} disabled={pending} placeholder="500000" />
+          <NumberInput min={0} disabled={pending} placeholder="500000" />
         </FormField>
         <p className="text-ui-sm text-muted -mt-2">{t('adminSettings.shippingFreeAboveHint')}</p>
         <FormField name="cities" label={t('adminSettings.shippingCities')} className="mb-0">

@@ -2,7 +2,6 @@ import {
   Alert,
   Button,
   Card,
-  clearErrors,
   Form,
   FormActions,
   FormField,
@@ -14,25 +13,25 @@ import {
   Select,
   Skeleton,
   useAppForm,
+  useToast,
 } from '@itclabs/react-ui';
-import { toast } from '@itclabs/react-ui/toast';
 import { useGetAdminSettingsShop, usePatchAdminSettingsShop } from '@p4/api-sdk/react';
-import { useState } from 'react';
+import { type GetAdminSettingsShopResponse, getErrorMessage } from '@p4/api-sdk/shared';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import * as v from 'valibot';
 import { type AppLocale, SUPPORTED_LOCALES } from '@/i18n';
-import { applySettingsFormError } from '@/modules/admin/settings/utils';
+
+type ShopSettings = GetAdminSettingsShopResponse['data'];
 
 const TIMEZONE_OPTIONS = (
   typeof Intl.supportedValuesOf === 'function' ? Intl.supportedValuesOf('timeZone') : ['UTC']
 ).map((tz) => ({ value: tz, label: tz }));
 
-type ShopData = NonNullable<ReturnType<typeof useGetAdminSettingsShop>['data']>['data'];
-
 export default function ShopSettingsSection() {
   const { t } = useTranslation();
   const queryShop = useGetAdminSettingsShop();
-  const shop = queryShop.data?.data;
+  const shopData = queryShop.data?.data;
 
   if (queryShop.isPending) {
     return (
@@ -42,7 +41,7 @@ export default function ShopSettingsSection() {
     );
   }
 
-  if (queryShop.isError || !shop) {
+  if (queryShop.isError || !shopData) {
     return (
       <Card title={t('adminSettings.shopTitle')}>
         <Alert
@@ -59,31 +58,18 @@ export default function ShopSettingsSection() {
     );
   }
 
-  return (
-    <ShopSettingsForm
-      shop={shop}
-      isFetching={queryShop.isFetching}
-      onRefetch={() => queryShop.refetch()}
-    />
-  );
+  return <ShopSettingsSectionForm shopData={shopData} />;
 }
-
-function ShopSettingsForm({
-  shop,
-  isFetching,
-  onRefetch,
-}: {
-  shop: ShopData;
-  isFetching: boolean;
-  onRefetch: () => Promise<{ data?: { data: ShopData } }>;
-}) {
+function ShopSettingsSectionForm({ shopData }: { shopData: ShopSettings }) {
   const { t } = useTranslation();
+  const initialLocale: AppLocale = shopData.defaultLocale === 'en' ? 'en' : 'vi';
+  const [baseVersion, setBaseVersion] = useState(shopData.version);
   const mutationShop = usePatchAdminSettingsShop();
+  const toast = useToast();
 
-  const initialLocale: AppLocale = shop.defaultLocale === 'en' ? 'en' : 'vi';
-  const [submitError, setSubmitError] = useState<string>();
-  const [baseVersion, setBaseVersion] = useState(shop.version);
-  const [hasConflict, setHasConflict] = useState(false);
+  useEffect(() => {
+    setBaseVersion(shopData.version);
+  }, [shopData.version]);
 
   const schema = {
     name: v.pipe(v.string(), v.trim(), v.minLength(1, t('adminSettings.requiredField'))),
@@ -95,16 +81,13 @@ function ShopSettingsForm({
 
   const form = useAppForm({
     defaultValues: {
-      name: shop.name,
-      supportEmail: shop.supportEmail,
-      supportPhone: shop.supportPhone,
+      name: shopData.name,
+      supportEmail: shopData.supportEmail,
+      supportPhone: shopData.supportPhone,
       defaultLocale: initialLocale,
-      timezone: shop.timezone,
+      timezone: shopData.timezone,
     },
     onSubmit: async ({ value }) => {
-      setSubmitError(undefined);
-      setHasConflict(false);
-      clearErrors(form);
       try {
         const res = await mutationShop.mutateAsync({
           body: {
@@ -113,42 +96,17 @@ function ShopSettingsForm({
             supportPhone: value.supportPhone.trim(),
             defaultLocale: value.defaultLocale,
             timezone: value.timezone,
-            logoFileId: shop.logoFileId ?? undefined,
+            logoFileId: shopData.logoFileId ?? undefined,
             expectedVersion: baseVersion,
           },
         });
         setBaseVersion(res.data.version);
-        form.reset({
-          name: res.data.name,
-          supportEmail: res.data.supportEmail,
-          supportPhone: res.data.supportPhone,
-          defaultLocale: res.data.defaultLocale === 'en' ? 'en' : 'vi',
-          timezone: res.data.timezone,
-        });
         toast.success(t('adminSettings.shopSaved'));
       } catch (error) {
-        applySettingsFormError(form, error, t('adminSettings.shopSaveFailed'), setSubmitError, () =>
-          setHasConflict(true),
-        );
+        toast.error(getErrorMessage(error, t('adminSettings.shopSaveFailed')));
       }
     },
   });
-
-  const handleReloadLatest = async () => {
-    const res = await onRefetch();
-    const latest = res.data?.data;
-    if (!latest) return;
-    form.reset({
-      name: latest.name,
-      supportEmail: latest.supportEmail,
-      supportPhone: latest.supportPhone,
-      defaultLocale: latest.defaultLocale === 'en' ? 'en' : 'vi',
-      timezone: latest.timezone,
-    });
-    setBaseVersion(latest.version);
-    setHasConflict(false);
-    setSubmitError(undefined);
-  };
 
   return (
     <Form form={form} schema={schema}>
@@ -156,27 +114,8 @@ function ShopSettingsForm({
         <FormSection
           variant="card"
           title={t('adminSettings.shopTitle')}
-          description={`${t('adminSettings.currency')}: ${shop.currency} · ${t('adminSettings.versionLabel', { version: baseVersion })}`}
+          description={`${t('adminSettings.currency')}: ${shopData.currency} · ${t('adminSettings.versionLabel', { version: baseVersion })}`}
         >
-          {submitError && <Alert tone="danger">{submitError}</Alert>}
-          {hasConflict && (
-            <Alert
-              tone="warning"
-              action={
-                <Button
-                  size="sm"
-                  variant="secondary"
-                  loading={isFetching}
-                  onClick={() => void handleReloadLatest()}
-                >
-                  {t('adminSettings.reloadLatest')}
-                </Button>
-              }
-            >
-              {t('adminSettings.conflictWarning')}
-            </Alert>
-          )}
-
           <FormGrid columns={2}>
             <FormField name="name" label={t('adminSettings.shopName')} required>
               <Input />

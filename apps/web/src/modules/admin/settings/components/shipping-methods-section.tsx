@@ -7,12 +7,13 @@ import {
   Icon,
   IconButton,
   Input,
+  useDebouncedCallback,
 } from '@itclabs/react-ui';
 import { keepPreviousData, useGetAdminShippingMethods } from '@p4/api-sdk/react';
 import type { GetAdminShippingMethodsResponse } from '@p4/api-sdk/shared';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { PAGE_SIZE_OPTIONS } from '@/constants/list';
+import { PAGE_SIZE_OPTIONS, SEARCH_DEBOUNCE_MS } from '@/constants/list';
 import ShippingMethodDialog from './shipping-method-dialog';
 
 type ShippingMethod = GetAdminShippingMethodsResponse['data'][number];
@@ -22,10 +23,16 @@ export default function ShippingMethodsSection() {
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
   const [search, setSearch] = useState('');
+  const [appliedSearch, setAppliedSearch] = useState('');
   const [editing, setEditing] = useState<ShippingMethod | null | 'new'>(null);
 
+  const debouncedSearch = useDebouncedCallback((value: string) => {
+    setAppliedSearch(value);
+    setPage(1);
+  }, SEARCH_DEBOUNCE_MS);
+
   const query = useGetAdminShippingMethods(
-    { params: { query: { page, pageSize, q: search.trim() || undefined } } },
+    { params: { query: { page, pageSize, q: appliedSearch || undefined } } },
     { placeholderData: keepPreviousData },
   );
 
@@ -50,10 +57,12 @@ export default function ShippingMethodsSection() {
     {
       accessorKey: 'cities',
       header: t('adminSettings.shippingCities'),
-      cell: ({ row }) =>
-        row.original.cities.length
-          ? row.original.cities.join(', ')
-          : t('adminSettings.shippingNationwide'),
+      cell: ({ row }) => {
+        const cities = row.original.cities;
+        return !cities.length || (cities.length === 1 && cities[0] === '*')
+          ? t('adminSettings.shippingNationwide')
+          : cities.join(', ');
+      },
     },
     {
       accessorKey: 'codEnabled',
@@ -109,8 +118,22 @@ export default function ShippingMethodsSection() {
           value={search}
           placeholder={t('adminSettings.shippingSearch')}
           onChange={(e) => {
-            setSearch(e.target.value);
-            setPage(1);
+            const value = e.target.value;
+            setSearch(value);
+            if (value.trim()) {
+              debouncedSearch(value.trim());
+            } else {
+              debouncedSearch.cancel();
+              setAppliedSearch('');
+              setPage(1);
+            }
+          }}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') {
+              debouncedSearch.cancel();
+              setAppliedSearch(search.trim());
+              setPage(1);
+            }
           }}
         />
       </div>
