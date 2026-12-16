@@ -42,6 +42,8 @@ export const ROUTES = {
     'product-detail': (id: string) => `/admin/products/${id}`,
     'product-variants': '/admin/products/variants',
     orders: '/admin/orders',
+    profile: '/admin/profile',
+    'email-change': '/admin/email-change',
     settings: '/admin/settings',
     processes: '/admin/processes',
     'process-detail': (id: string) => `/admin/processes/${id}`,
