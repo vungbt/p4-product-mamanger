@@ -630,7 +630,10 @@
     "cancel": "Cancel",
     "save": "Save",
     "requiredField": "This field is required.",
-    "invalidNumber": "Must be a non-negative integer.",
+    "nameLength": "Store name must not exceed 120 characters.",
+    "phoneLength": "Phone number must not exceed 30 characters. Please check again!",
+    "email": "Invalid email address.",
+    "numberRange": "Value must be between {{min}} and {{max}}.",
     "vi": "Tiếng Việt (VI)",
     "en": "English (EN)"
   },

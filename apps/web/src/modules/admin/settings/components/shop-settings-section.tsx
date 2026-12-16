@@ -1,6 +1,8 @@
 import {
+  Alert,
   Button,
   Card,
+  clearErrors,
   Form,
   FormActions,
   FormField,
@@ -15,11 +17,15 @@ import {
   useToast,
 } from '@itclabs/react-ui';
 import { useGetAdminSettingsShop, usePatchAdminSettingsShop } from '@p4/api-sdk/react';
-import { type GetAdminSettingsShopResponse, getErrorMessage } from '@p4/api-sdk/shared';
-import { useEffect, useState } from 'react';
+import type { GetAdminSettingsShopResponse } from '@p4/api-sdk/shared';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import * as v from 'valibot';
 import { type AppLocale, SUPPORTED_LOCALES } from '@/i18n';
+import { useSyncedVersion } from '@/modules/admin/settings/hooks/use-synced-version';
+import ConflictAlert from './conflict-alert';
+import SectionLoadError from './section-load-error';
+import { applySettingsFormError } from './utils';
 
 type ShopSettings = GetAdminSettingsShopResponse['data'];
 
@@ -47,32 +53,63 @@ export default function ShopSettingsSection() {
 
   if (queryShop.isError || !shopData) {
     return (
-      <Card title={t('adminSettings.shopTitle')}>
-        <Button size="sm" variant="secondary" onClick={() => void queryShop.refetch()}>
-          {t('adminSettings.retry')}
-        </Button>
-        {t('adminSettings.loadError')}
-      </Card>
+      <SectionLoadError
+        title={t('adminSettings.shopTitle')}
+        onRetry={() => void queryShop.refetch()}
+      />
     );
   }
 
-  return <ShopSettingsSectionForm shopData={shopData} />;
+  return (
+    <ShopSettingsSectionForm
+      shopData={shopData}
+      isFetching={queryShop.isFetching}
+      onRefetch={queryShop.refetch}
+    />
+  );
 }
-function ShopSettingsSectionForm({ shopData }: { shopData: ShopSettings }) {
+function ShopSettingsSectionForm({
+  shopData,
+  isFetching,
+  onRefetch,
+}: {
+  shopData: ShopSettings;
+  isFetching: boolean;
+  onRefetch: () => Promise<{ data?: GetAdminSettingsShopResponse }>;
+}) {
   const { t } = useTranslation();
   const initialLocale: AppLocale = shopData.defaultLocale === 'en' ? 'en' : 'vi';
-  const [baseVersion, setBaseVersion] = useState(shopData.version);
   const mutationShop = usePatchAdminSettingsShop();
   const toast = useToast();
+  const [submitError, setSubmitError] = useState<string>();
 
-  useEffect(() => {
-    setBaseVersion(shopData.version);
-  }, [shopData.version]);
+  const serverValues = {
+    name: shopData.name,
+    supportEmail: shopData.supportEmail,
+    supportPhone: shopData.supportPhone,
+    defaultLocale: (shopData.defaultLocale === 'en' ? 'en' : 'vi') as AppLocale,
+    timezone: shopData.timezone,
+  };
 
   const schema = {
-    name: v.pipe(v.string(), v.trim(), v.minLength(1, t('adminSettings.requiredField'))),
-    supportEmail: v.pipe(v.string(), v.trim(), v.minLength(1, t('adminSettings.requiredField'))),
-    supportPhone: v.pipe(v.string(), v.trim(), v.minLength(1, t('adminSettings.requiredField'))),
+    name: v.pipe(
+      v.string(),
+      v.trim(),
+      v.minLength(1, t('adminSettings.requiredField')),
+      v.maxLength(120, t('adminSettings.nameLength')),
+    ),
+    supportEmail: v.pipe(
+      v.string(),
+      v.trim(),
+      v.minLength(1, t('adminSettings.requiredField')),
+      v.email(t('adminSettings.email')),
+    ),
+    supportPhone: v.pipe(
+      v.string(),
+      v.trim(),
+      v.minLength(1, t('adminSettings.requiredField')),
+      v.maxLength(30, t('adminSettings.phoneLength')),
+    ),
     defaultLocale: v.picklist(SUPPORTED_LOCALES),
     timezone: v.pipe(v.string(), v.trim(), v.minLength(1, t('adminSettings.requiredField'))),
   };
@@ -86,6 +123,8 @@ function ShopSettingsSectionForm({ shopData }: { shopData: ShopSettings }) {
       timezone: shopData.timezone,
     },
     onSubmit: async ({ value }) => {
+      setSubmitError(undefined);
+      clearErrors(form);
       try {
         const res = await mutationShop.mutateAsync({
           body: {
@@ -97,14 +136,41 @@ function ShopSettingsSectionForm({ shopData }: { shopData: ShopSettings }) {
             expectedVersion: baseVersion,
           },
         });
-        setBaseVersion(res.data.version);
+        markSaved(res.data.version, {
+          name: res.data.name,
+          supportEmail: res.data.supportEmail,
+          supportPhone: res.data.supportPhone,
+          defaultLocale: (res.data.defaultLocale === 'en' ? 'en' : 'vi') as AppLocale,
+          timezone: res.data.timezone,
+        });
         toast.success(t('adminSettings.shopSaved'));
       } catch (error) {
-        toast.error(getErrorMessage(error, t('adminSettings.shopSaveFailed')));
+        setHasConflict(error);
+        applySettingsFormError(form, error, t('adminSettings.shopSaveFailed'), setSubmitError, () =>
+          setHasConflict(error),
+        );
       }
     },
   });
 
+  const [baseVersion, hasConflict, markSaved, setHasConflict] = useSyncedVersion(
+    shopData.version,
+    serverValues,
+    form,
+  );
+
+  const handleReloadLatest = async () => {
+    const res = await onRefetch();
+    const latest = res.data?.data;
+    if (!latest) return;
+    markSaved(latest.version, {
+      name: latest.name,
+      supportEmail: latest.supportEmail,
+      supportPhone: latest.supportPhone,
+      defaultLocale: (latest.defaultLocale === 'en' ? 'en' : 'vi') as AppLocale,
+      timezone: latest.timezone,
+    });
+  };
   return (
     <Form form={form} schema={schema}>
       <FormLayout size="full">
@@ -113,6 +179,10 @@ function ShopSettingsSectionForm({ shopData }: { shopData: ShopSettings }) {
           title={t('adminSettings.shopTitle')}
           description={`${t('adminSettings.currency')}: ${shopData.currency} · ${t('adminSettings.versionLabel', { version: baseVersion })}`}
         >
+          {submitError && <Alert tone="danger">{submitError}</Alert>}
+          {hasConflict && (
+            <ConflictAlert loading={isFetching} onReload={() => void handleReloadLatest()} />
+          )}
           <FormGrid columns={2}>
             <FormField name="name" label={t('adminSettings.shopName')} required>
               <Input />

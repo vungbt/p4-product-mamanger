@@ -627,7 +627,10 @@
     "cancel": "Huỷ",
     "save": "Lưu",
     "requiredField": "Vui lòng nhập trường này.",
-    "invalidNumber": "Giá trị phải là số nguyên không âm.",
+    "nameLength": "Tên của hàng không quá 120 ký tự.",
+    "phoneLength": "Số điện thoại không quá 30 ký tự.Vui lòng kiểm tra lại!",
+    "email": "Email bạn nhập không hợp lệ.",
+    "numberRange": "Giá trị phải từ {{min}} đến {{max}}.",
     "vi": "Tiếng Việt (VI)",
     "en": "English (EN)"
   },

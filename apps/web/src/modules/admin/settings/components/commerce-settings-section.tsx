@@ -1,6 +1,8 @@
 import {
+  Alert,
   Button,
   Card,
+  clearErrors,
   Form,
   FormActions,
   FormField,
@@ -15,9 +17,12 @@ import {
 } from '@itclabs/react-ui';
 import { useGetAdminSettingsCommerce, usePatchAdminSettingsCommerce } from '@p4/api-sdk/react';
 import { type GetAdminSettingsCommerceResponse, getErrorMessage } from '@p4/api-sdk/shared';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import * as v from 'valibot';
+import { useSyncedVersion } from '@/modules/admin/settings/hooks/use-synced-version';
+import ConflictAlert from './conflict-alert';
+import SectionLoadError from './section-load-error';
+import { applySettingsFormError, intField } from './utils';
 
 type CommerceData = GetAdminSettingsCommerceResponse['data'];
 
@@ -36,52 +41,54 @@ export default function CommerceSettingsSection() {
 
   if (queryCommerce.isError || !commerceData) {
     return (
-      <Card title={t('adminSettings.commerceTitle')}>
-        <Button size="sm" variant="secondary" onClick={() => void queryCommerce.refetch()}>
-          {t('adminSettings.retry')}
-        </Button>
-        {t('adminSettings.loadError')}
-      </Card>
+      <SectionLoadError
+        title={t('adminSettings.commerceTitle')}
+        onRetry={() => void queryCommerce.refetch()}
+      />
     );
   }
 
-  return <CommerceSettingsForm commerceData={commerceData} />;
+  return (
+    <CommerceSettingsForm
+      commerceData={commerceData}
+      isFetching={queryCommerce.isFetching}
+      onRefetch={() => queryCommerce.refetch()}
+    />
+  );
 }
 
-function CommerceSettingsForm({ commerceData }: { commerceData: CommerceData }) {
+function CommerceSettingsForm({
+  commerceData,
+  isFetching,
+  onRefetch,
+}: {
+  commerceData: CommerceData;
+  isFetching: boolean;
+  onRefetch: () => Promise<{ data?: { data?: CommerceData } }>;
+}) {
   const { t } = useTranslation();
   const toast = useToast();
   const mutationCommerce = usePatchAdminSettingsCommerce();
-  const [baseVersion, setBaseVersion] = useState(commerceData.version);
 
-  useEffect(() => {
-    setBaseVersion(commerceData.version);
-  }, [commerceData.version]);
+  const [submitError, setSubmitError] = useState<string>();
 
-  const intRange = (min: number, max: number) =>
-    v.pipe(
-      v.union([v.string(), v.number(), v.null(), v.undefined()]),
-      v.transform((val) => (val == null ? '' : String(val).trim())),
-      v.minLength(1, t('adminSettings.requiredField')),
-      v.check((val) => /^\d+$/.test(val), t('adminSettings.invalidNumber')),
-      v.transform(Number),
-      v.minValue(min, t('adminSettings.invalidNumber')),
-      v.maxValue(max, t('adminSettings.invalidNumber')),
-    );
+  const serverValues = {
+    quoteTtlSeconds: commerceData.quoteTtlSeconds,
+    reservationTtlSeconds: commerceData.reservationTtlSeconds,
+    returnWindowDays: commerceData.returnWindowDays,
+  };
 
   const schema = {
-    quoteTtlSeconds: intRange(60, 3600),
-    reservationTtlSeconds: intRange(60, 86400),
-    returnWindowDays: intRange(1, 90),
+    quoteTtlSeconds: intField(t, { min: 60, max: 3600 }),
+    reservationTtlSeconds: intField(t, { min: 60, max: 86400 }),
+    returnWindowDays: intField(t, { min: 1, max: 90 }),
   };
 
   const form = useAppForm({
-    defaultValues: {
-      quoteTtlSeconds: commerceData.quoteTtlSeconds,
-      reservationTtlSeconds: commerceData.reservationTtlSeconds,
-      returnWindowDays: commerceData.returnWindowDays,
-    },
+    defaultValues: serverValues,
     onSubmit: async ({ value }) => {
+      setSubmitError(undefined);
+      clearErrors(form);
       try {
         const res = await mutationCommerce.mutateAsync({
           body: {
@@ -91,13 +98,42 @@ function CommerceSettingsForm({ commerceData }: { commerceData: CommerceData }) 
             expectedVersion: baseVersion,
           },
         });
-        setBaseVersion(res.data.version);
+        markSaved(res.data.version, {
+          quoteTtlSeconds: res.data.quoteTtlSeconds,
+          reservationTtlSeconds: res.data.reservationTtlSeconds,
+          returnWindowDays: res.data.returnWindowDays,
+        });
         toast.success(t('adminSettings.commerceSaved'));
       } catch (error) {
+        checkConflict(error);
+        applySettingsFormError(
+          form,
+          error,
+          t('adminSettings.commerceSaveFailed'),
+          setSubmitError,
+          () => checkConflict(error),
+        );
         toast.error(getErrorMessage(error, t('adminSettings.commerceSaveFailed')));
       }
     },
   });
+
+  const [baseVersion, hasConflict, markSaved, checkConflict] = useSyncedVersion(
+    commerceData.version,
+    serverValues,
+    form,
+  );
+
+  const handleReloadLatest = async () => {
+    const res = await onRefetch();
+    const latest = res.data?.data;
+    if (!latest) return;
+    markSaved(latest.version, {
+      quoteTtlSeconds: latest.quoteTtlSeconds,
+      reservationTtlSeconds: latest.reservationTtlSeconds,
+      returnWindowDays: latest.returnWindowDays,
+    });
+  };
 
   return (
     <Form form={form} schema={schema}>
@@ -107,7 +143,11 @@ function CommerceSettingsForm({ commerceData }: { commerceData: CommerceData }) 
           title={t('adminSettings.commerceTitle')}
           description={t('adminSettings.versionLabel', { version: baseVersion })}
         >
-          <FormGrid columns={2} className="flex flex-wrap">
+          {submitError && <Alert tone="danger">{submitError}</Alert>}
+          {hasConflict && (
+            <ConflictAlert loading={isFetching} onReload={() => void handleReloadLatest()} />
+          )}
+          <FormGrid columns={2}>
             <FormField name="quoteTtlSeconds" label={t('adminSettings.quoteTtlSeconds')} required>
               <NumberInput min={60} max={3600} />
             </FormField>

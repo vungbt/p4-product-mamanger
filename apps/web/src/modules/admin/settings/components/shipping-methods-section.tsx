@@ -21,6 +21,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { PAGE_SIZE_OPTIONS, SEARCH_DEBOUNCE_MS } from '@/constants/list';
 import ShippingMethodDialog from './shipping-method-dialog';
+import { isNationwide } from './utils';
 
 type ShippingMethod = GetAdminShippingMethodsResponse['data'][number];
 
@@ -66,12 +67,10 @@ export default function ShippingMethodsSection() {
     {
       accessorKey: 'cities',
       header: t('adminSettings.shippingCities'),
-      cell: ({ row }) => {
-        const cities = row.original.cities;
-        return !cities.length || (cities.length === 1 && cities[0] === '*')
+      cell: ({ row }) =>
+        isNationwide(row.original.cities)
           ? t('adminSettings.shippingNationwide')
-          : cities.join(', ');
-      },
+          : row.original.cities.join(', '),
     },
     {
       accessorKey: 'codEnabled',
