@@ -29,6 +29,8 @@ export const ROUTES = {
     collectionDetailPattern: '/collections/:slug',
     collectionDetail: (slug: string) => `/collections/${encodeURIComponent(slug)}`,
     cart: '/cart',
+    profile: '/account/profile',
+    emailChange: '/account/email-change',
   },
   admin: {
     login: '/admin/login',

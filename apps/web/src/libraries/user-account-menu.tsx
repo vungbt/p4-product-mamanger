@@ -19,6 +19,13 @@ export default function UserAccountMenu({
   if (!user) return null;
   const displayName = user.displayName?.trim() || user.email.split('@')[0] || user.email;
   const items: DropdownMenuEntry[] = [
+    {
+      id: 'profile',
+      icon: 'user',
+      label: t('account.profileTitle'),
+      onSelect: () =>
+        navigate(portal === 'admin' ? ROUTES.admin.profile : ROUTES.storefront.profile),
+    },
     portal === 'admin'
       ? {
           id: 'settings',
