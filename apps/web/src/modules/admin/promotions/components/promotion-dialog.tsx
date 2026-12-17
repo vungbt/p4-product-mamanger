@@ -18,9 +18,8 @@ import {
   usePatchAdminPromotionsId,
   usePostAdminPromotions,
 } from '@p4/api-sdk/react';
-import type { GetAdminPromotionsResponse } from '@p4/api-sdk/shared';
-import { ApiSdkError, getErrorMessage } from '@p4/api-sdk/shared';
-import { useState } from 'react';
+import { ApiSdkError, type GetAdminPromotionsResponse, getErrorMessage } from '@p4/api-sdk/shared';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import * as v from 'valibot';
 
@@ -40,28 +39,29 @@ export default function PromotionDialog({ promotion, onClose }: Props) {
   const updateMutation = usePatchAdminPromotionsId();
   const detailQuery = useGetAdminPromotionsId(
     { params: { path: { id: promotion?.id ?? '' } } },
-    { enabled: false },
+    { enabled: isEdit },
   );
 
   const [hasConflict, setHasConflict] = useState(false);
   const [baseVersion, setBaseVersion] = useState(promotion?.version ?? 1);
 
-  const nonNegInt = v.pipe(
-    v.union([v.number(), v.null(), v.undefined()]),
-    v.check((val) => val != null, t('adminPromotions.requiredField')),
-    v.check(
-      (val) => val == null || (Number.isInteger(val) && val >= 0),
-      t('adminPromotions.invalidNumber'),
-    ),
-  );
+  const nonNegInt = (required = true) =>
+    v.pipe(
+      v.union([v.number(), v.null(), v.undefined()]),
+      v.check((val) => !required || val != null, t('adminPromotions.requiredField')),
+      v.check(
+        (val) => val == null || (Number.isInteger(val) && val >= 0),
+        t('adminPromotions.invalidNumber'),
+      ),
+    );
 
   const schema = {
     name: v.pipe(v.string(), v.trim(), v.minLength(1, t('adminPromotions.requiredField'))),
     type: v.picklist(['fixed', 'percent']),
-    value: nonNegInt,
-    minOrderAmount: nonNegInt,
-    maxDiscount: nonNegInt || null,
-    priority: nonNegInt,
+    value: nonNegInt(),
+    minOrderAmount: nonNegInt(),
+    maxDiscount: nonNegInt(false),
+    priority: nonNegInt(),
     isActive: v.boolean(),
   };
 
@@ -82,7 +82,7 @@ export default function PromotionDialog({ promotion, onClose }: Props) {
         type: value.type,
         value: value.value,
         minOrderAmount: value.minOrderAmount ?? 0,
-        maxDiscount: value.maxDiscount ?? undefined,
+        maxDiscount: value.maxDiscount ?? null,
         priority: value.priority ?? 0,
         isActive: value.isActive,
       };
@@ -106,6 +106,22 @@ export default function PromotionDialog({ promotion, onClose }: Props) {
       }
     },
   });
+
+  const detail = detailQuery.data?.data;
+  useEffect(() => {
+    if (!detail || form.state.isDirty) return;
+    setBaseVersion(detail.version);
+    setHasConflict(false);
+    form.reset({
+      name: detail.name,
+      type: detail.type,
+      value: detail.value,
+      minOrderAmount: detail.minOrderAmount,
+      maxDiscount: detail.maxDiscount ?? null,
+      priority: detail.priority,
+      isActive: detail.isActive,
+    });
+  }, [detail, form]);
 
   const handleReloadLatest = async () => {
     const res = await detailQuery.refetch();

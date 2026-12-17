@@ -11,11 +11,11 @@ import {
   Select,
   Switch,
   useAppForm,
+  useToast,
 } from '@itclabs/react-ui';
-import { toast } from '@itclabs/react-ui/toast';
 import { useGetAdminCouponsId, usePostCoupons, usePutCouponsId } from '@p4/api-sdk/react';
 import { ApiSdkError, type GetAdminCouponsIdResponse, getErrorMessage } from '@p4/api-sdk/shared';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import * as v from 'valibot';
 
@@ -29,35 +29,37 @@ type Props = {
 export default function CouponDialog({ coupon, onClose }: Props) {
   const { t } = useTranslation();
   const isEdit = Boolean(coupon);
+  const toast = useToast();
 
   const createMutation = usePostCoupons();
   const updateMutation = usePutCouponsId();
   const detailQuery = useGetAdminCouponsId(
     { params: { path: { id: coupon?.id ?? '' } } },
-    { enabled: false },
+    { enabled: isEdit },
   );
 
   const [submitError, setSubmitError] = useState<string>();
   const [hasConflict, setHasConflict] = useState(false);
   const [baseVersion, setBaseVersion] = useState(coupon?.version ?? 1);
 
-  const nonNegInt = v.pipe(
-    v.union([v.number(), v.null(), v.undefined()]),
-    v.check((val) => val != null, t('adminPromotions.requiredField')),
-    v.check(
-      (val) => val == null || (Number.isInteger(val) && val >= 0),
-      t('adminPromotions.invalidNumber'),
-    ),
-  );
+  const nonNegInt = (required = true) =>
+    v.pipe(
+      v.union([v.number(), v.null(), v.undefined()]),
+      v.check((val) => !required || val != null, t('adminPromotions.requiredField')),
+      v.check(
+        (val) => val == null || (Number.isInteger(val) && val >= 0),
+        t('adminPromotions.invalidNumber'),
+      ),
+    );
 
   const schema = {
     code: v.pipe(v.string(), v.trim(), v.minLength(1, t('adminPromotions.requiredField'))),
     type: v.picklist(['fixed', 'percent']),
-    value: nonNegInt,
-    minOrderAmount: nonNegInt,
-    maxDiscount: nonNegInt,
-    usageLimit: nonNegInt,
-    perUserLimit: nonNegInt,
+    value: nonNegInt(),
+    minOrderAmount: nonNegInt(),
+    maxDiscount: nonNegInt(false),
+    usageLimit: nonNegInt(),
+    perUserLimit: nonNegInt(),
     isActive: v.boolean(),
   };
 
@@ -78,9 +80,9 @@ export default function CouponDialog({ coupon, onClose }: Props) {
         type: value.type,
         value: value.value,
         minOrderAmount: value.minOrderAmount ?? 0,
-        maxDiscount: value.maxDiscount ?? undefined,
-        usageLimit: value.usageLimit ?? undefined,
-        perUserLimit: value.perUserLimit ?? undefined,
+        maxDiscount: value.maxDiscount ?? null,
+        usageLimit: value.usageLimit,
+        perUserLimit: value.perUserLimit,
         isActive: value.isActive,
       };
 
@@ -106,6 +108,23 @@ export default function CouponDialog({ coupon, onClose }: Props) {
       }
     },
   });
+
+  const detail = detailQuery.data?.data;
+  useEffect(() => {
+    if (!detail || form.state.isDirty) return;
+    setBaseVersion(detail.version ?? 1);
+    setHasConflict(false);
+    form.reset({
+      code: detail.code,
+      type: detail.type,
+      value: detail.value,
+      minOrderAmount: detail.minOrderAmount,
+      maxDiscount: detail.maxDiscount ?? null,
+      usageLimit: detail.usageLimit,
+      perUserLimit: detail.perUserLimit,
+      isActive: detail.isActive,
+    });
+  }, [detail, form]);
 
   const handleReloadLatest = async () => {
     const res = await detailQuery.refetch();
