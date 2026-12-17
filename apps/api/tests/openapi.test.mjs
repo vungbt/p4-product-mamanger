@@ -97,6 +97,39 @@ test('legacy category lists document optional pagination metadata', async () => 
   );
 });
 
+test('request bodies document null, required and helper-named fields as the handlers read them', async () => {
+  const spec = YAML.parse(await readFile(new URL('../openapi.yaml', import.meta.url), 'utf8'));
+  const body = (path, method) =>
+    spec.paths[path][method].requestBody.content['application/json'].schema;
+
+  // `x === null ? null : body.integer('x')`: null is accepted and omitting the field is rejected.
+  const shipping = body('/api/admin/shipping-methods', 'post');
+  assert.deepEqual(shipping.properties.freeAbove.type, ['integer', 'null']);
+  assert.ok(shipping.required.includes('freeAbove'));
+
+  // `x === undefined || x === null ? null : …` (either order): null and omission are both accepted.
+  const promotion = body('/api/admin/promotions', 'post');
+  assert.deepEqual(promotion.properties.maxDiscount.type, ['integer', 'null']);
+  assert.ok(!promotion.required.includes('maxDiscount'));
+  assert.deepEqual(body('/api/admin/posts', 'post').properties.thumbnailFileId.type, [
+    'string',
+    'null',
+  ]);
+
+  // A validate({ rules }) entry keeps the null the handler accepts.
+  assert.deepEqual(body('/api/coupons', 'post').properties.usageLimit.type, ['integer', 'null']);
+
+  // Field names passed to a local helper: `date('startsAt')`.
+  assert.deepEqual(promotion.properties.startsAt.type, ['string', 'null']);
+  assert.ok(promotion.properties.categoryIds);
+  assert.ok(body('/api/admin/banners', 'post').properties.endsAt);
+
+  // A parser that rejects undefined makes the field required.
+  assert.ok(body('/api/shipping/quotes', 'post').required.includes('items'));
+  assert.ok(body('/api/admin/exports', 'post').required.includes('resource'));
+  assert.ok(!body('/api/products', 'post').required.includes('variants'));
+});
+
 test('list query schemas expose implemented filters and optional metadata for legacy picklists', async () => {
   const spec = YAML.parse(await readFile(new URL('../openapi.yaml', import.meta.url), 'utf8'));
   const params = (path) =>

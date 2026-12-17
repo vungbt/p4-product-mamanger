@@ -16,6 +16,8 @@ const AdminLayout = lazy(() => import('@/modules/admin/layout/layout'));
 const AdminPromotionsScreen = lazy(() => import('@/modules/admin/promotions/page'));
 const AdminCouponsScreen = lazy(() => import('@/modules/admin/coupons/page'));
 const AdminCouponDetailScreen = lazy(() => import('@/modules/admin/coupons/detail-page'));
+const AccountProfileScreen = lazy(() => import('@/modules/account/profile/page'));
+const AccountEmailChangeScreen = lazy(() => import('@/modules/account/email-change/page'));
 
 export const adminLoginRoute: IRoute = {
   path: ROUTES.admin.login,
@@ -111,6 +113,24 @@ export const adminPortalRoutes: IRoute[] = [
         iconName: 'receiptSearch',
         component: AdminOrdersScreen,
         exact: true,
+      },
+      {
+        path: ROUTES.admin.profile,
+        name: 'account-profile',
+        label: 'Profile',
+        iconName: 'user',
+        component: AccountProfileScreen,
+        exact: true,
+        hideInMenu: true,
+      },
+      {
+        path: ROUTES.admin['email-change'],
+        name: 'account-email-change',
+        label: 'Change Email',
+        iconName: 'user',
+        component: AccountEmailChangeScreen,
+        exact: true,
+        hideInMenu: true,
       },
       {
         path: ROUTES.admin.processes,
