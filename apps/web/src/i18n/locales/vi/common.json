@@ -711,6 +711,7 @@
     "minOrderAmount": "Đơn tối thiểu (VND)",
     "maxDiscount": "Giảm tối đa (VND)",
     "priority": "Độ ưu tiên",
+    "status": "Trạng thái",
     "isActive": "Đang bật",
     "active": "Đang bật",
     "inactive": "Đang tắt",

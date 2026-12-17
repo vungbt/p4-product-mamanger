@@ -3,6 +3,7 @@ import {
   Button,
   type ColumnDef,
   DataTable,
+  formatCurrency,
   Icon,
   IconButton,
   Input,
@@ -11,7 +12,12 @@ import {
 } from '@itclabs/react-ui';
 import { toast } from '@itclabs/react-ui/toast';
 import { useCanAccess } from '@p4/ability/browser';
-import { keepPreviousData, useDeleteCouponsId, useGetCoupons } from '@p4/api-sdk/react';
+import {
+  keepPreviousData,
+  useDeleteCouponsId,
+  useGetAdminSettingsShop,
+  useGetCoupons,
+} from '@p4/api-sdk/react';
 import { type GetCouponsResponse, getErrorMessage } from '@p4/api-sdk/shared';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -19,7 +25,6 @@ import { useNavigate } from 'react-router-dom';
 import { ROUTES } from '@/constants/constants';
 import { PAGE_SIZE_OPTIONS } from '@/constants/list';
 import { useConfirm } from '@/libraries/confirm';
-import { formatDiscountValue } from '@/modules/admin/promotions/utils';
 import CouponDialog from './components/coupon-dialog';
 
 type Coupon = GetCouponsResponse['data'][number];
@@ -29,6 +34,8 @@ export default function AdminCouponsPage() {
   const navigate = useNavigate();
   const confirm = useConfirm();
   const canWrite = useCanAccess('write', 'Promotion');
+  const shopQuery = useGetAdminSettingsShop();
+  const currency = shopQuery.data?.data.currency ?? 'VND';
 
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
@@ -103,7 +110,10 @@ export default function AdminCouponsPage() {
     {
       accessorKey: 'value',
       header: t('adminPromotions.value'),
-      cell: ({ row }) => formatDiscountValue(row.original.type, row.original.value),
+      cell: ({ row }) =>
+        row.original.type === 'percent'
+          ? `${row.original.value}%`
+          : formatCurrency(row.original.value, currency),
     },
     {
       accessorKey: 'usedCount',
@@ -112,8 +122,8 @@ export default function AdminCouponsPage() {
         `${row.original.usedCount} / ${row.original.usageLimit ?? t('adminPromotions.unlimited')}`,
     },
     {
-      accessorKey: 'isActive',
-      header: t('adminPromotions.isActive'),
+      accessorKey: 'status',
+      header: t('adminPromotions.status'),
       enableSorting: false,
       cell: ({ row }) => (
         <Badge tone={row.original.isActive ? 'success' : 'neutral'}>

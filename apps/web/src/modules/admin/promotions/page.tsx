@@ -4,25 +4,25 @@ import {
   Button,
   type ColumnDef,
   DataTable,
+  formatCurrency,
   Icon,
   IconButton,
   Input,
   Select,
   type SortingState,
+  useDebouncedCallback,
 } from '@itclabs/react-ui';
-import { toast } from '@itclabs/react-ui/toast';
 import { useCanAccess } from '@p4/ability/browser';
 import {
   keepPreviousData,
   useGetAdminPromotions,
-  usePatchAdminPromotionsId,
+  useGetAdminSettingsShop,
 } from '@p4/api-sdk/react';
-import { type GetAdminPromotionsIdResponse, getErrorMessage } from '@p4/api-sdk/shared';
+import type { GetAdminPromotionsIdResponse } from '@p4/api-sdk/shared';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { PAGE_SIZE_OPTIONS } from '@/constants/list';
+import { PAGE_SIZE_OPTIONS, SEARCH_DEBOUNCE_MS } from '@/constants/list';
 import PromotionDialog from './components/promotion-dialog';
-import { formatDiscountValue } from './utils';
 
 type Promotion = GetAdminPromotionsIdResponse['data'];
 
@@ -33,9 +33,17 @@ export default function AdminPromotionsPage() {
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
   const [search, setSearch] = useState('');
+  const [appliedSearch, setAppliedSearch] = useState('');
   const [activeFilter, setActiveFilter] = useState<'all' | 'true' | 'false'>('all');
   const [sorting, setSorting] = useState<SortingState>([]);
   const [editing, setEditing] = useState<Promotion | null | 'new'>(null);
+  const shopQuery = useGetAdminSettingsShop();
+  const currency = shopQuery.data?.data.currency ?? 'VND';
+
+  const debouncedSearch = useDebouncedCallback((value: string) => {
+    setAppliedSearch(value);
+    setPage(1);
+  }, SEARCH_DEBOUNCE_MS);
 
   const sort = sorting[0];
   const sortBy =
@@ -49,7 +57,7 @@ export default function AdminPromotionsPage() {
         query: {
           page,
           pageSize,
-          q: search.trim() || undefined,
+          q: appliedSearch || undefined,
           isActive: activeFilter === 'all' ? undefined : activeFilter,
           sortBy,
           sortOrder: sortBy ? (sort?.desc ? 'desc' : 'asc') : undefined,
@@ -58,29 +66,6 @@ export default function AdminPromotionsPage() {
     },
     { placeholderData: keepPreviousData },
   );
-
-  const toggleMutation = usePatchAdminPromotionsId();
-
-  const handleToggleActive = async (item: Promotion) => {
-    try {
-      await toggleMutation.mutateAsync({
-        params: { path: { id: item.id } },
-        body: {
-          name: item.name,
-          type: item.type,
-          value: item.value,
-          minOrderAmount: item.minOrderAmount,
-          maxDiscount: item.maxDiscount ?? undefined,
-          priority: item.priority,
-          isActive: !item.isActive,
-          expectedVersion: item.version,
-        },
-      });
-      toast.success(t('adminPromotions.saved'));
-    } catch (error) {
-      toast.error(getErrorMessage(error, t('adminPromotions.saveFailed')));
-    }
-  };
 
   const rows = query.data?.data ?? [];
   const total = query.data?.meta.total ?? 0;
@@ -91,18 +76,30 @@ export default function AdminPromotionsPage() {
       accessorKey: 'value',
       header: t('adminPromotions.value'),
       enableSorting: false,
-      cell: ({ row }) => formatDiscountValue(row.original.type, row.original.value),
+      cell: ({ row }) =>
+        row.original.type === 'percent'
+          ? `${row.original.value}%`
+          : formatCurrency(row.original.value, currency),
     },
     {
       accessorKey: 'minOrderAmount',
       header: t('adminPromotions.minOrderAmount'),
       enableSorting: false,
-      cell: ({ row }) => `${row.original.minOrderAmount.toLocaleString('vi-VN')}đ`,
+      cell: ({ row }) => formatCurrency(row.original.minOrderAmount, currency),
+    },
+    {
+      accessorKey: 'maxDiscount',
+      header: t('adminPromotions.maxDiscount'),
+      enableSorting: false,
+      cell: ({ row }) =>
+        row.original.maxDiscount != null
+          ? formatCurrency(row.original?.maxDiscount ?? 0, currency)
+          : '-',
     },
     { accessorKey: 'priority', header: t('adminPromotions.priority') },
     {
-      accessorKey: 'isActive',
-      header: t('adminPromotions.isActive'),
+      accessorKey: 'status',
+      header: t('adminPromotions.status'),
       enableSorting: false,
       cell: ({ row }) => (
         <Badge tone={row.original.isActive ? 'success' : 'neutral'}>
@@ -118,14 +115,6 @@ export default function AdminPromotionsPage() {
       cell: ({ row }) =>
         canWrite ? (
           <div className="flex justify-end gap-1">
-            <Button
-              size="sm"
-              variant="secondary"
-              disabled={toggleMutation.isPending}
-              onClick={() => void handleToggleActive(row.original)}
-            >
-              {t(row.original.isActive ? 'adminPromotions.disable' : 'adminPromotions.enable')}
-            </Button>
             <IconButton
               icon="edit"
               variant="ghost"
@@ -161,8 +150,22 @@ export default function AdminPromotionsPage() {
             value={search}
             placeholder={t('adminPromotions.search')}
             onChange={(e) => {
-              setSearch(e.target.value);
-              setPage(1);
+              const value = e.target.value;
+              setSearch(value);
+              if (value.trim()) {
+                debouncedSearch(value.trim());
+              } else {
+                debouncedSearch.cancel();
+                setAppliedSearch('');
+                setPage(1);
+              }
+            }}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') {
+                debouncedSearch.cancel();
+                setAppliedSearch(search.trim());
+                setPage(1);
+              }
             }}
           />
         </div>

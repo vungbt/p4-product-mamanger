@@ -1,24 +1,23 @@
 import {
   Alert,
   Button,
-  clearErrors,
   Dialog,
   Form,
   FormActions,
   FormField,
   FormGrid,
   Input,
+  NumberInput,
   Select,
   Switch,
   useAppForm,
 } from '@itclabs/react-ui';
 import { toast } from '@itclabs/react-ui/toast';
 import { useGetAdminCouponsId, usePostCoupons, usePutCouponsId } from '@p4/api-sdk/react';
-import type { GetAdminCouponsIdResponse } from '@p4/api-sdk/shared';
+import { ApiSdkError, type GetAdminCouponsIdResponse, getErrorMessage } from '@p4/api-sdk/shared';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import * as v from 'valibot';
-import { applyPromotionFormError } from '@/modules/admin/promotions/utils';
 
 type Coupon = GetAdminCouponsIdResponse['data'];
 
@@ -43,26 +42,22 @@ export default function CouponDialog({ coupon, onClose }: Props) {
   const [baseVersion, setBaseVersion] = useState(coupon?.version ?? 1);
 
   const nonNegInt = v.pipe(
-    v.union([v.string(), v.number()]),
-    v.transform((val) => String(val).trim()),
-    v.minLength(1, t('adminPromotions.requiredField')),
-    v.check((val) => /^\d+$/.test(val), t('adminPromotions.invalidNumber')),
-  );
-
-  const optNonNegInt = v.pipe(
-    v.union([v.string(), v.number()]),
-    v.transform((val) => String(val).trim()),
-    v.check((val) => val === '' || /^\d+$/.test(val), t('adminPromotions.invalidNumber')),
+    v.union([v.number(), v.null(), v.undefined()]),
+    v.check((val) => val != null, t('adminPromotions.requiredField')),
+    v.check(
+      (val) => val == null || (Number.isInteger(val) && val >= 0),
+      t('adminPromotions.invalidNumber'),
+    ),
   );
 
   const schema = {
     code: v.pipe(v.string(), v.trim(), v.minLength(1, t('adminPromotions.requiredField'))),
     type: v.picklist(['fixed', 'percent']),
     value: nonNegInt,
-    minOrderAmount: optNonNegInt,
-    maxDiscount: optNonNegInt,
-    usageLimit: optNonNegInt,
-    perUserLimit: optNonNegInt,
+    minOrderAmount: nonNegInt,
+    maxDiscount: nonNegInt,
+    usageLimit: nonNegInt,
+    perUserLimit: nonNegInt,
     isActive: v.boolean(),
   };
 
@@ -70,31 +65,22 @@ export default function CouponDialog({ coupon, onClose }: Props) {
     defaultValues: {
       code: coupon?.code ?? '',
       type: (coupon?.type ?? 'percent') as 'fixed' | 'percent',
-      value: coupon ? String(coupon.value) : '10',
-      minOrderAmount: coupon ? String(coupon.minOrderAmount) : '0',
-      maxDiscount: coupon?.maxDiscount != null ? String(coupon.maxDiscount) : '',
-      usageLimit: coupon?.usageLimit != null ? String(coupon.usageLimit) : '',
-      perUserLimit: coupon?.perUserLimit != null ? String(coupon.perUserLimit) : '',
+      value: coupon?.value ?? 10,
+      minOrderAmount: coupon?.minOrderAmount,
+      maxDiscount: coupon?.maxDiscount,
+      usageLimit: coupon?.usageLimit,
+      perUserLimit: coupon?.perUserLimit,
       isActive: coupon?.isActive ?? true,
     },
     onSubmit: async ({ value }) => {
-      setSubmitError(undefined);
-      setHasConflict(false);
-      clearErrors(form);
-
-      const minOrderAmount = String(value.minOrderAmount ?? '').trim();
-      const maxDiscount = String(value.maxDiscount ?? '').trim();
-      const usageLimit = String(value.usageLimit ?? '').trim();
-      const perUserLimit = String(value.perUserLimit ?? '').trim();
-
       const payload = {
         code: value.code.trim().toUpperCase(),
         type: value.type,
-        value: Number(value.value),
-        minOrderAmount: minOrderAmount ? Number(minOrderAmount) : undefined,
-        maxDiscount: maxDiscount ? Number(maxDiscount) : undefined,
-        usageLimit: usageLimit ? Number(usageLimit) : undefined,
-        perUserLimit: perUserLimit ? Number(perUserLimit) : undefined,
+        value: value.value,
+        minOrderAmount: value.minOrderAmount ?? 0,
+        maxDiscount: value.maxDiscount ?? undefined,
+        usageLimit: value.usageLimit ?? undefined,
+        perUserLimit: value.perUserLimit ?? undefined,
         isActive: value.isActive,
       };
 
@@ -113,13 +99,10 @@ export default function CouponDialog({ coupon, onClose }: Props) {
         toast.success(t('adminPromotions.couponSaved'));
         onClose();
       } catch (error) {
-        applyPromotionFormError(
-          form,
-          error,
-          t('adminPromotions.couponSaveFailed'),
-          setSubmitError,
-          () => setHasConflict(true),
-        );
+        if (error instanceof ApiSdkError && error.status === 409) {
+          setHasConflict(true);
+        }
+        toast.error(getErrorMessage(error, t('adminPromotions.couponSaveFailed')));
       }
     },
   });
@@ -134,11 +117,11 @@ export default function CouponDialog({ coupon, onClose }: Props) {
     form.reset({
       code: latest.code,
       type: latest.type,
-      value: String(latest.value),
-      minOrderAmount: String(latest.minOrderAmount),
-      maxDiscount: latest.maxDiscount != null ? String(latest.maxDiscount) : '',
-      usageLimit: latest.usageLimit != null ? String(latest.usageLimit) : '',
-      perUserLimit: latest.perUserLimit != null ? String(latest.perUserLimit) : '',
+      value: latest.value,
+      minOrderAmount: latest.minOrderAmount,
+      maxDiscount: latest.maxDiscount ?? (null as number | null),
+      usageLimit: latest.usageLimit,
+      perUserLimit: latest.perUserLimit,
       isActive: latest.isActive,
     });
   };
@@ -189,20 +172,25 @@ export default function CouponDialog({ coupon, onClose }: Props) {
               ]}
             />
           </FormField>
+
           <FormField name="value" label={t('adminPromotions.value')} required>
-            <Input type="number" min={0} disabled={pending} />
+            <NumberInput min={0} disabled={pending} />
           </FormField>
+
           <FormField name="minOrderAmount" label={t('adminPromotions.minOrderAmount')}>
-            <Input type="number" min={0} disabled={pending} />
+            <NumberInput min={0} disabled={pending} />
           </FormField>
+
           <FormField name="maxDiscount" label={t('adminPromotions.maxDiscount')}>
-            <Input type="number" min={0} disabled={pending} />
+            <NumberInput min={0} disabled={pending} />
           </FormField>
+
           <FormField name="usageLimit" label={t('adminPromotions.usageLimit')}>
-            <Input type="number" min={0} disabled={pending} />
+            <NumberInput min={0} disabled={pending} />
           </FormField>
+
           <FormField name="perUserLimit" label={t('adminPromotions.perUserLimit')}>
-            <Input type="number" min={0} disabled={pending} />
+            <NumberInput min={0} disabled={pending} />
           </FormField>
         </FormGrid>
 

@@ -5,6 +5,7 @@ import {
   Card,
   type ColumnDef,
   DataTable,
+  formatCurrency,
   Skeleton,
   type SortingState,
 } from '@itclabs/react-ui';
@@ -12,6 +13,7 @@ import {
   keepPreviousData,
   useGetAdminCouponsId,
   useGetAdminCouponsIdRedemptions,
+  useGetAdminSettingsShop,
 } from '@p4/api-sdk/react';
 import { type GetAdminCouponsIdRedemptionsResponse, getErrorMessage } from '@p4/api-sdk/shared';
 import { useState } from 'react';
@@ -20,7 +22,6 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { ROUTES } from '@/constants/constants';
 import { PAGE_SIZE_OPTIONS } from '@/constants/list';
 import { DetailPage } from '@/modules/admin/layout/detail-page';
-import { formatDiscountValue } from '@/modules/admin/promotions/utils';
 
 type Redemption = GetAdminCouponsIdRedemptionsResponse['data'][number];
 
@@ -34,6 +35,8 @@ export default function AdminCouponDetailPage() {
   const { t } = useTranslation();
   const { id = '' } = useParams();
   const navigate = useNavigate();
+  const shopQuery = useGetAdminSettingsShop();
+  const currency = shopQuery.data?.data.currency ?? 'VND';
 
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
@@ -79,7 +82,7 @@ export default function AdminCouponDetailPage() {
     {
       accessorKey: 'amount',
       header: t('adminPromotions.redemptionAmount'),
-      cell: ({ row }) => `${row.original.amount.toLocaleString('vi-VN')} ₫`,
+      cell: ({ row }) => formatCurrency(row.original.amount, currency),
     },
     {
       accessorKey: 'status',
@@ -125,7 +128,11 @@ export default function AdminCouponDetailPage() {
           <div className="grid gap-3 sm:grid-cols-4">
             <div>
               <p className="text-ui-sm text-muted">{t('adminPromotions.value')}</p>
-              <p className="font-semibold">{formatDiscountValue(coupon.type, coupon.value)}</p>
+              <p className="font-semibold">
+                {coupon.type === 'percent'
+                  ? `${coupon.value}%`
+                  : formatCurrency(coupon.value, currency)}
+              </p>
             </div>
             <div>
               <p className="text-ui-sm text-muted">{t('adminPromotions.couponQuota')}</p>
@@ -140,7 +147,7 @@ export default function AdminCouponDetailPage() {
               </p>
             </div>
             <div>
-              <p className="text-ui-sm text-muted">{t('adminPromotions.isActive')}</p>
+              <p className="text-ui-sm text-muted">{t('adminPromotions.status')}</p>
               <Badge tone={coupon.isActive ? 'success' : 'neutral'}>
                 {t(coupon.isActive ? 'adminPromotions.active' : 'adminPromotions.inactive')}
               </Badge>
