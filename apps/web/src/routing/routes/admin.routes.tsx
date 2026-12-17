@@ -10,7 +10,11 @@ const AdminProductFormScreen = lazy(() => import('@/modules/admin/products/form-
 const AdminCategoriesScreen = lazy(() => import('@/modules/admin/categories/page'));
 const AdminOrdersScreen = lazy(() => import('@/modules/admin/orders/page'));
 const AdminProductVariantsScreen = lazy(() => import('@/modules/admin/products/variants/page'));
+const AdminProcessesScreen = lazy(() => import('@/modules/admin/processes/page'));
+const AdminProcessDetailScreen = lazy(() => import('@/modules/admin/processes/detail-page'));
 const AdminLayout = lazy(() => import('@/modules/admin/layout/layout'));
+const AccountProfileScreen = lazy(() => import('@/modules/account/profile/page'));
+const AccountEmailChangeScreen = lazy(() => import('@/modules/account/email-change/page'));
 
 export const adminLoginRoute: IRoute = {
   path: ROUTES.admin.login,
@@ -106,6 +110,39 @@ export const adminPortalRoutes: IRoute[] = [
         iconName: 'receiptSearch',
         component: AdminOrdersScreen,
         exact: true,
+      },
+      {
+        path: ROUTES.admin.profile,
+        name: 'account-profile',
+        label: 'Profile',
+        iconName: 'user',
+        component: AccountProfileScreen,
+        exact: true,
+        hideInMenu: true,
+      },
+      {
+        path: ROUTES.admin['email-change'],
+        name: 'account-email-change',
+        label: 'Change Email',
+        iconName: 'user',
+        component: AccountEmailChangeScreen,
+        exact: true,
+        hideInMenu: true,
+      },
+      {
+        path: ROUTES.admin.processes,
+        name: 'admin-processes',
+        label: 'Processes',
+        iconName: 'refresh',
+        component: AdminProcessesScreen,
+        exact: true,
+      },
+      {
+        path: '/admin/processes/:id',
+        name: 'process-detail',
+        label: 'Process details',
+        component: AdminProcessDetailScreen,
+        hideInMenu: true,
       },
     ],
   },

@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from 'node:crypto';
 import type { AbilityAction, AbilitySubject } from '@p4/ability/shared';
 import type { ProcessInput, ProcessIssue, ProcessSnapshot } from '@p4/processes/shared';
-import { processProgress } from '@p4/processes/shared';
+import { isCancellableProcess, processProgress } from '@p4/processes/shared';
 import { BaseError, NotFound } from '@p4/server-core';
 import type { User } from '@p4/shared';
 import type { Transaction } from 'sequelize';
@@ -198,7 +198,7 @@ export async function cancelProcess(user: User, id: string, expectedVersion: num
   return auditedTransaction(async (transaction) => {
     const row = await ownedProcess(user.id, id, transaction, true);
     assertVersion(row.version, expectedVersion);
-    if (!['queued', 'running', 'awaiting_confirmation'].includes(row.state))
+    if (!isCancellableProcess(row.state))
       throw new BaseError('process_not_cancellable', 409, 'process_not_cancellable');
     await row.update({ state: 'cancelled', version: row.version + 1 }, { transaction });
     await publishProcess(row, transaction);

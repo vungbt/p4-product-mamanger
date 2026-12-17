@@ -55,7 +55,10 @@ describe('worker processes and realtime local API', { skip: !base }, () => {
       return call('GET', `/processes/${id}`);
     }
     // Stubs installed in this test process (e.g. the media provider) do not reach the worker.
-    assert.ok(!inProcess, `the worker claimed process ${id} before the test could run it`);
+    assert.ok(
+      !inProcess,
+      `the worker claimed process ${id} before the test could run it (run it with WORKER_LANES=default)`,
+    );
     const jobs = { aggregateId: id, type: 'process.requested' };
     assert.ok(await db.DomainEventModel.count({ where: jobs }), `process ${id} has no job`);
     // The worker owns the job: wait until it has delivered every job of this process.

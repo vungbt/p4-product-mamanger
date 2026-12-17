@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
+import { createRequire } from 'node:module';
 import { after, before, describe, test } from 'node:test';
 import bcrypt from 'bcryptjs';
 import { Op } from 'sequelize';
@@ -13,11 +14,15 @@ test('content URL policy rejects executable and protocol-relative URLs', () => {
   assert.throws(() => safeContentUrl('/\\evil.example'));
   assert.throws(() => safeContentUrl('https://user:pass@example.com'));
 });
+const require = createRequire(import.meta.url);
+const { io } = require('../node_modules/socket.io-client');
 const base = process.env.P4_TEST_API_URL;
 describe('content/support/notifications local APIs', { skip: !base }, () => {
   const suffix = randomUUID();
   let admin, customer, other, post, ticket;
   const userIds = [];
+  const roomTicketIds = [];
+  const sockets = [];
   async function call(method, path, body, session = customer, expected = 200) {
     const res = await fetch(base + path, {
       method,
@@ -57,7 +62,22 @@ describe('content/support/notifications local APIs', { skip: !base }, () => {
     }
   });
   after(async () => {
+    for (const socket of sockets) socket.disconnect();
     try {
+      // Support events now also notify staff (the seeded admin): drop what they created first.
+      const supportEvents = await db.DomainEventModel.findAll({
+        where: { aggregateId: [ticket?.id, ...roomTicketIds].filter(Boolean) },
+      });
+      const eventIds = supportEvents.map((event) => event.id);
+      const notices = await db.NotificationModel.findAll({ where: { eventId: eventIds } });
+      await db.RealtimeEventModel.destroy({
+        where: { dedupeKey: notices.map((notice) => `notification:${notice.id}`) },
+      });
+      await db.NotificationModel.destroy({ where: { eventId: eventIds } });
+      await db.NotificationDeliveryModel.destroy({ where: { eventId: eventIds } });
+      await db.SupportMessageModel.destroy({ where: { ticketId: roomTicketIds } });
+      await db.SupportTicketModel.destroy({ where: { id: roomTicketIds } });
+      await db.DomainEventModel.destroy({ where: { aggregateId: roomTicketIds } });
       if (ticket) {
         await db.SupportMessageModel.destroy({ where: { ticketId: ticket.id } });
         await db.SupportTicketModel.destroy({ where: { id: ticket.id } });
@@ -168,6 +188,141 @@ describe('content/support/notifications local APIs', { skip: !base }, () => {
       expectedVersion: refreshed.version,
     });
   });
+  test('support rooms deliver live messages only to people who may read the ticket', async () => {
+    const url = new URL(base).origin;
+    const connect = (session) =>
+      new Promise((resolve, reject) => {
+        // A far offset skips replaying older per-user events; rooms are live-only anyway.
+        const socket = io(url, {
+          auth: { token: session.token, offset: '999999999999999' },
+          transports: ['websocket'],
+          forceNew: true,
+        });
+        sockets.push(socket);
+        const events = [];
+        socket.on('room', (event) => events.push(event));
+        socket.once('connect', () => resolve({ socket, events }));
+        socket.once('connect_error', reject);
+      });
+    const join = (socket, room) =>
+      new Promise((resolve) => socket.emit('room:join', { room }, (result) => resolve(result.ok)));
+    const messages = ({ events }) =>
+      events.filter((event) => event.type === 'support.message').map((event) => event.message.body);
+    const latestTicket = ({ events }) =>
+      events.filter((event) => event.type === 'support.ticket').at(-1)?.ticket;
+
+    const live = await call(
+      'POST',
+      '/support/tickets',
+      { subject: 'Live chat', category: 'other', body: 'Opening message' },
+      customer,
+      201,
+    );
+    roomTicketIds.push(live.id);
+    const [mine, foreign, staff] = await Promise.all([
+      connect(customer),
+      connect(other),
+      connect(admin),
+    ]);
+    const room = `ticket:${live.id}`;
+    assert.equal(await join(mine.socket, room), true);
+    assert.equal(await join(foreign.socket, room), false);
+    assert.equal(await join(staff.socket, room), true);
+    assert.equal(await join(staff.socket, 'ticket:not-a-ticket'), false);
+
+    const steps = [
+      [admin, { body: 'Staff private note', internal: true }],
+      [admin, { body: 'Staff reply' }],
+      [customer, { body: 'Customer reply' }],
+    ];
+    for (const [index, [session, body]] of steps.entries())
+      await call(
+        'POST',
+        `/support/tickets/${live.id}/messages`,
+        { ...body, expectedVersion: index + 1 },
+        session,
+        201,
+      );
+    const deadline = Date.now() + 5000;
+    while (messages(staff).length < 3 && Date.now() < deadline)
+      await new Promise((resolve) => setTimeout(resolve, 50));
+
+    assert.deepEqual(messages(staff), ['Staff private note', 'Staff reply', 'Customer reply']);
+    assert.deepEqual(messages(mine), ['Staff reply', 'Customer reply']);
+    assert.deepEqual(foreign.events, []);
+    // The staff inbox and the customer's own room follow the ticket version for the next write.
+    assert.equal(latestTicket(staff)?.version, 4);
+    assert.equal(latestTicket(mine)?.version, 4);
+
+    // After a reconnect the chat fetches only what it may have missed.
+    const missed = await call(
+      'GET',
+      `/support/tickets/${live.id}/messages?sortOrder=asc&createdFrom=${encodeURIComponent(
+        mine.events.find((event) => event.type === 'support.message').message.createdAt,
+      )}`,
+    );
+    assert.deepEqual(
+      missed.map((message) => message.body),
+      ['Staff reply', 'Customer reply'],
+    );
+  });
+  test('support notifications skip the author and route customer messages to staff', async () => {
+    const { supportNotification } = await import(
+      '../dist/modules/notifications/notifications.service.js'
+    );
+    const routed = await call(
+      'POST',
+      '/support/tickets',
+      { subject: 'Who hears about this', category: 'other', body: 'Customer opens' },
+      customer,
+      201,
+    );
+    roomTicketIds.push(routed.id);
+    // Delivered status keeps a running local worker from claiming these hand-made events.
+    const deliver = async (authorId) => {
+      const event = await db.DomainEventModel.create({
+        id: randomUUID(),
+        type: 'support.message',
+        aggregateType: 'support_ticket',
+        aggregateId: routed.id,
+        payload: { ticketId: routed.id, userId: customer.user.id, authorId },
+        status: 'delivered',
+        attempts: 1,
+        availableAt: new Date(),
+        leaseUntil: null,
+        deliveredAt: new Date(),
+      });
+      await supportNotification(event);
+      const rows = await db.NotificationModel.findAll({ where: { eventId: event.id } });
+
+      return rows.map((row) => ({ userId: row.userId, href: row.href }));
+    };
+    const staffIds = (
+      await db.UserModel.findAll({ where: { role: 'admin', accountStatus: 'active' } })
+    ).map((user) => user.id);
+
+    // Unassigned: every support staff member hears; the customer who wrote does not.
+    const fromCustomer = await deliver(customer.user.id);
+    assert.ok(fromCustomer.some(({ userId }) => userId === admin.user.id));
+    assert.ok(fromCustomer.every(({ userId }) => staffIds.includes(userId)));
+    assert.ok(fromCustomer.every(({ href }) => href === `/admin/support/${routed.id}`));
+
+    // A staff reply reaches only the customer, never the staff author.
+    assert.deepEqual(await deliver(admin.user.id), [
+      { userId: customer.user.id, href: `/shop/support/${routed.id}` },
+    ]);
+
+    // Assigned: only the assignee hears about the next customer message.
+    await call(
+      'POST',
+      `/admin/support/tickets/${routed.id}/assign`,
+      { assigneeId: admin.user.id, expectedVersion: routed.version },
+      admin,
+    );
+    assert.deepEqual(await deliver(customer.user.id), [
+      { userId: admin.user.id, href: `/admin/support/${routed.id}` },
+    ]);
+  });
   test('notification preferences are versioned and inbox/read actions are scoped', async () => {
     let pref = await call('GET', '/me/notification-preferences');
     pref = await call('PATCH', '/me/notification-preferences', {
@@ -205,15 +360,19 @@ describe('content/support/notifications local APIs', { skip: !base }, () => {
     );
     await supportNotification(event);
     await supportNotification(event);
-    const inbox = await call('GET', '/notifications');
-    assert.equal(inbox.length, 1);
-    assert.equal((await call('GET', '/notifications/unread-count')).count, 1);
-    await call('POST', `/notifications/${inbox[0].id}/read`, {}, other, 404);
-    await call('POST', `/notifications/${inbox[0].id}/read`, {});
-    assert.equal((await call('GET', '/notifications/unread-count')).count, 0);
+    // Other support tests (and a running local worker) also fill this inbox: check this event's own.
+    const notices = await db.NotificationModel.findAll({ where: { eventId: event.id } });
+    assert.deepEqual(
+      notices.map((notice) => notice.userId),
+      [customer.user.id],
+    );
+    const unread = (await call('GET', '/notifications/unread-count')).count;
+    await call('POST', `/notifications/${notices[0].id}/read`, {}, other, 404);
+    await call('POST', `/notifications/${notices[0].id}/read`, {});
+    assert.equal((await call('GET', '/notifications/unread-count')).count, unread - 1);
     assert.equal(
       await db.NotificationDeliveryModel.count({
-        where: { userId: userIds[0], status: 'suppressed' },
+        where: { eventId: event.id, userId: userIds[0], status: 'suppressed' },
       }),
       1,
     );

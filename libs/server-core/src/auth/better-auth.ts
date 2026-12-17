@@ -44,6 +44,11 @@ export interface AuthEmailRequest {
 export interface BetterAuthFactoryOptions {
   /** Shown by Better Auth (e.g. in emails and OpenAPI). */
   appName: string;
+  /**
+   * Localized message for a Better Auth error code (`INVALID_TOKEN`, `PASSWORD_TOO_SHORT`…) and
+   * the request's `Accept-Language`; `undefined` keeps Better Auth's English message.
+   */
+  translateError?: (code: string, acceptLanguage: string | null) => string | undefined;
   /** Public origin of the API, e.g. `https://api.example.com`. */
   baseURL: string;
   /** Mount path of the Better Auth handler. */
@@ -125,6 +130,7 @@ export function createBetterAuth(options: BetterAuthFactoryOptions) {
         hash: (password) => {
           if (options.isBlockedPassword(password))
             throw new APIError('BAD_REQUEST', {
+              code: 'PASSWORD_COMPROMISED',
               message: 'This password is public; choose another.',
             });
           return bcrypt.hash(password, 12);
@@ -219,10 +225,17 @@ export function createBetterAuth(options: BetterAuthFactoryOptions) {
         if (store && session) await storeUser(session.user.id);
       }),
       after: createAuthMiddleware(async (context) => {
-        const action = auditActionFor(context.path);
-        if (!action) return;
         const returned = context.context.returned;
         const failed = returned instanceof APIError;
+        const code = failed ? returned.body?.code : undefined;
+        const message = code
+          ? options.translateError?.(code, context.headers?.get('accept-language') ?? null)
+          : undefined;
+
+        // The thrown APIError is serialized after the hooks, so the localized message reaches the client.
+        if (failed && returned.body && message) returned.body.message = message;
+        const action = auditActionFor(context.path);
+        if (!action) return;
         const user =
           context.context.newSession?.user ??
           context.context.session?.user ??
@@ -272,7 +285,10 @@ export function createBetterAuth(options: BetterAuthFactoryOptions) {
               Reflect.get(user, 'accountStatus') !== 'active' ||
               (social && blockedSocialRoles.some((blocked) => blocked === role))
             )
-              throw new APIError('FORBIDDEN', { message: 'Account is not active.' });
+              throw new APIError('FORBIDDEN', {
+                code: 'ACCOUNT_NOT_ACTIVE',
+                message: 'Account is not active.',
+              });
           },
         },
       },

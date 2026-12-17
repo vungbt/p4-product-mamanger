@@ -7,13 +7,17 @@ import {
   refreshAuthSession,
   revokeAuthSession,
 } from '@p4/api-client';
+import { useGetMePreferences } from '@p4/api-sdk/react';
+import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { createBrowserRouter, Link, RouterProvider, useLocation } from 'react-router-dom';
 import { API_BASE_URL } from '@/constants/constants';
-import { AuthProvider } from '@/contexts/auth-context';
+import { AuthProvider, useAuthContext } from '@/contexts/auth-context';
+import { setAppLocale } from '@/i18n';
 import CapabilityAbilityProvider from '@/libraries/capability-ability-provider';
 import { cloudinaryImageUrl } from '@/libraries/cloudinary-image';
 import { UnsavedChangesProvider } from '@/libraries/forms/unsaved-changes';
+import { RealtimeProvider } from '@/libraries/realtime';
 import { uiTheme } from '@/libraries/ui-theme';
 import RouteConfigs from '@/routing/config.route';
 import MasterRoutes from '@/routing/master.route';
@@ -37,6 +41,25 @@ function WebImage({ src, alt, width, ...props }: UiImageProps) {
   );
 }
 
+function LocalePreferencesSync() {
+  const { isAuthenticated, user } = useAuthContext();
+  const prefsQuery = useGetMePreferences({}, { enabled: isAuthenticated });
+  const syncedUserRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (!isAuthenticated || !user?.id) {
+      syncedUserRef.current = null;
+      return;
+    }
+    const locale = prefsQuery.data?.data.locale;
+    if (!locale || syncedUserRef.current === user.id) return;
+    syncedUserRef.current = user.id;
+    setAppLocale(locale === 'en' ? 'en' : 'vi');
+  }, [isAuthenticated, user?.id, prefsQuery.data?.data.locale]);
+
+  return null;
+}
+
 function Root() {
   const { i18n } = useTranslation();
 
@@ -56,11 +79,14 @@ function Root() {
             onRefresh={refreshAuthSession}
             onLogout={revokeAuthSession}
           >
-            <CapabilityAbilityProvider>
-              <UnsavedChangesProvider>
-                <MasterRoutes routes={RouteConfigs} />
-              </UnsavedChangesProvider>
-            </CapabilityAbilityProvider>
+            <LocalePreferencesSync />
+            <RealtimeProvider>
+              <CapabilityAbilityProvider>
+                <UnsavedChangesProvider>
+                  <MasterRoutes routes={RouteConfigs} />
+                </UnsavedChangesProvider>
+              </CapabilityAbilityProvider>
+            </RealtimeProvider>
           </AuthProvider>
         </ApiQueryProvider>
       </ToastProvider>
