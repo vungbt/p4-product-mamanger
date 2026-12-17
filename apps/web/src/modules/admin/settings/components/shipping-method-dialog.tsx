@@ -73,7 +73,7 @@ export default function ShippingMethodDialog({ method, onClose }: Props) {
       const payload = {
         name: value.name.trim(),
         fee: Number(value.fee),
-        freeAbove: (freeAboveRaw ? Number(freeAboveRaw) : null) as unknown as number | undefined,
+        freeAbove: freeAboveRaw ? Number(freeAboveRaw) : null,
         estimatedDays: Number(value.estimatedDays),
         cities: parseCities(value.cities),
         codEnabled: value.codEnabled,
