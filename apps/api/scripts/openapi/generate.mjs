@@ -284,6 +284,25 @@ function isConditionalNode(current) {
   );
 }
 
+/** `body.data.x === null ? null : body.integer('x')`: field nhận null; bắt buộc gửi nếu chỉ kiểm tra null. */
+function nullGuard(call, field) {
+  const parent = call.parent;
+
+  if (
+    !ts.isConditionalExpression(parent) ||
+    parent.whenFalse !== call ||
+    parent.whenTrue.kind !== ts.SyntaxKind.NullKeyword
+  )
+    return null;
+
+  const condition = parent.condition.getText();
+
+  if (!condition.includes(`.data.${field} === null`)) return null;
+
+  // `x === undefined || x === null`: vẫn được bỏ trống, đánh giá presence từ chính lời gọi.
+  return { presenceNode: condition.includes('=== undefined') ? call : parent };
+}
+
 /** `body.data.x === undefined` chỉ là phép kiểm tra, không phải chỗ đọc giá trị. */
 function isPresenceCheck(node) {
   const parent = node.parent;
@@ -294,6 +313,22 @@ function isPresenceCheck(node) {
       parent.operatorToken.kind,
     ) &&
     ['undefined', 'null'].includes((parent.left === node ? parent.right : parent.left).getText())
+  );
+}
+
+/** `cartLines(body.data.items)` bắt buộc field; hàm parse trả về `| undefined` thì field được bỏ trống. */
+function parserRequires(node) {
+  const parent = node.parent;
+
+  if (!ts.isCallExpression(parent) || !parent.arguments.includes(node)) return false;
+
+  const type = checker.getTypeAtLocation(parent);
+  const parts = type.isUnion() ? type.types : [type];
+
+  return !parts.some(
+    (part) =>
+      part.flags &
+      (ts.TypeFlags.Undefined | ts.TypeFlags.Any | ts.TypeFlags.Unknown | ts.TypeFlags.Void),
   );
 }
 
@@ -374,6 +409,10 @@ function addQuery(input, name, schema, required = false) {
   if (!previous || required) input.queries.set(name, { schema, required });
 }
 
+const acceptsNull = (schema) =>
+  (Array.isArray(schema.type) && schema.type.includes('null')) ||
+  Boolean(schema.anyOf?.some((item) => item.type === 'null'));
+
 function addField(input, name, schema, required) {
   const previous = input.fields.get(name);
 
@@ -384,7 +423,72 @@ function addField(input, name, schema, required) {
 
   // Cùng một field đọc nhiều nhánh: giữ schema giàu thông tin hơn, required nếu có nhánh bắt buộc.
   if (isEmptySchema(previous.schema)) previous.schema = schema;
+  else if (acceptsNull(schema) && !acceptsNull(previous.schema))
+    previous.schema = nullable(previous.schema);
   previous.required ||= required;
+}
+
+/**
+ * `const date = (field) => body.text(field)` rồi `date('startsAt')`: tên field là tham số của
+ * helper cục bộ, nên lấy tên từ các chỗ gọi helper đó.
+ */
+function addFieldsFromLocalHelper(call, param, method, scope, input) {
+  const declaration = checker.getSymbolAtLocation(param)?.valueDeclaration;
+
+  if (!declaration || !ts.isParameter(declaration)) return;
+
+  const helper = declaration.parent;
+  const variable = helper.parent;
+
+  if (
+    !(ts.isArrowFunction(helper) || ts.isFunctionExpression(helper)) ||
+    helper.parameters[0] !== declaration ||
+    !ts.isVariableDeclaration(variable) ||
+    !ts.isIdentifier(variable.name)
+  )
+    return;
+
+  const helperSymbol = checker.getSymbolAtLocation(variable.name);
+  const read = `data[${param.text}]`;
+  // `if (body.data[field] === undefined || body.data[field] === null) return null;` đặt trước lời gọi.
+  const guards = ts.isBlock(helper.body)
+    ? helper.body.statements
+        .filter((statement) => ts.isIfStatement(statement) && statement.end <= call.pos)
+        .map((statement) => statement.expression.getText())
+    : [];
+  const ternary = ts.isConditionalExpression(call.parent) ? call.parent.condition.getText() : '';
+  const conditions = [...guards, ternary].join(' ');
+  const acceptsNullValue = conditions.includes(`${read} === null`);
+  const optional =
+    method === 'optionalText' ||
+    conditions.includes(`${read} === undefined`) ||
+    fieldPresence(call, helper.body, input.method) !== 'required';
+  const schema = bodyHelperField(call);
+
+  const visit = (node) => {
+    if (
+      ts.isCallExpression(node) &&
+      ts.isIdentifier(node.expression) &&
+      checker.getSymbolAtLocation(node.expression) === helperSymbol &&
+      node.arguments[0] &&
+      ts.isStringLiteralLike(node.arguments[0])
+    ) {
+      const presence = fieldPresence(node, scope, input.method);
+
+      if (presence !== 'skip') {
+        addField(
+          input,
+          node.arguments[0].text,
+          acceptsNullValue ? nullable(schema) : schema,
+          !optional && presence === 'required',
+        );
+      }
+    }
+
+    ts.forEachChild(node, visit);
+  };
+
+  visit(scope);
 }
 
 /** Duyệt handler và các helper nhận req/body, gom field body, query, header và kiểu response. */
@@ -408,7 +512,9 @@ function collectFromFunction(fn, input, visited = new Set()) {
           first &&
           ts.isStringLiteralLike(first)
         ) {
-          const presence = fieldPresence(node, fn.body, input.method);
+          const guard = nullGuard(node, first.text);
+          const presence = fieldPresence(guard?.presenceNode ?? node, fn.body, input.method);
+          const schema = bodyHelperField(node);
 
           input.readsBody = true;
 
@@ -416,10 +522,20 @@ function collectFromFunction(fn, input, visited = new Set()) {
             addField(
               input,
               first.text,
-              bodyHelperField(node),
+              guard ? nullable(schema) : schema,
               method !== 'optionalText' && presence === 'required',
             );
           }
+        }
+
+        if (
+          isBodyHelper(ownerType) &&
+          BODY_HELPER_METHODS.has(method) &&
+          first &&
+          ts.isIdentifier(first)
+        ) {
+          input.readsBody = true;
+          addFieldsFromLocalHelper(node, first, method, fn.body, input);
         }
 
         if (isRequest(ownerType) && method === 'header' && first && ts.isStringLiteralLike(first))
@@ -466,7 +582,14 @@ function collectFromFunction(fn, input, visited = new Set()) {
       ) {
         input.readsBody = true;
 
-        if (!isPresenceCheck(node)) addField(input, node.name.text, parsedFieldSchema(node), false);
+        if (!isPresenceCheck(node)) {
+          addField(
+            input,
+            node.name.text,
+            parsedFieldSchema(node),
+            parserRequires(node) && fieldPresence(node, fn.body, input.method) === 'required',
+          );
+        }
       }
 
       if (node.name.text === 'body' && isRequest(checker.getTypeAtLocation(owner))) {
