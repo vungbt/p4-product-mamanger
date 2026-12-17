@@ -1,29 +1,5 @@
-import { setErrors } from '@itclabs/react-ui';
-import { ApiSdkError, getErrorMessage } from '@p4/api-sdk/shared';
 import type { TFunction } from 'i18next';
 import * as v from 'valibot';
-
-export function applySettingsFormError(
-  form: Parameters<typeof setErrors>[0],
-  error: unknown,
-  fallback: string,
-  setSubmitError: (message?: string) => void,
-  onConflict?: () => void,
-) {
-  const unmatched =
-    error instanceof ApiSdkError ? setErrors(form, error.fieldErrors).unmatched : [];
-
-  if (error instanceof ApiSdkError && error.status === 409) {
-    onConflict?.();
-  }
-  if (
-    !(error instanceof ApiSdkError) ||
-    !Object.keys(error.fieldErrors).length ||
-    unmatched.length
-  ) {
-    setSubmitError(getErrorMessage(error, fallback));
-  }
-}
 
 export function intField(
   t: TFunction,
@@ -37,14 +13,14 @@ export function intField(
   if (options?.optional) {
     return v.pipe(
       base,
-      v.check((val) => val === '' || /^\d+$/.test(val), t('adminSettings.numberRange')),
+      v.check((val) => val === '' || /^\d+$/.test(val), t('adminSettings.invalidNumber')),
     );
   }
 
   const requiredInt = v.pipe(
     base,
     v.minLength(1, t('adminSettings.requiredField')),
-    v.check((val) => /^\d+$/.test(val), t('adminSettings.numberRange')),
+    v.check((val) => val === '' || /^\d+$/.test(val), t('adminSettings.invalidNumber')),
   );
 
   if (options?.min != null && options?.max != null) {

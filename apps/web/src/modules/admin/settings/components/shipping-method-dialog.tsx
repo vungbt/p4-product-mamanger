@@ -1,7 +1,6 @@
 import {
   Alert,
   Button,
-  clearErrors,
   Dialog,
   Form,
   FormActions,
@@ -19,12 +18,12 @@ import {
   usePatchAdminShippingMethodsId,
   usePostAdminShippingMethods,
 } from '@p4/api-sdk/react';
-import type { GetAdminShippingMethodsResponse } from '@p4/api-sdk/shared';
-import { useState } from 'react';
+import { type GetAdminShippingMethodsResponse, getErrorMessage } from '@p4/api-sdk/shared';
 import { useTranslation } from 'react-i18next';
 import * as v from 'valibot';
+import { useSyncedVersion } from '@/modules/admin/settings/hooks/use-synced-version';
 import ConflictAlert from './conflict-alert';
-import { applySettingsFormError, intField, isNationwide, parseCities } from './utils';
+import { intField, isNationwide, parseCities } from './utils';
 
 type ShippingMethod = GetAdminShippingMethodsResponse['data'][number];
 
@@ -36,77 +35,25 @@ type Props = {
 export default function ShippingMethodDialog({ method, onClose }: Props) {
   const { t } = useTranslation();
   const isEdit = Boolean(method);
-
-  const detailQuery = useGetAdminShippingMethodsId(
-    { params: { path: { id: method?.id ?? '' } } },
-    { enabled: isEdit },
-  );
-
-  if (isEdit && detailQuery.isPending) {
-    return (
-      <Dialog
-        open
-        onOpenChange={(open) => !open && onClose()}
-        title={t('adminSettings.shippingEdit')}
-      >
-        <Skeleton className="h-64 w-full" />
-      </Dialog>
-    );
-  }
-
-  if (isEdit && (detailQuery.isError || !detailQuery.data?.data)) {
-    return (
-      <Dialog
-        open
-        onOpenChange={(open) => !open && onClose()}
-        title={t('adminSettings.shippingEdit')}
-      >
-        <Alert
-          tone="danger"
-          action={
-            <Button size="sm" variant="secondary" onClick={() => void detailQuery.refetch()}>
-              {t('adminSettings.retry')}
-            </Button>
-          }
-        >
-          {t('adminSettings.loadError')}
-        </Alert>
-      </Dialog>
-    );
-  }
-
-  const initial = isEdit ? (detailQuery.data?.data ?? null) : null;
-  return (
-    <ShippingMethodForm
-      method={initial}
-      isFetching={detailQuery.isFetching}
-      onRefetch={() => detailQuery.refetch()}
-      onClose={onClose}
-    />
-  );
-}
-
-function ShippingMethodForm({
-  method,
-  isFetching,
-  onRefetch,
-  onClose,
-}: {
-  method: ShippingMethod | null;
-  isFetching: boolean;
-  onRefetch: () => Promise<{ data?: { data?: ShippingMethod } }>;
-  onClose: () => void;
-}) {
-  const { t } = useTranslation();
-  const isEdit = Boolean(method);
   const toast = useToast();
 
   const createMutation = usePostAdminShippingMethods();
   const updateMutation = usePatchAdminShippingMethodsId();
+  const shippingMethodQuery = useGetAdminShippingMethodsId(
+    { params: { path: { id: method?.id ?? '' } } },
+    { enabled: isEdit },
+  );
 
-  const [submitError, setSubmitError] = useState<string>();
-  const [hasConflict, setHasConflict] = useState(false);
-  const [baseVersion, setBaseVersion] = useState(method?.version ?? 1);
+  const source = shippingMethodQuery.data?.data ?? method;
+  const serverValues = {
+    name: source?.name ?? '',
+    fee: source?.fee ?? 0,
+    freeAbove: source?.freeAbove ?? (null as number | null),
+    estimatedDays: source?.estimatedDays ?? 3,
+    cities: source && !isNationwide(source.cities) ? source.cities.join(', ') : '',
+    codEnabled: source?.codEnabled ?? true,
+    active: source?.active ?? true,
+  };
 
   const schema = {
     name: v.pipe(v.string(), v.trim(), v.minLength(1, t('adminSettings.requiredField'))),
@@ -119,22 +66,10 @@ function ShippingMethodForm({
   };
 
   const form = useAppForm({
-    defaultValues: {
-      name: method?.name ?? '',
-      fee: method ? String(method.fee) : '0',
-      freeAbove: method?.freeAbove != null ? String(method.freeAbove) : '',
-      estimatedDays: method ? String(method.estimatedDays) : '3',
-      cities: method && !isNationwide(method.cities) ? method.cities.join(', ') : '',
-      codEnabled: method?.codEnabled ?? true,
-      active: method?.active ?? true,
-    },
+    defaultValues: serverValues,
 
     onSubmit: async ({ value }) => {
-      setSubmitError(undefined);
-      setHasConflict(false);
-      clearErrors(form);
-
-      const freeAboveRaw = String(value.freeAbove ?? '').trim();
+      const freeAboveRaw = value.freeAbove == null ? '' : String(value.freeAbove).trim();
       const payload = {
         name: value.name.trim(),
         fee: Number(value.fee),
@@ -156,29 +91,64 @@ function ShippingMethodForm({
         toast.success(t('adminSettings.shippingSaved'));
         onClose();
       } catch (error) {
-        applySettingsFormError(
-          form,
-          error,
-          t('adminSettings.shippingSaveFailed'),
-          setSubmitError,
-          () => setHasConflict(true),
-        );
+        checkConflict(error);
+        toast.error(getErrorMessage(error, t('adminSettings.shippingSaveFailed')));
       }
     },
   });
 
+  const [baseVersion, hasConflict, markSaved, checkConflict] = useSyncedVersion(
+    source?.version ?? 1,
+    serverValues,
+    form,
+  );
+
+  if (isEdit && shippingMethodQuery.isPending) {
+    return (
+      <Dialog
+        open
+        onOpenChange={(open) => !open && onClose()}
+        title={t('adminSettings.shippingEdit')}
+      >
+        <Skeleton className="h-64 w-full" />
+      </Dialog>
+    );
+  }
+
+  if (isEdit && (shippingMethodQuery.isError || !shippingMethodQuery.data?.data)) {
+    return (
+      <Dialog
+        open
+        onOpenChange={(open) => !open && onClose()}
+        title={t('adminSettings.shippingEdit')}
+      >
+        <Alert
+          tone="danger"
+          action={
+            <Button
+              size="sm"
+              variant="secondary"
+              onClick={() => void shippingMethodQuery.refetch()}
+            >
+              {t('adminSettings.retry')}
+            </Button>
+          }
+        >
+          {t('adminSettings.loadError')}
+        </Alert>
+      </Dialog>
+    );
+  }
+
   const handleReloadLatest = async () => {
-    const res = await onRefetch();
+    const res = await shippingMethodQuery.refetch();
     const latest = res.data?.data;
     if (!latest) return;
-    setBaseVersion(latest.version);
-    setHasConflict(false);
-    setSubmitError(undefined);
-    form.reset({
+    markSaved(latest.version, {
       name: latest.name,
-      fee: String(latest.fee),
-      freeAbove: latest.freeAbove != null ? String(latest.freeAbove) : '',
-      estimatedDays: String(latest.estimatedDays),
+      fee: latest.fee,
+      freeAbove: latest.freeAbove ?? null,
+      estimatedDays: latest.estimatedDays,
       cities: isNationwide(latest.cities) ? '' : latest.cities.join(', '),
       codEnabled: latest.codEnabled,
       active: latest.active,
@@ -196,9 +166,11 @@ function ShippingMethodForm({
       title={t(isEdit ? 'adminSettings.shippingEdit' : 'adminSettings.shippingCreate')}
     >
       <Form form={form} schema={schema} className="grid gap-4">
-        {submitError && <Alert tone="danger">{submitError}</Alert>}
         {hasConflict && (
-          <ConflictAlert loading={isFetching} onReload={() => void handleReloadLatest()} />
+          <ConflictAlert
+            loading={shippingMethodQuery.isFetching}
+            onReload={() => void handleReloadLatest()}
+          />
         )}
         <FormField name="name" label={t('adminSettings.shippingName')} required className="mb-0">
           <Input disabled={pending} />

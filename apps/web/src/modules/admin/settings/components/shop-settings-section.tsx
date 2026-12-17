@@ -1,8 +1,6 @@
 import {
-  Alert,
   Button,
   Card,
-  clearErrors,
   Form,
   FormActions,
   FormField,
@@ -17,15 +15,13 @@ import {
   useToast,
 } from '@itclabs/react-ui';
 import { useGetAdminSettingsShop, usePatchAdminSettingsShop } from '@p4/api-sdk/react';
-import type { GetAdminSettingsShopResponse } from '@p4/api-sdk/shared';
-import { useState } from 'react';
+import { type GetAdminSettingsShopResponse, getErrorMessage } from '@p4/api-sdk/shared';
 import { useTranslation } from 'react-i18next';
 import * as v from 'valibot';
 import { type AppLocale, SUPPORTED_LOCALES } from '@/i18n';
 import { useSyncedVersion } from '@/modules/admin/settings/hooks/use-synced-version';
 import ConflictAlert from './conflict-alert';
 import SectionLoadError from './section-load-error';
-import { applySettingsFormError } from './utils';
 
 type ShopSettings = GetAdminSettingsShopResponse['data'];
 
@@ -81,7 +77,6 @@ function ShopSettingsSectionForm({
   const initialLocale: AppLocale = shopData.defaultLocale === 'en' ? 'en' : 'vi';
   const mutationShop = usePatchAdminSettingsShop();
   const toast = useToast();
-  const [submitError, setSubmitError] = useState<string>();
 
   const serverValues = {
     name: shopData.name,
@@ -123,8 +118,6 @@ function ShopSettingsSectionForm({
       timezone: shopData.timezone,
     },
     onSubmit: async ({ value }) => {
-      setSubmitError(undefined);
-      clearErrors(form);
       try {
         const res = await mutationShop.mutateAsync({
           body: {
@@ -145,15 +138,13 @@ function ShopSettingsSectionForm({
         });
         toast.success(t('adminSettings.shopSaved'));
       } catch (error) {
-        setHasConflict(error);
-        applySettingsFormError(form, error, t('adminSettings.shopSaveFailed'), setSubmitError, () =>
-          setHasConflict(error),
-        );
+        checkConflict(error);
+        toast.error(getErrorMessage(error, t('adminSettings.shopSaveFailed')));
       }
     },
   });
 
-  const [baseVersion, hasConflict, markSaved, setHasConflict] = useSyncedVersion(
+  const [baseVersion, hasConflict, markSaved, checkConflict] = useSyncedVersion(
     shopData.version,
     serverValues,
     form,
@@ -179,7 +170,6 @@ function ShopSettingsSectionForm({
           title={t('adminSettings.shopTitle')}
           description={`${t('adminSettings.currency')}: ${shopData.currency} · ${t('adminSettings.versionLabel', { version: baseVersion })}`}
         >
-          {submitError && <Alert tone="danger">{submitError}</Alert>}
           {hasConflict && (
             <ConflictAlert loading={isFetching} onReload={() => void handleReloadLatest()} />
           )}
