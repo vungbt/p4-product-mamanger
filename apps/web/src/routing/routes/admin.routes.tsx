@@ -15,6 +15,7 @@ const AdminProcessDetailScreen = lazy(() => import('@/modules/admin/processes/de
 const AdminLayout = lazy(() => import('@/modules/admin/layout/layout'));
 const AccountProfileScreen = lazy(() => import('@/modules/account/profile/page'));
 const AccountEmailChangeScreen = lazy(() => import('@/modules/account/email-change/page'));
+const AdminSettingsScreen = lazy(() => import('@/modules/admin/settings/page'));
 
 export const adminLoginRoute: IRoute = {
   path: ROUTES.admin.login,
@@ -128,6 +129,15 @@ export const adminPortalRoutes: IRoute[] = [
         component: AccountEmailChangeScreen,
         exact: true,
         hideInMenu: true,
+      },
+      {
+        path: ROUTES.admin.settings,
+        name: 'admin-settings',
+        ability: { action: 'manage', subject: 'Settings' },
+        label: 'Settings',
+        iconName: 'settings',
+        component: AdminSettingsScreen,
+        exact: true,
       },
       {
         path: ROUTES.admin.processes,
