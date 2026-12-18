@@ -186,13 +186,12 @@ export default function StorefrontLoginPage() {
               </FormField>
 
               <div className="relative">
-                <button
-                  type="button"
-                  className="absolute right-0 top-0 z-10 text-ui-sm font-medium text-accent hover:text-brand-800"
-                  onClick={() => toast.info(t('auth.forgotPasswordSoon'))}
+                <Link
+                  to={ROUTES.storefront.forgotPassword}
+                  className="flex justify-end text-sm font-semibold text-accent hover:text-brand-800"
                 >
                   {t('auth.forgotPassword')}
-                </button>
+                </Link>
                 <FormField name="password" label={t('common.password')} required className="mb-0">
                   <InputPassword
                     size="lg"
