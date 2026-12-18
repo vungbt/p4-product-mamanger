@@ -18,6 +18,7 @@ export function useAdminMenuLabels(): Record<string, string> {
       'product-categories': t('menu.product-categories'),
       'product-detail': t('menu.product-detail'),
       'product-variants': t('menu.product-variants'),
+      'admin-settings': t('menu.admin-settings'),
       'admin-processes': t('menu.admin-processes'),
       'process-detail': t('menu.process-detail'),
       'admin-promotions': t('menu.admin-promotions'),
