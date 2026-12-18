@@ -54,5 +54,28 @@
   "staff_already_exists": "This account is already a staff member.",
   "account_registration_required": "The recipient must register an account first.",
   "rate_limit_exceeded": "Too many requests. Please try again later.",
-  "unsupported_query_parameter": "This query parameter is not supported."
+  "unsupported_query_parameter": "This query parameter is not supported.",
+  "better_auth": {
+    "INVALID_TOKEN": "This link is invalid or has already been used.",
+    "TOKEN_EXPIRED": "This link has expired. Please request a new one.",
+    "USER_NOT_FOUND": "Account not found.",
+    "INVALID_EMAIL": "Invalid email.",
+    "INVALID_PASSWORD": "Incorrect password.",
+    "INVALID_EMAIL_OR_PASSWORD": "Invalid email or password.",
+    "EMAIL_NOT_VERIFIED": "Email is not verified.",
+    "EMAIL_ALREADY_VERIFIED": "Email is already verified.",
+    "EMAIL_MISMATCH": "The email does not match the signed-in account.",
+    "PASSWORD_TOO_SHORT": "Password must be at least 8 characters.",
+    "PASSWORD_TOO_LONG": "Password must be at most 128 characters.",
+    "PASSWORD_COMPROMISED": "This password is public; choose another.",
+    "USER_ALREADY_EXISTS": "This email is already registered.",
+    "USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL": "This email is already registered. Use another email.",
+    "FAILED_TO_CREATE_USER": "Could not create the account. Please try again.",
+    "SESSION_EXPIRED": "Your session has expired. Please sign in again.",
+    "CREDENTIAL_ACCOUNT_NOT_FOUND": "This account has no password.",
+    "VALIDATION_ERROR": "Invalid data.",
+    "MISSING_FIELD": "A required field is missing.",
+    "ACCOUNT_NOT_ACTIVE": "This account is disabled or not yet active.",
+    "TOO_MANY_REQUESTS": "Too many requests. Please try again later."
+  }
 }

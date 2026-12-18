@@ -5,7 +5,7 @@ import cors from 'cors';
 import express from 'express';
 import helmet from 'helmet';
 import { StatusCodes } from 'http-status-codes';
-import { auth } from '@/configs/better-auth.js';
+import { authHandler } from '@/configs/better-auth.js';
 import { env } from '@/configs/env.js';
 import { i18nMiddleware } from '@/configs/i18n.js';
 import { mountOpenApiDocs } from '@/configs/openapi-docs.js';
@@ -37,7 +37,7 @@ export function createApp() {
     '/api/auth/email-verifications',
     '/api/auth/password-resets',
   ]);
-  const nativeAuthHandler = toNodeHandler(auth);
+  const nativeAuthHandler = toNodeHandler(authHandler);
   app.all('/api/auth/*', (req, res, next) => {
     if (legacyAuthPaths.has(req.path)) return next();
     return nativeAuthHandler(req, res);

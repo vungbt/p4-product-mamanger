@@ -24,7 +24,6 @@ export {
 export {
   assertExplicitCors,
   assertHttpsAuthUrl,
-  assertHttpsMailTransport,
   assertSecret,
   createBlockedPasswordCheck,
   PUBLIC_DEMO_PASSWORDS,

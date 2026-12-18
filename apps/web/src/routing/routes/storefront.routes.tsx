@@ -14,6 +14,8 @@ const StorefrontLayout = lazy(() => import('@/modules/storefront/layout/layout')
 const VerifyEmailScreen = lazy(() => import('@/modules/storefront/verify-email/page'));
 const ForgotPasswordScreen = lazy(() => import('@/modules/storefront/forgot-password/page'));
 const ResetPasswordScreen = lazy(() => import('@/modules/storefront/reset-password/page'));
+const AccountProfileScreen = lazy(() => import('@/modules/account/profile/page'));
+const AccountEmailChangeScreen = lazy(() => import('@/modules/account/email-change/page'));
 
 export const storefrontLoginRoute: IRoute = {
   path: ROUTES.storefront.login,
@@ -111,6 +113,21 @@ export const storefrontPortalRoutes: IRoute[] = [
         path: ROUTES.storefront.resetPassword,
         name: 'resetPassword',
         component: ResetPasswordScreen,
+        exact: true,
+        hideInMenu: true,
+      },
+      {
+        path: ROUTES.storefront.profile,
+        name: 'storefront-profile',
+        component: AccountProfileScreen,
+        authority: ['user'],
+        exact: true,
+        hideInMenu: true,
+      },
+      {
+        path: ROUTES.storefront.emailChange,
+        name: 'storefront-email-change',
+        component: AccountEmailChangeScreen,
         exact: true,
         hideInMenu: true,
       },

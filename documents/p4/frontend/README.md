@@ -18,7 +18,7 @@ Task Admin cũ ở [documents/p4/admin](../admin/README.md) chỉ là tham chi�
 | 4 | FE-62 | [Khung Admin, menu và điều hướng theo quyền](fe-62.md) | Admin | FE-01, FE-37 | Chưa bắt đầu |
 | 5 | FE-40 | [Khung Storefront: khu tài khoản, 404 và trang lỗi](fe-40.md) | Storefront | FE-01, FE-37 | Chưa bắt đầu |
 | 6 | FE-08 | [Đăng ký, xác minh và khôi phục tài khoản](fe-08.md) | Storefront | FE-01, FE-40 | Chưa bắt đầu |
-| 7 | FE-10 | [Process center và kết nối realtime](fe-10.md) | Chung | FE-01, FE-37 | Chưa bắt đầu |
+| 7 | FE-10 | [Process center và kết nối realtime](fe-10.md) | Chung | FE-01, FE-37 | Đã triển khai · Chờ review |
 | 8 | FE-38 | [Upload dùng chung qua ticket](fe-38.md) | Chung | FE-37, FE-10 | Chưa bắt đầu |
 | 9 | FE-09 | [Hồ sơ và tùy chọn tài khoản](fe-09.md) | Chung | FE-08, FE-38, FE-40 | Chưa bắt đầu |
 | 10 | FE-46 | [Bảo mật tài khoản và quản lý phiên](fe-46.md) | Chung | FE-01, FE-09 | Chưa bắt đầu |
@@ -34,7 +34,7 @@ Task Admin cũ ở [documents/p4/admin](../admin/README.md) chỉ là tham chi�
 | 20 | FE-42 | [Tồn kho và sổ kho](fe-42.md) | Admin | FE-05 | Chưa bắt đầu |
 | 21 | FE-11 | [Import dữ liệu theo process](fe-11.md) | Admin | FE-05, FE-42, FE-10 | Chưa bắt đầu |
 | 22 | FE-48 | [Export dữ liệu và tải kết quả](fe-48.md) | Admin | FE-10, FE-11 | Chưa bắt đầu |
-| 23 | FE-13 | [Cấu hình shop và vận chuyển](fe-13.md) | Admin | FE-01, FE-37 | Chưa bắt đầu |
+| 23 | FE-13 | [Cấu hình shop và vận chuyển](fe-13.md) | Admin | FE-01, FE-37 | Đã hoàn thành |
 | 24 | FE-14 | [Promotions, coupons và quota](fe-14.md) | Admin | FE-03, FE-13 | Chưa bắt đầu |
 | 25 | FE-54 | [Chuyên mục và thẻ bài viết](fe-54.md) | Admin | FE-37 | Chưa bắt đầu |
 | 26 | FE-26 | [CMS bài viết](fe-26.md) | Admin | FE-04, FE-38, FE-54 | Chưa bắt đầu |

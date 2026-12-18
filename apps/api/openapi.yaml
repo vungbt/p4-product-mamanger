@@ -1146,7 +1146,7 @@ paths:
             minLength: 8
             maxLength: 128
       requestBody:
-        required: false
+        required: true
         content:
           application/json:
             schema:
@@ -1175,6 +1175,9 @@ paths:
                   enum:
                     - csv
                     - xlsx
+              required:
+                - resource
+                - format
       responses:
         "202":
           description: Đã nhận; theo dõi qua process trả về.
@@ -5497,6 +5500,12 @@ paths:
             schema:
               type: object
               properties:
+                startsAt:
+                  type: string
+                  maxLength: 30
+                endsAt:
+                  type: string
+                  maxLength: 30
                 key:
                   type: string
                   minLength: 1
@@ -5748,6 +5757,12 @@ paths:
             schema:
               type: object
               properties:
+                startsAt:
+                  type: string
+                  maxLength: 30
+                endsAt:
+                  type: string
+                  maxLength: 30
                 key:
                   type: string
                   minLength: 1
@@ -6066,6 +6081,12 @@ paths:
             schema:
               type: object
               properties:
+                startsAt:
+                  type: string
+                  maxLength: 30
+                endsAt:
+                  type: string
+                  maxLength: 30
                 key:
                   type: string
                   minLength: 1
@@ -6326,6 +6347,12 @@ paths:
             schema:
               type: object
               properties:
+                startsAt:
+                  type: string
+                  maxLength: 30
+                endsAt:
+                  type: string
+                  maxLength: 30
                 key:
                   type: string
                   minLength: 1
@@ -9018,6 +9045,7 @@ paths:
           sortBy: 'createdAt',
           sortOrder: 'asc',
           q: 'áo',
+          createdFrom: '2026-01-31',
         };
 
 
@@ -9080,6 +9108,13 @@ paths:
             type: string
             maxLength: 255
           description: Chuỗi tìm kiếm; phạm vi tìm theo từng resource.
+        - name: createdFrom
+          in: query
+          schema:
+            type: string
+            format: date
+            example: 2026-01-31
+          description: Tạo từ ngày (YYYY-MM-DD hoặc ISO UTC), tính cả ngày này.
       responses:
         "200":
           description: Thành công
@@ -9137,6 +9172,7 @@ paths:
               sortBy: 'createdAt',
               sortOrder: 'asc',
               q: 'áo',
+              createdFrom: '2026-01-31',
             };
 
 
@@ -11731,7 +11767,9 @@ paths:
                   type: string
                   maxLength: 2000
                 thumbnailFileId:
-                  type: string
+                  type:
+                    - string
+                    - "null"
                   minLength: 1
                   maxLength: 36
                 taxonomyIds:
@@ -12000,7 +12038,9 @@ paths:
                   type: string
                   maxLength: 2000
                 thumbnailFileId:
-                  type: string
+                  type:
+                    - string
+                    - "null"
                   minLength: 1
                   maxLength: 36
                 taxonomyIds:
@@ -12968,7 +13008,9 @@ paths:
                   type: string
                   maxLength: 2000
                 thumbnailFileId:
-                  type: string
+                  type:
+                    - string
+                    - "null"
                   minLength: 1
                   maxLength: 36
                 taxonomyIds:
@@ -13237,7 +13279,9 @@ paths:
                   type: string
                   maxLength: 2000
                 thumbnailFileId:
-                  type: string
+                  type:
+                    - string
+                    - "null"
                   minLength: 1
                   maxLength: 36
                 taxonomyIds:
@@ -17436,6 +17480,7 @@ paths:
                   maxLength: 1000
               required:
                 - expectedVersion
+                - items
                 - reason
       responses:
         "201":
@@ -18865,6 +18910,7 @@ paths:
                   maxLength: 120
               required:
                 - expectedVersion
+                - items
                 - carrier
       responses:
         "201":
@@ -21599,6 +21645,7 @@ paths:
                   maxLength: 1000
               required:
                 - expectedVersion
+                - items
                 - reason
       responses:
         "201":
@@ -22285,11 +22332,39 @@ paths:
                 value:
                   type: integer
                   minimum: 1
+                startsAt:
+                  type:
+                    - string
+                    - "null"
+                  minLength: 1
+                  maxLength: 30
+                endsAt:
+                  type:
+                    - string
+                    - "null"
+                  minLength: 1
+                  maxLength: 30
+                variantIds:
+                  type: array
+                  maxItems: 100
+                  items:
+                    type: string
+                    minLength: 1
+                    maxLength: 36
+                categoryIds:
+                  type: array
+                  maxItems: 100
+                  items:
+                    type: string
+                    minLength: 1
+                    maxLength: 36
                 minOrderAmount:
                   type: integer
                   minimum: 0
                 maxDiscount:
-                  type: integer
+                  type:
+                    - integer
+                    - "null"
                   minimum: 0
                 isActive:
                   type: boolean
@@ -22543,11 +22618,39 @@ paths:
                 value:
                   type: integer
                   minimum: 1
+                startsAt:
+                  type:
+                    - string
+                    - "null"
+                  minLength: 1
+                  maxLength: 30
+                endsAt:
+                  type:
+                    - string
+                    - "null"
+                  minLength: 1
+                  maxLength: 30
+                variantIds:
+                  type: array
+                  maxItems: 100
+                  items:
+                    type: string
+                    minLength: 1
+                    maxLength: 36
+                categoryIds:
+                  type: array
+                  maxItems: 100
+                  items:
+                    type: string
+                    minLength: 1
+                    maxLength: 36
                 minOrderAmount:
                   type: integer
                   minimum: 0
                 maxDiscount:
-                  type: integer
+                  type:
+                    - integer
+                    - "null"
                   minimum: 0
                 isActive:
                   type: boolean
@@ -23859,7 +23962,7 @@ paths:
             minLength: 8
             maxLength: 128
       requestBody:
-        required: false
+        required: true
         content:
           application/json:
             schema:
@@ -23869,6 +23972,8 @@ paths:
                   type: array
                   items:
                     $ref: "#/components/schemas/CartLineInput"
+              required:
+                - items
       responses:
         "200":
           description: Thành công
@@ -24212,7 +24317,9 @@ paths:
                     - en
                     - vi
                 logoFileId:
-                  type: string
+                  type:
+                    - string
+                    - "null"
                   maxLength: 36
               required:
                 - supportEmail
@@ -24758,7 +24865,9 @@ paths:
                   type: integer
                   minimum: 0
                 freeAbove:
-                  type: integer
+                  type:
+                    - integer
+                    - "null"
                   minimum: 0
                 estimatedDays:
                   type: integer
@@ -24770,6 +24879,7 @@ paths:
                 - active
                 - codEnabled
                 - fee
+                - freeAbove
                 - estimatedDays
       responses:
         "200":
@@ -25020,7 +25130,9 @@ paths:
                   type: integer
                   minimum: 0
                 freeAbove:
-                  type: integer
+                  type:
+                    - integer
+                    - "null"
                   minimum: 0
                 estimatedDays:
                   type: integer
@@ -25035,6 +25147,7 @@ paths:
                 - active
                 - codEnabled
                 - fee
+                - freeAbove
                 - estimatedDays
                 - expectedVersion
       responses:
@@ -25165,6 +25278,7 @@ paths:
                   type: string
                   maxLength: 36
               required:
+                - items
                 - city
       responses:
         "200":
@@ -26612,7 +26726,9 @@ paths:
                   type: string
                   maxLength: 120
                 barcode:
-                  type: string
+                  type:
+                    - string
+                    - "null"
                   maxLength: 120
                 size:
                   type: string
@@ -29054,7 +29170,9 @@ paths:
                   type: string
                   maxLength: 120
                 phone:
-                  type: string
+                  type:
+                    - string
+                    - "null"
                   maxLength: 30
                 avatarStorageId:
                   type: string
@@ -33022,10 +33140,14 @@ paths:
                   type: integer
                   minimum: 0
                 categoryId:
-                  type: string
+                  type:
+                    - string
+                    - "null"
                   maxLength: 36
                 thumbnailStorageId:
-                  type: string
+                  type:
+                    - string
+                    - "null"
                   maxLength: 255
                 imageStorageIds:
                   type: array
@@ -33053,7 +33175,9 @@ paths:
                   type: string
                   maxLength: 255
                 sizeGuideId:
-                  type: string
+                  type:
+                    - string
+                    - "null"
                   maxLength: 36
                 expectedVersion:
                   type: integer
@@ -33475,7 +33599,9 @@ paths:
                   type: integer
                   minimum: 0
                 categoryId:
-                  type: string
+                  type:
+                    - string
+                    - "null"
                   maxLength: 36
                 thumbnailStorageId:
                   type:
@@ -33509,7 +33635,9 @@ paths:
                   type: string
                   maxLength: 255
                 sizeGuideId:
-                  type: string
+                  type:
+                    - string
+                    - "null"
                   maxLength: 36
                 expectedVersion:
                   type: integer
@@ -33787,7 +33915,9 @@ paths:
                   type: integer
                   minimum: 0
                 categoryId:
-                  type: string
+                  type:
+                    - string
+                    - "null"
                   maxLength: 36
                 thumbnailStorageId:
                   type:
@@ -33821,7 +33951,9 @@ paths:
                   type: string
                   maxLength: 255
                 sizeGuideId:
-                  type: string
+                  type:
+                    - string
+                    - "null"
                   maxLength: 36
                 expectedVersion:
                   type: integer
@@ -35845,15 +35977,47 @@ paths:
                   type: integer
                   minimum: 0
                 maxDiscount:
-                  type: integer
+                  type:
+                    - integer
+                    - "null"
                   minimum: 0
                 usageLimit:
-                  type: integer
+                  type:
+                    - integer
+                    - "null"
                   minimum: 1
                 isActive:
                   type: boolean
+                startsAt:
+                  type:
+                    - string
+                    - "null"
+                  minLength: 1
+                  maxLength: 30
+                endsAt:
+                  type:
+                    - string
+                    - "null"
+                  minLength: 1
+                  maxLength: 30
+                variantIds:
+                  type: array
+                  maxItems: 100
+                  items:
+                    type: string
+                    minLength: 1
+                    maxLength: 36
+                categoryIds:
+                  type: array
+                  maxItems: 100
+                  items:
+                    type: string
+                    minLength: 1
+                    maxLength: 36
                 perUserLimit:
-                  type: integer
+                  type:
+                    - integer
+                    - "null"
                   minimum: 1
                 expectedVersion:
                   type: integer
@@ -35990,11 +36154,39 @@ paths:
                 value:
                   type: integer
                   minimum: 1
+                startsAt:
+                  type:
+                    - string
+                    - "null"
+                  minLength: 1
+                  maxLength: 30
+                endsAt:
+                  type:
+                    - string
+                    - "null"
+                  minLength: 1
+                  maxLength: 30
+                variantIds:
+                  type: array
+                  maxItems: 100
+                  items:
+                    type: string
+                    minLength: 1
+                    maxLength: 36
+                categoryIds:
+                  type: array
+                  maxItems: 100
+                  items:
+                    type: string
+                    minLength: 1
+                    maxLength: 36
                 minOrderAmount:
                   type: integer
                   minimum: 0
                 maxDiscount:
-                  type: integer
+                  type:
+                    - integer
+                    - "null"
                   minimum: 0
                 isActive:
                   type: boolean
@@ -36003,10 +36195,14 @@ paths:
                   minLength: 1
                   maxLength: 80
                 usageLimit:
-                  type: integer
+                  type:
+                    - integer
+                    - "null"
                   minimum: 1
                 perUserLimit:
-                  type: integer
+                  type:
+                    - integer
+                    - "null"
                   minimum: 1
                 expectedVersion:
                   type: integer

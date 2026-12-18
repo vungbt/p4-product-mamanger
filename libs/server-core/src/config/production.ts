@@ -45,9 +45,3 @@ export function assertHttpsAuthUrl(publicUrl: string | undefined) {
 export function assertExplicitCors(corsOrigin: boolean | readonly string[]) {
   if (corsOrigin === true) throw new Error('Production CORS requires explicit allowed origins.');
 }
-
-/** Outbound mail transport, when configured, must use HTTPS. */
-export function assertHttpsMailTransport(mailApiUrl: string | undefined) {
-  if (mailApiUrl && !mailApiUrl.startsWith('https://'))
-    throw new Error('Production mail transport requires HTTPS.');
-}
