@@ -46,6 +46,9 @@ export const ROUTES = {
     'email-change': '/admin/email-change',
     settings: '/admin/settings',
     processes: '/admin/processes',
+    promotions: '/admin/promotions',
+    coupons: '/admin/coupons',
+    'coupon-detail': (id: string) => `/admin/coupons/${id}`,
     'process-detail': (id: string) => `/admin/processes/${id}`,
   },
 } as const;
