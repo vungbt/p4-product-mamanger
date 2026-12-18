@@ -1,5 +1,4 @@
 import {
-  Alert,
   Button,
   Dialog,
   Form,
@@ -18,6 +17,12 @@ import { ApiSdkError, type GetAdminCouponsIdResponse, getErrorMessage } from '@p
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import * as v from 'valibot';
+import {
+  DateTimeCard,
+  toDateTimeLocal,
+  toIsoOrNull,
+} from '@/modules/admin/promotions/components/date-time';
+import ConflictAlert from '@/modules/admin/settings/components/conflict-alert';
 
 type Coupon = GetAdminCouponsIdResponse['data'];
 
@@ -38,7 +43,6 @@ export default function CouponDialog({ coupon, onClose }: Props) {
     { enabled: isEdit },
   );
 
-  const [submitError, setSubmitError] = useState<string>();
   const [hasConflict, setHasConflict] = useState(false);
   const [baseVersion, setBaseVersion] = useState(coupon?.version ?? 1);
 
@@ -55,7 +59,22 @@ export default function CouponDialog({ coupon, onClose }: Props) {
   const schema = {
     code: v.pipe(v.string(), v.trim(), v.minLength(1, t('adminPromotions.requiredField'))),
     type: v.picklist(['fixed', 'percent']),
-    value: nonNegInt(),
+    value: v.pipe(
+      nonNegInt(),
+      v.check(
+        (val) =>
+          form.getFieldValue('type') !== 'percent' || (Number(val) >= 1 && Number(val) <= 100),
+        t('adminPromotions.percentRange'),
+      ),
+    ),
+    startsAt: v.string(),
+    endsAt: v.pipe(
+      v.string(),
+      v.check((val) => {
+        const start = form.getFieldValue('startsAt');
+        return !val || !start || new Date(val) > new Date(start);
+      }, t('adminPromotions.invalidDateRange')),
+    ),
     minOrderAmount: nonNegInt(),
     maxDiscount: nonNegInt(false),
     usageLimit: nonNegInt(),
@@ -73,6 +92,8 @@ export default function CouponDialog({ coupon, onClose }: Props) {
       usageLimit: coupon?.usageLimit,
       perUserLimit: coupon?.perUserLimit,
       isActive: coupon?.isActive ?? true,
+      startsAt: toDateTimeLocal(coupon?.startsAt),
+      endsAt: toDateTimeLocal(coupon?.endsAt),
     },
     onSubmit: async ({ value }) => {
       const payload = {
@@ -84,6 +105,8 @@ export default function CouponDialog({ coupon, onClose }: Props) {
         usageLimit: value.usageLimit,
         perUserLimit: value.perUserLimit,
         isActive: value.isActive,
+        startsAt: toIsoOrNull(value.startsAt),
+        endsAt: toIsoOrNull(value.endsAt),
       };
 
       try {
@@ -123,6 +146,8 @@ export default function CouponDialog({ coupon, onClose }: Props) {
       usageLimit: detail.usageLimit,
       perUserLimit: detail.perUserLimit,
       isActive: detail.isActive,
+      startsAt: toDateTimeLocal(detail.startsAt),
+      endsAt: toDateTimeLocal(detail.endsAt),
     });
   }, [detail, form]);
 
@@ -132,7 +157,6 @@ export default function CouponDialog({ coupon, onClose }: Props) {
     if (!latest) return;
     setBaseVersion(latest.version ?? 1);
     setHasConflict(false);
-    setSubmitError(undefined);
     form.reset({
       code: latest.code,
       type: latest.type,
@@ -142,6 +166,8 @@ export default function CouponDialog({ coupon, onClose }: Props) {
       usageLimit: latest.usageLimit,
       perUserLimit: latest.perUserLimit,
       isActive: latest.isActive,
+      startsAt: toDateTimeLocal(latest.startsAt),
+      endsAt: toDateTimeLocal(latest.endsAt),
     });
   };
 
@@ -156,29 +182,16 @@ export default function CouponDialog({ coupon, onClose }: Props) {
       title={t(isEdit ? 'adminPromotions.couponEdit' : 'adminPromotions.couponCreate')}
     >
       <Form form={form} schema={schema} className="grid gap-4">
-        {submitError && <Alert tone="danger">{submitError}</Alert>}
         {hasConflict && (
-          <Alert
-            tone="warning"
-            action={
-              <Button
-                size="sm"
-                variant="secondary"
-                loading={detailQuery.isFetching}
-                onClick={() => void handleReloadLatest()}
-              >
-                {t('adminPromotions.reloadLatest')}
-              </Button>
-            }
-          >
-            {t('adminPromotions.conflictWarning')}
-          </Alert>
+          <ConflictAlert
+            loading={detailQuery.isFetching}
+            onReload={() => void handleReloadLatest()}
+          />
         )}
 
         <FormField name="code" label={t('adminPromotions.couponCode')} required>
           <Input disabled={pending} placeholder="SALE20" />
         </FormField>
-
         <FormGrid columns={2}>
           <FormField name="type" label={t('adminPromotions.type')} required>
             <Select
@@ -191,28 +204,22 @@ export default function CouponDialog({ coupon, onClose }: Props) {
               ]}
             />
           </FormField>
-
           <FormField name="value" label={t('adminPromotions.value')} required>
             <NumberInput min={0} disabled={pending} />
           </FormField>
-
           <FormField name="minOrderAmount" label={t('adminPromotions.minOrderAmount')}>
             <NumberInput min={0} disabled={pending} />
           </FormField>
-
           <FormField name="maxDiscount" label={t('adminPromotions.maxDiscount')}>
             <NumberInput min={0} disabled={pending} />
           </FormField>
-
           <FormField name="usageLimit" label={t('adminPromotions.usageLimit')}>
             <NumberInput min={0} disabled={pending} />
           </FormField>
-
           <FormField name="perUserLimit" label={t('adminPromotions.perUserLimit')}>
             <NumberInput min={0} disabled={pending} />
           </FormField>
         </FormGrid>
-
         <FormField name="isActive" label={t('adminPromotions.isActive')}>
           {(field) => (
             <div className="h-control-md flex items-center">
@@ -224,7 +231,7 @@ export default function CouponDialog({ coupon, onClose }: Props) {
             </div>
           )}
         </FormField>
-
+        <DateTimeCard disabled={pending} />
         <FormActions>
           <Button type="button" variant="secondary" disabled={pending} onClick={onClose}>
             {t('adminPromotions.cancel')}

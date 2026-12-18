@@ -1,5 +1,4 @@
 import {
-  Alert,
   Button,
   Dialog,
   Form,
@@ -22,6 +21,12 @@ import { ApiSdkError, type GetAdminPromotionsResponse, getErrorMessage } from '@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import * as v from 'valibot';
+import {
+  DateTimeCard,
+  toDateTimeLocal,
+  toIsoOrNull,
+} from '@/modules/admin/promotions/components/date-time';
+import ConflictAlert from '@/modules/admin/settings/components/conflict-alert';
 
 type Promotion = GetAdminPromotionsResponse['data'][number];
 
@@ -58,7 +63,22 @@ export default function PromotionDialog({ promotion, onClose }: Props) {
   const schema = {
     name: v.pipe(v.string(), v.trim(), v.minLength(1, t('adminPromotions.requiredField'))),
     type: v.picklist(['fixed', 'percent']),
-    value: nonNegInt(),
+    value: v.pipe(
+      nonNegInt(),
+      v.check(
+        (val) =>
+          form.getFieldValue('type') !== 'percent' || (Number(val) >= 1 && Number(val) <= 100),
+        t('adminPromotions.percentRange'),
+      ),
+    ),
+    startsAt: v.string(),
+    endsAt: v.pipe(
+      v.string(),
+      v.check((val) => {
+        const start = form.getFieldValue('startsAt');
+        return !val || !start || new Date(val) > new Date(start);
+      }, t('adminPromotions.invalidDateRange')),
+    ),
     minOrderAmount: nonNegInt(),
     maxDiscount: nonNegInt(false),
     priority: nonNegInt(),
@@ -70,6 +90,8 @@ export default function PromotionDialog({ promotion, onClose }: Props) {
       name: promotion?.name ?? '',
       type: (promotion?.type ?? 'percent') as 'fixed' | 'percent',
       value: promotion?.value ?? 10,
+      startsAt: toDateTimeLocal(promotion?.startsAt),
+      endsAt: toDateTimeLocal(promotion?.endsAt),
       minOrderAmount: promotion?.minOrderAmount,
       maxDiscount: promotion?.maxDiscount ?? (null as number | null),
       priority: promotion?.priority ?? 0,
@@ -81,6 +103,8 @@ export default function PromotionDialog({ promotion, onClose }: Props) {
         name: value.name.trim(),
         type: value.type,
         value: value.value,
+        startsAt: toIsoOrNull(value.startsAt),
+        endsAt: toIsoOrNull(value.endsAt),
         minOrderAmount: value.minOrderAmount ?? 0,
         maxDiscount: value.maxDiscount ?? null,
         priority: value.priority ?? 0,
@@ -116,6 +140,8 @@ export default function PromotionDialog({ promotion, onClose }: Props) {
       name: detail.name,
       type: detail.type,
       value: detail.value,
+      startsAt: toDateTimeLocal(detail.startsAt),
+      endsAt: toDateTimeLocal(detail.endsAt),
       minOrderAmount: detail.minOrderAmount,
       maxDiscount: detail.maxDiscount ?? null,
       priority: detail.priority,
@@ -133,6 +159,8 @@ export default function PromotionDialog({ promotion, onClose }: Props) {
       name: latest.name,
       type: latest.type,
       value: latest.value,
+      startsAt: toDateTimeLocal(latest.startsAt),
+      endsAt: toDateTimeLocal(latest.endsAt),
       minOrderAmount: latest.minOrderAmount,
       maxDiscount: latest.maxDiscount,
       priority: latest.priority,
@@ -152,22 +180,10 @@ export default function PromotionDialog({ promotion, onClose }: Props) {
     >
       <Form form={form} schema={schema} className="grid gap-4">
         {hasConflict && (
-          <Alert
-            tone="warning"
-            action={
-              <Button
-                type="button"
-                size="sm"
-                variant="secondary"
-                loading={detailQuery.isFetching}
-                onClick={() => void handleReloadLatest()}
-              >
-                {t('adminPromotions.reloadLatest')}
-              </Button>
-            }
-          >
-            {t('adminPromotions.conflictWarning')}
-          </Alert>
+          <ConflictAlert
+            loading={detailQuery.isFetching}
+            onReload={() => void handleReloadLatest()}
+          />
         )}
 
         <FormField name="name" label={t('adminPromotions.name')} required>
@@ -210,7 +226,7 @@ export default function PromotionDialog({ promotion, onClose }: Props) {
             )}
           </FormField>
         </FormGrid>
-
+        <DateTimeCard disabled={pending} />
         <FormActions>
           <Button type="button" variant="secondary" disabled={pending} onClick={onClose}>
             {t('adminPromotions.cancel')}

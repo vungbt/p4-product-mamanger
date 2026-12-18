@@ -4,6 +4,7 @@ import {
   Button,
   type ColumnDef,
   DataTable,
+  DateFormat,
   formatCurrency,
   Icon,
   IconButton,
@@ -11,6 +12,7 @@ import {
   Select,
   type SortingState,
   useDebouncedCallback,
+  useFormatters,
 } from '@itclabs/react-ui';
 import { useCanAccess } from '@p4/ability/browser';
 import {
@@ -28,6 +30,7 @@ type Promotion = GetAdminPromotionsIdResponse['data'];
 
 export default function AdminPromotionsPage() {
   const { t } = useTranslation();
+  const { formatDate } = useFormatters();
   const canWrite = useCanAccess('write', 'Promotion');
 
   const [page, setPage] = useState(1);
@@ -97,6 +100,24 @@ export default function AdminPromotionsPage() {
           : '-',
     },
     { accessorKey: 'priority', header: t('adminPromotions.priority') },
+    {
+      accessorKey: 'schedule',
+      header: t('adminPromotions.schedule'),
+      enableSorting: false,
+      cell: ({ row }) => {
+        const { startsAt, endsAt } = row.original;
+        if (!startsAt && !endsAt) return '-';
+        const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        const start = startsAt ? formatDate(startsAt, DateFormat.DMY_TIME, { timeZone }) : '...';
+        const end = endsAt ? formatDate(endsAt, DateFormat.DMY_TIME, { timeZone }) : '...';
+        return (
+          <div className="flex flex-col">
+            <span>{start}</span>
+            <span>{end}</span>
+          </div>
+        );
+      },
+    },
     {
       accessorKey: 'status',
       header: t('adminPromotions.status'),

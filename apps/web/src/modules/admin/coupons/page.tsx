@@ -9,6 +9,7 @@ import {
   Input,
   Select,
   type SortingState,
+  useDebouncedCallback,
 } from '@itclabs/react-ui';
 import { toast } from '@itclabs/react-ui/toast';
 import { useCanAccess } from '@p4/ability/browser';
@@ -18,16 +19,19 @@ import {
   useGetAdminSettingsShop,
   useGetCoupons,
 } from '@p4/api-sdk/react';
-import { type GetCouponsResponse, getErrorMessage } from '@p4/api-sdk/shared';
+import { type GetCouponsQuery, type GetCouponsResponse, getErrorMessage } from '@p4/api-sdk/shared';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { ROUTES } from '@/constants/constants';
-import { PAGE_SIZE_OPTIONS } from '@/constants/list';
+import { PAGE_SIZE_OPTIONS, SEARCH_DEBOUNCE_MS } from '@/constants/list';
 import { useConfirm } from '@/libraries/confirm';
 import CouponDialog from './components/coupon-dialog';
 
 type Coupon = GetCouponsResponse['data'][number];
+
+type CouponSortBy = NonNullable<GetCouponsQuery['sortBy']>;
+const COUPON_SORT_FIELDS: readonly CouponSortBy[] = ['code', 'usedCount', 'createdAt'];
 
 export default function AdminCouponsPage() {
   const { t } = useTranslation();
@@ -40,27 +44,25 @@ export default function AdminCouponsPage() {
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
   const [search, setSearch] = useState('');
+  const [appliedSearch, setAppliedSearch] = useState('');
   const [activeFilter, setActiveFilter] = useState<'all' | 'true' | 'false'>('all');
   const [sorting, setSorting] = useState<SortingState>([]);
   const [editing, setEditing] = useState<Coupon | null | 'new'>(null);
 
-  const sort = sorting[0];
-  const sortBy =
-    sort?.id === 'code' ||
-    sort?.id === 'type' ||
-    sort?.id === 'value' ||
-    sort?.id === 'usedCount' ||
-    sort?.id === 'createdAt'
-      ? sort.id
-      : undefined;
+  const debouncedSearch = useDebouncedCallback((value: string) => {
+    setAppliedSearch(value);
+    setPage(1);
+  }, SEARCH_DEBOUNCE_MS);
 
+  const sort = sorting[0];
+  const sortBy = COUPON_SORT_FIELDS.find((field) => field === sort?.id);
   const query = useGetCoupons(
     {
       params: {
         query: {
           page,
           pageSize,
-          q: search.trim() || undefined,
+          q: appliedSearch.trim() || undefined,
           isActive: activeFilter === 'all' ? undefined : activeFilter,
           sortBy,
           sortOrder: sortBy ? (sort?.desc ? 'desc' : 'asc') : undefined,
@@ -161,6 +163,7 @@ export default function AdminCouponsPage() {
                 className="text-danger-700"
                 label={`${t('adminPromotions.couponDelete')}: ${row.original.code}`}
                 onClick={() => handleDelete(row.original)}
+                disabled={!row.original.isActive}
               />
             </>
           )}
@@ -190,8 +193,22 @@ export default function AdminCouponsPage() {
             value={search}
             placeholder={t('adminPromotions.couponSearch')}
             onChange={(e) => {
-              setSearch(e.target.value);
-              setPage(1);
+              const value = e.target.value;
+              setSearch(value);
+              if (value.trim()) {
+                debouncedSearch(value.trim());
+              } else {
+                debouncedSearch.cancel();
+                setAppliedSearch('');
+                setPage(1);
+              }
+            }}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') {
+                debouncedSearch.cancel();
+                setAppliedSearch(search.trim());
+                setPage(1);
+              }
             }}
           />
         </div>

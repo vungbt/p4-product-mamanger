@@ -814,6 +814,11 @@
     "cancel": "Huỷ",
     "save": "Lưu",
     "requiredField": "Vui lòng nhập trường này.",
-    "invalidNumber": "Phải là số nguyên không âm."
+    "invalidNumber": "Phải là số nguyên không âm.",
+    "percentRange": "Giá trị phần trăm phải từ 1 đến 100.",
+    "schedule": "Thời gian áp dụng",
+    "startsAt": "Thời gian bắt đầu",
+    "endsAt": "Thời gian kết thúc",
+    "invalidDateRange": "Thời gian kết thúc phải sau thời gian bắt đầu."
   }
 }

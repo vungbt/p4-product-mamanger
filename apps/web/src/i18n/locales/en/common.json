@@ -817,6 +817,11 @@
     "cancel": "Cancel",
     "save": "Save",
     "requiredField": "This field is required.",
-    "invalidNumber": "Must be a non-negative integer."
+    "invalidNumber": "Must be a non-negative integer.",
+    "percentRange": "Percentage value must be between 1 and 100.",
+    "schedule": "Validity schedule",
+    "startsAt": "Start time",
+    "endsAt": "End time",
+    "invalidDateRange": "End time must be after start time."
   }
 }

@@ -5,9 +5,11 @@ import {
   Card,
   type ColumnDef,
   DataTable,
+  DateFormat,
   formatCurrency,
   Skeleton,
   type SortingState,
+  useFormatters,
 } from '@itclabs/react-ui';
 import {
   keepPreviousData,
@@ -37,6 +39,8 @@ export default function AdminCouponDetailPage() {
   const navigate = useNavigate();
   const shopQuery = useGetAdminSettingsShop();
   const currency = shopQuery.data?.data.currency ?? 'VND';
+  const { formatDate } = useFormatters();
+  const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
@@ -97,7 +101,7 @@ export default function AdminCouponDetailPage() {
     {
       accessorKey: 'createdAt',
       header: t('adminPromotions.redemptionTime'),
-      cell: ({ row }) => new Date(row.original.createdAt).toLocaleString('vi-VN'),
+      cell: ({ row }) => formatDate(row.original.createdAt, DateFormat.DMY_TIME, { timeZone }),
     },
   ];
 
@@ -151,6 +155,20 @@ export default function AdminCouponDetailPage() {
               <Badge tone={coupon.isActive ? 'success' : 'neutral'}>
                 {t(coupon.isActive ? 'adminPromotions.active' : 'adminPromotions.inactive')}
               </Badge>
+            </div>
+            <div>
+              <p className="text-ui-sm text-muted">{t('adminPromotions.startsAt')}</p>
+              <p className="font-semibold">
+                {coupon.startsAt
+                  ? formatDate(coupon.startsAt, DateFormat.DMY_TIME, { timeZone })
+                  : '-'}
+              </p>
+            </div>
+            <div>
+              <p className="text-ui-sm text-muted">{t('adminPromotions.endsAt')}</p>
+              <p className="font-semibold">
+                {coupon.endsAt ? formatDate(coupon.endsAt, DateFormat.DMY_TIME, { timeZone }) : '-'}
+              </p>
             </div>
           </div>
         </Card>
