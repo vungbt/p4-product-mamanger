@@ -47,6 +47,7 @@ export const ROUTES = {
     settings: '/admin/settings',
     processes: '/admin/processes',
     'process-detail': (id: string) => `/admin/processes/${id}`,
+    'order-detail': (id: string) => `/admin/orders/${id}`,
   },
 } as const;
 

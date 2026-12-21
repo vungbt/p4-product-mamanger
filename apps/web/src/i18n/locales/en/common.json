@@ -174,7 +174,8 @@
     "product-detail": "Product details",
     "product-variants": "SKUs and variants",
     "admin-processes": "Background jobs",
-    "process-detail": "Job details"
+    "process-detail": "Job details",
+    "order-detail": "Order details"
   },
   "storefront": {
     "footerTagline": "Simple shopping — clear management.",
@@ -750,5 +751,73 @@
       "applied": "Applied",
       "failed": "Failed"
     }
+  },
+  "adminOrders": {
+    "title": "Orders",
+    "orderId": "Order ID",
+    "customer": "Customer",
+    "status": "Order status",
+    "paymentStatus": "Payment",
+    "shipmentStatus": "Shipment",
+    "total": "Total",
+    "createdAt": "Created at",
+    "actions": "Actions",
+    "viewDetail": "View details",
+    "search": "Search by order ID or customer email...",
+    "reset": "Reset",
+    "loadError": "Unable to load orders.",
+    "empty": "No orders yet.",
+    "retry": "Retry",
+    "allStatuses": "All order statuses",
+    "allPayments": "All payments",
+    "allShipments": "All shipments",
+    "orderStatus": {
+      "pending": "Pending",
+      "pending_confirmation": "Pending confirmation",
+      "confirmed": "Confirmed",
+      "processing": "Processing",
+      "paid": "Paid",
+      "shipping": "Shipping",
+      "completed": "Completed",
+      "cancelled": "Cancelled"
+    },
+    "paymentStatuses": {
+      "pending": "Pending",
+      "paid": "Paid",
+      "failed": "Failed"
+    },
+    "shipmentStatuses": {
+      "pending": "Pending",
+      "shipped": "Shipped",
+      "delivered": "Delivered",
+      "cancelled": "Cancelled"
+    },
+    "detailTitle": "Order",
+    "backToOrders": "Back to orders",
+    "overview": "Status overview",
+    "amountSnapshot": "Amount snapshot",
+    "subtotal": "Subtotal",
+    "discount": "Discount",
+    "shippingFee": "Shipping fee",
+    "items": "Order items",
+    "product": "Product",
+    "quantity": "Quantity",
+    "cancelledQty": "Cancelled",
+    "unitPrice": "Unit price",
+    "lineTotal": "Line total",
+    "shippingAddress": "Shipping address",
+    "timeline": "Status timeline",
+    "payments": "Payment history",
+    "cancellationRequest": "Cancellation request",
+    "confirm": "Confirm order",
+    "startProcessing": "Start processing",
+    "cancelOrder": "Cancel order",
+    "cancelConfirm": "Are you sure you want to cancel order #{{id}}?",
+    "approve": "Approve",
+    "reject": "Reject",
+    "confirmed": "Order confirmed.",
+    "processingStarted": "Order is now processing.",
+    "cancelled": "Order cancelled.",
+    "actionFailed": "Unable to complete action."
   }
 }

@@ -174,7 +174,8 @@
     "product-detail": "Chi tiết sản phẩm",
     "product-variants": "SKU và biến thể",
     "admin-processes": "Tác vụ nền",
-    "process-detail": "Chi tiết tác vụ"
+    "process-detail": "Chi tiết tác vụ",
+    "order-detail": "Chi tiết đơn hàng"
   },
   "storefront": {
     "footerTagline": "Mua sắm đơn giản — quản lý rõ ràng.",
@@ -746,5 +747,73 @@
       "applied": "Đã áp dụng",
       "failed": "Lỗi"
     }
+  },
+  "adminOrders": {
+    "title": "Quản lý đơn hàng",
+    "orderId": "Mã đơn",
+    "customer": "Khách hàng",
+    "status": "Trạng thái đơn",
+    "paymentStatus": "Thanh toán",
+    "shipmentStatus": "Vận chuyển",
+    "total": "Tổng tiền",
+    "createdAt": "Ngày tạo",
+    "actions": "Thao tác",
+    "viewDetail": "Xem chi tiết",
+    "search": "Tìm theo mã đơn hoặc email khách...",
+    "reset": "Đặt lại",
+    "loadError": "Không thể tải danh sách đơn hàng.",
+    "empty": "Chưa có đơn hàng nào.",
+    "retry": "Thử lại",
+    "allStatuses": "Tất cả trạng thái đơn",
+    "allPayments": "Tất cả thanh toán",
+    "allShipments": "Tất cả vận chuyển",
+    "orderStatus": {
+      "pending": "Chờ xử lý",
+      "pending_confirmation": "Chờ xác nhận",
+      "confirmed": "Đã xác nhận",
+      "processing": "Đang xử lý",
+      "paid": "Đã thanh toán",
+      "shipping": "Đang giao",
+      "completed": "Hoàn tất",
+      "cancelled": "Đã huỷ"
+    },
+    "paymentStatuses": {
+      "pending": "Chờ thanh toán",
+      "paid": "Đã thanh toán",
+      "failed": "Thất bại"
+    },
+    "shipmentStatuses": {
+      "pending": "Chờ giao",
+      "shipped": "Đã giao ĐVVC",
+      "delivered": "Đã giao hàng",
+      "cancelled": "Đã huỷ"
+    },
+    "detailTitle": "Đơn hàng",
+    "backToOrders": "Quay lại danh sách",
+    "overview": "Tổng quan trạng thái",
+    "amountSnapshot": "Chi tiết thanh toán (snapshot)",
+    "subtotal": "Tạm tính",
+    "discount": "Giảm giá",
+    "shippingFee": "Phí vận chuyển",
+    "items": "Sản phẩm trong đơn",
+    "product": "Sản phẩm",
+    "quantity": "Số lượng",
+    "cancelledQty": "Đã huỷ",
+    "unitPrice": "Đơn giá",
+    "lineTotal": "Thành tiền",
+    "shippingAddress": "Địa chỉ giao hàng",
+    "timeline": "Lịch sử trạng thái",
+    "payments": "Lịch sử thanh toán",
+    "cancellationRequest": "Yêu cầu huỷ đơn",
+    "confirm": "Xác nhận đơn",
+    "startProcessing": "Bắt đầu xử lý",
+    "cancelOrder": "Huỷ đơn",
+    "cancelConfirm": "Bạn có chắc muốn huỷ đơn hàng #{{id}}?",
+    "approve": "Duyệt huỷ",
+    "reject": "Từ chối huỷ",
+    "confirmed": "Đã xác nhận đơn hàng.",
+    "processingStarted": "Đã chuyển sang đang xử lý.",
+    "cancelled": "Đã huỷ đơn hàng.",
+    "actionFailed": "Không thể thực hiện thao tác."
   }
 }

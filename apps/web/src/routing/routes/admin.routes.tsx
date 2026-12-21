@@ -16,6 +16,7 @@ const AdminLayout = lazy(() => import('@/modules/admin/layout/layout'));
 const AccountProfileScreen = lazy(() => import('@/modules/account/profile/page'));
 const AccountEmailChangeScreen = lazy(() => import('@/modules/account/email-change/page'));
 const AdminSettingsScreen = lazy(() => import('@/modules/admin/settings/page'));
+const AdminOrderDetailScreen = lazy(() => import('@/modules/admin/orders/components/detail-page'));
 
 export const adminLoginRoute: IRoute = {
   path: ROUTES.admin.login,
@@ -111,6 +112,14 @@ export const adminPortalRoutes: IRoute[] = [
         iconName: 'receiptSearch',
         component: AdminOrdersScreen,
         exact: true,
+      },
+      {
+        path: '/admin/orders/:id',
+        name: 'order-detail',
+        ability: { action: 'read', subject: 'Order' },
+        label: 'Order details',
+        component: AdminOrderDetailScreen,
+        hideInMenu: true,
       },
       {
         path: ROUTES.admin.profile,
