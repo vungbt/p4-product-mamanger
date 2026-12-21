@@ -818,6 +818,18 @@
     "confirmed": "Order confirmed.",
     "processingStarted": "Order is now processing.",
     "cancelled": "Order cancelled.",
-    "actionFailed": "Unable to complete action."
+    "actionFailed": "Unable to complete action.",
+    "useCancellationRequest": "Order confirmed; please try again later.",
+    "provider": "Provider",
+    "events": {
+      "order_placed": "Order placed",
+      "order_confirmed": "Order confirmed",
+      "order_processing": "Processing started",
+      "order_completed": "Order completed",
+      "order_cancelled": "Order cancelled",
+      "order_cancellation_requested": "Cancellation requested",
+      "order_cancellation_approved": "Cancellation approved",
+      "order_cancellation_rejected": "Cancellation rejected"
+    }
   }
 }

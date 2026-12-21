@@ -5,19 +5,29 @@ import {
   Card,
   type ColumnDef,
   DataTable,
+  DateFormat,
   formatCurrency,
   Skeleton,
+  useFormatters,
   useToast,
 } from '@itclabs/react-ui';
 import { useCanAccess } from '@p4/ability/browser';
 import {
   useGetAdminSettingsShop,
   useGetOrdersId,
+  useGetOrdersIdEvents,
+  useGetOrdersIdPayments,
   usePostOrdersIdCancel,
   usePostOrdersIdConfirm,
   usePostOrdersIdStartProcessing,
 } from '@p4/api-sdk/react';
-import { ApiSdkError, type GetOrdersIdResponse, getErrorMessage } from '@p4/api-sdk/shared';
+import {
+  ApiSdkError,
+  type GetOrdersIdEventsResponse,
+  type GetOrdersIdPaymentsResponse,
+  type GetOrdersIdResponse,
+  getErrorMessage,
+} from '@p4/api-sdk/shared';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -28,6 +38,8 @@ import ConflictAlert from '@/modules/admin/settings/components/conflict-alert';
 
 type OrderDetail = GetOrdersIdResponse['data'];
 type OrderItem = OrderDetail['items'][number];
+type OrderEvent = GetOrdersIdEventsResponse['data'][number];
+type Payment = GetOrdersIdPaymentsResponse['data'][number];
 
 export default function AdminOrderDetailPage() {
   const { t } = useTranslation();
@@ -36,12 +48,19 @@ export default function AdminOrderDetailPage() {
   const toast = useToast();
   const confirm = useConfirm();
   const canWrite = useCanAccess('write', 'Order');
+  const { formatDate } = useFormatters();
+  const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
   const shopQuery = useGetAdminSettingsShop();
   const currency = shopQuery.data?.data.currency ?? 'VND';
 
   const [hasConflict, setHasConflict] = useState(false);
 
   const detailQuery = useGetOrdersId({ params: { path: { id } } }, { enabled: Boolean(id) });
+  const eventsQuery = useGetOrdersIdEvents({ params: { path: { id } } }, { enabled: Boolean(id) });
+  const paymentsQuery = useGetOrdersIdPayments(
+    { params: { path: { id } } },
+    { enabled: Boolean(id) },
+  );
 
   const confirmMutation = usePostOrdersIdConfirm();
   const startProcessingMutation = usePostOrdersIdStartProcessing();
@@ -51,42 +70,48 @@ export default function AdminOrderDetailPage() {
   const pending =
     confirmMutation.isPending || startProcessingMutation.isPending || cancelMutation.isPending;
 
-  const runVersionedAction = async (
-    fn: (expectedVersion: number) => Promise<unknown>,
-    successKey: string,
-    failedKey: string,
-  ) => {
-    if (!order) return;
+  const runActionToast = async (action: () => Promise<unknown>, successKey: string) => {
     setHasConflict(false);
     try {
-      await fn(order.version ?? 1);
+      await action();
       toast.success(t(successKey));
     } catch (error) {
       if (error instanceof ApiSdkError && error.status === 409) {
         setHasConflict(true);
+        toast.error(
+          error.code === 'use_cancellation_request'
+            ? t('adminOrders.useCancellationRequest')
+            : t('adminSettings.conflictWarning'),
+        );
+        return;
       }
-      toast.error(getErrorMessage(error, t(failedKey)));
+      toast.error(getErrorMessage(error, t('adminOrders.actionFailed')));
     }
   };
 
-  const handleConfirm = () =>
-    void runVersionedAction(
-      (expectedVersion) =>
-        confirmMutation.mutateAsync({ params: { path: { id } }, body: { expectedVersion } }),
+  const handleConfirm = () => {
+    if (!order) return;
+    void runActionToast(
+      () =>
+        confirmMutation.mutateAsync({
+          params: { path: { id } },
+          body: { expectedVersion: order.version ?? 1 },
+        }),
       'adminOrders.confirmed',
-      'adminOrders.actionFailed',
     );
+  };
 
-  const handleStartProcessing = () =>
-    void runVersionedAction(
-      (expectedVersion) =>
+  const handleStartProcessing = () => {
+    if (!order) return;
+    void runActionToast(
+      () =>
         startProcessingMutation.mutateAsync({
           params: { path: { id } },
-          body: { expectedVersion },
+          body: { expectedVersion: order.version ?? 1 },
         }),
       'adminOrders.processingStarted',
-      'adminOrders.actionFailed',
     );
+  };
 
   const handleCancel = () => {
     if (!order) return;
@@ -95,14 +120,11 @@ export default function AdminOrderDetailPage() {
       description: t('adminOrders.cancelConfirm', { id: order.id.slice(0, 8) }),
       tone: 'danger',
       confirmLabel: t('adminOrders.cancelOrder'),
-      onConfirm: async () => {
-        try {
-          await cancelMutation.mutateAsync({ params: { path: { id } } });
-          toast.success(t('adminOrders.cancelled'));
-        } catch (error) {
-          toast.error(getErrorMessage(error, t('adminOrders.actionFailed')));
-        }
-      },
+      onConfirm: () =>
+        runActionToast(
+          () => cancelMutation.mutateAsync({ params: { path: { id } } }),
+          'adminOrders.cancelled',
+        ),
     });
   };
 
@@ -162,7 +184,7 @@ export default function AdminOrderDetailPage() {
                 {t('adminOrders.startProcessing')}
               </Button>
             )}
-            {lifecycle !== 'completed' && lifecycle !== 'cancelled' && (
+            {lifecycle === 'pending_confirmation' && (
               <Button variant="danger" disabled={pending} onClick={handleCancel}>
                 {t('adminOrders.cancelOrder')}
               </Button>
@@ -174,9 +196,13 @@ export default function AdminOrderDetailPage() {
       {hasConflict && (
         <ConflictAlert
           loading={detailQuery.isFetching}
-          onReload={() => {
+          onReload={async () => {
+            await Promise.all([
+              detailQuery.refetch(),
+              eventsQuery.refetch(),
+              paymentsQuery.refetch(),
+            ]);
             setHasConflict(false);
-            void detailQuery.refetch();
           }}
         />
       )}
@@ -200,18 +226,48 @@ export default function AdminOrderDetailPage() {
             <div className="grid gap-4 sm:grid-cols-3">
               <div>
                 <p className="text-ui-sm text-muted">{t('adminOrders.status')}</p>
-                <Badge tone="neutral">{lifecycle}</Badge>
+                <Badge
+                  tone={
+                    lifecycle === 'completed'
+                      ? 'success'
+                      : lifecycle === 'cancelled'
+                        ? 'danger'
+                        : 'neutral'
+                  }
+                >
+                  {lifecycle ? t(`adminOrders.orderStatus.${lifecycle}`) : '-'}
+                </Badge>
               </div>
               <div>
                 <p className="text-ui-sm text-muted">{t('adminOrders.paymentStatus')}</p>
-                <Badge tone={order.payment?.status === 'paid' ? 'success' : 'neutral'}>
-                  {order.payment?.status ?? '-'}
+                <Badge
+                  tone={
+                    order.payment?.status === 'paid'
+                      ? 'success'
+                      : order.payment?.status === 'failed'
+                        ? 'danger'
+                        : 'neutral'
+                  }
+                >
+                  {order.payment?.status
+                    ? t(`adminOrders.paymentStatuses.${order.payment.status}`)
+                    : '-'}
                 </Badge>
               </div>
               <div>
                 <p className="text-ui-sm text-muted">{t('adminOrders.shipmentStatus')}</p>
-                <Badge tone={order.shipment?.status === 'delivered' ? 'success' : 'neutral'}>
-                  {order.shipment?.status ?? '-'}
+                <Badge
+                  tone={
+                    order.shipment?.status === 'delivered'
+                      ? 'success'
+                      : order.shipment?.status === 'cancelled'
+                        ? 'danger'
+                        : 'neutral'
+                  }
+                >
+                  {order.shipment?.status
+                    ? t(`adminOrders.shipmentStatuses.${order.shipment.status}`)
+                    : '-'}
                 </Badge>
               </div>
             </div>
@@ -246,6 +302,23 @@ export default function AdminOrderDetailPage() {
             </div>
           </Card>
 
+          {order.shippingAddress && (
+            <Card title={t('adminOrders.address.shippingAddress')}>
+              <div className="grid grid-cols-3 gap-2">
+                <p className="flex gap-2 font-semibold">
+                  {t('adminOrders.address.fullName')} {order.shippingAddress.fullName}
+                </p>
+                <p className="flex gap-2 text-ui-sm text-muted">
+                  {t('adminOrders.address.phone')} {order.shippingAddress.phone}
+                </p>
+                <p className="flex gap-2 sm:col-span-2">
+                  {t('adminOrders.address.addressDelivery')} {order.shippingAddress.line1},{' '}
+                  {order.shippingAddress.city}
+                </p>
+              </div>
+            </Card>
+          )}
+
           <Card title={t('adminOrders.items')}>
             <DataTable<OrderItem>
               mode="client"
@@ -256,10 +329,88 @@ export default function AdminOrderDetailPage() {
               emptyText={t('adminOrders.empty')}
             />
           </Card>
-
-          <Card title={t('adminOrders.timeline')}></Card>
-
-          <Card title={t('adminOrders.payments')}></Card>
+          <Card title={t('adminOrders.timeline')}>
+            {eventsQuery.isPending ? (
+              <Skeleton className="h-24 w-full" />
+            ) : eventsQuery.isError ? (
+              <Alert
+                tone="danger"
+                action={
+                  <Button size="sm" variant="secondary" onClick={() => void eventsQuery.refetch()}>
+                    {t('adminOrders.retry')}
+                  </Button>
+                }
+              >
+                {getErrorMessage(eventsQuery.error, t('adminOrders.loadError'))}
+              </Alert>
+            ) : (eventsQuery.data?.data.length ?? 0) === 0 ? (
+              <p className="text-ui-sm text-muted">{t('adminOrders.empty')}</p>
+            ) : (
+              <div className="grid gap-3">
+                {eventsQuery.data?.data.map((ev: OrderEvent) => (
+                  <div
+                    key={ev.id}
+                    className="flex items-center justify-between border-b border-line pb-2 last:border-0"
+                  >
+                    <span className="font-medium">
+                      {t(`adminOrders.events.${ev.type.replace(/\./g, '_')}`, {
+                        defaultValue: ev.type,
+                      })}
+                    </span>
+                    <span className="text-ui-sm text-muted">
+                      {formatDate(ev.createdAt, DateFormat.DMY_TIME, { timeZone })}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </Card>
+          <Card title={t('adminOrders.payments')}>
+            <DataTable<Payment>
+              mode="client"
+              rows={paymentsQuery.data?.data ?? []}
+              rowId={(row) => row.id}
+              caption={t('adminOrders.payments')}
+              columns={[
+                { accessorKey: 'provider', header: t('adminOrders.provider') },
+                {
+                  accessorKey: 'status',
+                  header: t('adminOrders.paymentStatus'),
+                  cell: ({ row }) => (
+                    <Badge
+                      tone={
+                        row.original.status === 'paid'
+                          ? 'success'
+                          : row.original.status === 'failed'
+                            ? 'danger'
+                            : 'neutral'
+                      }
+                    >
+                      {t(`adminOrders.paymentStatuses.${row.original.status}`)}
+                    </Badge>
+                  ),
+                },
+                {
+                  accessorKey: 'amount',
+                  header: t('adminOrders.total'),
+                  cell: ({ row }) =>
+                    formatCurrency(row.original.amount, order.currency ?? currency),
+                },
+                {
+                  accessorKey: 'paidAt',
+                  header: t('adminOrders.createdAt'),
+                  cell: ({ row }) =>
+                    row.original.paidAt
+                      ? formatDate(row.original.paidAt, DateFormat.DMY_TIME, { timeZone })
+                      : '-',
+                },
+              ]}
+              loading={paymentsQuery.isLoading}
+              error={paymentsQuery.isError ? t('adminOrders.loadError') : undefined}
+              onRetry={() => void paymentsQuery.refetch()}
+              emptyText={t('adminOrders.empty')}
+            />
+          </Card>
         </>
       )}
     </DetailPage>

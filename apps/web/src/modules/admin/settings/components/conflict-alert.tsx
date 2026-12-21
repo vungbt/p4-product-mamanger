@@ -13,7 +13,7 @@ export default function ConflictAlert({ loading, onReload }: Props) {
     <Alert
       tone="warning"
       action={
-        <Button size="sm" variant="secondary" loading={loading} onClick={onReload}>
+        <Button type="button" size="sm" variant="secondary" loading={loading} onClick={onReload}>
           {t('adminSettings.reloadLatest')}
         </Button>
       }

@@ -17,7 +17,7 @@ import type { GetOrdersQuery, GetOrdersResponse } from '@p4/api-sdk/shared';
 import type { OrderStatus, PaymentStatus, ShipmentStatus } from '@p4/shared';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { PAGE_SIZE_OPTIONS, ROUTES, SEARCH_DEBOUNCE_MS } from '@/constants/constants';
 
 type Order = GetOrdersResponse['data'][number];
@@ -81,17 +81,16 @@ export default function AdminOrdersPage() {
       accessorKey: 'id',
       header: t('adminOrders.orderId'),
       cell: ({ row }) => (
-        <Button
-          type="button"
+        <Link
+          to={ROUTES.admin['order-detail'](row.original.id)}
           className="font-mono font-semibold text-accent hover:underline"
-          onClick={() => navigate(ROUTES.admin['order-detail'](row.original.id))}
         >
           {row.original.id.slice(0, 8)}
-        </Button>
+        </Link>
       ),
     },
     {
-      accessorKey: 'useEmail',
+      accessorKey: 'userEmail',
       header: t('adminOrders.customer'),
     },
     {
