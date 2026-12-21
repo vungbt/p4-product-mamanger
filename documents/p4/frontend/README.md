@@ -35,7 +35,7 @@ Task Admin cũ ở [documents/p4/admin](../admin/README.md) chỉ là tham chi�
 | 21 | FE-11 | [Import dữ liệu theo process](fe-11.md) | Admin | FE-05, FE-42, FE-10 | Chưa bắt đầu |
 | 22 | FE-48 | [Export dữ liệu và tải kết quả](fe-48.md) | Admin | FE-10, FE-11 | Chưa bắt đầu |
 | 23 | FE-13 | [Cấu hình shop và vận chuyển](fe-13.md) | Admin | FE-01, FE-37 | Đã hoàn thành |
-| 24 | FE-14 | [Promotions, coupons và quota](fe-14.md) | Admin | FE-03, FE-13 | Chưa bắt đầu |
+| 24 | FE-14 | [Promotions, coupons và quota](fe-14.md) | Admin | FE-03, FE-13 | Đã hoàn thành |
 | 25 | FE-54 | [Chuyên mục và thẻ bài viết](fe-54.md) | Admin | FE-37 | Chưa bắt đầu |
 | 26 | FE-26 | [CMS bài viết](fe-26.md) | Admin | FE-04, FE-38, FE-54 | Chưa bắt đầu |
 | 27 | FE-53 | [CMS trang nội dung và chính sách](fe-53.md) | Admin | FE-26, FE-13 | Chưa bắt đầu |
