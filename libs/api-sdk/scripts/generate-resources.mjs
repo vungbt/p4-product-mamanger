@@ -123,6 +123,8 @@ const manifest = operations.map(({ path, method, op, name, binary, html, empty, 
   response: binary ? 'blob' : html ? 'text' : empty ? 'empty' : 'json',
   multipart,
 }));
+const normalize = (s) => s.replace(/\r\n/g, '\n');
+
 for (const [file, source] of [
   ['../src/shared/resources.ts', shared],
   ['../src/react/resources.ts', react],
@@ -142,14 +144,14 @@ for (const [file, source] of [
   const generated = addCodeSpacing(result.stdout);
 
   if (check) {
-    if ((await readFile(target, 'utf8')) !== generated)
+    if (normalize(await readFile(target, 'utf8')) !== normalize(generated))
       throw new Error(`Stale ${file}; run pnpm --filter @p4/api-sdk generate.`);
   } else await writeFile(target, generated);
 }
 const manifestPath = new URL('../src/shared/operations.json', import.meta.url);
 const json = `${JSON.stringify(manifest, null, 2)}\n`;
 if (check) {
-  if ((await readFile(manifestPath, 'utf8')) !== json)
+  if (normalize(await readFile(manifestPath, 'utf8')) !== normalize(json))
     throw new Error('Operation manifest is stale.');
 } else await writeFile(manifestPath, json);
 console.log(`${check ? 'Checked' : 'Generated'} ${operations.length} API operations and hooks.`);
@@ -175,6 +177,6 @@ const reference =
     .join('\n\n') +
   '\n';
 if (check) {
-  if ((await readFile(referencePath, 'utf8')) !== reference)
+  if (normalize(await readFile(referencePath, 'utf8')) !== normalize(reference))
     throw new Error('API/SDK reference is stale.');
 } else await writeFile(referencePath, reference);
