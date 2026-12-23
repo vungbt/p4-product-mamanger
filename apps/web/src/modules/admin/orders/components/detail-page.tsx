@@ -244,6 +244,7 @@ export default function AdminOrderDetailPage() {
               detailQuery.refetch(),
               eventsQuery.refetch(),
               paymentsQuery.refetch(),
+              cancellationQuery.refetch(),
             ]);
             setHasConflict(false);
           }}
