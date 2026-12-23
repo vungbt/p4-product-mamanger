@@ -805,7 +805,12 @@
     "cancelledQty": "Cancelled",
     "unitPrice": "Unit price",
     "lineTotal": "Line total",
-    "shippingAddress": "Shipping address",
+    "address": {
+      "shippingAddress": "Shipping address",
+      "fullName": "Full name:",
+      "phone": "Phone:",
+      "addressDelivery": "Address:"
+    },
     "timeline": "Status timeline",
     "payments": "Payment history",
     "cancellationRequest": "Cancellation request",
@@ -815,6 +820,11 @@
     "cancelConfirm": "Are you sure you want to cancel order #{{id}}?",
     "approve": "Approve",
     "reject": "Reject",
+    "cancellationStatuses": {
+      "requested": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
     "confirmed": "Order confirmed.",
     "processingStarted": "Order is now processing.",
     "cancelled": "Order cancelled.",

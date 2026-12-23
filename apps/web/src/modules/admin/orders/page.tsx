@@ -69,7 +69,7 @@ export default function AdminOrdersPage() {
     debouncedSearch.cancel();
     setSearch('');
     setAppliedSearch('');
-    setPaymentStatus(undefined);
+    setStatus(undefined);
     setPaymentStatus(undefined);
     setShipmentStatus(undefined);
     setSorting([]);
@@ -198,62 +198,59 @@ export default function AdminOrdersPage() {
           />
         </div>
 
-        <div className="min-w-44">
-          <Select
-            searchable={false}
-            clearable={false}
-            value={status ?? 'all'}
-            options={[
+        {[
+          {
+            key: 'status',
+            value: status ?? 'all',
+            options: [
               { value: 'all', label: t('adminOrders.allStatuses') },
               { value: 'pending', label: t('adminOrders.orderStatus.pending') },
               { value: 'paid', label: t('adminOrders.orderStatus.paid') },
               { value: 'shipping', label: t('adminOrders.orderStatus.shipping') },
               { value: 'completed', label: t('adminOrders.orderStatus.completed') },
               { value: 'cancelled', label: t('adminOrders.orderStatus.cancelled') },
-            ]}
-            onValueChange={(val) => {
-              setStatus(val === 'all' ? undefined : (val as OrderStatus));
-              setPage(1);
-            }}
-          />
-        </div>
-
-        <div className="min-w-44">
-          <Select
-            searchable={false}
-            clearable={false}
-            value={paymentStatus ?? 'all'}
-            options={[
+            ],
+            onChange: (val: string) => setStatus(val === 'all' ? undefined : (val as OrderStatus)),
+          },
+          {
+            key: 'paymentStatus',
+            value: paymentStatus ?? 'all',
+            options: [
               { value: 'all', label: t('adminOrders.allPayments') },
               { value: 'pending', label: t('adminOrders.paymentStatuses.pending') },
               { value: 'paid', label: t('adminOrders.paymentStatuses.paid') },
               { value: 'failed', label: t('adminOrders.paymentStatuses.failed') },
-            ]}
-            onValueChange={(val) => {
-              setPaymentStatus(val === 'all' ? undefined : (val as PaymentStatus));
-              setPage(1);
-            }}
-          />
-        </div>
-
-        <div className="w-44">
-          <Select
-            searchable={false}
-            clearable={false}
-            value={shipmentStatus ?? 'all'}
-            options={[
+            ],
+            onChange: (val: string) =>
+              setPaymentStatus(val === 'all' ? undefined : (val as PaymentStatus)),
+          },
+          {
+            key: 'shipmentStatus',
+            value: shipmentStatus ?? 'all',
+            options: [
               { value: 'all', label: t('adminOrders.allShipments') },
               { value: 'pending', label: t('adminOrders.shipmentStatuses.pending') },
               { value: 'shipped', label: t('adminOrders.shipmentStatuses.shipped') },
               { value: 'delivered', label: t('adminOrders.shipmentStatuses.delivered') },
               { value: 'cancelled', label: t('adminOrders.shipmentStatuses.cancelled') },
-            ]}
-            onValueChange={(val) => {
-              setShipmentStatus(val === 'all' ? undefined : (val as ShipmentStatus));
-              setPage(1);
-            }}
-          />
-        </div>
+            ],
+            onChange: (val: string) =>
+              setShipmentStatus(val === 'all' ? undefined : (val as ShipmentStatus)),
+          },
+        ].map((filter) => (
+          <div key={filter.key} className="min-w-44">
+            <Select
+              searchable={false}
+              clearable={false}
+              value={filter.value}
+              options={filter.options}
+              onValueChange={(val) => {
+                filter.onChange(val ?? 'all');
+                setPage(1);
+              }}
+            />
+          </div>
+        ))}
 
         <Button type="button" variant="secondary" onClick={handReset}>
           {t('adminOrders.reset')}

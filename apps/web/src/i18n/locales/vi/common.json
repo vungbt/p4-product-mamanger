@@ -819,6 +819,11 @@
     "cancelConfirm": "Bạn có chắc muốn huỷ đơn hàng #{{id}}?",
     "approve": "Duyệt huỷ",
     "reject": "Từ chối huỷ",
+    "cancellationStatuses": {
+      "requested": "Chờ duyệt",
+      "approved": "Đã duyệt",
+      "rejected": "Đã từ chối"
+    },
     "confirmed": "Đã xác nhận đơn hàng.",
     "processingStarted": "Đã chuyển sang đang xử lý.",
     "cancelled": "Đã huỷ đơn hàng.",

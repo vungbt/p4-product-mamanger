@@ -14,9 +14,12 @@ import {
 import { useCanAccess } from '@p4/ability/browser';
 import {
   useGetAdminSettingsShop,
+  useGetCancellationRequestsId,
   useGetOrdersId,
   useGetOrdersIdEvents,
   useGetOrdersIdPayments,
+  usePostCancellationRequestsIdApprove,
+  usePostCancellationRequestsIdReject,
   usePostOrdersIdCancel,
   usePostOrdersIdConfirm,
   usePostOrdersIdStartProcessing,
@@ -61,6 +64,22 @@ export default function AdminOrderDetailPage() {
     { params: { path: { id } } },
     { enabled: Boolean(id) },
   );
+  const cancelEvent = eventsQuery.data?.data.find((e) => e.type === 'order.cancellation_requested');
+  const cancellationId =
+    cancelEvent?.detail &&
+    typeof cancelEvent.detail === 'object' &&
+    'cancellationId' in cancelEvent.detail
+      ? String(cancelEvent.detail.cancellationId)
+      : '';
+
+  const cancellationQuery = useGetCancellationRequestsId(
+    { params: { path: { id: cancellationId } } },
+    { enabled: Boolean(cancellationId) },
+  );
+  const approveCancellationMutation = usePostCancellationRequestsIdApprove();
+  const rejectCancellationMutation = usePostCancellationRequestsIdReject();
+
+  const cancellation = cancellationQuery.data?.data;
 
   const confirmMutation = usePostOrdersIdConfirm();
   const startProcessingMutation = usePostOrdersIdStartProcessing();
@@ -110,6 +129,30 @@ export default function AdminOrderDetailPage() {
           body: { expectedVersion: order.version ?? 1 },
         }),
       'adminOrders.processingStarted',
+    );
+  };
+
+  const handleApproveCancellation = () => {
+    if (!cancellation) return;
+    void runActionToast(
+      () =>
+        approveCancellationMutation.mutateAsync({
+          params: { path: { id: cancellation.id } },
+          body: { expectedVersion: cancellation.version },
+        }),
+      'adminOrders.confirmed',
+    );
+  };
+
+  const handleRejectCancellation = () => {
+    if (!cancellation) return;
+    void runActionToast(
+      () =>
+        rejectCancellationMutation.mutateAsync({
+          params: { path: { id: cancellation.id } },
+          body: { expectedVersion: cancellation.version },
+        }),
+      'adminOrders.cancelled',
     );
   };
 
@@ -329,6 +372,52 @@ export default function AdminOrderDetailPage() {
               emptyText={t('adminOrders.empty')}
             />
           </Card>
+
+          {cancellation && (
+            <Card title={t('adminOrders.cancellationRequest')}>
+              <div className="grid gap-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <Badge
+                    tone={
+                      cancellation.status === 'approved'
+                        ? 'success'
+                        : cancellation.status === 'rejected'
+                          ? 'danger'
+                          : 'neutral'
+                    }
+                  >
+                    {t(`adminOrders.cancellationStatuses.${cancellation.status}`)}
+                  </Badge>
+                  <span className="font-mono text-ui-sm text-muted">v{cancellation.version}</span>
+                </div>
+
+                <p className="text-ui-sm">{cancellation.reason}</p>
+
+                <div className="grid gap-1 text-ui-sm text-muted">
+                  {cancellation.items.map((item) => {
+                    const matched = order.items.find((i) => i.id === item.orderItemId);
+                    return (
+                      <div key={item.orderItemId}>
+                        {matched?.productName ?? item.orderItemId.slice(0, 8)} × {item.quantity}
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {cancellation.status === 'requested' && canWrite && (
+                  <div className="flex flex-wrap gap-2 pt-2">
+                    <Button disabled={pending} onClick={handleApproveCancellation}>
+                      {t('adminOrders.approve')}
+                    </Button>
+                    <Button variant="danger" disabled={pending} onClick={handleRejectCancellation}>
+                      {t('adminOrders.reject')}
+                    </Button>
+                  </div>
+                )}
+              </div>
+            </Card>
+          )}
+
           <Card title={t('adminOrders.timeline')}>
             {eventsQuery.isPending ? (
               <Skeleton className="h-24 w-full" />
