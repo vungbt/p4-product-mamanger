@@ -24,6 +24,7 @@ export function useAdminMenuLabels(): Record<string, string> {
       'admin-promotions': t('menu.admin-promotions'),
       'admin-coupons': t('menu.admin-coupons'),
       'coupon-detail': t('menu.coupon-detail'),
+      'order-detail': t('menu.order-detail'),
     }),
     [t],
   );
