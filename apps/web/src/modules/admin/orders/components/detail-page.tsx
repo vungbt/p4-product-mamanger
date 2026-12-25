@@ -96,12 +96,14 @@ export default function AdminOrderDetailPage() {
       toast.success(t(successKey));
     } catch (error) {
       if (error instanceof ApiSdkError && error.status === 409) {
-        setHasConflict(true);
-        toast.error(
-          error.code === 'use_cancellation_request'
-            ? t('adminOrders.useCancellationRequest')
-            : t('adminSettings.conflictWarning'),
-        );
+        const key =
+          error.code === 'payment_required'
+            ? 'adminOrders.paymentRequired'
+            : error.code === 'use_cancellation_request'
+              ? 'adminOrders.useCancellationRequest'
+              : undefined;
+        if (!key) setHasConflict(true);
+        toast.error(t(key ?? 'adminSettings.conflictWarning'));
         return;
       }
       toast.error(getErrorMessage(error, t('adminOrders.actionFailed')));

@@ -830,6 +830,7 @@
     "cancelled": "Order cancelled.",
     "actionFailed": "Unable to complete action.",
     "useCancellationRequest": "Order confirmed; please try again later.",
+    "paymentRequired": "Payment or COD attempt is required before processing.",
     "provider": "Provider",
     "events": {
       "order_placed": "Order placed",

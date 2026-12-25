@@ -829,6 +829,7 @@
     "cancelled": "Đã huỷ đơn hàng.",
     "actionFailed": "Không thể thực hiện thao tác.",
     "useCancellationRequest": "Đơn đã xác nhận, vui lòng thử lại sau.",
+    "paymentRequired": "Đơn chưa thanh toán hoặc chưa chọn COD, không thể bắt đầu xử lý.",
     "provider": "Cổng thanh toán",
     "events": {
       "order_placed": "Khách đã đặt đơn",
