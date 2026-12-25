@@ -65,7 +65,7 @@ export default function AdminOrdersPage() {
     { placeholderData: keepPreviousData },
   );
 
-  const handReset = () => {
+  const handleReset = () => {
     debouncedSearch.cancel();
     setSearch('');
     setAppliedSearch('');
@@ -252,7 +252,7 @@ export default function AdminOrdersPage() {
           </div>
         ))}
 
-        <Button type="button" variant="secondary" onClick={handReset}>
+        <Button type="button" variant="secondary" onClick={handleReset}>
           {t('adminOrders.reset')}
         </Button>
       </div>
