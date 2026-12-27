@@ -12,14 +12,6 @@ export const PRODUCT_STATUSES: ProductPublicationStatus[] = [
   'archived',
 ];
 
-/** Allowed publication moves; mirrors the API lifecycle (archived is final). */
-export const TRANSITIONS: Record<ProductPublicationStatus, ProductPublicationStatus[]> = {
-  draft: ['active', 'archived'],
-  active: ['inactive', 'archived'],
-  inactive: ['active', 'archived'],
-  archived: [],
-};
-
 export type PublishableProduct = {
   id: string;
   name: string;

@@ -14,6 +14,7 @@ import {
 import { ImagePreview } from '@itclabs/react-ui/media-gallery';
 import { useCanAccess } from '@p4/ability/browser';
 import type { Product } from '@p4/api-sdk/shared';
+import { TRANSITIONS } from '@p4/shared';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { ROUTES } from '@/constants/constants';
@@ -22,7 +23,6 @@ import { useConfirm } from '@/libraries/confirm';
 import { CategorySelect } from '@/libraries/selects';
 import {
   PRODUCT_STATUSES,
-  TRANSITIONS,
   useProductPublication,
   useProductStatusOptions,
 } from './components/product-status';
@@ -134,7 +134,7 @@ export default function AdminProductsPage() {
         <StatusTag
           value={row.original.status}
           options={statusOptions}
-          transitions={TRANSITIONS}
+          transitions={TRANSITIONS.product}
           exclude={['archived']}
           onValueChange={canWrite ? (status) => savePublication(row.original, status) : undefined}
           aria-label={`${t('adminProducts.changeStatus')}: ${row.original.name}`}
