@@ -14,7 +14,7 @@ import { RichTextView } from '@itclabs/react-ui/rich-text-view';
 import { useCanAccess } from '@p4/ability/browser';
 import { useProduct, useProductVariants } from '@p4/api-sdk/react';
 import { ApiSdkError, getErrorMessage } from '@p4/api-sdk/shared';
-import type { ProductVariant } from '@p4/shared';
+import { type ProductVariant, TRANSITIONS } from '@p4/shared';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
@@ -22,7 +22,6 @@ import { ROUTES } from '@/constants/constants';
 import { useConfirm } from '@/libraries/confirm';
 import { DetailPage, DetailSection } from '@/modules/admin/layout/detail-page';
 import {
-  TRANSITIONS,
   useProductPublication,
   useProductStatusOptions,
   useSkuStatusOptions,
@@ -114,7 +113,9 @@ export default function AdminProductDetailPage() {
   ].filter(
     (image, index, items) => items.findIndex((item) => item.fileId === image.fileId) === index,
   );
-  const next = statusOptions.filter((option) => TRANSITIONS[data.status].includes(option.value));
+  const next = statusOptions.filter((option) =>
+    TRANSITIONS.product[data.status].includes(option.value),
+  );
   const canEditVariants = canWrite && data.status !== 'archived';
 
   const variantColumns: ColumnDef<ProductVariant, unknown>[] = [
