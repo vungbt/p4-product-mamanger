@@ -18,6 +18,7 @@ import {
   useGetOrdersId,
   useGetOrdersIdEvents,
   useGetOrdersIdPayments,
+  useGetOrdersIdShipments,
   usePostCancellationRequestsIdApprove,
   usePostCancellationRequestsIdReject,
   usePostOrdersIdCancel,
@@ -38,6 +39,7 @@ import { ROUTES } from '@/constants/constants';
 import { useConfirm } from '@/libraries/confirm';
 import { DetailPage } from '@/modules/admin/layout/detail-page';
 import ConflictAlert from '@/modules/admin/settings/components/conflict-alert';
+import ShipmentsSection from './shipments-section';
 
 type OrderDetail = GetOrdersIdResponse['data'];
 type OrderItem = OrderDetail['items'][number];
@@ -61,6 +63,10 @@ export default function AdminOrderDetailPage() {
   const detailQuery = useGetOrdersId({ params: { path: { id } } }, { enabled: Boolean(id) });
   const eventsQuery = useGetOrdersIdEvents({ params: { path: { id } } }, { enabled: Boolean(id) });
   const paymentsQuery = useGetOrdersIdPayments(
+    { params: { path: { id } } },
+    { enabled: Boolean(id) },
+  );
+  const shipmentsQuery = useGetOrdersIdShipments(
     { params: { path: { id } } },
     { enabled: Boolean(id) },
   );
@@ -103,7 +109,7 @@ export default function AdminOrderDetailPage() {
               ? 'adminOrders.useCancellationRequest'
               : undefined;
         if (!key) setHasConflict(true);
-        toast.error(t(key ?? 'adminSettings.conflictWarning'));
+        toast.error(t(key ?? 'adminOrders.conflictWarning'));
         return;
       }
       toast.error(getErrorMessage(error, t('adminOrders.actionFailed')));
@@ -247,6 +253,7 @@ export default function AdminOrderDetailPage() {
               eventsQuery.refetch(),
               paymentsQuery.refetch(),
               cancellationQuery.refetch(),
+              shipmentsQuery.refetch(),
             ]);
             setHasConflict(false);
           }}
@@ -366,14 +373,25 @@ export default function AdminOrderDetailPage() {
           )}
 
           <Card title={t('adminOrders.items')}>
-            <DataTable<OrderItem>
-              mode="client"
-              rows={order.items}
-              rowId={(row) => row.id ?? row.productId}
-              caption={t('adminOrders.items')}
-              columns={itemColumns}
-              emptyText={t('adminOrders.empty')}
-            />
+            <div className="grid gap-4">
+              <DataTable<OrderItem>
+                mode="client"
+                rows={order.items}
+                rowId={(row) => row.id ?? row.productId}
+                caption={t('adminOrders.items')}
+                columns={itemColumns}
+                emptyText={t('adminOrders.empty')}
+              />
+              <ShipmentsSection
+                order={order}
+                onConflict={() => setHasConflict(true)}
+                onMutated={() => {
+                  void detailQuery.refetch();
+                  void eventsQuery.refetch();
+                  void paymentsQuery.refetch();
+                }}
+              />
+            </div>
           </Card>
 
           {cancellation && (

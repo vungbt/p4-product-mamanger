@@ -54,7 +54,7 @@ Task Admin cũ ở [documents/p4/admin](../admin/README.md) chỉ là tham chi�
 | 40 | FE-12 | [Giỏ hàng và merge sau login](fe-12.md) | Storefront | FE-44, FE-45 | Chưa bắt đầu |
 | 41 | FE-15 | [Checkout bằng server quote](fe-15.md) | Storefront | FE-12, FE-13, FE-14 | Chưa bắt đầu |
 | 42 | FE-16 | [Thanh toán và trạng thái sau redirect](fe-16.md) | Storefront | FE-15 | Chưa bắt đầu |
-| 43 | FE-17 | [Quản trị đơn và huỷ từng phần](fe-17.md) | Admin | FE-15 | Chưa bắt đầu |
+| 43 | FE-17 | [Quản trị đơn và huỷ từng phần](fe-17.md) | Admin | FE-15 | Đã hoàn thành |
 | 44 | FE-18 | [Đóng gói và vận hành nhiều kiện](fe-18.md) | Admin | FE-17 | Chưa bắt đầu |
 | 45 | FE-49 | [Thu COD và đối soát thanh toán](fe-49.md) | Admin | FE-18 | Chưa bắt đầu |
 | 46 | FE-19 | [Đơn mua, tracking và yêu cầu huỷ](fe-19.md) | Storefront | FE-16, FE-18, FE-49, FE-40 | Chưa bắt đầu |
