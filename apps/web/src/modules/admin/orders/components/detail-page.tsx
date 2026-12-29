@@ -41,7 +41,7 @@ import { DetailPage } from '@/modules/admin/layout/detail-page';
 import ConflictAlert from '@/modules/admin/settings/components/conflict-alert';
 import ShipmentsSection from './shipments-section';
 
-type OrderDetail = GetOrdersIdResponse['data'];
+export type OrderDetail = GetOrdersIdResponse['data'];
 type OrderItem = OrderDetail['items'][number];
 type OrderEvent = GetOrdersIdEventsResponse['data'][number];
 type Payment = GetOrdersIdPaymentsResponse['data'][number];

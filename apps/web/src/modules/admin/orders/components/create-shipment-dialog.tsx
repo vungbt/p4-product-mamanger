@@ -15,7 +15,7 @@ import { ApiSdkError, getErrorMessage } from '@p4/api-sdk/shared';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import * as v from 'valibot';
-import type { OrderDetail } from './shipments-section';
+import type { OrderDetail } from './detail-page';
 
 type OrderItem = OrderDetail['items'][number];
 

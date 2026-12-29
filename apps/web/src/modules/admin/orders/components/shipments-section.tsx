@@ -25,7 +25,6 @@ import {
 } from '@p4/api-sdk/react';
 import {
   ApiSdkError,
-  type GetOrdersIdResponse,
   type GetOrdersIdShipmentsResponse,
   getErrorMessage,
 } from '@p4/api-sdk/shared';
@@ -34,8 +33,8 @@ import { TRANSITIONS } from '@p4/shared';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import CreateShipmentDialog from './create-shipment-dialog';
+import type { OrderDetail } from './detail-page';
 
-export type OrderDetail = GetOrdersIdResponse['data'];
 type Shipment = GetOrdersIdShipmentsResponse['data'][number];
 
 function ShipmentTimeline({ shipmentId }: { shipmentId: string }) {
@@ -53,9 +52,16 @@ function ShipmentTimeline({ shipmentId }: { shipmentId: string }) {
     );
   }
 
+  const events = eventsQuery.data?.data ?? [];
+  if (events.length === 0) {
+    return (
+      <p className="border-t border-line pt-2 text-ui-xs text-muted">{t('adminOrders.empty')}</p>
+    );
+  }
+
   return (
     <div className="grid gap-1 border-t border-line pt-2 text-ui-xs">
-      {(eventsQuery.data?.data ?? []).map((ev) => (
+      {events.map((ev) => (
         <div key={ev.id} className="flex justify-between text-muted">
           <span>{t(`adminOrders.shipmentStatuses.${ev.type}`, { defaultValue: ev.type })}</span>
           <span>{formatDate(ev.occurredAt, DateFormat.DMY_TIME, { timeZone })}</span>
