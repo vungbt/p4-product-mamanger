@@ -55,7 +55,9 @@ function ShipmentTimeline({ shipmentId }: { shipmentId: string }) {
   const events = eventsQuery.data?.data ?? [];
   if (events.length === 0) {
     return (
-      <p className="border-t border-line pt-2 text-ui-xs text-muted">{t('adminOrders.empty')}</p>
+      <p className="border-t border-line pt-2 text-ui-xs text-muted">
+        {t('adminOrders.timelineEmpty')}
+      </p>
     );
   }
 

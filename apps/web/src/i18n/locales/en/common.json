@@ -820,6 +820,7 @@
       "addressDelivery": "Address:"
     },
     "timeline": "Status timeline",
+    "timelineEmpty": "No status history yet.",
     "payments": "Payment history",
     "cancellationRequest": "Cancellation request",
     "confirm": "Confirm order",

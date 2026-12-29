@@ -819,6 +819,7 @@
       "addressDelivery": "Địa chỉ:"
     },
     "timeline": "Lịch sử trạng thái",
+    "timelineEmpty": "Chưa có lịch sử trạng thái.",
     "payments": "Lịch sử thanh toán",
     "cancellationRequest": "Yêu cầu huỷ đơn",
     "confirm": "Xác nhận đơn",
