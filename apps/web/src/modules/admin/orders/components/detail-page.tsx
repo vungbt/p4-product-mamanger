@@ -18,7 +18,6 @@ import {
   useGetOrdersId,
   useGetOrdersIdEvents,
   useGetOrdersIdPayments,
-  useGetOrdersIdShipments,
   usePostCancellationRequestsIdApprove,
   usePostCancellationRequestsIdReject,
   usePostOrdersIdCancel,
@@ -41,7 +40,7 @@ import { DetailPage } from '@/modules/admin/layout/detail-page';
 import ConflictAlert from '@/modules/admin/settings/components/conflict-alert';
 import ShipmentsSection from './shipments-section';
 
-export type OrderDetail = GetOrdersIdResponse['data'];
+type OrderDetail = GetOrdersIdResponse['data'];
 type OrderItem = OrderDetail['items'][number];
 type OrderEvent = GetOrdersIdEventsResponse['data'][number];
 type Payment = GetOrdersIdPaymentsResponse['data'][number];
@@ -59,14 +58,11 @@ export default function AdminOrderDetailPage() {
   const currency = shopQuery.data?.data.currency ?? 'VND';
 
   const [hasConflict, setHasConflict] = useState(false);
+  const [shipmentsReloadKey, setShipmentsReloadKey] = useState(0);
 
   const detailQuery = useGetOrdersId({ params: { path: { id } } }, { enabled: Boolean(id) });
   const eventsQuery = useGetOrdersIdEvents({ params: { path: { id } } }, { enabled: Boolean(id) });
   const paymentsQuery = useGetOrdersIdPayments(
-    { params: { path: { id } } },
-    { enabled: Boolean(id) },
-  );
-  const shipmentsQuery = useGetOrdersIdShipments(
     { params: { path: { id } } },
     { enabled: Boolean(id) },
   );
@@ -253,8 +249,8 @@ export default function AdminOrderDetailPage() {
               eventsQuery.refetch(),
               paymentsQuery.refetch(),
               cancellationQuery.refetch(),
-              shipmentsQuery.refetch(),
             ]);
+            setShipmentsReloadKey((k) => k + 1);
             setHasConflict(false);
           }}
         />
@@ -382,17 +378,17 @@ export default function AdminOrderDetailPage() {
                 columns={itemColumns}
                 emptyText={t('adminOrders.empty')}
               />
-              <ShipmentsSection
-                order={order}
-                onConflict={() => setHasConflict(true)}
-                onMutated={() => {
-                  void detailQuery.refetch();
-                  void eventsQuery.refetch();
-                  void paymentsQuery.refetch();
-                }}
-              />
             </div>
           </Card>
+
+          <ShipmentsSection
+            order={order}
+            reloadKey={shipmentsReloadKey}
+            onConflict={() => setHasConflict(true)}
+            onReload={async () => {
+              await Promise.all([detailQuery.refetch(), eventsQuery.refetch()]);
+            }}
+          />
 
           {cancellation && (
             <Card title={t('adminOrders.cancellationRequest')}>

@@ -11,6 +11,7 @@ import {
 } from '@itclabs/react-ui';
 import { useCanAccess } from '@p4/ability/browser';
 import {
+  resourceInvalidationKeys,
   useGetOrdersIdShipments,
   useGetShipmentsIdEvents,
   usePostShipmentsIdCancel,
@@ -25,17 +26,41 @@ import {
 } from '@p4/api-sdk/react';
 import {
   ApiSdkError,
+  type GetOrdersIdResponse,
   type GetOrdersIdShipmentsResponse,
   getErrorMessage,
 } from '@p4/api-sdk/shared';
 import type { FulfillmentStatus } from '@p4/shared';
 import { TRANSITIONS } from '@p4/shared';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useConfirm } from '@/libraries/confirm';
 import CreateShipmentDialog from './create-shipment-dialog';
-import type { OrderDetail } from './detail-page';
 
+type OrderDetail = GetOrdersIdResponse['data'];
 type Shipment = GetOrdersIdShipmentsResponse['data'][number];
+
+const SHIPMENT_TONE: Record<FulfillmentStatus, 'success' | 'danger' | 'neutral'> = {
+  pending_pack: 'neutral',
+  packed: 'neutral',
+  ready_for_pickup: 'neutral',
+  in_transit: 'neutral',
+  out_for_delivery: 'neutral',
+  delivered: 'success',
+  delivery_failed: 'danger',
+  returned: 'neutral',
+  lost: 'danger',
+  cancelled: 'danger',
+};
+
+export function getRemainingQuantity(item: OrderDetail['items'][number], shipments: Shipment[]) {
+  const allocated = shipments
+    .filter((s) => s.fulfillmentStatus !== 'cancelled')
+    .flatMap((s) => s.items)
+    .filter((si) => si.orderItemId === item.id)
+    .reduce((sum, si) => sum + si.quantity, 0);
+  return Math.max(0, item.quantity - (item.cancelledQuantity ?? 0) - allocated);
+}
 
 function ShipmentTimeline({ shipmentId }: { shipmentId: string }) {
   const { t } = useTranslation();
@@ -75,15 +100,18 @@ function ShipmentTimeline({ shipmentId }: { shipmentId: string }) {
 
 export default function ShipmentsSection({
   order,
+  reloadKey = 0,
   onConflict,
-  onMutated,
+  onReload,
 }: {
   order: OrderDetail;
+  reloadKey?: number;
   onConflict: () => void;
-  onMutated: () => void;
+  onReload: () => Promise<void>;
 }) {
   const { t } = useTranslation();
   const toast = useToast();
+  const confirm = useConfirm();
   const canManageFulfillment = useCanAccess('manage', 'Fulfillment');
   const [creating, setCreating] = useState(false);
   const [expandedId, setExpandedId] = useState<string | null>(null);
@@ -95,24 +123,42 @@ export default function ShipmentsSection({
     },
   });
 
+  useEffect(() => {
+    if (reloadKey > 0) void shipmentsQuery.refetch();
+  }, [reloadKey, shipmentsQuery.refetch]);
+
+  const mutationSettings = {
+    invalidate: [...resourceInvalidationKeys.fulfillment, ...resourceInvalidationKeys.orders],
+  };
+
   const mutations = {
-    packed: usePostShipmentsIdPack(),
-    ready_for_pickup: usePostShipmentsIdReady(),
-    in_transit: usePostShipmentsIdHandover(),
-    out_for_delivery: usePostShipmentsIdOutForDelivery(),
-    delivered: usePostShipmentsIdDeliver(),
-    delivery_failed: usePostShipmentsIdFail(),
-    returned: usePostShipmentsIdReturn(),
-    lost: usePostShipmentsIdLose(),
-    cancelled: usePostShipmentsIdCancel(),
+    packed: usePostShipmentsIdPack(mutationSettings),
+    ready_for_pickup: usePostShipmentsIdReady(mutationSettings),
+    in_transit: usePostShipmentsIdHandover(mutationSettings),
+    out_for_delivery: usePostShipmentsIdOutForDelivery(mutationSettings),
+    delivered: usePostShipmentsIdDeliver(mutationSettings),
+    delivery_failed: usePostShipmentsIdFail(mutationSettings),
+    returned: usePostShipmentsIdReturn(mutationSettings),
+    lost: usePostShipmentsIdLose(mutationSettings),
+    cancelled: usePostShipmentsIdCancel(mutationSettings),
   } satisfies Record<Exclude<FulfillmentStatus, 'pending_pack'>, unknown>;
 
   type ShipmentTarget = keyof typeof mutations;
+  const dangerTargets = new Set<ShipmentTarget>(['cancelled', 'delivery_failed', 'lost']);
 
-  const pending = Object.values(mutations).some((m) => m.isPending);
-  const hasRemaining = order.items.some(
-    (i) => i.quantity - (i.cancelledQuantity ?? 0) - (i.fulfilledQuantity ?? 0) > 0,
-  );
+  const shipments = shipmentsQuery.data?.data ?? [];
+  const isShipmentPending = (shipmentId: string) =>
+    Object.values(mutations).some((m) => m.isPending && m.variables?.params.path.id === shipmentId);
+  const remainingItems = order.items
+    .filter((i): i is OrderDetail['items'][number] & { id: string } => Boolean(i.id))
+    .map((i) => ({
+      id: i.id,
+      name: i.productName,
+      sku: i.sku ?? '-',
+      remaining: getRemainingQuantity(i, shipments),
+    }))
+    .filter((i) => i.remaining > 0);
+  const hasRemaining = remainingItems.length > 0;
   const lifecycle = order.lifecycleStatus ?? order.status;
   const canCreate = canManageFulfillment && lifecycle === 'processing' && hasRemaining;
 
@@ -121,6 +167,7 @@ export default function ShipmentsSection({
     if (intentRef.current?.key !== intentKey) {
       intentRef.current = { key: intentKey, ref: crypto.randomUUID() };
     }
+    const shouldSendTracking = action === 'packed' || action === 'in_transit';
     const trackingCode = trackingCodes[shipment.id]?.trim() || undefined;
     if (action === 'in_transit' && !trackingCode && !shipment.trackingCode) {
       toast.error(t('adminOrders.trackingRequired'));
@@ -133,25 +180,53 @@ export default function ShipmentsSection({
         body: {
           expectedVersion: shipment.version,
           reference: intentRef.current.ref,
-          ...(trackingCode ? { trackingCode } : {}),
+          ...(shouldSendTracking && trackingCode ? { trackingCode } : {}),
         },
       });
       intentRef.current = null;
       toast.success(t('adminOrders.shipmentUpdated'));
-      onMutated();
     } catch (error) {
       if (error instanceof ApiSdkError && error.status === 409) {
-        onConflict();
+        if (error.code === 'version_conflict') {
+          onConflict();
+        }
+        const conflictKeyMap: Record<string, string> = {
+          payment_required: 'adminOrders.paymentRequired',
+          invalid_state_transition: 'adminOrders.invalidStateTransition',
+          shipment_reference_conflict: 'adminOrders.shipmentReferenceConflict',
+          shipment_quantity_exceeded: 'adminOrders.shipmentQuantityExceeded',
+        };
+        const mappedKey = error.code ? conflictKeyMap[error.code] : undefined;
+        toast.error(
+          mappedKey ? t(mappedKey) : getErrorMessage(error, t('adminOrders.actionFailed')),
+        );
+        return;
       }
       const message =
-        error instanceof ApiSdkError && error.message === 'tracking_required'
+        error instanceof ApiSdkError && error.code === 'tracking_required'
           ? t('adminOrders.trackingRequired')
           : getErrorMessage(error, t('adminOrders.actionFailed'));
       toast.error(message);
     }
   };
 
-  const shipments = shipmentsQuery.data?.data ?? [];
+  const handleActionClick = (shipment: Shipment, action: ShipmentTarget) => {
+    if (!dangerTargets.has(action)) {
+      void runTransition(shipment, action);
+      return;
+    }
+    const label = t(`adminOrders.shipmentActions.${action}`);
+    void confirm({
+      title: label,
+      description: t('adminOrders.shipmentActionConfirm', {
+        action: label,
+        id: shipment.id.slice(0, 8),
+      }),
+      tone: 'danger',
+      confirmLabel: label,
+      onConfirm: () => runTransition(shipment, action),
+    });
+  };
 
   return (
     <Card
@@ -182,6 +257,8 @@ export default function ShipmentsSection({
       ) : (
         <div className="grid gap-3">
           {shipments.map((shipment) => {
+            const pending = isShipmentPending(shipment.id);
+            // Type-narrowing only: pending_pack is never a transition target in TRANSITIONS.shipment.
             const nextStates = TRANSITIONS.shipment[shipment.fulfillmentStatus].filter(
               (s): s is ShipmentTarget => s in mutations,
             );
@@ -190,17 +267,7 @@ export default function ShipmentsSection({
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <span className="font-mono font-semibold">{shipment.id.slice(0, 8)}</span>
-                    <Badge
-                      tone={
-                        shipment.fulfillmentStatus === 'delivered'
-                          ? 'success'
-                          : shipment.fulfillmentStatus === 'cancelled' ||
-                              shipment.fulfillmentStatus === 'delivery_failed' ||
-                              shipment.fulfillmentStatus === 'lost'
-                            ? 'danger'
-                            : 'neutral'
-                      }
-                    >
+                    <Badge tone={SHIPMENT_TONE[shipment.fulfillmentStatus]}>
                       {t(`adminOrders.shipmentStatuses.${shipment.fulfillmentStatus}`, {
                         defaultValue: shipment.fulfillmentStatus,
                       })}
@@ -220,6 +287,23 @@ export default function ShipmentsSection({
                     {t('adminOrders.timeline')}
                   </Button>
                 </div>
+
+                {shipment.items.length > 0 && (
+                  <div className="grid gap-1 text-ui-xs text-muted">
+                    {shipment.items.map((item) => {
+                      const orderItem = order.items.find((oi) => oi.id === item.orderItemId);
+                      const label = orderItem
+                        ? `${orderItem.productName}${orderItem.sku ? ` (${orderItem.sku})` : ''}`
+                        : item.orderItemId.slice(0, 8);
+                      return (
+                        <div key={item.id} className="flex justify-between">
+                          <span>{label}</span>
+                          <span className="font-mono">× {item.quantity}</span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
 
                 {canManageFulfillment && nextStates.length > 0 && (
                   <div className="flex flex-wrap items-center gap-2">
@@ -245,15 +329,9 @@ export default function ShipmentsSection({
                       <Button
                         key={action}
                         size="sm"
-                        variant={
-                          action === 'cancelled' ||
-                          action === 'delivery_failed' ||
-                          action === 'lost'
-                            ? 'danger'
-                            : 'secondary'
-                        }
+                        variant={dangerTargets.has(action) ? 'danger' : 'secondary'}
                         disabled={pending}
-                        onClick={() => void runTransition(shipment, action)}
+                        onClick={() => handleActionClick(shipment, action)}
                       >
                         {t(`adminOrders.shipmentActions.${action}`)}
                       </Button>
@@ -270,10 +348,13 @@ export default function ShipmentsSection({
 
       {creating && (
         <CreateShipmentDialog
-          order={order}
+          orderId={order.id}
+          version={order.version ?? 1}
+          items={remainingItems}
           onClose={() => setCreating(false)}
-          onConflict={onConflict}
-          onCreated={onMutated}
+          onReload={async () => {
+            await Promise.all([shipmentsQuery.refetch(), onReload()]);
+          }}
         />
       )}
     </Card>
