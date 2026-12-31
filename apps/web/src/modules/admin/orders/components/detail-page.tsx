@@ -38,6 +38,7 @@ import { ROUTES } from '@/constants/constants';
 import { useConfirm } from '@/libraries/confirm';
 import { DetailPage } from '@/modules/admin/layout/detail-page';
 import ConflictAlert from '@/modules/admin/settings/components/conflict-alert';
+import ShipmentsSection from './shipments-section';
 
 type OrderDetail = GetOrdersIdResponse['data'];
 type OrderItem = OrderDetail['items'][number];
@@ -57,6 +58,7 @@ export default function AdminOrderDetailPage() {
   const currency = shopQuery.data?.data.currency ?? 'VND';
 
   const [hasConflict, setHasConflict] = useState(false);
+  const [shipmentsReloadKey, setShipmentsReloadKey] = useState(0);
 
   const detailQuery = useGetOrdersId({ params: { path: { id } } }, { enabled: Boolean(id) });
   const eventsQuery = useGetOrdersIdEvents({ params: { path: { id } } }, { enabled: Boolean(id) });
@@ -103,7 +105,7 @@ export default function AdminOrderDetailPage() {
               ? 'adminOrders.useCancellationRequest'
               : undefined;
         if (!key) setHasConflict(true);
-        toast.error(t(key ?? 'adminSettings.conflictWarning'));
+        toast.error(t(key ?? 'adminOrders.conflictWarning'));
         return;
       }
       toast.error(getErrorMessage(error, t('adminOrders.actionFailed')));
@@ -248,6 +250,7 @@ export default function AdminOrderDetailPage() {
               paymentsQuery.refetch(),
               cancellationQuery.refetch(),
             ]);
+            setShipmentsReloadKey((k) => k + 1);
             setHasConflict(false);
           }}
         />
@@ -366,15 +369,26 @@ export default function AdminOrderDetailPage() {
           )}
 
           <Card title={t('adminOrders.items')}>
-            <DataTable<OrderItem>
-              mode="client"
-              rows={order.items}
-              rowId={(row) => row.id ?? row.productId}
-              caption={t('adminOrders.items')}
-              columns={itemColumns}
-              emptyText={t('adminOrders.empty')}
-            />
+            <div className="grid gap-4">
+              <DataTable<OrderItem>
+                mode="client"
+                rows={order.items}
+                rowId={(row) => row.id ?? row.productId}
+                caption={t('adminOrders.items')}
+                columns={itemColumns}
+                emptyText={t('adminOrders.empty')}
+              />
+            </div>
           </Card>
+
+          <ShipmentsSection
+            order={order}
+            reloadKey={shipmentsReloadKey}
+            onConflict={() => setHasConflict(true)}
+            onReload={async () => {
+              await Promise.all([detailQuery.refetch(), eventsQuery.refetch()]);
+            }}
+          />
 
           {cancellation && (
             <Card title={t('adminOrders.cancellationRequest')}>
